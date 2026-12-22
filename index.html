@@ -88,6 +88,7 @@
 "use strict";
 const CATEGORIES = [
   { key: "all",           label: "全部" },
+  { key: "eat_drink",     label: "🍔 吃喝省錢" },
   { key: "price_compare", label: "🔥 神價比價" },
   { key: "game_code",     label: "🎮 遊戲限免" },
   { key: "app_free",      label: "📱 限免軟體" },
@@ -95,13 +96,15 @@ const CATEGORIES = [
   { key: "dev_tool",      label: "🛠️ 開發者撿漏" },
 ];
 const CATEGORY_ORDER = {
-  price_compare: 0,
-  app_free: 1,
-  game_code: 2,
-  coupon: 3,
+  eat_drink: 0,
+  price_compare: 1,
+  app_free: 2,
+  game_code: 3,
+  coupon: 4,
   dev_tool: 9,
 };
 const BADGES = {
+  eat_drink:     ["🍔 吃喝省錢", "bg-orange-100 text-orange-900 border-orange-900"],
   price_compare: ["🔥 神價比價", "bg-rose-100 text-rose-800 border-rose-800"],
   game_code:     ["🎮 遊戲限免", "bg-violet-100 text-violet-800 border-violet-800"],
   app_free:      ["📱 限免軟體", "bg-emerald-100 text-emerald-800 border-emerald-800"],
@@ -141,12 +144,14 @@ function friendlyExpire(it) {
   if (raw.includes("100% 免費")) return `⏳ 隨時關門！${raw.replace("，SharewareOnSale ", " · ")}`;
   if (raw.includes("限時領取") || raw.includes("領完")) return "⏳ 手慢就沒了！限時免費中";
   if (raw.includes("特價中")) return `⏳ 隨時回原價（${raw}）`;
+  if (raw.startsWith("PTT 情報日期：")) return `📅 ${raw}`;
   if (raw.startsWith("截止：")) return `⏳ 倒數中！${raw}`;
   if (raw.includes("MIT")) return `📦 寫程式的人會愛：${raw}`;
   return `⏳ ${raw}`;
 }
 
 function friendlyCta(it, isCompare) {
+  if (it.category === "eat_drink") return "看 PTT 原文 →";
   if (isCompare) return "去蝦皮搶 →";
   if (it.category === "dev_tool") return "去 GitHub 看 →";
   if (String(it.deal_price || "").includes("免費") || String(it.deal_price || "").includes("限免")) {

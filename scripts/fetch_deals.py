@@ -3,15 +3,16 @@
 撿漏吧 (Deals Radar) — 自動抓取真實資料並輸出靜態 JSON。
 
 資料來源（免 API Key）：
-  A. GamerPower API     — PC 限免遊戲 / 序號
-  B. CheapShark API     — Steam/Epic/GOG 等史低特價（篩高折扣＋有評價量）
-  C. Giveaway of the Day RSS — 每日正版限免軟體
-  D. SharewareOnSale RSS     — 進行中 100% 免費正版限免
-  E. Reddit .json       — r/udemyfreebies 免費課程券、r/AppHookup App 限免
+  A. PTT Lifeismoney   — 吃喝省錢情報（[情報]、推文 ≥10 或爆、近 3 天、最多 8 筆，不複製內文）
+  B. GamerPower API     — PC 限免遊戲 / 序號
+  C. CheapShark API     — Steam/Epic/GOG 等史低特價（篩高折扣＋有評價量）
+  D. Giveaway of the Day RSS — 每日正版限免軟體
+  E. SharewareOnSale RSS     — 進行中 100% 免費正版限免
+  F. Reddit .json       — r/udemyfreebies 免費課程券、r/AppHookup App 限免
                           （Reddit 目前免認證回 403/429，失敗自動保留舊資料）
-  F. GitHub Search API  — 高星、MIT、多年未更新的開源工具（可撿來改的資產）
-  G. PRICE_COMPARE_DEALS — 人工精選蝦皮 vs 一般通路比價（PChome v4.3 公開搜尋查價，不爬蝦皮）
-  H. MANUAL_DEALS       — 站長手動補的台灣優惠券 / 私心推薦（置頂）
+  G. GitHub Search API  — 高星、MIT、多年未更新的開源工具（可撿來改的資產）
+  H. PRICE_COMPARE_DEALS — 人工精選蝦皮 vs 一般通路比價（PChome v4.3 公開搜尋查價，不爬蝦皮）
+  I. MANUAL_DEALS       — 站長手動補的台灣優惠券 / 私心推薦（置頂）
 
 輸出：public/data/deals.json
   { "updated_at": "<ISO8601>", "items": [ {...}, ... ] }
@@ -20,7 +21,7 @@
   expire_text, source_note, pinned, image
 可選欄位（向後相容）：
   competitors: [ { "store": "PChome 24h", "price": 2990 }, ... ]（僅 price_compare 使用）
-category ∈ game_code | dev_tool | coupon | app_free | price_compare
+category ∈ eat_drink | game_code | dev_tool | coupon | app_free | price_compare
 
 錯誤處理：任一來源失敗不 crash；該來源改用上次 deals.json 裡的舊資料，
 其他來源照常更新。全部失敗且無舊資料時，只輸出 MANUAL_DEALS。
@@ -59,6 +60,8 @@ CHEAPSHARK_URL = (
 )
 GOTD_RSS_URL = "https://www.giveawayoftheday.com/feed/"
 SOS_RSS_URL = "https://sharewareonsale.com/feed"
+PTT_BASE_URL = "https://www.ptt.cc"
+PTT_LIFE_INDEX_URL = "https://www.ptt.cc/bbs/Lifeismoney/index.html"
 PCHOME_SEARCH_URL = "https://ecshweb.pchome.com.tw/search/v4.3/all/results"
 
 # 公開發布開關：預設 False，隱藏所有標記 "_is_example": True 的範例佔位資料
@@ -615,6 +618,139 @@ def fetch_price_compare() -> list[dict]:
     return items
 
 
+def _ptt_get_html(session: requests.Session, url: str) -> str:
+    """禮貌抓取 PTT 列表頁（誠實 UA、失敗重試；僅在頁面要求 over18 時才帶 cookie）。"""
+    headers = {
+        "User-Agent": HEADERS["User-Agent"],
+        "Accept": "text/html,application/xhtml+xml",
+    }
+    last_exc: Exception | None = None
+    for attempt in range(3):
+        try:
+            resp = session.get(url, headers=headers, timeout=TIMEOUT)
+            resp.raise_for_status()
+            if "ask/over18" in resp.url or "over18" in resp.text[:1500]:
+                resp = session.get(
+                    url, headers=headers, cookies={"over18": "1"}, timeout=TIMEOUT
+                )
+                resp.raise_for_status()
+            return resp.text
+        except Exception as exc:  # noqa: BLE001
+            last_exc = exc
+            if attempt < 2:
+                time.sleep(2 * (attempt + 1))
+    raise last_exc  # type: ignore[misc]
+
+
+def _parse_ptt_nrec(raw: str) -> tuple[int, str]:
+    s = (raw or "").strip()
+    if s == "爆":
+        return (100, "爆")
+    if s.isdigit():
+        n = int(s)
+        return (n, f"{n} 推")
+    return (0, "")
+
+
+def _extract_ptt_code(title: str) -> str | None:
+    """保守抽取標題內明確的 5 碼代碼或折扣碼；抽不到就回 None 不杜撰。"""
+    m = re.search(
+        r"(?:折扣碼|優惠碼|代碼|序號|輸入|輸碼|券碼)\s*[:：]?\s*([A-Z0-9]{4,16})",
+        title or "",
+    )
+    if m:
+        candidate = m.group(1)
+        if not (len(candidate) == 4 and candidate.startswith("20") and candidate.isdigit()):
+            return candidate
+    m5 = re.search(r"(?<![\d/.\-$])\b(\d{5})\b(?![\d/.\-元塊折%])", title or "")
+    if m5:
+        return m5.group(1)
+    return None
+
+
+def fetch_ptt_lifeismoney() -> list[dict]:
+    """PTT Lifeismoney 吃喝省錢：抓首頁＋前 2 頁，只留 [情報]、推文 >=10 或爆、近 3 天，最多 8 筆。
+    僅取標題、推文數、日期、原文連結（不抓／不複製內文）。
+    """
+    session = requests.Session()
+    now_ts = time.time()
+    cutoff_ts = now_ts - 3 * 86400
+    next_url: str | None = PTT_LIFE_INDEX_URL
+    seen_ids: set[str] = set()
+    candidates: list[tuple[int, int, dict]] = []
+
+    for page_idx in range(3):
+        if not next_url:
+            break
+        if page_idx > 0:
+            time.sleep(1.2)
+        page_html = _ptt_get_html(session, next_url)
+
+        prev_m = re.search(
+            r'<a[^>]+href="(/bbs/Lifeismoney/index\d+\.html)"[^>]*>&lsaquo;\s*上頁</a>',
+            page_html,
+        )
+        next_url = f"{PTT_BASE_URL}{prev_m.group(1)}" if prev_m else None
+
+        # 排除置底公告區
+        list_html = page_html.split('<div class="r-list-sep">', 1)[0]
+        for block in re.split(r'<div class="r-ent">', list_html)[1:]:
+            link_m = re.search(r'<a href="(/bbs/Lifeismoney/(M\.[^"]+)\.html)">([^<]+)</a>', block)
+            if not link_m:
+                continue
+            href, art_id, raw_title = link_m.group(1), link_m.group(2), link_m.group(3)
+            title = re.sub(r"\s+", " ", html.unescape(raw_title)).strip()
+            if "[情報]" not in title or title.lower().startswith("re:"):
+                continue
+
+            ts_m = re.match(r"M\.(\d+)\.", art_id)
+            if not ts_m:
+                continue
+            post_ts = int(ts_m.group(1))
+            if post_ts < cutoff_ts:
+                continue
+
+            nrec_m = re.search(r'<div class="nrec">(?:<span[^>]*>([^<]*)</span>)?</div>', block)
+            score, nrec_label = _parse_ptt_nrec(nrec_m.group(1) if nrec_m and nrec_m.group(1) else "")
+            if score < 10:
+                continue
+
+            if art_id in seen_ids:
+                continue
+            seen_ids.add(art_id)
+
+            date_m = re.search(r'<div class="date">\s*([^<]+?)\s*</div>', block)
+            date_str = date_m.group(1).strip() if date_m else ""
+            slug = re.sub(r"[^a-z0-9-]+", "-", art_id.lower()).strip("-")
+            code = _extract_ptt_code(title)
+            candidates.append(
+                (
+                    score,
+                    post_ts,
+                    _item(
+                        id=f"ptt-life-{slug}",
+                        title=title[:120],
+                        category="eat_drink",
+                        original_price=None,
+                        deal_price=f"🔥 {nrec_label}",
+                        code=code,
+                        url=f"{PTT_BASE_URL}{href}",
+                        expire_text=f"PTT 情報日期：{date_str}" if date_str else "PTT 近期情報",
+                        source_note=(
+                            f"PTT Lifeismoney 省錢板（{nrec_label}"
+                            + (f" · {date_str}" if date_str else "")
+                            + "），點下方看 PTT 原文與推文回報。"
+                        ),
+                        pinned=False,
+                        image=None,
+                    ),
+                )
+            )
+
+    candidates.sort(key=lambda x: (x[0], x[1]), reverse=True)
+    return [c[2] for c in candidates[:8]]
+
+
 def load_previous(id_prefix: str) -> list[dict]:
     """來源失敗時，從上次 deals.json 撈同來源（id 前綴）舊資料頂著，不開天窗。"""
     try:
@@ -626,6 +762,7 @@ def load_previous(id_prefix: str) -> list[dict]:
 
 def main() -> int:
     sources = [
+        ("PTT Lifeismoney 吃喝省錢", fetch_ptt_lifeismoney, "ptt-life-"),
         ("蝦皮神價比價 (PChome 查價)", fetch_price_compare, "price-compare-"),
         ("GamerPower 遊戲限免", fetch_gamerpower, "gamerpower-"),
         ("CheapShark 史低特價", fetch_cheapshark, "cheapshark-"),
