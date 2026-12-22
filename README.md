@@ -31,11 +31,24 @@ deals-radar/
 | SharewareOnSale RSS | `app_free` | active feed 只篩 `(100% discount)` 限時免費（`sos-`，前 5 筆，標準庫 `xml` 解析） |
 | Reddit r/udemyfreebies `.json` | `coupon` | 近 72 小時 Udemy 免費課程券，前 5 筆（目前免認證回 403/429，保留 fallback） |
 | Reddit r/AppHookup `.json` | `app_free` | 近 72 小時標題含 Free/$0 的 App 限免，前 5 筆（目前免認證回 403/429，保留 fallback） |
+| 常駐免費資源庫 | `resource`（顯示為「📚 常駐免費」） | `scripts/fetch_evergreen.py` 靜態策展（上限 8 筆，`resource-`）：HyRead／台灣雲端書庫／國資圖數位借閱證、國美館／北美館免票時段、衛福部國健署免費成人健檢、故宮／臺史博免費日；歸🎁免費拿區 |
+| 壽星免費領（免低消） | `birthday`（顯示為「🎂 壽星免費」） | `scripts/fetch_evergreen.py` 逐家查證確定**免消費／免低消／壽星本人免門票**清單（15 家，`birthday-`），附 `applicable_months` 供前端月份篩選；未通過免低消查證或已停辦者一律不列入；歸🎁免費拿區 |
 | GitHub Search API | `dev_tool` | ★>500、MIT、2024-06 前未再更新的開源工具 8 個 |
 | 蝦皮神價比價（`PRICE_COMPARE_DEALS` + PChome v4.3 查價） | `price_compare` | 人工精選蝦皮商品＋分潤連結模板（`SHOPEE_AFFILIATE_TEMPLATE`，預設空字串＝原網址，**絕不爬蝦皮**）；PChome 24h 公開搜尋 API `v4.3` 查合理最低對照價（過濾配件與離群價），失敗保留舊 `competitors` |
 | `MANUAL_DEALS`（腳本內） | `coupon` / `app_free` | 站長手動補：蝦皮折扣碼、自己的 App/課程置頂（`pinned: true`） |
 
 任一 API 失敗不會 crash：該分類保留上次 `deals.json` 的舊資料，其他來源照常更新。
+
+## 超商即期打折即時倒數（官方時段與查證來源）
+
+首頁最上方即時倒數條為純前端 JS（讀取使用者本機時間，每 30 秒自動更新），列出四大超商已查證的即期鮮食時段與折數；**實際貼標、庫存與結帳折數以各超商 App 地圖與門市公告為準**。
+
+| 超商 | 專案名稱 | 折扣時段與折數 | 查證來源 |
+|---|---|---|---|
+| 7-ELEVEN | i珍食 | `10:00–17:00` **65 折**（輕食/飯糰/麵包）、`19:00–19:59` **8 折**（過渡時段）、`20:00–03:00`（隔日凌晨）**65 折**（全品項/宵夜即期） | [7-ELEVEN 官網](https://www.7-11.com.tw/) |
+| 全家便利商店 | 友善食光 | `10:00–17:00` **7 折**（飯糰/壽司輕食）、`17:00–24:00` **7 折**（效期前 7 小時全品項即期） | [全家友善食光官方頁](https://nevent.family.com.tw/cherishfood/) |
+| 萊爾富 | 惜福食堂 | `17:00–23:59`（效期前 7 小時指定鮮食／麵包）**7 折** | [萊爾富官網](https://www.hilife.com.tw/) |
+| OKmart | 惜食光 | `16:30–23:00`（部分門市略有調整）**6 折** | [OKmart 官網](https://www.okmart.com.tw/) |
 
 ### deals.json schema（Flutter 共用）
 
@@ -44,7 +57,7 @@ deals-radar/
   "updated_at": "2026-12-22T10:32:00+08:00",
   "items": [{
     "id": "gamerpower-123", "title": "…",
-    "category": "eat_drink | game_code | dev_tool | coupon | app_free | price_compare | auction | grant",
+    "category": "eat_drink | game_code | dev_tool | coupon | app_free | price_compare | auction | grant | resource | birthday",
     "original_price": "$19.99 或 null", "deal_price": "免費",
     "code": "序號或 null", "url": "https://…",
     "expire_text": "截止：…", "source_note": "一句話亮點",
@@ -53,14 +66,15 @@ deals-radar/
     "deal_tags": [{ "label": "接近史低", "tone": "amber", "basis": "CheapShark 實測：現價 US$5.90 ≤ 歷史低價 US$5.59 × 1.1" }],
     "anomaly_badge": "🏆 史低價 · 史詩級異常低價",
     "baseline_note": "基準對照：原價 US$69.99，CheapShark 實測歷史低價 US$5.77（目前 -92%）",
-    "filter_pass": "Steam 12,345 則評價 · 好評 90% · 折扣 ≥85%"
+    "filter_pass": "Steam 12,345 則評價 · 好評 90% · 折扣 ≥85%",
+    "applicable_months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
   }]
 }
 ```
 
-- `competitors`、`deal_tags`、`anomaly_badge`、`baseline_note`、`filter_pass` 皆為**可選欄位**（向後相容）：僅在有真實數據時附加，無數據即省略，既有前端與未來 Flutter App 解析不中斷。
+- `competitors`、`deal_tags`、`anomaly_badge`、`baseline_note`、`filter_pass`、`applicable_months` 皆為**可選欄位**（向後相容）：僅在有真實數據時附加，無數據即省略，既有前端與未來 Flutter App 解析不中斷。
 - `anomaly_badge` 與 `deal_tags` 自動合併去重（避免同一張卡片出現重複標籤），前端最左側 `🎁 免費拿` → `💰 撿便宜` → `🚨 異常神價` 為三大主篩選。
-- **首頁「免費 vs 撿便宜」誠實分區**：`deal_price` 為 `0 / 免費 / 限免 / 100% off`（或 PTT `eat_drink` 標題明示免費）歸入「🎁 先拿免費的，不拿白不拿」；其餘特價、比價、非明示免費之 PTT 情報與 `dev_tool`（永久開源）歸入「💰 再來撿便宜的」（`dev_tool` 墊底）。
+- **首頁「免費 vs 撿便宜」誠實分區**：`deal_price` 為 `0 / 免費 / 限免 / 100% off`、`grant`、`resource`、`birthday`（或 PTT `eat_drink` 標題明示免費）歸入「🎁 先拿免費的，不拿白不拿」；其餘特價、比價、`auction`、非明示免費之 PTT 情報與 `dev_tool`（永久開源）歸入「💰 再來撿便宜的」（`dev_tool` 墊底）。
 
 ### 神價統計標籤規則（只用真數據，不造假）
 

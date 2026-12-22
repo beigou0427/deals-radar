@@ -47,6 +47,19 @@
     </div>
   </header>
 
+  <!-- 超商即期打折即時倒數條（純前端 JS，依使用者本地時間計算） -->
+  <section id="cvs-bar" aria-label="超商即期打折即時倒數" class="pop-shadow mb-4 rounded-3xl border-2 border-zinc-900 bg-white p-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <h2 class="text-base font-black text-zinc-900 sm:text-lg">🍱 超商即期打折倒數</h2>
+        <span id="cvs-clock" class="rounded-full border border-zinc-900/20 bg-amber-100 px-2.5 py-0.5 text-xs font-black text-zinc-900">現在 --:--</span>
+      </div>
+      <span id="cvs-summary" class="rounded-full border-2 border-zinc-900 bg-zinc-900 px-2.5 py-0.5 text-xs font-black text-amber-300">計算中…</span>
+    </div>
+    <div id="cvs-grid" class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2"></div>
+    <p class="mt-2.5 text-[11px] font-semibold leading-snug text-zinc-500">依本機時間即時計算；實際貼標、庫存與結帳折數以各超商 App 地圖與門市公告為準。</p>
+  </section>
+
   <!-- 可關閉 PWA 提示條 -->
   <div id="install-banner" class="pop-shadow-sm mb-4 hidden items-center gap-3 rounded-2xl border-2 border-zinc-900 bg-emerald-100 px-4 py-3 text-sm font-bold text-zinc-900">
     <p class="flex-1 leading-snug">📲 怕好康飛了？點瀏覽器分享 → <strong class="underline decoration-emerald-600 decoration-2">加到主畫面</strong>，每天 1 分鐘掃完。</p>
@@ -55,6 +68,9 @@
 
   <!-- 分類標籤（一般人優先，開發者放最後） -->
   <nav id="tabs" class="no-scrollbar -mx-4 mb-3 flex gap-2 overflow-x-auto px-4 pb-2 pt-0.5" aria-label="分類"></nav>
+
+  <!-- 壽星免費月份篩選（僅切到「🎂 壽星免費」時顯示） -->
+  <div id="month-filter" class="no-scrollbar -mx-4 mb-3 hidden gap-1.5 overflow-x-auto px-4 pb-1" aria-label="適用月份篩選"></div>
 
   <!-- 搜尋 -->
   <div class="mb-5">
@@ -107,6 +123,8 @@ const CATEGORIES = [
   { key: "game_code",     label: "🎮 遊戲限免" },
   { key: "app_free",      label: "📱 限免軟體" },
   { key: "coupon",        label: "🎟️ 優惠券" },
+  { key: "resource",      label: "📚 常駐免費" },
+  { key: "birthday",      label: "🎂 壽星免費" },
   { key: "dev_tool",      label: "🛠️ 開發者撿漏" },
 ];
 const CATEGORY_ORDER = {
@@ -117,6 +135,8 @@ const CATEGORY_ORDER = {
   app_free: 3,
   game_code: 4,
   coupon: 5,
+  resource: 6,
+  birthday: 7,
   dev_tool: 9,
 };
 const BADGES = {
@@ -127,8 +147,40 @@ const BADGES = {
   game_code:     ["🎮 遊戲限免", "bg-violet-100 text-violet-800 border-violet-800"],
   app_free:      ["📱 限免軟體", "bg-emerald-100 text-emerald-800 border-emerald-800"],
   coupon:        ["🎟️ 優惠券",   "bg-amber-100 text-amber-900 border-amber-900"],
+  resource:      ["📚 常駐免費", "bg-cyan-100 text-cyan-900 border-cyan-900"],
+  birthday:      ["🎂 壽星免費", "bg-pink-100 text-pink-900 border-pink-900"],
   dev_tool:      ["🛠️ 開發者撿漏", "bg-sky-100 text-sky-900 border-sky-900"],
 };
+const CVS_STORES = [
+  {
+    name: "7-ELEVEN｜i珍食",
+    slots: [
+      { start: 0,       end: 3 * 60,  discount: "65折", note: "宵夜即期" },
+      { start: 10 * 60, end: 17 * 60, discount: "65折", note: "輕食/飯糰/麵包" },
+      { start: 19 * 60, end: 20 * 60, discount: "8折",  note: "過渡時段" },
+      { start: 20 * 60, end: 24 * 60, discount: "65折", note: "全品項即期", extendTo: 27 * 60 },
+    ],
+  },
+  {
+    name: "全家｜友善食光",
+    slots: [
+      { start: 10 * 60, end: 17 * 60, discount: "7折", note: "飯糰/壽司輕食" },
+      { start: 17 * 60, end: 24 * 60, discount: "7折", note: "全品項即期" },
+    ],
+  },
+  {
+    name: "萊爾富｜惜福食堂",
+    slots: [
+      { start: 17 * 60, end: 24 * 60, discount: "7折", note: "效期前7小時鮮食" },
+    ],
+  },
+  {
+    name: "OKmart｜惜食光",
+    slots: [
+      { start: 16 * 60 + 30, end: 23 * 60, discount: "6折", note: "四大超商最深折數" },
+    ],
+  },
+];
 const TAG_STYLES = {
   gold:  "border-zinc-900 bg-yellow-300 text-zinc-900",
   amber: "border-zinc-900 bg-amber-100 text-amber-950",
@@ -141,6 +193,7 @@ const BANNER_KEY = "deals-radar-banner-dismissed-v1";
 
 let allItems = [];
 let activeTab = "all";
+let activeMonth = 0;
 let keyword = "";
 let votes = {};
 try { votes = JSON.parse(localStorage.getItem(VOTE_KEY) || "{}"); } catch (e) { votes = {}; }
@@ -148,6 +201,78 @@ try { votes = JSON.parse(localStorage.getItem(VOTE_KEY) || "{}"); } catch (e) { 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function fmtMins(mins) {
+  const m = Math.max(0, Math.round(mins));
+  const h = Math.floor(m / 60);
+  const r = m % 60;
+  if (h > 0 && r > 0) return `${h} 小時 ${r} 分`;
+  if (h > 0) return `${h} 小時`;
+  return `${r} 分`;
+}
+
+function fmtHM(totalMins) {
+  const m = ((totalMins % 1440) + 1440) % 1440;
+  return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+}
+
+function renderCvsBar() {
+  const clockEl = $("cvs-clock");
+  const summaryEl = $("cvs-summary");
+  const gridEl = $("cvs-grid");
+  if (!clockEl || !summaryEl || !gridEl) return;
+
+  const now = new Date();
+  const nowMin = now.getHours() * 60 + now.getMinutes();
+  clockEl.textContent = `現在 ${fmtHM(nowMin)}`;
+
+  let activeCount = 0;
+  let soonestWait = Infinity;
+  gridEl.innerHTML = CVS_STORES.map((store) => {
+    const active = store.slots.find((s) => nowMin >= s.start && nowMin < s.end);
+    if (active) {
+      activeCount += 1;
+      const remain = (active.extendTo || active.end) - nowMin;
+      return `
+        <div class="rounded-2xl border-2 border-emerald-700 bg-emerald-50 px-3 py-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-black text-zinc-900">${esc(store.name)}</span>
+            <span class="shrink-0 rounded-full border border-emerald-800 bg-emerald-300 px-2 py-0.5 text-[11px] font-black text-zinc-900">🟢 ${esc(active.discount)}</span>
+          </div>
+          <p class="mt-1 text-xs font-bold text-emerald-900">打折中 · 剩 ${fmtMins(remain)}（${esc(active.note)}）</p>
+        </div>`;
+    }
+    let nextSlot = null;
+    let waitMin = Infinity;
+    for (const s of store.slots) {
+      const diff = s.start > nowMin ? s.start - nowMin : 1440 - nowMin + s.start;
+      if (diff < waitMin) { waitMin = diff; nextSlot = s; }
+    }
+    if (waitMin < soonestWait) soonestWait = waitMin;
+    return `
+      <div class="rounded-2xl border-2 border-zinc-200 bg-zinc-50 px-3 py-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-sm font-black text-zinc-800">${esc(store.name)}</span>
+          <span class="shrink-0 rounded-full border border-zinc-300 bg-white px-2 py-0.5 text-[11px] font-bold text-zinc-600">未開始</span>
+        </div>
+        <p class="mt-1 text-xs font-semibold text-zinc-600">⏰ 還有 ${fmtMins(waitMin)}（${fmtHM(nextSlot.start)} 起 ${esc(nextSlot.discount)}）</p>
+      </div>`;
+  }).join("");
+
+  if (activeCount > 0) {
+    summaryEl.textContent = `目前 ${activeCount} 家打折中`;
+    summaryEl.className = "rounded-full border-2 border-zinc-900 bg-emerald-300 px-2.5 py-0.5 text-xs font-black text-zinc-900";
+  } else {
+    summaryEl.textContent = `最近一波 ${fmtMins(soonestWait)}`;
+    summaryEl.className = "rounded-full border-2 border-zinc-900 bg-zinc-900 px-2.5 py-0.5 text-xs font-black text-amber-300";
+  }
+}
+
+function formatMonthsLabel(months) {
+  if (!Array.isArray(months) || months.length === 0) return "";
+  if (months.length === 12) return "全年 1–12 月";
+  return `${months.join("、")} 月`;
+}
 
 function showToast(msg) {
   const t = $("toast");
@@ -172,6 +297,8 @@ function friendlyExpire(it) {
   if (raw.startsWith("PTT 情報日期：")) return `📅 ${raw}`;
   if (raw.startsWith("截標：") || raw.startsWith("開標：")) return `🏛️ ${raw}`;
   if (raw.startsWith("常態開放") || raw.startsWith("常年受理")) return `🎓 ${raw}`;
+  if (raw.startsWith("常駐") || raw.startsWith("每週六") || raw.startsWith("每年 ")) return `📚 ${raw}`;
+  if (raw.startsWith("全年 1–12 月") || raw.startsWith("限定 ")) return `🎂 ${raw}`;
   if (raw.startsWith("截止：")) return `⏳ 倒數中！${raw}`;
   if (raw.includes("MIT")) return `📦 寫程式的人會愛：${raw}`;
   return `⏳ ${raw}`;
@@ -180,6 +307,8 @@ function friendlyExpire(it) {
 function friendlyCta(it, isCompare) {
   if (it.category === "auction") return "看政府拍賣原頁 →";
   if (it.category === "grant") return "看官方申請頁 →";
+  if (it.category === "resource") return "前往免費資源 →";
+  if (it.category === "birthday") return "看官方壽星規則 →";
   if (it.category === "eat_drink") return "看 PTT 原文 →";
   if (isCompare) return "去蝦皮搶 →";
   if (it.category === "dev_tool") return "去 GitHub 看 →";
@@ -190,7 +319,7 @@ function friendlyCta(it, isCompare) {
 }
 
 function isFreeDeal(it) {
-  if (it.category === "grant") return true;
+  if (it.category === "grant" || it.category === "resource" || it.category === "birthday") return true;
   if (it.category === "auction") return false;
   const dp = String(it.deal_price || "").trim().toLowerCase();
   if (
@@ -251,7 +380,41 @@ function renderTabs() {
     }">${text}</button>`;
   }).join("");
   $("tabs").querySelectorAll("[data-tab]").forEach((btn) =>
-    btn.addEventListener("click", () => { activeTab = btn.dataset.tab; renderTabs(); renderList(); }));
+    btn.addEventListener("click", () => {
+      activeTab = btn.dataset.tab;
+      renderTabs();
+      renderMonthFilter();
+      renderList();
+    }));
+}
+
+function renderMonthFilter() {
+  const el = $("month-filter");
+  if (!el) return;
+  if (activeTab !== "birthday") {
+    el.classList.add("hidden");
+    el.classList.remove("flex");
+    return;
+  }
+  el.classList.remove("hidden");
+  el.classList.add("flex");
+  const curMonth = new Date().getMonth() + 1;
+  const opts = [{ m: 0, label: "全部月份" }];
+  for (let m = 1; m <= 12; m++) {
+    opts.push({ m, label: m === curMonth ? `${m}月（本月）` : `${m}月` });
+  }
+  el.innerHTML = opts.map((o) => {
+    const active = activeMonth === o.m;
+    return `<button data-month="${o.m}" class="shrink-0 rounded-full border-2 border-zinc-900 px-3 py-1.5 text-xs font-extrabold transition ${
+      active ? "pop-shadow-sm bg-pink-500 text-white" : "bg-white text-zinc-900 hover:bg-pink-100"
+    }">${o.label}</button>`;
+  }).join("");
+  el.querySelectorAll("[data-month]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      activeMonth = Number(btn.dataset.month);
+      renderMonthFilter();
+      renderList();
+    }));
 }
 
 function visibleItems() {
@@ -261,6 +424,7 @@ function visibleItems() {
     if (activeTab === "bargain" && isFreeDeal(it)) return false;
     if (activeTab === "anomaly" && !it.anomaly_badge) return false;
     if (activeTab !== "all" && activeTab !== "free" && activeTab !== "bargain" && activeTab !== "anomaly" && it.category !== activeTab) return false;
+    if (activeTab === "birthday" && activeMonth > 0 && Array.isArray(it.applicable_months) && !it.applicable_months.includes(activeMonth)) return false;
     if (kw && !(`${it.title} ${it.source_note} ${it.anomaly_badge || ""} ${it.baseline_note || ""} ${it.filter_pass || ""}`.toLowerCase().includes(kw))) return false;
     return true;
   });
@@ -343,6 +507,9 @@ function cardHtml(it) {
          📋 ${isCompare ? "複製折扣碼" : "點一下複製碼"}：${esc(it.code)}</button>`
     : "";
   const ctaLabel = friendlyCta(it, isCompare);
+  const monthPill = it.category === "birthday" && Array.isArray(it.applicable_months) && it.applicable_months.length
+    ? `<span class="rounded-full border border-pink-800 bg-pink-50 px-2.5 py-0.5 text-xs font-extrabold text-pink-900">📅 適用：${esc(formatMonthsLabel(it.applicable_months))}</span>`
+    : "";
   return `
   <article class="pop-shadow rounded-3xl border-2 border-zinc-900 bg-white p-4 sm:p-5 ${
       it.pinned ? "bg-amber-50 ring-2 ring-amber-400" : ""
@@ -355,6 +522,7 @@ function cardHtml(it) {
         <h2 class="text-lg font-black leading-snug text-zinc-900">${esc(it.title)}</h2>
         <div class="mt-2 flex flex-wrap items-center gap-1.5">
           <span class="rounded-full border px-2.5 py-0.5 text-xs font-extrabold ${badgeCls}">${badgeLabel}</span>
+          ${monthPill}
           ${dealTagHtml}
           ${savingsBadge}
         </div>
@@ -402,7 +570,7 @@ function renderList() {
     const bargainItems = sortDeals(items.filter((it) => !isFreeDeal(it)));
     const blocks = [];
     if (freeItems.length > 0) {
-      blocks.push(sectionHeader("🎁 先拿免費的，不拿白不拿", "0 元領取區：限免軟體、免費遊戲、明示免費情報", freeItems.length, "bg-emerald-200"));
+      blocks.push(sectionHeader("🎁 先拿免費的，不拿白不拿", "0 元領取區：限免軟體、免費遊戲、補助額度、常駐免費、壽星免費", freeItems.length, "bg-emerald-200"));
       blocks.push(freeItems.map(cardHtml).join(""));
     }
     if (bargainItems.length > 0) {
@@ -478,7 +646,10 @@ $("install-close").addEventListener("click", () => {
 });
 
 $("search").addEventListener("input", (e) => { keyword = e.target.value; renderList(); });
+renderCvsBar();
+setInterval(renderCvsBar, 30000);
 renderTabs();
+renderMonthFilter();
 loadData();
 </script>
 </body>

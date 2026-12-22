@@ -12,9 +12,11 @@
                           （Reddit 目前免認證回 403/429，失敗自動保留舊資料）
   G. 政府拍賣（auction） — 臺北惜物網公開 HTML＋國產署 OpenAPI（上限 8 筆，不估市價）
   H. 補助與免費額度（grant） — 官方補助／雲端免費額度＋Devpost 線上競賽獎金（上限 6 筆）
-  I. GitHub Search API  — 高星、MIT、多年未更新的開源工具（可撿來改的資產）
-  J. PRICE_COMPARE_DEALS — 人工精選蝦皮 vs 一般通路比價（PChome v4.3 公開搜尋查價，不爬蝦皮）
-  K. MANUAL_DEALS       — 站長手動補的台灣優惠券 / 私心推薦（置頂）
+  I. 常駐免費資源庫（resource） — 台灣圖書館電子書／美術館免費日與免票時段／公費健檢（上限 8 筆）
+  J. 壽星免費領（birthday） — 逐家查證免消費／免低消台灣壽星免費禮（附 applicable_months 供月份篩選）
+  K. GitHub Search API  — 高星、MIT、多年未更新的開源工具（可撿來改的資產）
+  L. PRICE_COMPARE_DEALS — 人工精選蝦皮 vs 一般通路比價（PChome v4.3 公開搜尋查價，不爬蝦皮）
+  M. MANUAL_DEALS       — 站長手動補的台灣優惠券 / 私心推薦（置頂）
 
 輸出：public/data/deals.json
   { "updated_at": "<ISO8601>", "items": [ {...}, ... ] }
@@ -27,8 +29,9 @@
   anomaly_badge: "🏆 史低價 · 史詩級異常低價"（跨分類篩選用，與 deal_tags 合併去重）
   baseline_note: "基準對照一句話"
   filter_pass: "真實過濾條件摘要"
+  applicable_months: [1, 2, ..., 12]（僅 birthday 使用，供月份篩選）
   （僅用真數據，禁止無數據的標準差/Mean-2SD/歷史前5%/百分位）
-category ∈ eat_drink | game_code | dev_tool | coupon | app_free | price_compare | auction | grant
+category ∈ eat_drink | game_code | dev_tool | coupon | app_free | price_compare | auction | grant | resource | birthday
 
 錯誤處理：任一來源失敗不 crash；該來源改用上次 deals.json 裡的舊資料，
 其他來源照常更新。全部失敗且無舊資料時，只輸出 MANUAL_DEALS。
@@ -55,6 +58,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 from fetch_auction import fetch_fnp, fetch_shwoo  # noqa: E402
+from fetch_evergreen import fetch_birthday_freebies, fetch_resources  # noqa: E402
 from fetch_grants import fetch_devpost_grants, fetch_official_grants  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -235,6 +239,7 @@ def _item(**kw) -> dict:
     anomaly_badge = kw.pop("anomaly_badge", None)
     baseline_note = kw.pop("baseline_note", None)
     filter_pass = kw.pop("filter_pass", None)
+    applicable_months = kw.pop("applicable_months", None)
     base = {
         "id": "",
         "title": "",
@@ -259,6 +264,8 @@ def _item(**kw) -> dict:
         base["baseline_note"] = baseline_note
     if filter_pass:
         base["filter_pass"] = filter_pass
+    if applicable_months:
+        base["applicable_months"] = applicable_months
     return base
 
 
@@ -907,6 +914,12 @@ def apply_pool_tags(items: list[dict]) -> None:
         if dp in ("免費", "限免"):
             _add_tag(it, "免費拿", "free", "100% 免費領取（免付費）")
             continue
+        if dp == "常駐免費":
+            _add_tag(it, "免費拿", "free", "常駐免費公共資源")
+            continue
+        if dp == "壽星免費（免低消）":
+            _add_tag(it, "免費拿", "free", "查證免低消壽星免費領取")
+            continue
 
         orig_num = _parse_price_num(it.get("original_price"))
         deal_num = _parse_price_num(it.get("deal_price"))
@@ -957,6 +970,8 @@ def main() -> int:
         ("SharewareOnSale 免費限免", fetch_sharewareonsale, "sos-"),
         ("Reddit Udemy 免費課程", fetch_reddit_udemy, "reddit-udemy-"),
         ("Reddit AppHookup 限免", fetch_reddit_apphookup, "reddit-apphookup-"),
+        ("常駐免費資源庫", fetch_resources, "resource-"),
+        ("壽星免費領（免低消）", fetch_birthday_freebies, "birthday-"),
         ("GitHub 開發者撿漏", fetch_github, "github-"),
     ]
     items: list[dict] = [
