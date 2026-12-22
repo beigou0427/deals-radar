@@ -102,6 +102,8 @@ const CATEGORIES = [
   { key: "all",           label: "全部" },
   { key: "eat_drink",     label: "💰 省錢情報" },
   { key: "price_compare", label: "🔥 神價比價" },
+  { key: "grant",         label: "🎓 補助額度" },
+  { key: "auction",       label: "🏛️ 政府拍賣" },
   { key: "game_code",     label: "🎮 遊戲限免" },
   { key: "app_free",      label: "📱 限免軟體" },
   { key: "coupon",        label: "🎟️ 優惠券" },
@@ -110,14 +112,18 @@ const CATEGORIES = [
 const CATEGORY_ORDER = {
   eat_drink: 0,
   price_compare: 1,
-  app_free: 2,
-  game_code: 3,
-  coupon: 4,
+  grant: 2,
+  auction: 2,
+  app_free: 3,
+  game_code: 4,
+  coupon: 5,
   dev_tool: 9,
 };
 const BADGES = {
   eat_drink:     ["💰 省錢情報", "bg-orange-100 text-orange-900 border-orange-900"],
   price_compare: ["🔥 神價比價", "bg-rose-100 text-rose-800 border-rose-800"],
+  grant:         ["🎓 補助額度", "bg-teal-100 text-teal-900 border-teal-900"],
+  auction:       ["🏛️ 政府拍賣", "bg-indigo-100 text-indigo-900 border-indigo-900"],
   game_code:     ["🎮 遊戲限免", "bg-violet-100 text-violet-800 border-violet-800"],
   app_free:      ["📱 限免軟體", "bg-emerald-100 text-emerald-800 border-emerald-800"],
   coupon:        ["🎟️ 優惠券",   "bg-amber-100 text-amber-900 border-amber-900"],
@@ -164,12 +170,16 @@ function friendlyExpire(it) {
   if (raw.includes("限時領取") || raw.includes("領完")) return "⏳ 手慢就沒了！限時免費中";
   if (raw.includes("特價中")) return `⏳ 隨時回原價（${raw}）`;
   if (raw.startsWith("PTT 情報日期：")) return `📅 ${raw}`;
+  if (raw.startsWith("截標：") || raw.startsWith("開標：")) return `🏛️ ${raw}`;
+  if (raw.startsWith("常態開放") || raw.startsWith("常年受理")) return `🎓 ${raw}`;
   if (raw.startsWith("截止：")) return `⏳ 倒數中！${raw}`;
   if (raw.includes("MIT")) return `📦 寫程式的人會愛：${raw}`;
   return `⏳ ${raw}`;
 }
 
 function friendlyCta(it, isCompare) {
+  if (it.category === "auction") return "看政府拍賣原頁 →";
+  if (it.category === "grant") return "看官方申請頁 →";
   if (it.category === "eat_drink") return "看 PTT 原文 →";
   if (isCompare) return "去蝦皮搶 →";
   if (it.category === "dev_tool") return "去 GitHub 看 →";
@@ -180,6 +190,8 @@ function friendlyCta(it, isCompare) {
 }
 
 function isFreeDeal(it) {
+  if (it.category === "grant") return true;
+  if (it.category === "auction") return false;
   const dp = String(it.deal_price || "").trim().toLowerCase();
   if (
     dp === "免費" ||

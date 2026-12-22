@@ -21,6 +21,10 @@ deals-radar/
 | 來源 | 分類 | 內容 |
 |---|---|---|
 | PTT Lifeismoney 省錢板 | `eat_drink`（顯示為「💰 省錢情報」） | 禮貌抓取首頁＋前 2 頁（間隔 1.2s、`over18` 僅在要求時帶），只留 `[情報]`、推文 `≥10` 或 `爆`、近 3 天，最多 8 筆（`ptt-life-`）；只存標題、推文數、日期、原文連結與明顯代碼，**不複製內文**（PTT 情報含非吃喝，前端顯示「💰 省錢情報」，JSON 值保留 `eat_drink` 維持 schema 相容） |
+| 臺北惜物網公開 HTML | `auction`（顯示「🏛️ 政府拍賣」） | `scripts/fetch_auction.py` 低頻禮貌抓取（間隔 1.2s，遵守 `robots.txt Allow: /shwoo/`），篩 3C／車輛／家電等一般人有感且截止未過標的（`auction-shwoo-`，上限 6 筆）；歸撿便宜區，**不估市價、不造假折價** |
+| 財政部國有財產署 OpenAPI | `auction`（顯示「🏛️ 政府拍賣」） | `od.fnp.gov.tw/api/Json/9655` 政府資料開放授權，篩未停標且開標日未過標售公告（`auction-fnp-`，上限 2 筆，排於動產之後）；歸撿便宜區，**不估市價** |
+| 官方補助與雲端免費額度 | `grant`（顯示「🎓 補助額度」） | `scripts/fetch_grants.py` 實測官方公開頁（臺北市 SITI 創業補助、Google Cloud US$300、AWS 新戶／Activate，`grant-official-`，上限 3 筆，HTTP 200 且關鍵金額存在才收錄）；歸🎁免費拿區 |
+| Devpost 線上競賽獎金 | `grant`（顯示「🎓 補助額度」） | `devpost.com/api/hackathons` 公開 JSON，篩開放報名＋線上＋總獎金 ≥ US$25,000，依截止近者優先（`grant-devpost-`，上限 3 筆）；歸🎁免費拿區 |
 | GamerPower API | `game_code` | PC 限免遊戲/序號，前 10 筆熱門 |
 | CheapShark API | `game_code` | 史低特價：折扣 ≥85%、US$10 內、Steam 評價 ≥300 則且好評 ≥65%（或 Metacritic ≥70），同遊戲只留最便宜，前 8 筆 |
 | Giveaway of the Day RSS | `app_free` | 每日正版限免軟體（`gotd-`，最新前 5 筆，標準庫 `xml` 解析） |
@@ -40,7 +44,7 @@ deals-radar/
   "updated_at": "2026-12-22T10:32:00+08:00",
   "items": [{
     "id": "gamerpower-123", "title": "…",
-    "category": "eat_drink | game_code | dev_tool | coupon | app_free | price_compare",
+    "category": "eat_drink | game_code | dev_tool | coupon | app_free | price_compare | auction | grant",
     "original_price": "$19.99 或 null", "deal_price": "免費",
     "code": "序號或 null", "url": "https://…",
     "expire_text": "截止：…", "source_note": "一句話亮點",

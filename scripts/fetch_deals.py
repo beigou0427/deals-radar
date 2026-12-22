@@ -10,9 +10,11 @@
   E. SharewareOnSale RSS     — 進行中 100% 免費正版限免
   F. Reddit .json       — r/udemyfreebies 免費課程券、r/AppHookup App 限免
                           （Reddit 目前免認證回 403/429，失敗自動保留舊資料）
-  G. GitHub Search API  — 高星、MIT、多年未更新的開源工具（可撿來改的資產）
-  H. PRICE_COMPARE_DEALS — 人工精選蝦皮 vs 一般通路比價（PChome v4.3 公開搜尋查價，不爬蝦皮）
-  I. MANUAL_DEALS       — 站長手動補的台灣優惠券 / 私心推薦（置頂）
+  G. 政府拍賣（auction） — 臺北惜物網公開 HTML＋國產署 OpenAPI（上限 8 筆，不估市價）
+  H. 補助與免費額度（grant） — 官方補助／雲端免費額度＋Devpost 線上競賽獎金（上限 6 筆）
+  I. GitHub Search API  — 高星、MIT、多年未更新的開源工具（可撿來改的資產）
+  J. PRICE_COMPARE_DEALS — 人工精選蝦皮 vs 一般通路比價（PChome v4.3 公開搜尋查價，不爬蝦皮）
+  K. MANUAL_DEALS       — 站長手動補的台灣優惠券 / 私心推薦（置頂）
 
 輸出：public/data/deals.json
   { "updated_at": "<ISO8601>", "items": [ {...}, ... ] }
@@ -26,7 +28,7 @@
   baseline_note: "基準對照一句話"
   filter_pass: "真實過濾條件摘要"
   （僅用真數據，禁止無數據的標準差/Mean-2SD/歷史前5%/百分位）
-category ∈ eat_drink | game_code | dev_tool | coupon | app_free | price_compare
+category ∈ eat_drink | game_code | dev_tool | coupon | app_free | price_compare | auction | grant
 
 錯誤處理：任一來源失敗不 crash；該來源改用上次 deals.json 裡的舊資料，
 其他來源照常更新。全部失敗且無舊資料時，只輸出 MANUAL_DEALS。
@@ -47,6 +49,13 @@ from pathlib import Path
 from urllib.parse import parse_qs, quote, urlparse
 
 import requests
+
+SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from fetch_auction import fetch_fnp, fetch_shwoo  # noqa: E402
+from fetch_grants import fetch_devpost_grants, fetch_official_grants  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "public" / "data" / "deals.json"
@@ -938,6 +947,10 @@ def main() -> int:
     sources = [
         ("PTT Lifeismoney 吃喝省錢", fetch_ptt_lifeismoney, "ptt-life-"),
         ("蝦皮神價比價 (PChome 查價)", fetch_price_compare, "price-compare-"),
+        ("官方補助與雲端免費額度", fetch_official_grants, "grant-official-"),
+        ("Devpost 線上競賽獎金", fetch_devpost_grants, "grant-devpost-"),
+        ("臺北惜物網 政府拍賣", fetch_shwoo, "auction-shwoo-"),
+        ("國產署 標售公告", fetch_fnp, "auction-fnp-"),
         ("GamerPower 遊戲限免", fetch_gamerpower, "gamerpower-"),
         ("CheapShark 史低特價", fetch_cheapshark, "cheapshark-"),
         ("Giveaway of the Day 正版限免", fetch_giveawayoftheday, "gotd-"),
