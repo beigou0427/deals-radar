@@ -103,7 +103,7 @@ deals-radar/
 - **壽星免費月份篩選（`month`）**：切到「🎂 壽星免費」時顯示生日月份選擇器（下拉＋快捷月份鈕），`month: "all"` 表示全年可領，`month: "7,8"` 僅在選 7 月、8 月或全部時顯示。
 - `anomaly_badge` 與 `deal_tags` 自動合併去重（避免同一張卡片出現重複標籤），前端最左側 `🎁 免費拿` → `💰 撿便宜` → `🚨 異常神價` 為三大主篩選。
 - **首頁「免費 vs 撿便宜」誠實分區**：`deal_price` 為 `0 / 免費 / 限免 / 100% off`、`grant`、`resource`、`birthday`（或 PTT `eat_drink` 標題明示免費）歸入「🎁 先拿免費的，不拿白不拿」；其餘特價、比價、`auction`、`travel`、非明示免費之 PTT 情報與 `dev_tool`（永久開源）歸入「💰 再來撿便宜的」（`dev_tool` 墊底）。
-- **泛用＋易領六層排序（`claimEaseTier`）**：全站預設以一般人泛用好康優先——① **貼圖／真碼／吃喝省錢**（`LINE 貼圖` → `真碼一鍵複製` → `fastfood`／`eat_drink`／`coupon`／`price_compare`）→ ② **常駐免費／壽星**（`resource` → `birthday`；撿便宜區另含 `travel`／`credit_card`）→ ③ **限免軟體**（`app_free`）→ ④ **遊戲限免／特價**（`game_code`）→ ⑤ **補助／拍賣／學生**（`grant`、`student`、`auction` 沉底）→ ⑥ **`dev_tool` 開發者工具（永遠墊底）**。同層內直達優先於非直達。**「今日必拿精選」與「🎁 免費拿」前 10 筆保證不含任何遊戲（`game_code`）與補助（`grant`）項目**；所有項目皆保留，仍可透過細分類籤與搜尋完整瀏覽。
+- **泛用＋易領六層排序（`claimEaseTier`）**：全站預設以一般人泛用好康優先——① **貼圖／真碼／吃喝省錢**（`LINE 貼圖` → `真碼一鍵複製` → `fastfood`／`eat_drink`／`coupon`／`price_compare`）→ ② **常駐免費／壽星**（不含課程電子書之 `resource` → `birthday`；撿便宜區另含 `travel`／`credit_card`）→ ③ **限免軟體**（`app_free`）→ ④ **遊戲限免／特價**（`game_code`）→ ⑤ **課程電子書／補助／拍賣／學生**（前端將 `course-*`、`ebook-*` 及圖書館電子書共 8 筆拆出為細分類 `📖 課程電子書`，JSON `category` 仍保留 `resource` 相容 Flutter，與 `grant`、`auction`、`student` 一併沉底）→ ⑥ **`dev_tool` 開發者工具（永遠墊底）**。同層內直達優先於非直達。**「今日必拿精選」與「🎁 免費拿」前 10 筆保證不含任何遊戲（`game_code`）、補助（`grant`）與課程電子書（`course_ebook`）**；所有項目皆保留，仍可透過細分類籤與搜尋完整瀏覽。
 - **純前端小工具**：頁首上方有「🍱 超商即期打折即時倒數」，頁尾上方有「🧮 省錢照妖鏡：單價換算器」（支援重量每 100g、容量每 100ml、抽數／片數每抽，可兩組 PK 比較誰更便宜，純本機計算不送後端）。
 
 ### 神價統計標籤規則（只用真數據，不造假）

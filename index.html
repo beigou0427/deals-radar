@@ -313,17 +313,18 @@ const PRIMARY_TABS = [
   { key: "free",    label: "🎁 免費拿", activeCls: "pop-shadow bg-emerald-300 text-zinc-900", idleCls: "bg-white text-zinc-900 hover:bg-emerald-50" },
   { key: "bargain", label: "💰 撿便宜", activeCls: "pop-shadow bg-amber-300 text-zinc-900",   idleCls: "bg-white text-zinc-900 hover:bg-amber-50" },
 ];
-const SUB_ORDER_FREE = ["game_code", "app_free", "grant", "student", "resource", "birthday", "eat_drink", "coupon"];
-const SUB_ORDER_BARGAIN = ["eat_drink", "fastfood", "travel", "auction", "game_code", "price_compare", "coupon", "credit_card", "student", "app_free", "dev_tool"];
+const SUB_ORDER_FREE = ["eat_drink", "coupon", "resource", "birthday", "app_free", "game_code", "course_ebook", "grant", "student"];
+const SUB_ORDER_BARGAIN = ["eat_drink", "fastfood", "coupon", "price_compare", "travel", "credit_card", "app_free", "game_code", "course_ebook", "auction", "student", "dev_tool"];
 const SUB_LABELS_FREE = {
-  game_code: "🎮 遊戲限免",
-  app_free:  "📱 限免軟體",
-  grant:     "🎓 補助額度",
-  student:   "🎒 學生免費",
-  resource:  "📚 常駐免費",
-  birthday:  "🎂 壽星免費",
-  eat_drink: "💰 免費情報",
-  coupon:    "🎟️ 免費券",
+  game_code:    "🎮 遊戲限免",
+  app_free:     "📱 限免軟體",
+  course_ebook: "📖 課程電子書",
+  grant:        "🎓 補助額度",
+  student:      "🎒 學生免費",
+  resource:     "📚 常駐免費",
+  birthday:     "🎂 壽星免費",
+  eat_drink:    "💰 免費情報",
+  coupon:       "🎟️ 免費券",
 };
 const SUB_LABELS_BARGAIN = {
   eat_drink:     "💰 省錢情報",
@@ -334,6 +335,7 @@ const SUB_LABELS_BARGAIN = {
   price_compare: "🔥 神價比價",
   coupon:        "🎟️ 優惠券",
   credit_card:   "💳 信用卡回饋",
+  course_ebook:  "📖 課程電子書",
   student:       "🎒 學生優惠",
   app_free:      "📱 特價軟體",
   dev_tool:      "🛠️ 開發者",
@@ -369,6 +371,7 @@ const BADGES = {
   coupon:        ["🎟️ 優惠", "bg-amber-100 text-amber-900 border-amber-900"],
   credit_card:   ["💳 信用卡", "bg-blue-100 text-blue-900 border-blue-900"],
   resource:      ["📚 常駐", "bg-cyan-100 text-cyan-900 border-cyan-900"],
+  course_ebook:  ["📖 課程書", "bg-stone-100 text-stone-800 border-stone-800"],
   student:       ["🎒 學生", "bg-lime-100 text-lime-900 border-lime-900"],
   birthday:      ["🎂 壽星", "bg-pink-100 text-pink-900 border-pink-900"],
   dev_tool:      ["🛠️ 開發者", "bg-slate-100 text-slate-800 border-slate-800"],
@@ -746,6 +749,21 @@ function isFreeDeal(it) {
   return false;
 }
 
+const COURSE_EBOOK_IDS = new Set([
+  "resource-hyread-library",
+  "resource-ebookservice-tw",
+  "resource-nlpi-digital",
+]);
+
+function isCourseOrEbook(it) {
+  const id = String(it.id || "");
+  return id.startsWith("course-") || id.startsWith("ebook-") || COURSE_EBOOK_IDS.has(id);
+}
+
+function displaySubKey(it) {
+  return isCourseOrEbook(it) ? "course_ebook" : it.category;
+}
+
 const EASE_SUB_PRIORITY = {
   sticker: 1,
   code: 2,
@@ -759,6 +777,7 @@ const EASE_SUB_PRIORITY = {
   credit_card: 13,
   app_free: 20,
   game_code: 30,
+  course_ebook: 39,
   grant: 40,
   student: 41,
   auction: 42,
@@ -768,19 +787,20 @@ const EASE_SUB_PRIORITY = {
 function easeBucketKey(it) {
   if (String(it.id || "").startsWith("sticker-line-")) return "sticker";
   if (String(it.code || "").trim()) return "code";
+  if (isCourseOrEbook(it)) return "course_ebook";
   return it.category;
 }
 
 function claimEaseTier(it) {
-  // 泛用＋易領六層排序（general-purpose-first）：
+  // 泛用＋易領六層排序 v2（課程電子書拆出沉底）：
   // 1: 貼圖／真碼／吃喝省錢（sticker-line-* / code / fastfood / eat_drink / coupon / price_compare）
-  // 2: 常駐免費／壽星（resource / birthday）與泛用旅遊／信用卡（travel / credit_card）
+  // 2: 常駐免費／壽星（不含課程電子書之 resource / birthday）與泛用旅遊／信用卡（travel / credit_card）
   // 3: 限免軟體（app_free）
   // 4: 遊戲限免／特價（game_code）
-  // 5: 補助／拍賣／學生（grant / auction / student — 沉底）
+  // 5: 課程電子書／補助／拍賣／學生（course_ebook / grant / auction / student — 沉底）
   // 6: 開發者工具（dev_tool — 永遠墊底）
   if (it.category === "dev_tool") return 6;
-  if (it.category === "grant" || it.category === "auction" || it.category === "student") return 5;
+  if (isCourseOrEbook(it) || it.category === "grant" || it.category === "auction" || it.category === "student") return 5;
   if (it.category === "game_code") return 4;
   if (it.category === "app_free") return 3;
   if (
@@ -900,11 +920,12 @@ function itemsInPrimary(tab) {
 }
 
 function pickMustGrab() {
-  // 今日必拿嚴格排除：已失效、非直達、遊戲／補助／拍賣／學生驗證／開發者工具
+  // 今日必拿嚴格排除：已失效、非直達、課程電子書／遊戲／補助／拍賣／學生驗證／開發者工具
   const eligible = allItems
     .filter((it) =>
       votes[it.id] !== "dead" &&
       it.direct_claim !== false &&
+      !isCourseOrEbook(it) &&
       it.category !== "game_code" &&
       it.category !== "grant" &&
       it.category !== "auction" &&
@@ -1046,7 +1067,7 @@ function singleBadge(it, dead, saved) {
   const discPct = extractDiscountPct(it);
   if (discPct === 100) return { label: "免費領", cls: "border-emerald-800 bg-emerald-300 text-zinc-900" };
   if (discPct >= 10) return { label: `現省 ${discPct}%`, cls: "border-rose-800 bg-rose-500 text-white" };
-  const [badgeLabel, badgeCls] = BADGES[it.category] || ["好康", "bg-zinc-100 text-zinc-800 border-zinc-800"];
+  const [badgeLabel, badgeCls] = BADGES[displaySubKey(it)] || ["好康", "bg-zinc-100 text-zinc-800 border-zinc-800"];
   return { label: badgeLabel, cls: badgeCls };
 }
 
@@ -1179,7 +1200,10 @@ function renderNav() {
   // 次分類（動態依主分類只顯示有資料項目，開發者永遠墊底）
   const pool = itemsInPrimary(primaryTab);
   const catCounts = {};
-  pool.forEach((it) => { catCounts[it.category] = (catCounts[it.category] || 0) + 1; });
+  pool.forEach((it) => {
+    const sk = displaySubKey(it);
+    catCounts[sk] = (catCounts[sk] || 0) + 1;
+  });
   const orderBase = primaryTab === "free" ? SUB_ORDER_FREE : SUB_ORDER_BARGAIN;
   const subKeys = orderBase.filter((k) => (catCounts[k] || 0) > 0);
   Object.keys(catCounts).forEach((k) => {
@@ -1296,7 +1320,7 @@ function visibleItems() {
   hintEl.classList.add("hidden");
 
   let pool = itemsInPrimary(primaryTab);
-  if (subTab !== "all") pool = pool.filter((it) => it.category === subTab);
+  if (subTab !== "all") pool = pool.filter((it) => displaySubKey(it) === subTab);
   if (subTab === "birthday" && activeMonth > 0) {
     pool = pool.filter((it) => matchesBirthdayMonth(it, activeMonth));
   }
@@ -1402,7 +1426,7 @@ function copyTextFallback(text) {
 function openClaimModal(it) {
   const modal = $("claim-modal");
   if (!modal || !it) return;
-  const [badgeLabel, badgeCls] = BADGES[it.category] || ["好康", "bg-zinc-100 text-zinc-800 border-zinc-800"];
+  const [badgeLabel, badgeCls] = BADGES[displaySubKey(it)] || ["好康", "bg-zinc-100 text-zinc-800 border-zinc-800"];
   const badgeEl = $("claim-modal-badge");
   badgeEl.textContent = badgeLabel;
   badgeEl.className = `rounded-full border px-2 py-0.5 text-[10px] font-black leading-none ${badgeCls}`;
