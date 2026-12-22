@@ -28,6 +28,7 @@ deals-radar/
 | 法務部行政執行署動產拍賣查詢 | `auction`（顯示為「🏛️ 政府拍賣」） | `tpkonsale.moj.gov.tw/Chattel` 設有圖形驗證碼，**尊重驗證碼不繞過**，僅確認官方頁 `HTTP 200` 後提供入口與下場 **123 全國聯合拍賣日**（`auction-tpk-`，上限 1 筆） |
 | 官方補助與雲端免費額度 | `grant`（顯示「🎓 補助額度」） | `scripts/fetch_grants.py` 實測官方公開頁（臺北市 SITI 創業補助、Google Cloud US$300、AWS 新戶／Activate，`grant-official-`，上限 3 筆，HTTP 200 且關鍵金額存在才收錄）；歸🎁免費拿區 |
 | Devpost 線上競賽獎金 | `grant`（顯示「🎓 補助額度」） | `devpost.com/api/hackathons` 公開 JSON，篩開放報名＋線上＋總獎金 ≥ US$25,000，依截止近者優先（`grant-devpost-`，上限 3 筆）；歸🎁免費拿區 |
+| 反向旅遊雷達（`flights_summary` + Open-Meteo） | `travel`（顯示為「✈️ 反向旅遊」） | `scripts/fetch_travel.py` 讀取 `public/data/flights_summary.json` 10 航線參考價＋[Open-Meteo 免費 14 天天氣預報 API](https://open-meteo.com/)（免 API Key），依當期價格（55%）＋降雨率與舒適氣溫（45%）透明排序；標明查價日與天氣來源，**不宣稱 2SD**；歸💰撿便宜區，由 `run_and_push.sh` 每日 `09:00` / `15:00` 更新（先跑 `fetch_flights.py` 再跑 `fetch_deals.py`） |
 | GamerPower API | `game_code` | PC 限免遊戲/序號，前 10 筆熱門 |
 | CheapShark API | `game_code` | 史低特價：折扣 ≥85%、US$10 內、Steam 評價 ≥300 則且好評 ≥65%（或 Metacritic ≥70），同遊戲只留最便宜，前 8 筆 |
 | Giveaway of the Day RSS | `app_free` | 每日正版限免軟體（`gotd-`，最新前 5 筆，標準庫 `xml` 解析） |
@@ -60,7 +61,7 @@ deals-radar/
   "updated_at": "2026-12-22T10:32:00+08:00",
   "items": [{
     "id": "gamerpower-123", "title": "…",
-    "category": "eat_drink | game_code | dev_tool | coupon | app_free | price_compare | auction | grant | resource | birthday",
+    "category": "eat_drink | game_code | dev_tool | coupon | app_free | price_compare | auction | grant | travel | resource | birthday",
     "original_price": "$19.99 或 null", "deal_price": "免費",
     "code": "序號或 null", "url": "https://…",
     "expire_text": "截止：…", "source_note": "一句話亮點",
@@ -77,7 +78,8 @@ deals-radar/
 
 - `competitors`、`deal_tags`、`anomaly_badge`、`baseline_note`、`filter_pass`、`applicable_months` 皆為**可選欄位**（向後相容）：僅在有真實數據時附加，無數據即省略，既有前端與未來 Flutter App 解析不中斷。
 - `anomaly_badge` 與 `deal_tags` 自動合併去重（避免同一張卡片出現重複標籤），前端最左側 `🎁 免費拿` → `💰 撿便宜` → `🚨 異常神價` 為三大主篩選。
-- **首頁「免費 vs 撿便宜」誠實分區**：`deal_price` 為 `0 / 免費 / 限免 / 100% off`、`grant`、`resource`、`birthday`（或 PTT `eat_drink` 標題明示免費）歸入「🎁 先拿免費的，不拿白不拿」；其餘特價、比價、`auction`、非明示免費之 PTT 情報與 `dev_tool`（永久開源）歸入「💰 再來撿便宜的」（`dev_tool` 墊底）。
+- **首頁「免費 vs 撿便宜」誠實分區**：`deal_price` 為 `0 / 免費 / 限免 / 100% off`、`grant`、`resource`、`birthday`（或 PTT `eat_drink` 標題明示免費）歸入「🎁 先拿免費的，不拿白不拿」；其餘特價、比價、`auction`、`travel`、非明示免費之 PTT 情報與 `dev_tool`（永久開源）歸入「💰 再來撿便宜的」（`dev_tool` 墊底）。
+- **純前端小工具**：頁首上方有「🍱 超商即期打折即時倒數」，頁尾上方有「🧮 省錢照妖鏡：單價換算器」（支援重量每 100g、容量每 100ml、抽數／片數每抽，可兩組 PK 比較誰更便宜，純本機計算不送後端）。
 
 ### 神價統計標籤規則（只用真數據，不造假）
 

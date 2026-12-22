@@ -12,11 +12,12 @@
                           （Reddit 目前免認證回 403/429，失敗自動保留舊資料）
   G. 政府拍賣（auction） — 臺北惜物網＋關務署四關標售＋法務部查扣變價＋行政執行署動產入口＋國產署 OpenAPI（總上限 10 筆，一般人有感動產優先，不估市價）
   H. 補助與免費額度（grant） — 官方補助／雲端免費額度＋Devpost 線上競賽獎金（上限 6 筆）
-  I. 常駐免費資源庫（resource） — 台灣圖書館電子書／美術館免費日與免票時段／公費健檢／環境部不用品藏寶地圖（上限 9 筆）
-  J. 壽星免費領（birthday） — 逐家查證免消費／免低消台灣壽星免費禮（附 applicable_months 供月份篩選）
-  K. GitHub Search API  — 高星、MIT、多年未更新的開源工具（可撿來改的資產）
-  L. PRICE_COMPARE_DEALS — 人工精選蝦皮 vs 一般通路比價（PChome v4.3 公開搜尋查價，不爬蝦皮）
-  M. MANUAL_DEALS       — 站長手動補的台灣優惠券 / 私心推薦（置頂）
+  I. 反向旅遊雷達（travel） — flights_summary 10 航線參考價＋Open-Meteo 未來 14 天免費天氣預報綜合排行
+  J. 常駐免費資源庫（resource） — 台灣圖書館電子書／美術館免費日與免票時段／公費健檢／環境部不用品藏寶地圖（上限 9 筆）
+  K. 壽星免費領（birthday） — 逐家查證免消費／免低消台灣壽星免費禮（附 applicable_months 供月份篩選）
+  L. GitHub Search API  — 高星、MIT、多年未更新的開源工具（可撿來改的資產）
+  M. PRICE_COMPARE_DEALS — 人工精選蝦皮 vs 一般通路比價（PChome v4.3 公開搜尋查價，不爬蝦皮）
+  N. MANUAL_DEALS       — 站長手動補的台灣優惠券 / 私心推薦（置頂）
 
 輸出：public/data/deals.json
   { "updated_at": "<ISO8601>", "items": [ {...}, ... ] }
@@ -31,7 +32,7 @@
   filter_pass: "真實過濾條件摘要"
   applicable_months: [1, 2, ..., 12]（僅 birthday 使用，供月份篩選）
   （僅用真數據，禁止無數據的標準差/Mean-2SD/歷史前5%/百分位）
-category ∈ eat_drink | game_code | dev_tool | coupon | app_free | price_compare | auction | grant | resource | birthday
+category ∈ eat_drink | game_code | dev_tool | coupon | app_free | price_compare | auction | grant | travel | resource | birthday
 
 錯誤處理：任一來源失敗不 crash；該來源改用上次 deals.json 裡的舊資料，
 其他來源照常更新。全部失敗且無舊資料時，只輸出 MANUAL_DEALS。
@@ -66,6 +67,7 @@ from fetch_auction import (  # noqa: E402
 )
 from fetch_evergreen import fetch_birthday_freebies, fetch_resources  # noqa: E402
 from fetch_grants import fetch_devpost_grants, fetch_official_grants  # noqa: E402
+from fetch_travel import fetch_travel  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "public" / "data" / "deals.json"
@@ -973,6 +975,7 @@ def main() -> int:
         ("法務部 查扣變價專區", fetch_moj_auction, "auction-moj-"),
         ("行政執行署 動產拍賣入口", fetch_tpk_auction, "auction-tpk-"),
         ("國產署 標售公告", fetch_fnp, "auction-fnp-"),
+        ("反向旅遊雷達 (機票+天氣)", fetch_travel, "travel-"),
         ("GamerPower 遊戲限免", fetch_gamerpower, "gamerpower-"),
         ("CheapShark 史低特價", fetch_cheapshark, "cheapshark-"),
         ("Giveaway of the Day 正版限免", fetch_giveawayoftheday, "gotd-"),

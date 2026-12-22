@@ -5,11 +5,11 @@ set -euo pipefail
 # 切換到專案根目錄（腳本所在目錄的上一層），從哪裡執行都可以
 cd "$(dirname "$0")/.."
 
-echo "==> [$(date '+%Y-%m-%d %H:%M:%S')] 抓取最新 deals…"
-python3 scripts/fetch_deals.py
-
 echo "==> [$(date '+%Y-%m-%d %H:%M:%S')] 累積機票價格歷史（本機 jsonl 不進 git）…"
 python3 scripts/fetch_flights.py || echo "==> [warn] 機票歷史抓取失敗，略過不中斷主流程。"
+
+echo "==> [$(date '+%Y-%m-%d %H:%M:%S')] 抓取最新 deals（含反向旅遊雷達天氣排行）…"
+python3 scripts/fetch_deals.py
 
 if git diff --quiet -- public/data/deals.json public/data/flights_summary.json \
   && [ -z "$(git status --porcelain -- public/data/deals.json public/data/flights_summary.json)" ]; then
