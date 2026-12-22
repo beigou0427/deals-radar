@@ -486,6 +486,7 @@ let activeMonth = 0;
 let keyword = "";
 let cvsExpanded = false;
 let bottomToolsActive = false;
+let _toolsLockUntil = 0;
 let renderedCount = 0;
 let currentFilteredItems = [];
 let loadMoreObserver = null;
@@ -1808,10 +1809,12 @@ document.querySelectorAll("[data-bnav]").forEach((btn) =>
     const k = btn.dataset.bnav;
     if (k === "tools") {
       bottomToolsActive = true;
+      _toolsLockUntil = Date.now() + 900;
       syncBottomNavHighlight();
       $("tools-section").scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
+    _toolsLockUntil = 0;
     bottomToolsActive = false;
     primaryTab = k;
     subTab = "all";
@@ -1829,10 +1832,15 @@ window.addEventListener("scroll", () => {
   if (_scrollTick) return;
   _scrollTick = true;
   requestAnimationFrame(() => {
+    if (Date.now() < _toolsLockUntil) {
+      _scrollTick = false;
+      return;
+    }
     const toolsEl = $("tools-section");
     if (toolsEl) {
       const rect = toolsEl.getBoundingClientRect();
-      const inTools = rect.top <= window.innerHeight * 0.45 && rect.bottom >= 80;
+      const nearBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 80;
+      const inTools = (rect.top <= window.innerHeight * 0.5 && rect.bottom >= 80) || nearBottom;
       if (inTools !== bottomToolsActive) {
         bottomToolsActive = inTools;
         syncBottomNavHighlight();
