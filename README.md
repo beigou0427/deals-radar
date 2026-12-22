@@ -22,7 +22,10 @@ deals-radar/
 |---|---|---|
 | PTT Lifeismoney 省錢板 | `eat_drink`（顯示為「💰 省錢情報」） | 禮貌抓取首頁＋前 2 頁（間隔 1.2s、`over18` 僅在要求時帶），只留 `[情報]`、推文 `≥10` 或 `爆`、近 3 天，最多 8 筆（`ptt-life-`）；只存標題、推文數、日期、原文連結與明顯代碼，**不複製內文**（PTT 情報含非吃喝，前端顯示「💰 省錢情報」，JSON 值保留 `eat_drink` 維持 schema 相容） |
 | 臺北惜物網公開 HTML | `auction`（顯示「🏛️ 政府拍賣」） | `scripts/fetch_auction.py` 低頻禮貌抓取（間隔 1.2s，遵守 `robots.txt Allow: /shwoo/`），篩 3C／車輛／家電等一般人有感且截止未過標的（`auction-shwoo-`，上限 6 筆）；歸撿便宜區，**不估市價、不造假折價** |
-| 財政部國有財產署 OpenAPI | `auction`（顯示「🏛️ 政府拍賣」） | `od.fnp.gov.tw/api/Json/9655` 政府資料開放授權，篩未停標且開標日未過標售公告（`auction-fnp-`，上限 2 筆，排於動產之後）；歸撿便宜區，**不估市價** |
+| 財政部國有財產署 OpenAPI | `auction`（顯示「🏛️ 政府拍賣」） | `od.fnp.gov.tw/api/Json/9655` 政府資料開放授權，篩未停標且開標日未過標售公告（`auction-fnp-`，上限 2 筆，排於動產之後）；歸撿便宜區，**不估市價**。全 `auction` 分類總上限 **10 筆**（一般人有感動產優先） |
+| 財政部關務署四關標售公告 | `auction`（顯示為「🏛️ 政府拍賣」） | `scripts/fetch_auction.py` 低頻讀臺北關（`/taipei/link/3057`）／臺中關／基隆關／高雄關公開 HTML，排除不予開標／結果並抓取內文開標日，僅留未過期場次（`auction-customs-`，上限 2 筆）；**不估市價** |
+| 法務部查扣變價專區 | `auction`（顯示為「🏛️ 政府拍賣」） | `auction.moj.gov.tw/1724/1726/`（`robots.txt` 無 `disallow`），篩標題拍賣日未過場次（`auction-moj-`，上限 2 筆）；**不估市價** |
+| 法務部行政執行署動產拍賣查詢 | `auction`（顯示為「🏛️ 政府拍賣」） | `tpkonsale.moj.gov.tw/Chattel` 設有圖形驗證碼，**尊重驗證碼不繞過**，僅確認官方頁 `HTTP 200` 後提供入口與下場 **123 全國聯合拍賣日**（`auction-tpk-`，上限 1 筆） |
 | 官方補助與雲端免費額度 | `grant`（顯示「🎓 補助額度」） | `scripts/fetch_grants.py` 實測官方公開頁（臺北市 SITI 創業補助、Google Cloud US$300、AWS 新戶／Activate，`grant-official-`，上限 3 筆，HTTP 200 且關鍵金額存在才收錄）；歸🎁免費拿區 |
 | Devpost 線上競賽獎金 | `grant`（顯示「🎓 補助額度」） | `devpost.com/api/hackathons` 公開 JSON，篩開放報名＋線上＋總獎金 ≥ US$25,000，依截止近者優先（`grant-devpost-`，上限 3 筆）；歸🎁免費拿區 |
 | GamerPower API | `game_code` | PC 限免遊戲/序號，前 10 筆熱門 |
@@ -31,7 +34,7 @@ deals-radar/
 | SharewareOnSale RSS | `app_free` | active feed 只篩 `(100% discount)` 限時免費（`sos-`，前 5 筆，標準庫 `xml` 解析） |
 | Reddit r/udemyfreebies `.json` | `coupon` | 近 72 小時 Udemy 免費課程券，前 5 筆（目前免認證回 403/429，保留 fallback） |
 | Reddit r/AppHookup `.json` | `app_free` | 近 72 小時標題含 Free/$0 的 App 限免，前 5 筆（目前免認證回 403/429，保留 fallback） |
-| 常駐免費資源庫 | `resource`（顯示為「📚 常駐免費」） | `scripts/fetch_evergreen.py` 靜態策展（上限 8 筆，`resource-`）：HyRead／台灣雲端書庫／國資圖數位借閱證、國美館／北美館免票時段、衛福部國健署免費成人健檢、故宮／臺史博免費日；歸🎁免費拿區 |
+| 常駐免費資源庫 | `resource`（顯示為「📚 常駐免費」） | `scripts/fetch_evergreen.py` 靜態策展（上限 9 筆，`resource-`）：HyRead／台灣雲端書庫／國資圖數位借閱證、國美館／北美館免票時段、衛福部國健署免費成人健檢、故宮／臺史博免費日、[環境部全國不用品藏寶地圖](https://recycle.moenv.gov.tw/utmap/)；歸🎁免費拿區 |
 | 壽星免費領（免低消） | `birthday`（顯示為「🎂 壽星免費」） | `scripts/fetch_evergreen.py` 逐家查證確定**免消費／免低消／壽星本人免門票**清單（15 家，`birthday-`），附 `applicable_months` 供前端月份篩選；未通過免低消查證或已停辦者一律不列入；歸🎁免費拿區 |
 | GitHub Search API | `dev_tool` | ★>500、MIT、2024-06 前未再更新的開源工具 8 個 |
 | 蝦皮神價比價（`PRICE_COMPARE_DEALS` + PChome v4.3 查價） | `price_compare` | 人工精選蝦皮商品＋分潤連結模板（`SHOPEE_AFFILIATE_TEMPLATE`，預設空字串＝原網址，**絕不爬蝦皮**）；PChome 24h 公開搜尋 API `v4.3` 查合理最低對照價（過濾配件與離群價），失敗保留舊 `competitors` |

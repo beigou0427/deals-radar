@@ -3,8 +3,8 @@
 撿漏吧 (Deals Radar) — 常駐免費資源庫與查證免低消壽星免費領（靜態策展模組）。
 
 說明：
-  1. fetch_resources(): 台灣常駐免費公共資源（圖書館電子書、美術館免費日/免票時段、公費健檢），
-     上限 8 筆，category="resource"，歸入「🎁 免費拿」區。
+  1. fetch_resources(): 台灣常駐免費公共資源（圖書館電子書、美術館免費日/免票時段、公費健檢、環境部不用品藏寶地圖），
+     上限 9 筆，category="resource"，歸入「🎁 免費拿」區。
   2. fetch_birthday_freebies(): 逐家查證確定「免消費 / 免低消 / 壽星本人免門票」的台灣壽星免費禮，
      未通過免低消查證或已停辦者一律不列入；category="birthday"，歸入「🎁 免費拿」區，
      並附 applicable_months 供前端依月份篩選。
@@ -35,7 +35,7 @@ def _base_item(**kw) -> dict:
 
 
 def fetch_resources() -> list[dict]:
-    """台灣常駐免費資源庫（上限 8 筆）。"""
+    """台灣常駐免費資源庫（上限 9 筆）。"""
     items = [
         _base_item(
             id="resource-hyread-library",
@@ -125,8 +125,19 @@ def fetch_resources() -> list[dict]:
             baseline_note="免費條件：5/18 國際博物館日、10/10 國慶日、10/17 臺灣文化日免票；未滿 6 歲及平日 65 歲以上免費",
             filter_pass="國立臺灣歷史博物館官網查證",
         ),
+        _base_item(
+            id="resource-moenv-utmap",
+            title="環境部全國不用品藏寶地圖（二手交換、維修與免費物資站）",
+            category="resource",
+            deal_price="常駐免費",
+            url="https://recycle.moenv.gov.tw/utmap/",
+            expire_text="常駐免費（環境部官方地圖）",
+            source_note="環境部資源循環署官方地圖，一鍵查詢全台二手物交換站、家電維修據點與惜物分享站，省錢又環保。",
+            baseline_note="免費條件：環境部資源循環署公開查詢地圖，免註冊免費查找全台不用品交換、維修與物資站點",
+            filter_pass="環境部資源循環署官網查證（HTTP 200）",
+        ),
     ]
-    return items[:8]
+    return items[:9]
 
 
 def fetch_birthday_freebies() -> list[dict]:

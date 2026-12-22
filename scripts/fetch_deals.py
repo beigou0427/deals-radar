@@ -10,9 +10,9 @@
   E. SharewareOnSale RSS     — 進行中 100% 免費正版限免
   F. Reddit .json       — r/udemyfreebies 免費課程券、r/AppHookup App 限免
                           （Reddit 目前免認證回 403/429，失敗自動保留舊資料）
-  G. 政府拍賣（auction） — 臺北惜物網公開 HTML＋國產署 OpenAPI（上限 8 筆，不估市價）
+  G. 政府拍賣（auction） — 臺北惜物網＋關務署四關標售＋法務部查扣變價＋行政執行署動產入口＋國產署 OpenAPI（總上限 10 筆，一般人有感動產優先，不估市價）
   H. 補助與免費額度（grant） — 官方補助／雲端免費額度＋Devpost 線上競賽獎金（上限 6 筆）
-  I. 常駐免費資源庫（resource） — 台灣圖書館電子書／美術館免費日與免票時段／公費健檢（上限 8 筆）
+  I. 常駐免費資源庫（resource） — 台灣圖書館電子書／美術館免費日與免票時段／公費健檢／環境部不用品藏寶地圖（上限 9 筆）
   J. 壽星免費領（birthday） — 逐家查證免消費／免低消台灣壽星免費禮（附 applicable_months 供月份篩選）
   K. GitHub Search API  — 高星、MIT、多年未更新的開源工具（可撿來改的資產）
   L. PRICE_COMPARE_DEALS — 人工精選蝦皮 vs 一般通路比價（PChome v4.3 公開搜尋查價，不爬蝦皮）
@@ -57,7 +57,13 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from fetch_auction import fetch_fnp, fetch_shwoo  # noqa: E402
+from fetch_auction import (  # noqa: E402
+    fetch_customs,
+    fetch_fnp,
+    fetch_moj_auction,
+    fetch_shwoo,
+    fetch_tpk_auction,
+)
 from fetch_evergreen import fetch_birthday_freebies, fetch_resources  # noqa: E402
 from fetch_grants import fetch_devpost_grants, fetch_official_grants  # noqa: E402
 
@@ -963,6 +969,9 @@ def main() -> int:
         ("官方補助與雲端免費額度", fetch_official_grants, "grant-official-"),
         ("Devpost 線上競賽獎金", fetch_devpost_grants, "grant-devpost-"),
         ("臺北惜物網 政府拍賣", fetch_shwoo, "auction-shwoo-"),
+        ("財政部關務署 標售公告", fetch_customs, "auction-customs-"),
+        ("法務部 查扣變價專區", fetch_moj_auction, "auction-moj-"),
+        ("行政執行署 動產拍賣入口", fetch_tpk_auction, "auction-tpk-"),
         ("國產署 標售公告", fetch_fnp, "auction-fnp-"),
         ("GamerPower 遊戲限免", fetch_gamerpower, "gamerpower-"),
         ("CheapShark 史低特價", fetch_cheapshark, "cheapshark-"),
@@ -1000,6 +1009,17 @@ def main() -> int:
         seen.add(it["id"])
         deduped.append(it)
     deduped.sort(key=lambda i: not i.get("pinned"))
+    # 政府拍賣總上限 10 筆（維持一般人有感動產優先、不動產排後）
+    auction_max_total = 10
+    auction_seen = 0
+    capped: list[dict] = []
+    for it in deduped:
+        if it.get("category") == "auction":
+            if auction_seen >= auction_max_total:
+                continue
+            auction_seen += 1
+        capped.append(it)
+    deduped = capped
     apply_pool_tags(deduped)
 
     payload = {

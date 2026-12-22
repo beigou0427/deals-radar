@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T14:00:14+08:00",
+  "updated_at": "2026-12-22T14:05:53+08:00",
   "items": [
     {
       "id": "ptt-life-m-1797661841-a-d30",
@@ -301,6 +301,36 @@
       "image": null,
       "baseline_note": "起標底價 NT$500｜目前出價 NT$3,650｜截標：2026-12-23（政府公開標售，未估市價）",
       "filter_pass": "臺北惜物網公開拍賣 · 截止日未過 · 篩選 3C／車輛／家電等一般人有感標的"
+    },
+    {
+      "id": "auction-customs-taichung-4991c4087bcf",
+      "title": "【關務署｜臺中關】公告本關116年第1次通信標售充公私貨及逾期貨物。",
+      "category": "auction",
+      "original_price": null,
+      "deal_price": "海關標售公告",
+      "code": null,
+      "url": "https://web.customs.gov.tw/taichung/singlehtml/396?cntId=4991c4087bcf43968dfd096953d05e3b",
+      "expire_text": "截標／開標：2027-01-07",
+      "source_note": "財政部關務署通信標售充公私貨及逾期貨物，看貨與押標金規定詳見官方公告（未估市價）。",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "發布 2026-12-15｜開標／截標 2027-01-07｜通信投標（海關公開標售，未估市價）",
+      "filter_pass": "財政部關務署公開標售 · 已排除不予開標／結果與過期場次"
+    },
+    {
+      "id": "auction-tpk-123-chattel",
+      "title": "【行政執行署】全國 13 分署動產拍賣查詢（車輛／精品／股票／3C）",
+      "category": "auction",
+      "original_price": null,
+      "deal_price": "官方查詢入口",
+      "code": null,
+      "url": "https://www.tpkonsale.moj.gov.tw/Chattel",
+      "expire_text": "下場 123 聯合拍賣：2027-01-05 15:00",
+      "source_note": "法務部行政執行署每月第一個週二 15:00 舉辦 123 全國聯合拍賣；因官方查詢頁設有圖形驗證碼，本站不繞過，請直接點官方系統依分署與動產類別檢索。",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "每月首週二 15:00 聯拍（下場 2027-01-05）｜官方動產系統免登入但須手動輸驗證碼（未估市價）",
+      "filter_pass": "法務部行政執行署官方入口查證（HTTP 200）· 尊重驗證碼不繞過"
     },
     {
       "id": "auction-fnp-115-54-6-ec64c4",
@@ -1005,6 +1035,28 @@
       "image": null,
       "baseline_note": "免費條件：5/18 國際博物館日、10/10 國慶日、10/17 臺灣文化日免票；未滿 6 歲及平日 65 歲以上免費",
       "filter_pass": "國立臺灣歷史博物館官網查證",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "常駐免費公共資源"
+        }
+      ]
+    },
+    {
+      "id": "resource-moenv-utmap",
+      "title": "環境部全國不用品藏寶地圖（二手交換、維修與免費物資站）",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "常駐免費",
+      "code": null,
+      "url": "https://recycle.moenv.gov.tw/utmap/",
+      "expire_text": "常駐免費（環境部官方地圖）",
+      "source_note": "環境部資源循環署官方地圖，一鍵查詢全台二手物交換站、家電維修據點與惜物分享站，省錢又環保。",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "免費條件：環境部資源循環署公開查詢地圖，免註冊免費查找全台不用品交換、維修與物資站點",
+      "filter_pass": "環境部資源循環署官網查證（HTTP 200）",
       "deal_tags": [
         {
           "label": "免費拿",
