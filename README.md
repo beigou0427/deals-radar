@@ -27,6 +27,7 @@ deals-radar/
 | Reddit r/udemyfreebies `.json` | `coupon` | 近 72 小時 Udemy 免費課程券，前 5 筆（目前免認證回 403/429，保留 fallback） |
 | Reddit r/AppHookup `.json` | `app_free` | 近 72 小時標題含 Free/$0 的 App 限免，前 5 筆（目前免認證回 403/429，保留 fallback） |
 | GitHub Search API | `dev_tool` | ★>500、MIT、2024-06 前未再更新的開源工具 8 個 |
+| 蝦皮神價比價（`PRICE_COMPARE_DEALS` + PChome v4.3 查價） | `price_compare` | 人工精選蝦皮商品＋分潤連結模板（`SHOPEE_AFFILIATE_TEMPLATE`，預設空字串＝原網址，**絕不爬蝦皮**）；PChome 24h 公開搜尋 API `v4.3` 查合理最低對照價（過濾配件與離群價），失敗保留舊 `competitors` |
 | `MANUAL_DEALS`（腳本內） | `coupon` / `app_free` | 站長手動補：蝦皮折扣碼、自己的 App/課程置頂（`pinned: true`） |
 
 任一 API 失敗不會 crash：該分類保留上次 `deals.json` 的舊資料，其他來源照常更新。
@@ -38,14 +39,18 @@ deals-radar/
   "updated_at": "2026-12-22T10:32:00+08:00",
   "items": [{
     "id": "gamerpower-123", "title": "…",
-    "category": "game_code | dev_tool | coupon | app_free",
+    "category": "game_code | dev_tool | coupon | app_free | price_compare",
     "original_price": "$19.99 或 null", "deal_price": "免費",
     "code": "序號或 null", "url": "https://…",
     "expire_text": "截止：…", "source_note": "一句話亮點",
-    "pinned": false, "image": "https://… 或 null"
+    "pinned": false, "image": "https://… 或 null",
+    "competitors": [{ "store": "PChome 24h", "price": 2990 }]
   }]
 }
 ```
+
+- `competitors` 為**可選欄位**（向後相容）：僅 `price_compare` 分類會輸出 `competitors: [{ "store", "price" }]`，其餘分類維持原有 11 個基礎欄位不變，既有前端與未來 Flutter App 解析不中斷。
+- `SHOPEE_AFFILIATE_TEMPLATE`（位於 `scripts/fetch_deals.py`）預設為空字串 `""`，直接輸出原蝦皮網址；日後有正式分潤模板再填入（支援 `{url}` / `{encoded_url}`），不杜撰 `affiliate_id`。
 
 Flutter 端直接 `http.get('https://deals.mingtung.com/public/data/deals.json')` 後
 `jsonDecode` 對欄位建 model 即可；投票/已失效是前端 localStorage，不進資料層。

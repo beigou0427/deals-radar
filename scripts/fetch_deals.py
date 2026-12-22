@@ -10,14 +10,17 @@
   E. Reddit .json       — r/udemyfreebies 免費課程券、r/AppHookup App 限免
                           （Reddit 目前免認證回 403/429，失敗自動保留舊資料）
   F. GitHub Search API  — 高星、MIT、多年未更新的開源工具（可撿來改的資產）
-  G. MANUAL_DEALS       — 站長手動補的台灣優惠券 / 私心推薦（置頂）
+  G. PRICE_COMPARE_DEALS — 人工精選蝦皮 vs 一般通路比價（PChome v4.3 公開搜尋查價，不爬蝦皮）
+  H. MANUAL_DEALS       — 站長手動補的台灣優惠券 / 私心推薦（置頂）
 
 輸出：public/data/deals.json
   { "updated_at": "<ISO8601>", "items": [ {...}, ... ] }
-每個 item 固定欄位（前端與未來 Flutter App 共用同一份 schema）：
+每個 item 固定 11 個基礎欄位（前端與未來 Flutter App 共用同一份 schema）：
   id, title, category, original_price, deal_price, code, url,
   expire_text, source_note, pinned, image
-category ∈ game_code | dev_tool | coupon | app_free
+可選欄位（向後相容）：
+  competitors: [ { "store": "PChome 24h", "price": 2990 }, ... ]（僅 price_compare 使用）
+category ∈ game_code | dev_tool | coupon | app_free | price_compare
 
 錯誤處理：任一來源失敗不 crash；該來源改用上次 deals.json 裡的舊資料，
 其他來源照常更新。全部失敗且無舊資料時，只輸出 MANUAL_DEALS。
@@ -56,6 +59,35 @@ CHEAPSHARK_URL = (
 )
 GOTD_RSS_URL = "https://www.giveawayoftheday.com/feed/"
 SOS_RSS_URL = "https://sharewareonsale.com/feed"
+PCHOME_SEARCH_URL = "https://ecshweb.pchome.com.tw/search/v4.3/all/results"
+
+# 蝦皮分潤連結模板（預設空字串＝使用原網址，不杜撰 affiliate_id）
+# 日後有正式聯盟連結格式時可填例如 "https://example.com/?url={encoded_url}"（支援 {url} / {encoded_url}）
+SHOPEE_AFFILIATE_TEMPLATE = ""
+
+# PChome 搜尋查價：排除配件／副廠／二手等雜訊關鍵字
+PCHOME_EXCLUDE_WORDS = (
+    "保護殼", "防摔殼", "殼套", "保護套", "保護貼", "玻璃貼", "防塵塞",
+    "收納包", "收納盒", "腳貼", "鼠貼", "防滑貼", "充電線", "傳輸線",
+    "轉接頭", "耳塞", "替換", "副廠", "二手", "福利品", "展示品", "空機殼",
+    "貼膜", "矽膠套", "掛繩", "case", "cover", "skin", "film", "protector",
+    "pouch", "sleeve",
+)
+
+# 人工精選蝦皮 vs 一般通路比價清單（禁止爬蝦皮；蝦皮端價格／連結／碼皆手動維護）
+PRICE_COMPARE_DEALS: list[dict] = [
+    {
+        "id": "price-compare-mx-master-3s-example",
+        "title": "Logitech 羅技 MX Master 3S 無線藍牙滑鼠（範例，換成當期真品）",
+        "shopee_url": "https://shopee.tw/search?keyword=Logitech%20MX%20Master%203S",
+        "shopee_price": 2390,
+        "code": "EXAMPLE90",
+        "image": None,
+        "search_keyword": "Logitech MX Master 3S",
+        "expire_text": "範例比價項目，公開前請換成當期真品與真碼",
+        "source_note": "人工精選蝦皮神價對照一般通路（範例資料，請替換為實際活動連結與折扣碼）。",
+    },
+]
 # CheapShark storeID → 商店名（只列常見，查不到就顯示 CheapShark 比價）
 CHEAPSHARK_STORES = {
     "1": "Steam", "2": "GamersGate", "3": "GreenManGaming", "7": "GOG",
@@ -169,7 +201,10 @@ MANUAL_DEALS: list[dict] = [
 
 
 def _item(**kw) -> dict:
-    """統一 schema，缺的欄位補預設值，避免前端／App 要判 undefined。"""
+    """統一 schema，缺的欄位補預設值，避免前端／App 要判 undefined。
+    competitors 為可選欄位，僅在明確傳入且不為 None 時附加（維持其餘分類 11 欄相容）。
+    """
+    competitors = kw.pop("competitors", None)
     base = {
         "id": "",
         "title": "",
@@ -184,6 +219,8 @@ def _item(**kw) -> dict:
         "image": None,
     }
     base.update(kw)
+    if competitors is not None:
+        base["competitors"] = competitors
     return base
 
 
@@ -468,6 +505,107 @@ def fetch_reddit_apphookup() -> list[dict]:
     return items
 
 
+def _build_shopee_url(shopee_url: str) -> str:
+    if not SHOPEE_AFFILIATE_TEMPLATE.strip():
+        return shopee_url
+    return SHOPEE_AFFILIATE_TEMPLATE.format(
+        url=shopee_url, encoded_url=quote(shopee_url, safe="")
+    )
+
+
+def _load_previous_competitors(item_id: str) -> list[dict]:
+    """PChome 查價失敗時保留上次同 item 的 competitors，不讓比價卡開天窗。"""
+    try:
+        old = json.loads(OUTPUT.read_text(encoding="utf-8"))
+        for it in old.get("items", []):
+            if it.get("id") == item_id and isinstance(it.get("competitors"), list):
+                return it["competitors"]
+    except Exception:
+        pass
+    return []
+
+
+def fetch_pchome_min_price(keyword: str, shopee_price: int) -> int | None:
+    """透過 PChome 24h 公開搜尋 API v4.3 取得合理最低對照價（過濾不相關與配件）。"""
+    url = f"{PCHOME_SEARCH_URL}?q={quote(keyword)}&page=1&sort=sale/dc"
+    data = get_json(url)
+    prods = data.get("Prods") if isinstance(data, dict) else None
+    if not isinstance(prods, list):
+        prods = data.get("prods") if isinstance(data, dict) else None
+    if not isinstance(prods, list):
+        return None
+
+    kw_lower = keyword.lower()
+    tokens = [t for t in kw_lower.split() if len(t) >= 2 or t.isdigit()]
+    low_bound = shopee_price * 0.55
+    high_bound = shopee_price * 4.0
+
+    matched_prices: list[int] = []
+    for p in prods:
+        name = str(p.get("Name") or p.get("name") or "")
+        name_lower = name.lower()
+        if not all(t in name_lower for t in tokens):
+            continue
+        if any(w in name_lower and w not in kw_lower for w in PCHOME_EXCLUDE_WORDS):
+            continue
+        raw_price = p.get("Price") if p.get("Price") is not None else p.get("price")
+        price = _f(raw_price, 0.0)
+        if price <= 0 or price < low_bound or price > high_bound:
+            continue
+        matched_prices.append(int(round(price)))
+
+    return min(matched_prices) if matched_prices else None
+
+
+def fetch_price_compare() -> list[dict]:
+    """組裝蝦皮人工精選比價卡，並以 PChome v4.3 公開搜尋補上對照價。"""
+    items: list[dict] = []
+    for d in PRICE_COMPARE_DEALS:
+        item_id = d["id"]
+        shopee_price = int(d["shopee_price"])
+        keyword = (d.get("search_keyword") or "").strip()
+        competitors: list[dict] = []
+
+        if keyword:
+            try:
+                pchome_price = fetch_pchome_min_price(keyword, shopee_price)
+                if pchome_price is not None:
+                    competitors = [{"store": "PChome 24h", "price": pchome_price}]
+                else:
+                    old_comp = _load_previous_competitors(item_id)
+                    print(
+                        f"[warn] PChome 查價無合理結果（{keyword}），保留舊 competitors {len(old_comp)} 筆",
+                        file=sys.stderr,
+                    )
+                    competitors = old_comp
+            except Exception as exc:  # noqa: BLE001 — 查價失敗不能 crash
+                old_comp = _load_previous_competitors(item_id)
+                print(
+                    f"[warn] PChome 查價失敗（{keyword}: {exc}），保留舊 competitors {len(old_comp)} 筆",
+                    file=sys.stderr,
+                )
+                competitors = old_comp
+
+        min_comp = min((int(c["price"]) for c in competitors if _f(c.get("price")) > 0), default=0)
+        items.append(
+            _item(
+                id=item_id,
+                title=d["title"],
+                category="price_compare",
+                original_price=f"NT${min_comp:,}" if min_comp > 0 else None,
+                deal_price=f"NT${shopee_price:,}",
+                code=d.get("code"),
+                url=_build_shopee_url(d["shopee_url"]),
+                expire_text=d.get("expire_text") or "活動數量有限，下單前請確認最終價格",
+                source_note=d.get("source_note") or "",
+                pinned=bool(d.get("pinned", False)),
+                image=d.get("image"),
+                competitors=competitors,
+            )
+        )
+    return items
+
+
 def load_previous(id_prefix: str) -> list[dict]:
     """來源失敗時，從上次 deals.json 撈同來源（id 前綴）舊資料頂著，不開天窗。"""
     try:
@@ -479,6 +617,7 @@ def load_previous(id_prefix: str) -> list[dict]:
 
 def main() -> int:
     sources = [
+        ("蝦皮神價比價 (PChome 查價)", fetch_price_compare, "price-compare-"),
         ("GamerPower 遊戲限免", fetch_gamerpower, "gamerpower-"),
         ("CheapShark 史低特價", fetch_cheapshark, "cheapshark-"),
         ("Giveaway of the Day 正版限免", fetch_giveawayoftheday, "gotd-"),
