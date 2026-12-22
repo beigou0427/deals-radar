@@ -14,14 +14,14 @@ python3 scripts/fetch_flights.py || echo "==> [warn] 機票歷史抓取失敗，
 echo "==> [$(date '+%Y-%m-%d %H:%M:%S')] 抓取最新 deals（含反向旅遊雷達天氣排行）…"
 python3 scripts/fetch_deals.py
 
-if git diff --quiet -- public/data/deals.json public/data/oil_price.json public/data/flights_summary.json data/flight_history.jsonl \
-  && [ -z "$(git status --porcelain -- public/data/deals.json public/data/oil_price.json public/data/flights_summary.json data/flight_history.jsonl)" ]; then
+if git diff --quiet -- public/data/deals.json public/data/oil_price.json public/data/price_compare_watchlist.json public/data/flights_summary.json data/flight_history.jsonl \
+  && [ -z "$(git status --porcelain -- public/data/deals.json public/data/oil_price.json public/data/price_compare_watchlist.json public/data/flights_summary.json data/flight_history.jsonl)" ]; then
   echo "==> 資料檔無變更，不 commit、不 push。"
   exit 0
 fi
 
 echo "==> 資料有變更，commit 並 rebase-safe push…"
-git add public/data/deals.json public/data/oil_price.json public/data/flights_summary.json data/flight_history.jsonl
+git add public/data/deals.json public/data/oil_price.json public/data/price_compare_watchlist.json public/data/flights_summary.json data/flight_history.jsonl
 git commit -m "chore: update deals and flight history [auto]"
 for i in 1 2 3; do
   if git pull --rebase origin main && git push origin main; then

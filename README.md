@@ -47,7 +47,7 @@ deals-radar/
 | 信用卡回饋速查／全聯 DM／哩程甜點位 | `credit_card` / `eat_drink` / `travel` | 5 張台灣熱門卡官網速查（國泰 CUBE、台新、玉山 Unicard、富邦 J、永豐）、全聯官方 DM 入口、5 筆人工實掃 TPE 60 天哩程甜點位（**明顯標註 `seats.aero` 且不進自動排程，附 `expires_at` 到期自動下架**） |
 | 壽星免費領（免低消） | `birthday`（顯示為「🎂 壽星免費」） | `scripts/fetch_evergreen.py` 逐家查證確定**免消費／免低消／壽星本人免門票**清單（15 家，`birthday-`），附 `applicable_months` 供前端月份篩選；未通過免低消查證或已停辦者一律不列入；歸🎁免費拿區 |
 | GitHub Search API | `dev_tool` | ★>500、MIT、2024-06 前未再更新的開源工具 8 個 |
-| 蝦皮神價比價（`PRICE_COMPARE_DEALS` + PChome v4.3 查價） | `price_compare` | 人工精選蝦皮商品＋分潤連結模板（`SHOPEE_AFFILIATE_TEMPLATE`，預設空字串＝原網址，**絕不爬蝦皮**）；PChome 24h 公開搜尋 API `v4.3` 查合理最低對照價（過濾配件與離群價），失敗保留舊 `competitors` |
+| 蝦皮神價比價（8 項常駐清單＋PChome v4.3 查價） | `price_compare` | 用戶核准常駐監控 8 品項（AirPods Pro、Switch 2、PS5 手把、Apple Watch、Dyson 吹風機、MX Master 3S、羅技無線鍵盤、掃地機器人）；PChome 自動查價結果寫入 `public/data/price_compare_watchlist.json`（排除配件與福利品，查無誠實標示）。`SHOPEE_AFFILIATE_TEMPLATE` 與蝦皮實價未填入前**暫不上架 `deals.json`，不放假連結或範例碼** |
 | `MANUAL_DEALS`（腳本內） | `coupon` / `app_free` | 站長手動補：蝦皮折扣碼、自己的 App/課程置頂（`pinned: true`） |
 
 任一 API 失敗不會 crash：該分類保留上次 `deals.json` 的舊資料，其他來源照常更新。

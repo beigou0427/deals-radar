@@ -1,0 +1,107 @@
+{
+  "updated_at": "2026-12-22T16:12:49+08:00",
+  "source": "PChome 24h 公開搜尋介面 v4.3（排除配件／副廠／福利品／二手）",
+  "shopee_affiliate_ready": false,
+  "card_publish_policy": "蝦皮分潤模板與實價未填入前暫不上架 deals.json，絕不放假連結或範例碼。",
+  "total_items": 8,
+  "pchome_found": 7,
+  "published_cards": 0,
+  "items": [
+    {
+      "id": "price-compare-airpods-pro",
+      "title": "Apple AirPods Pro 降噪無線耳機",
+      "search_keyword": "Apple AirPods Pro",
+      "pchome_status": "已查得新品最低價",
+      "pchome_price": 6599,
+      "pchome_product_name": "Apple 蘋果 AirPods Pro 3",
+      "pchome_url": "https://24h.pchome.com.tw/prod/DYAJCH-1900JLHPE",
+      "shopee_affiliate_ready": false,
+      "shopee_price": null,
+      "card_status": "待蝦皮分潤模板與實價（暫不上架 deals.json，不放假連結／範例碼）"
+    },
+    {
+      "id": "price-compare-switch-2",
+      "title": "Nintendo Switch 2 遊戲主機",
+      "search_keyword": "Nintendo Switch 2 主機",
+      "pchome_status": "已查得新品最低價",
+      "pchome_price": 15580,
+      "pchome_product_name": "Nintendo 任天堂 Switch 2 (NS2) 遊戲主機",
+      "pchome_url": "https://24h.pchome.com.tw/prod/DGBJR3-1900JAAYO",
+      "shopee_affiliate_ready": false,
+      "shopee_price": null,
+      "card_status": "待蝦皮分潤模板與實價（暫不上架 deals.json，不放假連結／範例碼）"
+    },
+    {
+      "id": "price-compare-ps5-controller",
+      "title": "PS5 DualSense 無線控制器手把",
+      "search_keyword": "PS5 DualSense 無線控制器",
+      "pchome_status": "已查得新品最低價",
+      "pchome_price": 2380,
+      "pchome_product_name": "PS5 DualSense 無線控制器",
+      "pchome_url": "https://24h.pchome.com.tw/prod/DGBJGB-1900AZWI9",
+      "shopee_affiliate_ready": false,
+      "shopee_price": null,
+      "card_status": "待蝦皮分潤模板與實價（暫不上架 deals.json，不放假連結／範例碼）"
+    },
+    {
+      "id": "price-compare-apple-watch",
+      "title": "Apple Watch 智慧手錶（GPS 新品）",
+      "search_keyword": "Apple Watch GPS",
+      "pchome_status": "已查得新品最低價",
+      "pchome_price": 8277,
+      "pchome_product_name": "Apple 蘋果 Apple Watch SE 3 GPS 44mm 星光鋁金屬錶殼搭配沙色運動錶帶",
+      "pchome_url": "https://24h.pchome.com.tw/prod/DYAJGA-A900KOP2D",
+      "shopee_affiliate_ready": false,
+      "shopee_price": null,
+      "card_status": "待蝦皮分潤模板與實價（暫不上架 deals.json，不放假連結／範例碼）"
+    },
+    {
+      "id": "price-compare-dyson-dryer",
+      "title": "Dyson Supersonic 吹風機",
+      "search_keyword": "Dyson Supersonic 吹風機",
+      "pchome_status": "已查得新品最低價",
+      "pchome_price": 8999,
+      "pchome_product_name": "Dyson 戴森 HD19 Supersonic Travel 隨行吹風機 (粉霧玫瑰色) 國際電壓/全球電壓",
+      "pchome_url": "https://24h.pchome.com.tw/prod/DMAHDQ-A900KMKCB",
+      "shopee_affiliate_ready": false,
+      "shopee_price": null,
+      "card_status": "待蝦皮分潤模板與實價（暫不上架 deals.json，不放假連結／範例碼）"
+    },
+    {
+      "id": "price-compare-mx-master",
+      "title": "Logitech 羅技 MX Master 3S 無線滑鼠",
+      "search_keyword": "Logitech MX Master 3S",
+      "pchome_status": "已查得新品最低價",
+      "pchome_price": 2990,
+      "pchome_product_name": "Logitech 羅技 MX Master 3S 無線藍牙滑鼠｜石墨灰",
+      "pchome_url": "https://24h.pchome.com.tw/prod/DCAN87-A900JC4G6",
+      "shopee_affiliate_ready": false,
+      "shopee_price": null,
+      "card_status": "待蝦皮分潤模板與實價（暫不上架 deals.json，不放假連結／範例碼）"
+    },
+    {
+      "id": "price-compare-logitech-kbd",
+      "title": "Logitech 羅技 MX Keys S 無線鍵盤",
+      "search_keyword": "Logitech MX Keys S 無線鍵盤",
+      "pchome_status": "查無合理新品對照價",
+      "pchome_price": null,
+      "pchome_product_name": null,
+      "pchome_url": null,
+      "shopee_affiliate_ready": false,
+      "shopee_price": null,
+      "card_status": "待蝦皮分潤模板與實價（暫不上架 deals.json，不放假連結／範例碼）"
+    },
+    {
+      "id": "price-compare-robot-vacuum",
+      "title": "Roborock 石頭科技 掃拖機器人",
+      "search_keyword": "Roborock 掃拖機器人",
+      "pchome_status": "已查得新品最低價",
+      "pchome_price": 18999,
+      "pchome_product_name": "Roborock 石頭科技 Qrevo Curv 2 Flow 搖滾巨星 掃拖機器人(滾筒拖地/20000Pa/自動洗烘)",
+      "pchome_url": "https://24h.pchome.com.tw/prod/DMBL1C-A900JA04J",
+      "shopee_affiliate_ready": false,
+      "shopee_price": null,
+      "card_status": "待蝦皮分潤模板與實價（暫不上架 deals.json，不放假連結／範例碼）"
+    }
+  ]
+}
