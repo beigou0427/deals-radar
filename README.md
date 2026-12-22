@@ -46,12 +46,16 @@ deals-radar/
     "expire_text": "截止：…", "source_note": "一句話亮點",
     "pinned": false, "image": "https://… 或 null",
     "competitors": [{ "store": "PChome 24h", "price": 2990 }],
-    "deal_tags": [{ "label": "🏆 史低價", "tone": "gold", "basis": "CheapShark 實測：現價 US$5.77 ≤ 歷史低價 US$5.77" }]
+    "deal_tags": [{ "label": "接近史低", "tone": "amber", "basis": "CheapShark 實測：現價 US$5.90 ≤ 歷史低價 US$5.59 × 1.1" }],
+    "anomaly_badge": "🏆 史低價 · 史詩級異常低價",
+    "baseline_note": "基準對照：原價 US$69.99，CheapShark 實測歷史低價 US$5.77（目前 -92%）",
+    "filter_pass": "Steam 12,345 則評價 · 好評 90% · 折扣 ≥85%"
   }]
 }
 ```
 
-- `competitors` 與 `deal_tags` 皆為**可選欄位**（向後相容）：僅在有真實數據時附加，既有前端與未來 Flutter App 解析不中斷。
+- `competitors`、`deal_tags`、`anomaly_badge`、`baseline_note`、`filter_pass` 皆為**可選欄位**（向後相容）：僅在有真實數據時附加，無數據即省略，既有前端與未來 Flutter App 解析不中斷。
+- `anomaly_badge` 與 `deal_tags` 自動合併去重（避免同一張卡片出現重複標籤），前端最左側 `🚨 異常神價` 篩選即跨分類顯示所有具備 `anomaly_badge` 的項目。
 
 ### 神價統計標籤規則（只用真數據，不造假）
 

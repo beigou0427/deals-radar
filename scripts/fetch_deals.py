@@ -21,7 +21,11 @@
   expire_text, source_note, pinned, image
 可選欄位（向後相容）：
   competitors: [ { "store": "PChome 24h", "price": 2990 }, ... ]（僅 price_compare 使用）
-  deal_tags: [ { "label": "🏆 史低價", "tone": "gold", "basis": "實測依據" }, ... ]（僅用真數據，禁止無數據的標準差/歷史百分位）
+  deal_tags: [ { "label": "接近史低", "tone": "amber", "basis": "實測依據" }, ... ]
+  anomaly_badge: "🏆 史低價 · 史詩級異常低價"（跨分類篩選用，與 deal_tags 合併去重）
+  baseline_note: "基準對照一句話"
+  filter_pass: "真實過濾條件摘要"
+  （僅用真數據，禁止無數據的標準差/Mean-2SD/歷史前5%/百分位）
 category ∈ eat_drink | game_code | dev_tool | coupon | app_free | price_compare
 
 錯誤處理：任一來源失敗不 crash；該來源改用上次 deals.json 裡的舊資料，
@@ -214,10 +218,14 @@ MANUAL_DEALS: list[dict] = [
 
 def _item(**kw) -> dict:
     """統一 schema，缺的欄位補預設值，避免前端／App 要判 undefined。
-    competitors / deal_tags 為可選欄位，僅在明確傳入且不為 None/空陣列時附加（維持既有 11 欄相容）。
+    competitors / deal_tags / anomaly_badge / baseline_note / filter_pass 皆為可選欄位，
+    僅在有真實數據時附加（維持既有 11 欄向後相容）。
     """
     competitors = kw.pop("competitors", None)
     deal_tags = kw.pop("deal_tags", None)
+    anomaly_badge = kw.pop("anomaly_badge", None)
+    baseline_note = kw.pop("baseline_note", None)
+    filter_pass = kw.pop("filter_pass", None)
     base = {
         "id": "",
         "title": "",
@@ -236,6 +244,12 @@ def _item(**kw) -> dict:
         base["competitors"] = competitors
     if deal_tags:
         base["deal_tags"] = deal_tags
+    if anomaly_badge:
+        base["anomaly_badge"] = anomaly_badge
+    if baseline_note:
+        base["baseline_note"] = baseline_note
+    if filter_pass:
+        base["filter_pass"] = filter_pass
     return base
 
 
@@ -263,6 +277,12 @@ def fetch_gamerpower() -> list[dict]:
                 source_note=f"{platforms} 限免，點進去照步驟領取入庫，領了就是你的。",
                 pinned=False,
                 image=g.get("image") or g.get("thumbnail") or None,
+                baseline_note=(
+                    f"基準對照：原價 {worth}，目前限時免費"
+                    if worth and worth != "N/A"
+                    else None
+                ),
+                filter_pass=f"{platforms} 正版限免 · 依熱門度排序",
             )
         )
     return items
@@ -295,6 +315,7 @@ def fetch_github() -> list[dict]:
                 ).strip(),
                 pinned=False,
                 image=(r.get("owner") or {}).get("avatar_url") or None,
+                filter_pass=f"★ {stars:,} · MIT 授權 · 未封存 · 最後更新 {pushed}",
             )
         )
     return items
@@ -363,17 +384,28 @@ def fetch_cheapshark() -> list[dict]:
 
         tags: list[dict] = []
         ever_note = ""
+        anomaly_badge: str | None = None
         ever_low = ever_low_map.get(gid, -1.0)
-        if ever_low >= 0 and sale <= ever_low + 1e-6:
-            price_disp = "免費" if sale == 0 else f"US${sale:.2f}"
-            tags.append(
-                {
-                    "label": "🏆 史低價",
-                    "tone": "gold",
-                    "basis": f"CheapShark 實測：現價 {price_disp} ≤ 歷史低價 US${ever_low:.2f}",
-                }
-            )
+        is_hist_low = ever_low >= 0 and sale <= ever_low + 1e-6
+        is_epic_discount = savings >= 90
+
+        if is_hist_low and is_epic_discount:
+            anomaly_badge = "🏆 史低價 · 史詩級異常低價"
             ever_note = f"（歷史低價 US${ever_low:.2f}）"
+        elif is_hist_low:
+            anomaly_badge = "🏆 史低價"
+            ever_note = f"（歷史低價 US${ever_low:.2f}）"
+        elif is_epic_discount:
+            anomaly_badge = "🚨 史詩級異常低價"
+            if ever_low > 0 and sale <= ever_low * 1.1 + 1e-6:
+                tags.append(
+                    {
+                        "label": "接近史低",
+                        "tone": "amber",
+                        "basis": f"CheapShark 實測：現價 US${sale:.2f} ≤ 歷史低價 US${ever_low:.2f} × 1.1",
+                    }
+                )
+                ever_note = f"（歷史低價 US${ever_low:.2f}）"
         elif ever_low > 0 and sale <= ever_low * 1.1 + 1e-6:
             tags.append(
                 {
@@ -383,6 +415,23 @@ def fetch_cheapshark() -> list[dict]:
                 }
             )
             ever_note = f"（歷史低價 US${ever_low:.2f}）"
+
+        baseline_note = None
+        if ever_low >= 0 and normal > 0:
+            baseline_note = (
+                f"基準對照：原價 US${normal:.2f}，CheapShark 實測歷史低價 US${ever_low:.2f}（目前 -{savings:.0f}%）"
+            )
+        elif normal > 0:
+            baseline_note = f"基準對照：原價 US${normal:.2f}，目前 -{savings:.0f}%（無歷史低價紀錄）"
+
+        steam_count = int(_f(d.get("steamRatingCount")))
+        steam_pct = int(_f(d.get("steamRatingPercent")))
+        metacritic = int(_f(d.get("metacriticScore")))
+        filter_pass = None
+        if steam_count >= 300:
+            filter_pass = f"Steam {steam_count:,} 則評價 · 好評 {steam_pct}% · 折扣 ≥85%"
+        elif metacritic >= 70:
+            filter_pass = f"Metacritic {metacritic} 分 · 折扣 ≥85%"
 
         items.append(
             _item(
@@ -399,6 +448,9 @@ def fetch_cheapshark() -> list[dict]:
                 pinned=False,
                 image=d.get("thumb") or None,
                 deal_tags=tags or None,
+                anomaly_badge=anomaly_badge,
+                baseline_note=baseline_note,
+                filter_pass=filter_pass,
             )
         )
     return items
@@ -437,6 +489,7 @@ def fetch_giveawayoftheday() -> list[dict]:
                 source_note=note,
                 pinned=False,
                 image=_extract_img(desc),
+                filter_pass="Giveaway of the Day 每日正版限免最新前 5 筆",
             )
         )
     return items
@@ -478,6 +531,7 @@ def fetch_sharewareonsale() -> list[dict]:
                 source_note=note,
                 pinned=False,
                 image=_extract_img(desc),
+                filter_pass="SharewareOnSale 進行中活動僅篩 100% 免費（排除付費折扣）",
             )
         )
         if len(items) >= 5:
@@ -646,20 +700,19 @@ def fetch_price_compare() -> list[dict]:
                 competitors = old_comp
 
         min_comp = min((int(c["price"]) for c in competitors if _f(c.get("price")) > 0), default=0)
-        tags: list[dict] = []
+        anomaly_badge = None
+        baseline_note = None
         if min_comp > shopee_price > 0:
             save_ratio = (min_comp - shopee_price) / min_comp
+            baseline_note = (
+                f"基準對照：PChome 24h NT${min_comp:,} vs 蝦皮 NT${shopee_price:,}（省 NT${min_comp - shopee_price:,}）"
+            )
             if save_ratio >= 0.30:
-                tags.append(
-                    {
-                        "label": "比一般通路便宜三成以上",
-                        "tone": "rose",
-                        "basis": (
-                            f"蝦皮價 NT${shopee_price:,} vs 通路最低價 NT${min_comp:,}，"
-                            f"實省 NT${min_comp - shopee_price:,}（{save_ratio * 100:.0f}%）"
-                        ),
-                    }
-                )
+                anomaly_badge = "💥 比一般通路便宜三成以上"
+        elif min_comp > 0:
+            baseline_note = (
+                f"基準對照：PChome 24h NT${min_comp:,} vs 蝦皮 NT${shopee_price:,}"
+            )
         items.append(
             _item(
                 id=item_id,
@@ -674,7 +727,9 @@ def fetch_price_compare() -> list[dict]:
                 pinned=bool(d.get("pinned", False)),
                 image=d.get("image"),
                 competitors=competitors,
-                deal_tags=tags or None,
+                anomaly_badge=anomaly_badge,
+                baseline_note=baseline_note,
+                filter_pass="PChome v4.3 排除配件／福利品與離群價後取最低對照價",
             )
         )
     return items
@@ -805,6 +860,12 @@ def fetch_ptt_lifeismoney() -> list[dict]:
                         ),
                         pinned=False,
                         image=None,
+                        anomaly_badge="🚨 PTT 爆推情報" if score >= 100 else None,
+                        baseline_note=(
+                            f"社群熱度：PTT Lifeismoney {nrec_label}"
+                            + (f"（{date_str}，未附市價基準）" if date_str else "（未附市價基準）")
+                        ),
+                        filter_pass=f"PTT [情報] 非回文 · {nrec_label}（門檻 ≥10 推）· 近 3 天內",
                     ),
                 )
             )
@@ -854,7 +915,10 @@ def apply_pool_tags(items: list[dict]) -> None:
                     f"今日有標價折扣池共 {len(priced_pool)} 筆，"
                     f"本則折扣 {discount_pct:.1f}% 達前 10% 門檻（≥ {threshold:.1f}%）"
                 )
-                _add_tag(it, "🔥 今日池前10%折扣", "fire", basis)
+                if not it.get("anomaly_badge"):
+                    it["anomaly_badge"] = "🔥 今日池前10%折扣"
+                elif "今日池前10%折扣" not in str(it["anomaly_badge"]):
+                    _add_tag(it, "🔥 今日池前10%折扣", "fire", basis)
                 note = str(it.get("source_note") or "").strip()
                 tag_note = f"（今日有標價折扣池共 {len(priced_pool)} 筆，折扣 {discount_pct:.1f}% 達前 10% 門檻）"
                 if tag_note not in note:

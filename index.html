@@ -69,6 +69,15 @@
   <p id="error" class="hidden rounded-3xl border-2 border-zinc-900 bg-rose-100 px-5 py-10 text-center text-base font-bold text-rose-800">哎呀，清單暫時搬不動 😵‍💫<br><span class="text-sm font-medium">等一下重新整理再來撿！</span></p>
 
   <footer class="mt-10 border-t-2 border-dashed border-zinc-300 pt-6 text-center text-xs font-semibold leading-relaxed text-zinc-600">
+    <!-- 許願池（Threads 私訊/留言，不收 Email、無後端） -->
+    <div class="pop-shadow mb-5 rounded-3xl border-2 border-zinc-900 bg-sky-100 p-5 text-left">
+      <h2 class="text-base font-black text-zinc-900">🧞‍♂️ 許願池：想盯某國機票或商品跌破均價？</h2>
+      <p class="mt-1.5 text-sm font-semibold leading-relaxed text-zinc-700">想許願「東京機票跳水」或「某款神物破史低」？現階段不收 Email、不搞假訂閱成功，直接去 Threads 私訊或留言喊聲，站長手動幫你排進雷達！</p>
+      <a href="https://www.threads.net/@beigou0427" target="_blank" rel="noopener noreferrer"
+         class="pop-shadow-sm pop-btn mt-3.5 inline-flex w-full items-center justify-center rounded-2xl border-2 border-zinc-900 bg-zinc-900 px-5 py-3 text-sm font-black text-amber-300 transition hover:bg-zinc-800 sm:w-auto">
+        🧞‍♂️ 去 Threads 許願盯價
+      </a>
+    </div>
     <div class="mb-5">
       <a href="https://www.threads.net/@beigou0427" target="_blank" rel="noopener noreferrer"
          class="pop-shadow pop-btn inline-flex w-full items-center justify-center rounded-2xl border-2 border-zinc-900 bg-orange-500 px-6 py-4 text-base font-black text-white transition hover:bg-orange-600 sm:w-auto">
@@ -87,6 +96,7 @@
 <script>
 "use strict";
 const CATEGORIES = [
+  { key: "anomaly",       label: "🚨 異常神價" },
   { key: "all",           label: "全部" },
   { key: "eat_drink",     label: "🍔 吃喝省錢" },
   { key: "price_compare", label: "🔥 神價比價" },
@@ -168,13 +178,19 @@ function friendlyCta(it, isCompare) {
 }
 
 function renderTabs() {
+  const anomalyCount = allItems.filter((it) => Boolean(it.anomaly_badge)).length;
   $("tabs").innerHTML = CATEGORIES.map((c) => {
     const active = c.key === activeTab;
+    const text = c.key === "anomaly" && allItems.length > 0
+      ? `${c.label} (${anomalyCount})`
+      : c.label;
     return `<button data-tab="${c.key}" class="pop-btn shrink-0 rounded-full border-2 border-zinc-900 px-4 py-2.5 text-sm font-extrabold transition ${
       active
         ? "pop-shadow-sm bg-zinc-900 text-amber-300"
-        : "bg-white text-zinc-900 hover:bg-amber-100"
-    }">${c.label}</button>`;
+        : c.key === "anomaly"
+          ? "bg-rose-100 text-rose-900 hover:bg-rose-200"
+          : "bg-white text-zinc-900 hover:bg-amber-100"
+    }">${text}</button>`;
   }).join("");
   $("tabs").querySelectorAll("[data-tab]").forEach((btn) =>
     btn.addEventListener("click", () => { activeTab = btn.dataset.tab; renderTabs(); renderList(); }));
@@ -183,8 +199,9 @@ function renderTabs() {
 function visibleItems() {
   const kw = keyword.trim().toLowerCase();
   const filtered = allItems.filter((it) => {
-    if (activeTab !== "all" && it.category !== activeTab) return false;
-    if (kw && !(`${it.title} ${it.source_note}`.toLowerCase().includes(kw))) return false;
+    if (activeTab === "anomaly" && !it.anomaly_badge) return false;
+    if (activeTab !== "all" && activeTab !== "anomaly" && it.category !== activeTab) return false;
+    if (kw && !(`${it.title} ${it.source_note} ${it.anomaly_badge || ""} ${it.baseline_note || ""} ${it.filter_pass || ""}`.toLowerCase().includes(kw))) return false;
     return true;
   });
   // 已標記失效踢到底部；置頂優先；一般人內容（比價/限免軟體/遊戲限免/優惠券）排在開發者工具前面
@@ -217,8 +234,17 @@ function cardHtml(it) {
   const saved = shopeePrice > 0 && refPrice > shopeePrice ? Math.round(refPrice - shopeePrice) : 0;
   const foldRaw = shopeePrice > 0 && refPrice > shopeePrice ? Math.round((shopeePrice / refPrice) * 100) / 10 : 0;
   const foldText = foldRaw > 0 ? `${Number.isInteger(foldRaw) ? foldRaw : foldRaw.toFixed(1)} 折` : "";
-  const dealTags = Array.isArray(it.deal_tags) ? it.deal_tags.filter((t) => t && t.label) : [];
-  const hasThirtyPctTag = dealTags.some((t) => String(t.label).includes("便宜三成以上"));
+  const anomalyText = String(it.anomaly_badge || "").trim();
+  const anomalyBadgeHtml = anomalyText
+    ? `<p class="pop-shadow-sm mb-2.5 inline-flex items-center rounded-full border-2 border-zinc-900 bg-rose-500 px-3 py-1 text-xs font-black text-white">${esc(anomalyText)}</p>`
+    : "";
+  const dealTags = (Array.isArray(it.deal_tags) ? it.deal_tags : []).filter((t) => {
+    if (!t || !t.label) return false;
+    if (!anomalyText) return true;
+    const core = String(t.label).replace(/^[🏆🚨🔥💥\s]+/, "").trim();
+    return !(core && anomalyText.includes(core));
+  });
+  const hasThirtyPctTag = anomalyText.includes("便宜三成以上") || dealTags.some((t) => String(t.label).includes("便宜三成以上"));
   const extraThirtyPct = isCompare && refPrice > shopeePrice && shopeePrice > 0
     && ((refPrice - shopeePrice) / refPrice) >= 0.30 && !hasThirtyPctTag
     ? `<span title="${esc(`蝦皮價 NT$${shopeePrice.toLocaleString("zh-TW")} vs 通路最低價 NT$${refPrice.toLocaleString("zh-TW")}`)}" class="rounded-full border-2 border-zinc-900 bg-rose-600 px-2.5 py-0.5 text-xs font-black text-white">比一般通路便宜三成以上</span>`
@@ -227,6 +253,14 @@ function cardHtml(it) {
     const cls = TAG_STYLES[t.tone] || "border-zinc-900 bg-zinc-100 text-zinc-900";
     return `<span title="${esc(t.basis || "")}" class="rounded-full border-2 px-2.5 py-0.5 text-xs font-black ${cls}">${esc(t.label)}</span>`;
   }).join("") + extraThirtyPct;
+  const baselineHtml = it.baseline_note
+    ? `<p class="mt-2.5 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold text-zinc-800">📊 ${esc(it.baseline_note)}</p>`
+    : "";
+  const filterPassHtml = it.filter_pass
+    ? `<p class="mt-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-900">🛡️ 避雷過濾：${esc(it.filter_pass)}</p>`
+    : "";
+  const usefulCount = vote === "useful" ? 1 : 0;
+  const deadCount = dead ? 1 : 0;
   const savingsBadge = saved > 0
     ? `<span class="rounded-full border-2 border-zinc-900 bg-rose-500 px-2.5 py-0.5 text-xs font-black text-white">🔥 現省 NT$${saved.toLocaleString("zh-TW")} · ${foldText}</span>`
     : "";
@@ -267,7 +301,8 @@ function cardHtml(it) {
   <article class="pop-shadow rounded-3xl border-2 border-zinc-900 bg-white p-4 sm:p-5 ${
       it.pinned ? "bg-amber-50 ring-2 ring-amber-400" : ""
     } ${dead ? "card-dead" : ""}">
-    ${it.pinned ? `<p class="mb-2.5 inline-block rounded-full border-2 border-zinc-900 bg-amber-300 px-3 py-0.5 text-xs font-black text-zinc-900">⭐ 站長拍胸脯推薦</p>` : ""}
+    ${it.pinned ? `<p class="mb-2.5 mr-1.5 inline-block rounded-full border-2 border-zinc-900 bg-amber-300 px-3 py-0.5 text-xs font-black text-zinc-900">⭐ 站長拍胸脯推薦</p>` : ""}
+    ${anomalyBadgeHtml}
     <div class="flex gap-3.5">
       ${image}
       <div class="min-w-0 flex-1">
@@ -283,6 +318,8 @@ function cardHtml(it) {
     </div>
     <div class="card-body">
       ${compareBox}
+      ${baselineHtml}
+      ${filterPassHtml}
       ${it.source_note ? `<p class="mt-3 text-sm font-medium leading-relaxed text-zinc-600">${esc(it.source_note)}</p>` : ""}
       <div class="mt-4 flex flex-col gap-2.5 sm:flex-row">
         ${copyBtn}
@@ -291,7 +328,7 @@ function cardHtml(it) {
       </div>
     </div>
     <div class="mt-4 flex flex-wrap items-center gap-2 border-t-2 border-dashed border-zinc-200 pt-3 text-xs font-bold">
-      <span class="text-zinc-500">${dead ? "你說這顆涼了，已幫你踢到最底下 🪦" : "領到了嗎？報個平安"}</span>
+      <span class="text-zinc-500">${dead ? "你說這顆涼了，已踢到底部 🪦" : "領到了嗎？"} · 本機熱度：👍 ${usefulCount} / 🪦 ${deadCount}（僅存本機）</span>
       <span class="flex-1"></span>
       <button data-vote="useful" data-id="${esc(it.id)}"
         class="rounded-full border-2 px-3 py-1.5 font-extrabold transition ${vote === "useful" ? "border-zinc-900 bg-emerald-300 text-zinc-900" : "border-zinc-300 bg-zinc-50 text-zinc-700 hover:border-zinc-900"}">還能領 👍</button>
@@ -346,6 +383,7 @@ async function loadData() {
       $("updated-at").textContent = isNaN(d)
         ? (data.updated_at || "—")
         : d.toLocaleString("zh-TW", { hour12: false });
+      renderTabs();
       renderList();
       return;
     } catch (e) { /* 試下一個路徑 */ }

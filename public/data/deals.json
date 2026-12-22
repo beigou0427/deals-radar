@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T13:05:57+08:00",
+  "updated_at": "2026-12-22T13:13:09+08:00",
   "items": [
     {
       "id": "ptt-life-m-1797661841-a-d30",
@@ -12,7 +12,10 @@
       "expire_text": "PTT 情報日期：12/19",
       "source_note": "PTT Lifeismoney 省錢板（爆 · 12/19），點下方看 PTT 原文與推文回報。",
       "pinned": false,
-      "image": null
+      "image": null,
+      "anomaly_badge": "🚨 PTT 爆推情報",
+      "baseline_note": "社群熱度：PTT Lifeismoney 爆（12/19，未附市價基準）",
+      "filter_pass": "PTT [情報] 非回文 · 爆（門檻 ≥10 推）· 近 3 天內"
     },
     {
       "id": "ptt-life-m-1797784995-a-7f6",
@@ -25,7 +28,9 @@
       "expire_text": "PTT 情報日期：12/21",
       "source_note": "PTT Lifeismoney 省錢板（57 推 · 12/21），點下方看 PTT 原文與推文回報。",
       "pinned": false,
-      "image": null
+      "image": null,
+      "baseline_note": "社群熱度：PTT Lifeismoney 57 推（12/21，未附市價基準）",
+      "filter_pass": "PTT [情報] 非回文 · 57 推（門檻 ≥10 推）· 近 3 天內"
     },
     {
       "id": "ptt-life-m-1797852472-a-1c5",
@@ -38,7 +43,9 @@
       "expire_text": "PTT 情報日期：12/21",
       "source_note": "PTT Lifeismoney 省錢板（50 推 · 12/21），點下方看 PTT 原文與推文回報。",
       "pinned": false,
-      "image": null
+      "image": null,
+      "baseline_note": "社群熱度：PTT Lifeismoney 50 推（12/21，未附市價基準）",
+      "filter_pass": "PTT [情報] 非回文 · 50 推（門檻 ≥10 推）· 近 3 天內"
     },
     {
       "id": "ptt-life-m-1797848264-a-32d",
@@ -51,7 +58,9 @@
       "expire_text": "PTT 情報日期：12/21",
       "source_note": "PTT Lifeismoney 省錢板（36 推 · 12/21），點下方看 PTT 原文與推文回報。",
       "pinned": false,
-      "image": null
+      "image": null,
+      "baseline_note": "社群熱度：PTT Lifeismoney 36 推（12/21，未附市價基準）",
+      "filter_pass": "PTT [情報] 非回文 · 36 推（門檻 ≥10 推）· 近 3 天內"
     },
     {
       "id": "ptt-life-m-1797783259-a-98f",
@@ -64,7 +73,9 @@
       "expire_text": "PTT 情報日期：12/21",
       "source_note": "PTT Lifeismoney 省錢板（26 推 · 12/21），點下方看 PTT 原文與推文回報。",
       "pinned": false,
-      "image": null
+      "image": null,
+      "baseline_note": "社群熱度：PTT Lifeismoney 26 推（12/21，未附市價基準）",
+      "filter_pass": "PTT [情報] 非回文 · 26 推（門檻 ≥10 推）· 近 3 天內"
     },
     {
       "id": "ptt-life-m-1797821998-a-73a",
@@ -77,7 +88,9 @@
       "expire_text": "PTT 情報日期：12/21",
       "source_note": "PTT Lifeismoney 省錢板（23 推 · 12/21），點下方看 PTT 原文與推文回報。",
       "pinned": false,
-      "image": null
+      "image": null,
+      "baseline_note": "社群熱度：PTT Lifeismoney 23 推（12/21，未附市價基準）",
+      "filter_pass": "PTT [情報] 非回文 · 23 推（門檻 ≥10 推）· 近 3 天內"
     },
     {
       "id": "ptt-life-m-1797865790-a-32d",
@@ -90,7 +103,9 @@
       "expire_text": "PTT 情報日期：12/21",
       "source_note": "PTT Lifeismoney 省錢板（22 推 · 12/21），點下方看 PTT 原文與推文回報。",
       "pinned": false,
-      "image": null
+      "image": null,
+      "baseline_note": "社群熱度：PTT Lifeismoney 22 推（12/21，未附市價基準）",
+      "filter_pass": "PTT [情報] 非回文 · 22 推（門檻 ≥10 推）· 近 3 天內"
     },
     {
       "id": "ptt-life-m-1797775795-a-58a",
@@ -103,7 +118,9 @@
       "expire_text": "PTT 情報日期：12/20",
       "source_note": "PTT Lifeismoney 省錢板（22 推 · 12/20），點下方看 PTT 原文與推文回報。",
       "pinned": false,
-      "image": null
+      "image": null,
+      "baseline_note": "社群熱度：PTT Lifeismoney 22 推（12/20，未附市價基準）",
+      "filter_pass": "PTT [情報] 非回文 · 22 推（門檻 ≥10 推）· 近 3 天內"
     },
     {
       "id": "gamerpower-3328",
@@ -117,6 +134,8 @@
       "source_note": "PC, DRM-Free 限免，點進去照步驟領取入庫，領了就是你的。",
       "pinned": false,
       "image": "https://www.gamerpower.com/offers/1b/68f40b259de93.jpg",
+      "baseline_note": "基準對照：原價 $29.99，目前限時免費",
+      "filter_pass": "PC, DRM-Free 正版限免 · 依熱門度排序",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -137,6 +156,8 @@
       "source_note": "PC, DRM-Free 限免，點進去照步驟領取入庫，領了就是你的。",
       "pinned": false,
       "image": "https://www.gamerpower.com/offers/1b/68f91bd81c328.jpg",
+      "baseline_note": "基準對照：原價 $29.99，目前限時免費",
+      "filter_pass": "PC, DRM-Free 正版限免 · 依熱門度排序",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -157,6 +178,8 @@
       "source_note": "PC, DRM-Free 限免，點進去照步驟領取入庫，領了就是你的。",
       "pinned": false,
       "image": "https://www.gamerpower.com/offers/1b/68fcca241e9d0.jpg",
+      "baseline_note": "基準對照：原價 $0.99，目前限時免費",
+      "filter_pass": "PC, DRM-Free 正版限免 · 依熱門度排序",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -177,6 +200,8 @@
       "source_note": "PC, DRM-Free 限免，點進去照步驟領取入庫，領了就是你的。",
       "pinned": false,
       "image": "https://www.gamerpower.com/offers/1b/69024dade7c16.jpg",
+      "baseline_note": "基準對照：原價 $4.99，目前限時免費",
+      "filter_pass": "PC, DRM-Free 正版限免 · 依熱門度排序",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -197,6 +222,8 @@
       "source_note": "PC, DRM-Free 限免，點進去照步驟領取入庫，領了就是你的。",
       "pinned": false,
       "image": "https://www.gamerpower.com/offers/1b/69061997da81d.jpg",
+      "baseline_note": "基準對照：原價 $4.99，目前限時免費",
+      "filter_pass": "PC, DRM-Free 正版限免 · 依熱門度排序",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -217,6 +244,8 @@
       "source_note": "PC, Itch.io 限免，點進去照步驟領取入庫，領了就是你的。",
       "pinned": false,
       "image": "https://www.gamerpower.com/offers/1b/6b0a0de4276dc.jpg",
+      "baseline_note": "基準對照：原價 $6.99，目前限時免費",
+      "filter_pass": "PC, Itch.io 正版限免 · 依熱門度排序",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -237,6 +266,8 @@
       "source_note": "PC, Epic Games Store 限免，點進去照步驟領取入庫，領了就是你的。",
       "pinned": false,
       "image": "https://www.gamerpower.com/offers/1b/6b1a056d75138.jpg",
+      "baseline_note": "基準對照：原價 $4.99，目前限時免費",
+      "filter_pass": "PC, Epic Games Store 正版限免 · 依熱門度排序",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -257,6 +288,8 @@
       "source_note": "PC, Epic Games Store 限免，點進去照步驟領取入庫，領了就是你的。",
       "pinned": false,
       "image": "https://www.gamerpower.com/offers/1b/6b1a077733ee3.jpg",
+      "baseline_note": "基準對照：原價 $4.99，目前限時免費",
+      "filter_pass": "PC, Epic Games Store 正版限免 · 依熱門度排序",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -277,6 +310,8 @@
       "source_note": "PC 限免，點進去照步驟領取入庫，領了就是你的。",
       "pinned": false,
       "image": "https://www.gamerpower.com/offers/1b/6b1a0b99b867e.jpg",
+      "baseline_note": "基準對照：原價 $2.99，目前限時免費",
+      "filter_pass": "PC 正版限免 · 依熱門度排序",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -297,6 +332,8 @@
       "source_note": "PC, Epic Games Store 限免，點進去照步驟領取入庫，領了就是你的。",
       "pinned": false,
       "image": "https://www.gamerpower.com/offers/1b/6b207153c5fa5.jpg",
+      "baseline_note": "基準對照：原價 $4.99，目前限時免費",
+      "filter_pass": "PC, Epic Games Store 正版限免 · 依熱門度排序",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -317,12 +354,10 @@
       "source_note": "折扣 -100%，Steam 好評 93%（歷史低價 US$0.00），Epic Games Store 領取。",
       "pinned": false,
       "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3444020/206b262204aad30e225f430e89486c95192baff1/capsule_231x87.jpg?t=1793351047",
+      "anomaly_badge": "🏆 史低價 · 史詩級異常低價",
+      "baseline_note": "基準對照：原價 US$16.99，CheapShark 實測歷史低價 US$0.00（目前 -100%）",
+      "filter_pass": "Steam 341 則評價 · 好評 93% · 折扣 ≥85%",
       "deal_tags": [
-        {
-          "label": "🏆 史低價",
-          "tone": "gold",
-          "basis": "CheapShark 實測：現價 免費 ≤ 歷史低價 US$0.00"
-        },
         {
           "label": "免費拿",
           "tone": "free",
@@ -342,6 +377,9 @@
       "source_note": "折扣 -92%，Steam 好評 79%，GameBillet 領取。（今日有標價折扣池共 5 筆，折扣 92.1% 達前 10% 門檻）",
       "pinned": false,
       "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/75825/capsule_231x87.jpg?t=1705948029",
+      "anomaly_badge": "🚨 史詩級異常低價",
+      "baseline_note": "基準對照：原價 US$74.99，CheapShark 實測歷史低價 US$2.81（目前 -92%）",
+      "filter_pass": "Steam 13,112 則評價 · 好評 79% · 折扣 ≥85%",
       "deal_tags": [
         {
           "label": "🔥 今日池前10%折扣",
@@ -362,13 +400,9 @@
       "source_note": "折扣 -92%，Steam 好評 90%（歷史低價 US$5.77），GameBillet 領取。",
       "pinned": false,
       "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/785847/capsule_231x87.jpg?t=1698432746",
-      "deal_tags": [
-        {
-          "label": "🏆 史低價",
-          "tone": "gold",
-          "basis": "CheapShark 實測：現價 US$5.77 ≤ 歷史低價 US$5.77"
-        }
-      ]
+      "anomaly_badge": "🏆 史低價 · 史詩級異常低價",
+      "baseline_note": "基準對照：原價 US$69.99，CheapShark 實測歷史低價 US$5.77（目前 -92%）",
+      "filter_pass": "Steam 38,784 則評價 · 好評 90% · 折扣 ≥85%"
     },
     {
       "id": "cheapshark-237067",
@@ -388,7 +422,10 @@
           "tone": "amber",
           "basis": "CheapShark 實測：現價 US$5.90 ≤ 歷史低價 US$5.59 × 1.1"
         }
-      ]
+      ],
+      "anomaly_badge": "🚨 史詩級異常低價",
+      "baseline_note": "基準對照：原價 US$69.99，CheapShark 實測歷史低價 US$5.59（目前 -92%）",
+      "filter_pass": "Steam 154,315 則評價 · 好評 90% · 折扣 ≥85%"
     },
     {
       "id": "cheapshark-291975",
@@ -401,7 +438,10 @@
       "expire_text": "IndieGala 特價中，折扣隨時結束",
       "source_note": "折扣 -90%，Steam 好評 79%，IndieGala 領取。",
       "pinned": false,
-      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/1150220/a0ced8851916c07adebcaff392330545e078fe1d/capsule_231x87.jpg?t=1738590604"
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/1150220/a0ced8851916c07adebcaff392330545e078fe1d/capsule_231x87.jpg?t=1738590604",
+      "anomaly_badge": "🚨 史詩級異常低價",
+      "baseline_note": "基準對照：原價 US$69.99，CheapShark 實測歷史低價 US$6.09（目前 -90%）",
+      "filter_pass": "Steam 169,196 則評價 · 好評 79% · 折扣 ≥85%"
     },
     {
       "id": "cheapshark-256277",
@@ -415,13 +455,9 @@
       "source_note": "折扣 -90%，Steam 好評 55%（歷史低價 US$6.99），Epic Games Store 領取。",
       "pinned": false,
       "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1677350/capsule_231x87.jpg?t=1777395708",
-      "deal_tags": [
-        {
-          "label": "🏆 史低價",
-          "tone": "gold",
-          "basis": "CheapShark 實測：現價 US$6.99 ≤ 歷史低價 US$6.99"
-        }
-      ]
+      "anomaly_badge": "🏆 史低價 · 史詩級異常低價",
+      "baseline_note": "基準對照：原價 US$69.99，CheapShark 實測歷史低價 US$6.99（目前 -90%）",
+      "filter_pass": "Steam 1,998 則評價 · 好評 55% · 折扣 ≥85%"
     },
     {
       "id": "gotd-mobikin-assistant-for-android-5-4-67",
@@ -435,6 +471,7 @@
       "source_note": "Giveaway of the Day 每日正版限免。Looking for a simple way to manage your Android device? Then this MobiKin Assistant for Android could be the i",
       "pinned": false,
       "image": "https://giveawayoftheday.com/wp-content/uploads/2022/05/170b3ee2dc23246d29789dc6b73cc11c.png",
+      "filter_pass": "Giveaway of the Day 每日正版限免最新前 5 筆",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -455,6 +492,7 @@
       "source_note": "Giveaway of the Day 每日正版限免。This pack includes 19 wonderful fonts with a unique, detailed and handmade look. These fonts look amazing in a",
       "pinned": false,
       "image": "https://giveawayoftheday.com/wp-content/uploads/2026/11/2adfb7c53f39040adceac05f520873a9.jpg",
+      "filter_pass": "Giveaway of the Day 每日正版限免最新前 5 筆",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -475,6 +513,7 @@
       "source_note": "Giveaway of the Day 每日正版限免。Please note: Leawo DVD Ripper works as a module of Leawo Prof. Media suite! Leawo DVD Ripper allows you to dec",
       "pinned": false,
       "image": "https://giveawayoftheday.com/wp-content/uploads/2018/06/f5db8b0e79df4b7362266543eb458696.png",
+      "filter_pass": "Giveaway of the Day 每日正版限免最新前 5 筆",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -495,6 +534,7 @@
       "source_note": "Giveaway of the Day 每日正版限免。Manage various files on computer is a panic thing. So why don't you convert all similar or related files into",
       "pinned": false,
       "image": "https://giveawayoftheday.com/wp-content/uploads/2024/01/d8b24e5631d3bfc2f0f5b3f57a7c3dfd.png",
+      "filter_pass": "Giveaway of the Day 每日正版限免最新前 5 筆",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -515,6 +555,7 @@
       "source_note": "Giveaway of the Day 每日正版限免。Enhance your photography experience with SoftOrbits Photo Retoucher PRO, a versatile software designed to brin",
       "pinned": false,
       "image": "https://giveawayoftheday.com/wp-content/uploads/2019/09/536ca017f3cd396989f9052acac8a5b3.png",
+      "filter_pass": "Giveaway of the Day 每日正版限免最新前 5 筆",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -535,6 +576,7 @@
       "source_note": "SharewareOnSale 正版限免。Run scheduled prompts AI Automator is a lightweight Windows desktop utility that lets you schedule, manage, an",
       "pinned": false,
       "image": null,
+      "filter_pass": "SharewareOnSale 進行中活動僅篩 100% 免費（排除付費折扣）",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -555,6 +597,7 @@
       "source_note": "SharewareOnSale 正版限免。These fonts are suitable for Christmas cards, wedding invitations, branding, stationery, blog design, custom a",
       "pinned": false,
       "image": null,
+      "filter_pass": "SharewareOnSale 進行中活動僅篩 100% 免費（排除付費折扣）",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -575,6 +618,7 @@
       "source_note": "SharewareOnSale 正版限免。AOMEI Backupper is reliable Windows backup software for PCs and Servers. Protect your OS, files, and apps with",
       "pinned": false,
       "image": null,
+      "filter_pass": "SharewareOnSale 進行中活動僅篩 100% 免費（排除付費折扣）",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -594,7 +638,8 @@
       "expire_text": "最後更新 2024-04-15，MIT 授權可商用改造",
       "source_note": "★ 61,124 · 多語言。A list of cool features of Git and GitHub. 多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
-      "image": "https://avatars.githubusercontent.com/u/4130574?v=4"
+      "image": "https://avatars.githubusercontent.com/u/4130574?v=4",
+      "filter_pass": "★ 61,124 · MIT 授權 · 未封存 · 最後更新 2024-04-15"
     },
     {
       "id": "github-139824423",
@@ -607,7 +652,8 @@
       "expire_text": "最後更新 2023-12-29，MIT 授權可商用改造",
       "source_note": "★ 52,090 · 多語言。100 Days of ML Coding 多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
-      "image": "https://avatars.githubusercontent.com/u/30073708?v=4"
+      "image": "https://avatars.githubusercontent.com/u/30073708?v=4",
+      "filter_pass": "★ 52,090 · MIT 授權 · 未封存 · 最後更新 2023-12-29"
     },
     {
       "id": "github-40416236",
@@ -620,7 +666,8 @@
       "expire_text": "最後更新 2024-04-18，MIT 授權可商用改造",
       "source_note": "★ 47,714 · Python。The Big List of Naughty Strings is a list of strings which have a high probability of causing issues when used as user-input data. 多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
-      "image": "https://avatars.githubusercontent.com/u/2179708?v=4"
+      "image": "https://avatars.githubusercontent.com/u/2179708?v=4",
+      "filter_pass": "★ 47,714 · MIT 授權 · 未封存 · 最後更新 2024-04-18"
     },
     {
       "id": "github-80990461",
@@ -631,9 +678,10 @@
       "code": null,
       "url": "https://github.com/eriklindernoren/ML-From-Scratch",
       "expire_text": "最後更新 2023-10-15，MIT 授權可商用改造",
-      "source_note": "★ 33,546 · Python。Machine Learning From Scratch. Bare bones NumPy implementations of machine learning models and algorithms with a focus on accessibility. Aims to cover everything from linear regression to deep learning. 多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
+      "source_note": "★ 33,547 · Python。Machine Learning From Scratch. Bare bones NumPy implementations of machine learning models and algorithms with a focus on accessibility. Aims to cover everything from linear regression to deep learning. 多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
-      "image": "https://avatars.githubusercontent.com/u/7977505?v=4"
+      "image": "https://avatars.githubusercontent.com/u/7977505?v=4",
+      "filter_pass": "★ 33,547 · MIT 授權 · 未封存 · 最後更新 2023-10-15"
     },
     {
       "id": "github-84533158",
@@ -646,7 +694,8 @@
       "expire_text": "最後更新 2023-08-15，MIT 授權可商用改造",
       "source_note": "★ 32,533 · Python。PyTorch Tutorial for Deep Learning Researchers 多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
-      "image": "https://avatars.githubusercontent.com/u/15663219?v=4"
+      "image": "https://avatars.githubusercontent.com/u/15663219?v=4",
+      "filter_pass": "★ 32,533 · MIT 授權 · 未封存 · 最後更新 2023-08-15"
     },
     {
       "id": "github-23736449",
@@ -659,7 +708,8 @@
       "expire_text": "最後更新 2024-03-28，MIT 授權可商用改造",
       "source_note": "★ 30,163 · JavaScript。A lightweight JavaScript library for creating particles 多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
-      "image": "https://avatars.githubusercontent.com/u/961898?v=4"
+      "image": "https://avatars.githubusercontent.com/u/961898?v=4",
+      "filter_pass": "★ 30,163 · MIT 授權 · 未封存 · 最後更新 2024-03-28"
     },
     {
       "id": "github-30969188",
@@ -672,7 +722,8 @@
       "expire_text": "最後更新 2023-03-23，MIT 授權可商用改造",
       "source_note": "★ 29,424 · JavaScript。🔥 A highly scalable, offline-first foundation with the best developer experience and a focus on performance and best practices. 多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
-      "image": "https://avatars.githubusercontent.com/u/25323389?v=4"
+      "image": "https://avatars.githubusercontent.com/u/25323389?v=4",
+      "filter_pass": "★ 29,424 · MIT 授權 · 未封存 · 最後更新 2023-03-23"
     },
     {
       "id": "github-17375436",
@@ -685,7 +736,8 @@
       "expire_text": "最後更新 2023-01-27，MIT 授權可商用改造",
       "source_note": "★ 28,966 · 多語言。Overview of ECMAScript 6 features 多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
-      "image": "https://avatars.githubusercontent.com/u/223467?v=4"
+      "image": "https://avatars.githubusercontent.com/u/223467?v=4",
+      "filter_pass": "★ 28,966 · MIT 授權 · 未封存 · 最後更新 2023-01-27"
     }
   ]
 }
