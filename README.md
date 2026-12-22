@@ -44,6 +44,7 @@ deals-radar/
 | 電商常態大促免運日曆 | `coupon`（`promo-cal-`） | 蝦皮 18/25、PChome 24h、momo、博客來每月 7 日等靜態檔期提醒，不爬電商頁面 |
 | 速食優惠碼／官方券專區 | `fastfood`（顯示為「🍔 速食優惠」） | PTT 擴大至 5 頁／上限 14 筆自動將速食情報分入 `fastfood`（有碼即 `copy_and_open`）＋肯德基／必勝客／漢堡王官方券入口（不杜撰過期碼） |
 | 咖啡買一送一／LINE 貼圖／外送＆乘車金 | `eat_drink` / `resource` / `coupon` | 星巴克活動頁、LINE 貼圖小舖領取指引（不硬爬）、Uber Eats／foodpanda／LINE GO 官方入口；另支援 `data/manual_coupons.json` 人工補充（具 `expires_at` 自動下架） |
+| 信用卡回饋速查／全聯 DM／哩程甜點位 | `credit_card` / `eat_drink` / `travel` | 5 張台灣熱門卡官網速查（國泰 CUBE、台新、玉山 Unicard、富邦 J、永豐）、全聯官方 DM 入口、5 筆人工實掃 TPE 60 天哩程甜點位（**明顯標註 `seats.aero` 且不進自動排程，附 `expires_at` 到期自動下架**） |
 | 壽星免費領（免低消） | `birthday`（顯示為「🎂 壽星免費」） | `scripts/fetch_evergreen.py` 逐家查證確定**免消費／免低消／壽星本人免門票**清單（15 家，`birthday-`），附 `applicable_months` 供前端月份篩選；未通過免低消查證或已停辦者一律不列入；歸🎁免費拿區 |
 | GitHub Search API | `dev_tool` | ★>500、MIT、2024-06 前未再更新的開源工具 8 個 |
 | 蝦皮神價比價（`PRICE_COMPARE_DEALS` + PChome v4.3 查價） | `price_compare` | 人工精選蝦皮商品＋分潤連結模板（`SHOPEE_AFFILIATE_TEMPLATE`，預設空字串＝原網址，**絕不爬蝦皮**）；PChome 24h 公開搜尋 API `v4.3` 查合理最低對照價（過濾配件與離群價），失敗保留舊 `competitors` |

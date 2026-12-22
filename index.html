@@ -276,7 +276,7 @@ const PRIMARY_TABS = [
   { key: "anomaly", label: "🚨異常神價", activeCls: "pop-shadow-sm bg-rose-500 text-white",       idleCls: "bg-white text-zinc-900 hover:bg-rose-50" },
 ];
 const SUB_ORDER_FREE = ["game_code", "app_free", "grant", "student", "resource", "birthday", "eat_drink", "coupon"];
-const SUB_ORDER_BARGAIN = ["eat_drink", "fastfood", "travel", "auction", "game_code", "price_compare", "coupon", "student", "app_free", "dev_tool"];
+const SUB_ORDER_BARGAIN = ["eat_drink", "fastfood", "travel", "auction", "game_code", "price_compare", "coupon", "credit_card", "student", "app_free", "dev_tool"];
 const SUB_LABELS_FREE = {
   game_code: "🎮 遊戲限免",
   app_free:  "📱 限免軟體",
@@ -295,6 +295,7 @@ const SUB_LABELS_BARGAIN = {
   game_code:     "🎮 高折扣遊戲",
   price_compare: "🔥 神價比價",
   coupon:        "🎟️ 優惠券",
+  credit_card:   "💳 信用卡回饋",
   student:       "🎒 學生優惠",
   app_free:      "📱 特價軟體",
   dev_tool:      "🛠️ 開發者",
@@ -313,6 +314,7 @@ const CATEGORY_ORDER = {
   price_compare: 3,
   app_free: 4,
   coupon: 5,
+  credit_card: 6,
   resource: 6,
   birthday: 7,
   dev_tool: 9,
@@ -327,6 +329,7 @@ const BADGES = {
   game_code:     ["🎮 遊戲", "bg-violet-100 text-violet-800 border-violet-800"],
   app_free:      ["📱 軟體", "bg-emerald-100 text-emerald-800 border-emerald-800"],
   coupon:        ["🎟️ 優惠", "bg-amber-100 text-amber-900 border-amber-900"],
+  credit_card:   ["💳 信用卡", "bg-blue-100 text-blue-900 border-blue-900"],
   resource:      ["📚 常駐", "bg-cyan-100 text-cyan-900 border-cyan-900"],
   student:       ["🎒 學生", "bg-lime-100 text-lime-900 border-lime-900"],
   birthday:      ["🎂 壽星", "bg-pink-100 text-pink-900 border-pink-900"],
@@ -521,6 +524,9 @@ function sourceTag(it) {
   if (id.startsWith("ride-")) return "LINE GO";
   if (id.startsWith("course-")) return "開放課程";
   if (id.startsWith("ebook-")) return "公版書庫";
+  if (id.startsWith("card-")) return "銀行官方";
+  if (id.startsWith("dm-pxmart-")) return "全聯官方";
+  if (id.startsWith("award-")) return "seats.aero";
   if (id.startsWith("github-")) return "GitHub";
   if (id.startsWith("price-compare-")) return "蝦皮比價";
   return "";
@@ -665,6 +671,9 @@ function friendlyCta(it, isCompare) {
   if (id.startsWith("sticker-line-")) return "去 LINE 貼圖小舖 →";
   if (id.startsWith("delivery-")) return "去官方領優惠 →";
   if (id.startsWith("ride-linego")) return "去 LINE GO →";
+  if (id.startsWith("card-")) return "去銀行官網查 →";
+  if (id.startsWith("dm-pxmart-")) return "去全聯看 DM →";
+  if (id.startsWith("award-")) return "去 seats.aero 看 →";
   if (isCompare) return "去蝦皮搶 →";
   if (it.category === "dev_tool") return "去 GitHub 看專案 →";
   if (isFreeDeal(it)) return "免費領取 →";
@@ -674,7 +683,7 @@ function friendlyCta(it, isCompare) {
 function isFreeDeal(it) {
   if (it.category === "grant" || it.category === "resource" || it.category === "birthday") return true;
   if (it.category === "student") return String(it.deal_price || "").includes("免費");
-  if (it.category === "auction" || it.category === "travel") return false;
+  if (it.category === "auction" || it.category === "travel" || it.category === "credit_card") return false;
   const dp = String(it.deal_price || "").trim().toLowerCase();
   if (
     dp === "免費" ||

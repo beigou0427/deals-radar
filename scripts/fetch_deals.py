@@ -71,6 +71,7 @@ from fetch_evergreen import (  # noqa: E402
     fetch_ecommerce_calendar,
     fetch_free_courses_and_ebooks,
     fetch_phase2_curated,
+    fetch_phase4_curated,
     fetch_resources,
     fetch_student_deals,
 )
@@ -1134,6 +1135,7 @@ def main() -> int:
         ("學生／教育免費禮包", fetch_student_deals, "student-"),
         ("電商常態大促免運日曆", fetch_ecommerce_calendar, "promo-cal-"),
         ("速食／咖啡／貼圖／外送官方入口", fetch_phase2_curated, "fastfood-"),
+        ("信用卡速查／全聯DM／Seats.aero人工精選", fetch_phase4_curated, "card-"),
         ("站長人工優惠補充檔", fetch_manual_coupons, "manual-coupon-"),
         ("GitHub 開發者撿漏", fetch_github, "github-"),
     ]
