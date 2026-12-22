@@ -252,6 +252,9 @@ def _item(**kw) -> dict:
     baseline_note = kw.pop("baseline_note", None)
     filter_pass = kw.pop("filter_pass", None)
     applicable_months = kw.pop("applicable_months", None)
+    action_type = kw.pop("action_type", None)
+    how_to_claim = kw.pop("how_to_claim", None)
+    month = kw.pop("month", None)
     base = {
         "id": "",
         "title": "",
@@ -278,6 +281,12 @@ def _item(**kw) -> dict:
         base["filter_pass"] = filter_pass
     if applicable_months:
         base["applicable_months"] = applicable_months
+    if action_type:
+        base["action_type"] = action_type
+    if how_to_claim:
+        base["how_to_claim"] = how_to_claim
+    if month is not None and str(month).strip() != "":
+        base["month"] = str(month).strip()
     return base
 
 
@@ -797,18 +806,46 @@ def _parse_ptt_nrec(raw: str) -> tuple[int, str]:
     return (0, "")
 
 
+_PTT_FASTFOOD_RE = re.compile(
+    r"(?:肯德基|KFC|必勝客|Pizza\s*Hut|漢堡王|麥當勞|摩斯|拿坡里|21世紀|達美樂|繼光香香雞|頂呱呱|胖老爹|三商巧福)"
+    r"[^\n]{0,12}?#?\s*([A-Z]{0,4}\d{4,6}[A-Z0-9]{0,4}|[A-Z]{1,4}\d{3,6})(?![\d/.\-元塊折%年月日])",
+    re.IGNORECASE,
+)
+
+
+def _is_valid_ptt_code(raw: str) -> bool:
+    cand = (raw or "").strip().upper()
+    if len(cand) < 4 or len(cand) > 16:
+        return False
+    if not any(ch.isdigit() for ch in cand):
+        return False
+    if cand.isdigit():
+        if len(cand) == 4 and 2020 <= int(cand) <= 2030:
+            return False
+        if cand.startswith("0800") or (len(cand) >= 4 and cand.startswith("09")):
+            return False
+    return True
+
+
 def _extract_ptt_code(title: str) -> str | None:
-    """保守抽取標題內明確的 5 碼代碼或折扣碼；抽不到就回 None 不杜撰。"""
+    """保守抽取標題內明確的優惠碼／台灣速食代碼；抽不到就回 None 不杜撰。"""
+    text = re.sub(r"\b(?:0800|09\d{2})[\s\-]?\d{3,6}(?:[\s\-]?\d{3})?\b", " ", title or "")
     m = re.search(
-        r"(?:折扣碼|優惠碼|代碼|序號|輸入|輸碼|券碼)\s*[:：]?\s*([A-Z0-9]{4,16})",
-        title or "",
+        r"(?:折扣碼|優惠碼|優惠券(?:代碼)?|代碼|序號|輸入|輸碼|券碼)\s*[:：#]?\s*([A-Z0-9]{4,16})(?![\d/.\-元塊折%年月日])",
+        text,
+        re.IGNORECASE,
     )
     if m:
-        candidate = m.group(1)
-        if not (len(candidate) == 4 and candidate.startswith("20") and candidate.isdigit()):
+        candidate = m.group(1).upper()
+        if _is_valid_ptt_code(candidate):
             return candidate
-    m5 = re.search(r"(?<![\d/.\-$])\b(\d{5})\b(?![\d/.\-元塊折%])", title or "")
-    if m5:
+    m_ff = _PTT_FASTFOOD_RE.search(text)
+    if m_ff:
+        candidate = m_ff.group(1).upper()
+        if _is_valid_ptt_code(candidate):
+            return candidate
+    m5 = re.search(r"(?<![\d/.\-$])\b(\d{5})\b(?![\d/.\-元塊折%年月日])", text)
+    if m5 and _is_valid_ptt_code(m5.group(1)):
         return m5.group(1)
     return None
 
@@ -868,6 +905,12 @@ def fetch_ptt_lifeismoney() -> list[dict]:
             date_str = date_m.group(1).strip() if date_m else ""
             slug = re.sub(r"[^a-z0-9-]+", "-", art_id.lower()).strip("-")
             code = _extract_ptt_code(title)
+            action_type = "copy_and_open" if code else "direct_link"
+            how_to_claim = (
+                f"點「複製代碼＋直達」自動複製優惠碼 {code} 並前往 PTT 原文確認適用門市、餐點與效期。"
+                if code
+                else None
+            )
             candidates.append(
                 (
                     score,
@@ -894,6 +937,8 @@ def fetch_ptt_lifeismoney() -> list[dict]:
                             + (f"（{date_str}，未附市價基準）" if date_str else "（未附市價基準）")
                         ),
                         filter_pass=f"PTT [情報] 非回文 · {nrec_label}（門檻 ≥10 推）· 近 3 天內",
+                        action_type=action_type,
+                        how_to_claim=how_to_claim,
                     ),
                 )
             )
@@ -960,6 +1005,29 @@ def apply_pool_tags(items: list[dict]) -> None:
                 tag_note = f"（今日有標價折扣池共 {len(priced_pool)} 筆，折扣 {discount_pct:.1f}% 達前 10% 門檻）"
                 if tag_note not in note:
                     it["source_note"] = f"{note}{tag_note}"
+
+
+def apply_action_defaults(items: list[dict]) -> None:
+    """保證每筆資料皆具合法 action_type（copy_and_open | guide_modal | direct_link），
+    並確保所有 birthday 項目皆具備 month 欄位（"all" 或逗號分隔月份）。
+    """
+    for it in items:
+        code = str(it.get("code") or "").strip()
+        if code:
+            it["action_type"] = "copy_and_open"
+            if not it.get("how_to_claim"):
+                it["how_to_claim"] = f"點「複製代碼＋直達」自動複製代碼 {code} 並前往領取頁貼上使用。"
+        elif it.get("action_type") == "guide_modal" and str(it.get("how_to_claim") or "").strip():
+            it["action_type"] = "guide_modal"
+        else:
+            it["action_type"] = "direct_link"
+
+        if it.get("category") == "birthday" and not str(it.get("month") or "").strip():
+            months = it.get("applicable_months")
+            if isinstance(months, list) and 0 < len(months) < 12:
+                it["month"] = ",".join(str(int(m)) for m in months)
+            else:
+                it["month"] = "all"
 
 
 def load_previous(id_prefix: str) -> list[dict]:
@@ -1032,6 +1100,7 @@ def main() -> int:
         capped.append(it)
     deduped = capped
     apply_pool_tags(deduped)
+    apply_action_defaults(deduped)
 
     payload = {
         "updated_at": datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"),

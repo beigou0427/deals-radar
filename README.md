@@ -72,12 +72,20 @@ deals-radar/
     "anomaly_badge": "🏆 史低價 · 史詩級異常低價",
     "baseline_note": "基準對照：原價 US$69.99，CheapShark 實測歷史低價 US$5.77（目前 -92%）",
     "filter_pass": "Steam 12,345 則評價 · 好評 90% · 折扣 ≥85%",
-    "applicable_months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    "applicable_months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "action_type": "copy_and_open | direct_link | guide_modal",
+    "how_to_claim": "簡短領取步驟說明（copy_and_open / guide_modal 選填）",
+    "month": "all 或逗號分隔月份如 7,8（birthday 專用）"
   }]
 }
 ```
 
-- `competitors`、`deal_tags`、`anomaly_badge`、`baseline_note`、`filter_pass`、`applicable_months` 皆為**可選欄位**（向後相容）：僅在有真實數據時附加，無數據即省略，既有前端與未來 Flutter App 解析不中斷。
+- `competitors`、`deal_tags`、`anomaly_badge`、`baseline_note`、`filter_pass`、`applicable_months`、`action_type`、`how_to_claim`、`month` 皆為**可選欄位**（向後相容）：維持既有 11 個基礎欄位，既有前端與未來 Flutter App 解析不中斷。
+- **一鍵領取動作（`action_type`）**：
+  - `copy_and_open`：項目有 `code` 時自動標記，主按鈕顯示「複製代碼＋直達」，單次點擊同時複製代碼至剪貼簿並開啟原站新分頁（含 PTT `eat_drink` 速食優惠碼自動解析，支援肯德基／KFC／必勝客／漢堡王／麥當勞等常見代碼格式，並排除年份／價格／電話誤判）。
+  - `guide_modal`：步驟型好康（如 `birthday`、`resource`、官方／`free-for.dev` `grant`），點擊開啟輕量「領取步驟」彈窗顯示 `how_to_claim` 與直達按鈕。
+  - `direct_link`：預設直接連往原站 CTA。
+- **壽星免費月份篩選（`month`）**：切到「🎂 壽星免費」時顯示生日月份選擇器（下拉＋快捷月份鈕），`month: "all"` 表示全年可領，`month: "7,8"` 僅在選 7 月、8 月或全部時顯示。
 - `anomaly_badge` 與 `deal_tags` 自動合併去重（避免同一張卡片出現重複標籤），前端最左側 `🎁 免費拿` → `💰 撿便宜` → `🚨 異常神價` 為三大主篩選。
 - **首頁「免費 vs 撿便宜」誠實分區**：`deal_price` 為 `0 / 免費 / 限免 / 100% off`、`grant`、`resource`、`birthday`（或 PTT `eat_drink` 標題明示免費）歸入「🎁 先拿免費的，不拿白不拿」；其餘特價、比價、`auction`、`travel`、非明示免費之 PTT 情報與 `dev_tool`（永久開源）歸入「💰 再來撿便宜的」（`dev_tool` 墊底）。
 - **純前端小工具**：頁首上方有「🍱 超商即期打折即時倒數」，頁尾上方有「🧮 省錢照妖鏡：單價換算器」（支援重量每 100g、容量每 100ml、抽數／片數每抽，可兩組 PK 比較誰更便宜，純本機計算不送後端）。

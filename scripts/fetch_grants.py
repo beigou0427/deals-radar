@@ -56,6 +56,7 @@ def fetch_official_grants(limit: int = 3) -> list[dict]:
             "threshold": "新設立 1 年內之臺北市公司或商業（以總經費 50% 為上限）",
             "source_note": "臺北市產業局官方創業補助計畫，免申請費；詳細審查與應備文件請見官方頁面。",
             "filter_pass": "官方頁面實測 HTTP 200 確認金額「100萬元」· 常年受理",
+            "how_to_claim": "1. 確認公司／商業登記於臺北市且設立未滿 1 年。\n2. 前往北市府補助網下載創業補助申請須知與計畫書範本。\n3. 備妥文件線上或掛號送件（隨到隨審、免申請費）。",
         },
         {
             "id": "grant-official-gcp-free",
@@ -67,6 +68,7 @@ def fetch_official_grants(limit: int = 3) -> list[dict]:
             "threshold": "新註冊 Google Cloud 帳號免公司登記（含永久免費層方案）",
             "source_note": "適合個人開發者、學生與側專案試跑雲端服務與 AI API；需綁卡驗證但試用期不自動扣款。",
             "filter_pass": "Google Cloud 官方頁實測 HTTP 200 確認「$300」· 免公司登記低門檻",
+            "how_to_claim": "1. 使用尚未開通過 GCP 的 Google 帳號前往官網註冊。\n2. 完成信用卡身分驗證（試用期 US$300 內不自動扣款）。\n3. 90 天內抵用雲端主機與 API，結束後仍可續用 Always Free。",
         },
         {
             "id": "grant-official-aws-free",
@@ -78,6 +80,7 @@ def fetch_official_grants(limit: int = 3) -> list[dict]:
             "threshold": "一般新戶免公司登記可領新戶額度；未滿 10 年自籌新創另可申 Activate Founders（最高 US$1,000）",
             "source_note": "AWS 官方免費層與新創抵用金方案（https://aws.amazon.com/startups/credits），實測公開頁確認有效。",
             "filter_pass": "AWS 官方頁實測 HTTP 200 確認「$100 / $200」· 低門檻免公司登記",
+            "how_to_claim": "1. 前往 AWS 免費方案頁建立新帳號並完成驗證。\n2. 領取新戶免費額度與指定免費層服務。\n3. 若為未滿 10 年自籌新創，可另於 Activate 專頁申請 Founders 額度。",
         },
     ]
 
@@ -105,6 +108,8 @@ def fetch_official_grants(limit: int = 3) -> list[dict]:
                 "image": None,
                 "baseline_note": f"額度 {s['deal_price']}｜門檻：{s['threshold']}｜{s['expire_text']}",
                 "filter_pass": s["filter_pass"],
+                "action_type": "guide_modal",
+                "how_to_claim": s["how_to_claim"],
             }
         )
         if len(items) >= limit:
@@ -168,6 +173,7 @@ def fetch_devpost_grants(limit: int = 3) -> list[dict]:
                     "image": None,
                     "baseline_note": f"總獎金 {prize_text}｜門檻：公開線上免費報名（免公司登記）｜剩餘 {time_left}",
                     "filter_pass": "Devpost 公開 API · 線上開放報名 · 總獎金 ≥ US$25,000 · 依截止日優先",
+                    "action_type": "direct_link",
                 },
             )
         )
@@ -265,6 +271,8 @@ def fetch_free_for_dev_grants(limit: int = 7) -> list[dict]:
             "image": None,
             "baseline_note": f"免費層條件：{s['cond']}｜來源：free-for.dev",
             "filter_pass": s["filter_pass"],
+            "action_type": "guide_modal",
+            "how_to_claim": f"1. 前往官網免費註冊帳號（{s['expire_text']}）。\n2. 選擇 Free / Starter 方案開通。\n3. 免費額度上限：{s['cond']}。",
         }
         for s in specs[:limit]
     ]

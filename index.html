@@ -111,7 +111,7 @@
   <div id="sub-tabs" class="no-scrollbar mb-1 flex w-full gap-1.5 overflow-x-auto pb-0.5" aria-label="細分類"></div>
 
   <!-- 壽星免費月份篩選（僅切到「🎂 壽星免費」時顯示） -->
-  <div id="month-filter" class="no-scrollbar mb-1 hidden w-full gap-1.5 overflow-x-auto pb-0.5" aria-label="適用月份篩選"></div>
+  <div id="month-filter" class="mb-1.5 hidden w-full flex-col gap-1.5 rounded-xl border-2 border-pink-800 bg-pink-50 px-2.5 py-2" aria-label="生日月份篩選"></div>
 
   <!-- 單行搜尋（有輸入時自動全站搜尋） -->
   <div class="relative mb-1">
@@ -231,6 +231,31 @@
   <button type="button" data-bnav="anomaly" class="whitespace-nowrap rounded-xl border-2 py-1.5 text-[10.5px] font-black transition">🚨 異常神價</button>
   <button type="button" data-bnav="calc" class="whitespace-nowrap rounded-xl border-2 border-zinc-300 bg-white py-1.5 text-[10.5px] font-black text-zinc-800 transition active:bg-amber-100">🧮 換算器</button>
 </nav>
+
+<!-- 領取步驟說明彈窗（guide_modal） -->
+<div id="claim-modal" class="fixed inset-0 z-50 hidden items-end justify-center bg-zinc-900/60 p-3 backdrop-blur-xs sm:items-center" role="dialog" aria-modal="true" aria-labelledby="claim-modal-title">
+  <div class="pop-shadow w-full max-w-md rounded-2xl border-2 border-zinc-900 bg-[#FFFBF2] p-4">
+    <div class="flex items-start justify-between gap-2">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span id="claim-modal-badge" class="rounded-full border px-2 py-0.5 text-[10px] font-black leading-none"></span>
+          <span id="claim-modal-price" class="text-xs font-black text-emerald-700"></span>
+        </div>
+        <h3 id="claim-modal-title" class="mt-1.5 text-base font-black leading-snug text-zinc-900"></h3>
+      </div>
+      <button type="button" id="claim-modal-close" aria-label="關閉領取步驟"
+        class="shrink-0 rounded-xl border-2 border-zinc-900 bg-white px-2 py-0.5 text-sm font-black text-zinc-900 hover:bg-rose-100">✕</button>
+    </div>
+    <div id="claim-modal-steps" class="mt-3 whitespace-pre-line rounded-xl border-2 border-zinc-900 bg-white px-3 py-2.5 text-xs font-bold leading-relaxed text-zinc-800"></div>
+    <div id="claim-modal-meta" class="mt-2 space-y-1 text-[11px] font-semibold text-zinc-600"></div>
+    <div class="mt-3.5 flex items-center gap-2">
+      <a id="claim-modal-go" href="#" target="_blank" rel="noopener noreferrer"
+        class="pop-shadow-sm pop-btn flex-1 rounded-xl border-2 border-zinc-900 bg-orange-500 px-3 py-2 text-center text-sm font-black text-white transition hover:bg-orange-600">前往官網 →</a>
+      <button type="button" id="claim-modal-cancel"
+        class="pop-btn rounded-xl border-2 border-zinc-900 bg-white px-3 py-2 text-sm font-black text-zinc-800 hover:bg-zinc-100">關閉</button>
+    </div>
+  </div>
+</div>
 
 <!-- Toast（避開手機底欄） -->
 <div id="toast" class="pop-shadow pointer-events-none fixed inset-x-0 bottom-20 z-50 mx-auto w-fit max-w-[90vw] translate-y-3 rounded-full border-2 border-zinc-900 bg-zinc-900 px-4 py-2 text-xs font-extrabold text-amber-300 opacity-0 sm:bottom-6 sm:text-sm">已複製！</div>
@@ -928,6 +953,26 @@ function renderNav() {
   renderMonthFilter();
 }
 
+function parseMonthList(it) {
+  if (it.month !== undefined && it.month !== null && String(it.month).trim() !== "") {
+    const raw = String(it.month).trim().toLowerCase();
+    if (raw === "all") return null; // 全年適用
+    const nums = raw.split(/[,/\s]+/).map((x) => Number(x)).filter((n) => Number.isInteger(n) && n >= 1 && n <= 12);
+    if (nums.length) return nums;
+  }
+  if (Array.isArray(it.applicable_months) && it.applicable_months.length) {
+    if (it.applicable_months.length >= 12) return null;
+    return it.applicable_months.map(Number).filter((n) => Number.isInteger(n) && n >= 1 && n <= 12);
+  }
+  return null;
+}
+
+function matchesBirthdayMonth(it, m) {
+  if (!m || m <= 0) return true;
+  const list = parseMonthList(it);
+  return list === null || list.includes(m);
+}
+
 function renderMonthFilter() {
   const el = $("month-filter");
   if (!el) return;
@@ -939,16 +984,37 @@ function renderMonthFilter() {
   el.classList.remove("hidden");
   el.classList.add("flex");
   const curMonth = new Date().getMonth() + 1;
+  const bdayPool = itemsInPrimary(primaryTab).filter((it) => it.category === "birthday");
+  const matchCount = bdayPool.filter((it) => matchesBirthdayMonth(it, activeMonth)).length;
   const opts = [{ m: 0, label: "全部月份" }];
   for (let m = 1; m <= 12; m++) {
-    opts.push({ m, label: m === curMonth ? `${m}月·本月` : `${m}月` });
+    opts.push({ m, label: m === curMonth ? `${m}月（本月）` : `${m}月` });
   }
-  el.innerHTML = opts.map((o) => {
+  const selectOpts = opts.map((o) =>
+    `<option value="${o.m}"${activeMonth === o.m ? " selected" : ""}>${o.label}</option>`
+  ).join("");
+  const pills = opts.map((o) => {
     const active = activeMonth === o.m;
-    return `<button type="button" data-month="${o.m}" class="shrink-0 rounded-full border-2 border-zinc-900 px-2.5 py-1 text-[11px] font-extrabold transition ${
+    const shortLbl = o.m === 0 ? "全部" : (o.m === curMonth ? `${o.m}月·本月` : `${o.m}月`);
+    return `<button type="button" data-month="${o.m}" class="shrink-0 rounded-full border-2 border-zinc-900 px-2 py-0.5 text-[10.5px] font-extrabold transition ${
       active ? "bg-pink-500 text-white" : "bg-white text-zinc-800 hover:bg-pink-100"
-    }">${o.label}</button>`;
+    }">${shortLbl}</button>`;
   }).join("");
+  const statusText = activeMonth === 0 ? `全年共 ${matchCount} 家` : `${activeMonth} 月可領 ${matchCount} 家`;
+  el.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <label for="bday-month-select" class="flex items-center gap-1.5 text-xs font-black text-pink-950">
+        <span>🎂 選你的生日月份：</span>
+        <select id="bday-month-select" class="rounded-lg border-2 border-zinc-900 bg-white px-2 py-0.5 text-xs font-black text-zinc-900 focus:border-pink-600 focus:outline-none">${selectOpts}</select>
+      </label>
+      <span id="bday-month-count" class="rounded-full border border-pink-800 bg-white px-2 py-0.5 text-[10.5px] font-black text-pink-900">${statusText}</span>
+    </div>
+    <div class="no-scrollbar flex w-full gap-1 overflow-x-auto pb-0.5">${pills}</div>`;
+  $("bday-month-select").addEventListener("change", (e) => {
+    activeMonth = Number(e.target.value);
+    renderMonthFilter();
+    renderList();
+  });
   el.querySelectorAll("[data-month]").forEach((btn) =>
     btn.addEventListener("click", () => {
       activeMonth = Number(btn.dataset.month);
@@ -977,7 +1043,7 @@ function visibleItems() {
   let pool = itemsInPrimary(primaryTab);
   if (subTab !== "all") pool = pool.filter((it) => it.category === subTab);
   if (subTab === "birthday" && activeMonth > 0) {
-    pool = pool.filter((it) => !Array.isArray(it.applicable_months) || it.applicable_months.includes(activeMonth));
+    pool = pool.filter((it) => matchesBirthdayMonth(it, activeMonth));
   }
   if (hideDead) pool = pool.filter((it) => votes[it.id] !== "dead");
   return sortDeals(pool);
@@ -1010,8 +1076,11 @@ function cardHtml(it) {
     highlightHtml = `<span class="truncate rounded-full border border-zinc-900 bg-rose-500 px-2 py-0.5 text-[10px] font-black text-white">${esc(shortAnom)}</span>`;
   } else if (saved > 0) {
     highlightHtml = `<span class="shrink-0 rounded-full border border-zinc-900 bg-rose-500 px-2 py-0.5 text-[10px] font-black text-white">省 $${saved.toLocaleString("zh-TW")}</span>`;
-  } else if (it.category === "birthday" && Array.isArray(it.applicable_months) && it.applicable_months.length && it.applicable_months.length < 12) {
-    highlightHtml = `<span class="shrink-0 rounded-full border border-pink-800 bg-pink-50 px-2 py-0.5 text-[10px] font-black text-pink-900">${esc(it.applicable_months.join("/"))}月</span>`;
+  } else if (it.category === "birthday") {
+    const mList = parseMonthList(it);
+    if (mList && mList.length) {
+      highlightHtml = `<span class="shrink-0 rounded-full border border-pink-800 bg-pink-50 px-2 py-0.5 text-[10px] font-black text-pink-900">${esc(mList.join("/"))}月</span>`;
+    }
   } else if (dealTags.length > 0 && dealTags[0].label !== "免費拿") {
     const t = dealTags[0];
     const cls = TAG_STYLES[t.tone] || "border-zinc-900 bg-zinc-100 text-zinc-900";
@@ -1061,11 +1130,24 @@ function cardHtml(it) {
        </details>`
     : "";
 
-  const copyBtn = it.code
-    ? `<button type="button" data-copy="${esc(it.code)}"
-         class="pop-btn shrink-0 rounded-xl border-2 border-zinc-900 bg-amber-200 px-2 py-1 text-[11px] font-black text-zinc-900 hover:bg-amber-300">📋 ${esc(it.code)}</button>`
-    : "";
   const ctaLabel = friendlyCta(it, isCompare);
+  const codeStr = String(it.code || "").trim();
+  const actionType = codeStr
+    ? "copy_and_open"
+    : (it.action_type === "guide_modal" && String(it.how_to_claim || "").trim()
+      ? "guide_modal"
+      : "direct_link");
+  let primaryActionHtml = "";
+  if (actionType === "copy_and_open") {
+    primaryActionHtml = `<button type="button" data-copy-open="${esc(codeStr)}" data-url="${esc(it.url)}"
+         class="pop-shadow-sm pop-btn flex-1 truncate rounded-xl border-2 border-zinc-900 bg-orange-500 px-2.5 py-1 text-center text-[12.5px] font-black text-white transition hover:bg-orange-600 sm:py-1.5 sm:text-sm">📋 複製代碼＋直達（${esc(codeStr)}）</button>`;
+  } else if (actionType === "guide_modal") {
+    primaryActionHtml = `<button type="button" data-guide-id="${esc(it.id)}"
+         class="pop-shadow-sm pop-btn flex-1 truncate rounded-xl border-2 border-zinc-900 bg-amber-300 px-2.5 py-1 text-center text-[12.5px] font-black text-zinc-900 transition hover:bg-amber-400 sm:py-1.5 sm:text-sm">📖 領取步驟＋直達</button>`;
+  } else {
+    primaryActionHtml = `<a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer"
+         class="pop-shadow-sm pop-btn flex-1 truncate rounded-xl border-2 border-zinc-900 bg-orange-500 px-2.5 py-1 text-center text-[13px] font-black text-white transition hover:bg-orange-600 sm:py-1.5 sm:text-sm">${ctaLabel}</a>`;
+  }
 
   return `
   <article class="pop-shadow flex h-full flex-col rounded-2xl border-2 border-zinc-900 bg-white p-2.5 sm:p-3 ${it.pinned ? "ring-2 ring-amber-400" : ""} ${dead ? "card-dead" : ""}">
@@ -1090,11 +1172,9 @@ function cardHtml(it) {
 
     ${detailsHtml}
 
-    <!-- Zone 3: 複製碼 + 去向明確 CTA + 熱度/失效投票 -->
+    <!-- Zone 3: 一鍵動作（複製代碼＋直達 / 步驟彈窗 / 直達原站） + 熱度/失效投票 -->
     <div class="mt-auto flex items-center gap-1.5 border-t border-dashed border-zinc-200 pt-1.5">
-      ${copyBtn}
-      <a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer"
-         class="pop-shadow-sm pop-btn flex-1 truncate rounded-xl border-2 border-zinc-900 bg-orange-500 px-2.5 py-1 text-center text-[13px] font-black text-white transition hover:bg-orange-600 sm:py-1.5 sm:text-sm">${ctaLabel}</a>
+      ${primaryActionHtml}
       <button type="button" data-vote="useful" data-id="${esc(it.id)}" aria-label="還能領"
         class="shrink-0 rounded-xl border-2 px-2 py-0.5 text-xs font-black transition ${vote === "useful" ? "border-zinc-900 bg-emerald-300 text-zinc-900" : "border-zinc-200 bg-zinc-50 hover:border-zinc-900"}">${vote === "useful" ? "🔥 +1" : "👍"}</button>
       <button type="button" data-vote="dead" data-id="${esc(it.id)}" aria-label="涼了失效"
@@ -1103,11 +1183,76 @@ function cardHtml(it) {
   </article>`;
 }
 
+function copyTextFallback(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); } catch (e) {}
+  ta.remove();
+}
+
+function openClaimModal(it) {
+  const modal = $("claim-modal");
+  if (!modal || !it) return;
+  const [badgeLabel, badgeCls] = BADGES[it.category] || ["好康", "bg-zinc-100 text-zinc-800 border-zinc-800"];
+  const badgeEl = $("claim-modal-badge");
+  badgeEl.textContent = badgeLabel;
+  badgeEl.className = `rounded-full border px-2 py-0.5 text-[10px] font-black leading-none ${badgeCls}`;
+  $("claim-modal-price").textContent = it.deal_price || "";
+  $("claim-modal-title").textContent = it.title || "";
+  $("claim-modal-steps").textContent = it.how_to_claim || it.baseline_note || it.source_note || "前往官網查看最新領取方式。";
+  const meta = [];
+  if (it.baseline_note) meta.push(`<p>📊 ${esc(it.baseline_note)}</p>`);
+  if (it.filter_pass) meta.push(`<p class="text-emerald-800">🛡️ ${esc(it.filter_pass)}</p>`);
+  $("claim-modal-meta").innerHTML = meta.join("");
+  const goEl = $("claim-modal-go");
+  goEl.href = it.url || "#";
+  goEl.textContent = friendlyCta(it, it.category === "price_compare");
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+}
+
+function closeClaimModal() {
+  const modal = $("claim-modal");
+  if (!modal) return;
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+}
+
 function renderList() {
   renderSortBar();
   const items = visibleItems();
   $("list").innerHTML = items.map(cardHtml).join("");
   $("empty").classList.toggle("hidden", items.length > 0);
+
+  $("list").querySelectorAll("[data-copy-open]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const code = btn.dataset.copyOpen;
+      const url = btn.dataset.url;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(() => copyTextFallback(code));
+      } else {
+        copyTextFallback(code);
+      }
+      if (url) window.open(url, "_blank", "noopener,noreferrer");
+      const orig = btn.textContent;
+      btn.textContent = `✅ 已複製 ${code}！`;
+      btn.classList.add("!bg-emerald-300", "!text-zinc-900");
+      showToast(`已複製代碼 ${code}，已開啟領取頁！`);
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.classList.remove("!bg-emerald-300", "!text-zinc-900");
+      }, 2200);
+    }));
+
+  $("list").querySelectorAll("[data-guide-id]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const target = allItems.find((x) => x.id === btn.dataset.guideId);
+      if (target) openClaimModal(target);
+    }));
 
   $("list").querySelectorAll("[data-copy]").forEach((btn) =>
     btn.addEventListener("click", async () => {
@@ -1115,9 +1260,7 @@ function renderList() {
       try {
         await navigator.clipboard.writeText(code);
       } catch (e) {
-        const ta = document.createElement("textarea");
-        ta.value = code; document.body.appendChild(ta);
-        ta.select(); document.execCommand("copy"); ta.remove();
+        copyTextFallback(code);
       }
       const orig = btn.textContent;
       btn.textContent = "✅ 已複製";
@@ -1160,6 +1303,16 @@ async function loadData() {
   $("total-count").textContent = "離線";
   $("error").classList.remove("hidden");
 }
+
+// 領取步驟彈窗關閉
+$("claim-modal-close").addEventListener("click", closeClaimModal);
+$("claim-modal-cancel").addEventListener("click", closeClaimModal);
+$("claim-modal").addEventListener("click", (e) => {
+  if (e.target === $("claim-modal")) closeClaimModal();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeClaimModal();
+});
 
 // 跑馬燈觸控按住暫停
 const tickerEl = $("ticker");

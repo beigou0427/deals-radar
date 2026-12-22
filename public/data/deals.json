@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T14:52:52+08:00",
+  "updated_at": "2026-12-22T14:58:04+08:00",
   "items": [
     {
       "id": "ptt-life-m-1797784995-a-7f6",
@@ -14,7 +14,8 @@
       "pinned": false,
       "image": null,
       "baseline_note": "社群熱度：PTT Lifeismoney 57 推（12/21，未附市價基準）",
-      "filter_pass": "PTT [情報] 非回文 · 57 推（門檻 ≥10 推）· 近 3 天內"
+      "filter_pass": "PTT [情報] 非回文 · 57 推（門檻 ≥10 推）· 近 3 天內",
+      "action_type": "direct_link"
     },
     {
       "id": "ptt-life-m-1797852472-a-1c5",
@@ -29,7 +30,8 @@
       "pinned": false,
       "image": null,
       "baseline_note": "社群熱度：PTT Lifeismoney 55 推（12/21，未附市價基準）",
-      "filter_pass": "PTT [情報] 非回文 · 55 推（門檻 ≥10 推）· 近 3 天內"
+      "filter_pass": "PTT [情報] 非回文 · 55 推（門檻 ≥10 推）· 近 3 天內",
+      "action_type": "direct_link"
     },
     {
       "id": "ptt-life-m-1797848264-a-32d",
@@ -44,7 +46,8 @@
       "pinned": false,
       "image": null,
       "baseline_note": "社群熱度：PTT Lifeismoney 37 推（12/21，未附市價基準）",
-      "filter_pass": "PTT [情報] 非回文 · 37 推（門檻 ≥10 推）· 近 3 天內"
+      "filter_pass": "PTT [情報] 非回文 · 37 推（門檻 ≥10 推）· 近 3 天內",
+      "action_type": "direct_link"
     },
     {
       "id": "ptt-life-m-1797783259-a-98f",
@@ -59,7 +62,8 @@
       "pinned": false,
       "image": null,
       "baseline_note": "社群熱度：PTT Lifeismoney 26 推（12/21，未附市價基準）",
-      "filter_pass": "PTT [情報] 非回文 · 26 推（門檻 ≥10 推）· 近 3 天內"
+      "filter_pass": "PTT [情報] 非回文 · 26 推（門檻 ≥10 推）· 近 3 天內",
+      "action_type": "direct_link"
     },
     {
       "id": "ptt-life-m-1797865790-a-32d",
@@ -74,7 +78,8 @@
       "pinned": false,
       "image": null,
       "baseline_note": "社群熱度：PTT Lifeismoney 23 推（12/21，未附市價基準）",
-      "filter_pass": "PTT [情報] 非回文 · 23 推（門檻 ≥10 推）· 近 3 天內"
+      "filter_pass": "PTT [情報] 非回文 · 23 推（門檻 ≥10 推）· 近 3 天內",
+      "action_type": "direct_link"
     },
     {
       "id": "ptt-life-m-1797821998-a-73a",
@@ -89,7 +94,8 @@
       "pinned": false,
       "image": null,
       "baseline_note": "社群熱度：PTT Lifeismoney 23 推（12/21，未附市價基準）",
-      "filter_pass": "PTT [情報] 非回文 · 23 推（門檻 ≥10 推）· 近 3 天內"
+      "filter_pass": "PTT [情報] 非回文 · 23 推（門檻 ≥10 推）· 近 3 天內",
+      "action_type": "direct_link"
     },
     {
       "id": "ptt-life-m-1797775795-a-58a",
@@ -104,7 +110,8 @@
       "pinned": false,
       "image": null,
       "baseline_note": "社群熱度：PTT Lifeismoney 22 推（12/20，未附市價基準）",
-      "filter_pass": "PTT [情報] 非回文 · 22 推（門檻 ≥10 推）· 近 3 天內"
+      "filter_pass": "PTT [情報] 非回文 · 22 推（門檻 ≥10 推）· 近 3 天內",
+      "action_type": "direct_link"
     },
     {
       "id": "ptt-life-m-1797672554-a-460",
@@ -119,7 +126,25 @@
       "pinned": false,
       "image": null,
       "baseline_note": "社群熱度：PTT Lifeismoney 21 推（12/19，未附市價基準）",
-      "filter_pass": "PTT [情報] 非回文 · 21 推（門檻 ≥10 推）· 近 3 天內"
+      "filter_pass": "PTT [情報] 非回文 · 21 推（門檻 ≥10 推）· 近 3 天內",
+      "action_type": "direct_link"
+    },
+    {
+      "id": "grant-official-taipei-siti",
+      "title": "臺北市產業發展獎勵補助：創業補助（每案最高 NT$100 萬）",
+      "category": "grant",
+      "original_price": null,
+      "deal_price": "最高 NT$100 萬",
+      "code": null,
+      "url": "https://www.industry-incentive.taipei/about/3",
+      "expire_text": "常年受理（隨到隨審，以官方公告為準）",
+      "source_note": "臺北市產業局官方創業補助計畫，免申請費；詳細審查與應備文件請見官方頁面。",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "額度 最高 NT$100 萬｜門檻：新設立 1 年內之臺北市公司或商業（以總經費 50% 為上限）｜常年受理（隨到隨審，以官方公告為準）",
+      "filter_pass": "官方頁面實測 HTTP 200 確認金額「100萬元」· 常年受理",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 確認公司／商業登記於臺北市且設立未滿 1 年。\n2. 前往北市府補助網下載創業補助申請須知與計畫書範本。\n3. 備妥文件線上或掛號送件（隨到隨審、免申請費）。"
     },
     {
       "id": "grant-official-gcp-free",
@@ -134,7 +159,9 @@
       "pinned": false,
       "image": null,
       "baseline_note": "額度 免費 US$300｜門檻：新註冊 Google Cloud 帳號免公司登記（含永久免費層方案）｜常態開放（註冊後 90 天內使用）",
-      "filter_pass": "Google Cloud 官方頁實測 HTTP 200 確認「$300」· 免公司登記低門檻"
+      "filter_pass": "Google Cloud 官方頁實測 HTTP 200 確認「$300」· 免公司登記低門檻",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 使用尚未開通過 GCP 的 Google 帳號前往官網註冊。\n2. 完成信用卡身分驗證（試用期 US$300 內不自動扣款）。\n3. 90 天內抵用雲端主機與 API，結束後仍可續用 Always Free。"
     },
     {
       "id": "grant-official-aws-free",
@@ -149,7 +176,9 @@
       "pinned": false,
       "image": null,
       "baseline_note": "額度 免費 US$100–200｜門檻：一般新戶免公司登記可領新戶額度；未滿 10 年自籌新創另可申 Activate Founders（最高 US$1,000）｜常態開放（依官方新戶方案為準）",
-      "filter_pass": "AWS 官方頁實測 HTTP 200 確認「$100 / $200」· 低門檻免公司登記"
+      "filter_pass": "AWS 官方頁實測 HTTP 200 確認「$100 / $200」· 低門檻免公司登記",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 前往 AWS 免費方案頁建立新帳號並完成驗證。\n2. 領取新戶免費額度與指定免費層服務。\n3. 若為未滿 10 年自籌新創，可另於 Activate 專頁申請 Founders 額度。"
     },
     {
       "id": "grant-devpost-31572",
@@ -164,7 +193,8 @@
       "pinned": false,
       "image": null,
       "baseline_note": "總獎金 US$120,000｜門檻：公開線上免費報名（免公司登記）｜剩餘 about 13 hours left",
-      "filter_pass": "Devpost 公開 API · 線上開放報名 · 總獎金 ≥ US$25,000 · 依截止日優先"
+      "filter_pass": "Devpost 公開 API · 線上開放報名 · 總獎金 ≥ US$25,000 · 依截止日優先",
+      "action_type": "direct_link"
     },
     {
       "id": "grant-devpost-32319",
@@ -179,7 +209,8 @@
       "pinned": false,
       "image": null,
       "baseline_note": "總獎金 US$33,001｜門檻：公開線上免費報名（免公司登記）｜剩餘 5 days left",
-      "filter_pass": "Devpost 公開 API · 線上開放報名 · 總獎金 ≥ US$25,000 · 依截止日優先"
+      "filter_pass": "Devpost 公開 API · 線上開放報名 · 總獎金 ≥ US$25,000 · 依截止日優先",
+      "action_type": "direct_link"
     },
     {
       "id": "grant-devpost-32395",
@@ -194,7 +225,8 @@
       "pinned": false,
       "image": null,
       "baseline_note": "總獎金 US$25,563｜門檻：公開線上免費報名（免公司登記）｜剩餘 5 days left",
-      "filter_pass": "Devpost 公開 API · 線上開放報名 · 總獎金 ≥ US$25,000 · 依截止日優先"
+      "filter_pass": "Devpost 公開 API · 線上開放報名 · 總獎金 ≥ US$25,000 · 依截止日優先",
+      "action_type": "direct_link"
     },
     {
       "id": "grant-ffd-tailscale",
@@ -210,6 +242,8 @@
       "image": null,
       "baseline_note": "免費層條件：個人方案最多 3 位使用者、100 台裝置（支援 Mac/iOS/Windows/Android/Linux）｜來源：free-for.dev",
       "filter_pass": "free-for.dev 查證 · 官網 HTTP 200 · 免信用卡永久免費層",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 前往官網免費註冊帳號（常態免費層（免信用卡））。\n2. 選擇 Free / Starter 方案開通。\n3. 免費額度上限：個人方案最多 3 位使用者、100 台裝置（支援 Mac/iOS/Windows/Android/Linux）。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -232,6 +266,8 @@
       "image": null,
       "baseline_note": "免費層條件：不限頻寬與請求數、自動 HTTPS、每月 500 次免費建置（含 Workers 每日 10 萬次請求）｜來源：free-for.dev",
       "filter_pass": "free-for.dev 查證 · 官網 HTTP 200 · 免信用卡永久免費層",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 前往官網免費註冊帳號（常態免費層（免信用卡））。\n2. 選擇 Free / Starter 方案開通。\n3. 免費額度上限：不限頻寬與請求數、自動 HTTPS、每月 500 次免費建置（含 Workers 每日 10 萬次請求）。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -254,6 +290,8 @@
       "image": null,
       "baseline_note": "免費層條件：2 台 AMD 微型機＋Arm Ampere 最高 4 OCPU / 24GB RAM＋200GB 儲存（綁卡僅驗證身分，手動升級才計費）｜來源：free-for.dev",
       "filter_pass": "free-for.dev 查證 · 官網 HTTP 200 · Always Free 方案",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 前往官網免費註冊帳號（常態 Always Free（需綁卡驗證））。\n2. 選擇 Free / Starter 方案開通。\n3. 免費額度上限：2 台 AMD 微型機＋Arm Ampere 最高 4 OCPU / 24GB RAM＋200GB 儲存（綁卡僅驗證身分，手動升級才計費）。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -276,6 +314,8 @@
       "image": null,
       "baseline_note": "免費層條件：2 個活躍專案、500MB Postgres、50,000 MAU 驗證、1GB 檔案空間（7 天閒置暫停可重啟）｜來源：free-for.dev",
       "filter_pass": "free-for.dev 查證 · 官網 HTTP 200 · 免信用卡免費層",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 前往官網免費註冊帳號（常態免費層（免信用卡））。\n2. 選擇 Free / Starter 方案開通。\n3. 免費額度上限：2 個活躍專案、500MB Postgres、50,000 MAU 驗證、1GB 檔案空間（7 天閒置暫停可重啟）。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -298,6 +338,8 @@
       "image": null,
       "baseline_note": "免費層條件：每月 3,000 封交易／通知信（每日上限 100 封），支援自訂網域寄信｜來源：free-for.dev",
       "filter_pass": "free-for.dev 查證 · 官網 HTTP 200 · 免信用卡免費層",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 前往官網免費註冊帳號（常態免費層（免信用卡））。\n2. 選擇 Free / Starter 方案開通。\n3. 免費額度上限：每月 3,000 封交易／通知信（每日上限 100 封），支援自訂網域寄信。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -320,6 +362,8 @@
       "image": null,
       "baseline_note": "免費層條件：50 個監控點、每 5 分鐘自動巡檢 HTTP／Ping／關鍵字並發斷線通知｜來源：free-for.dev",
       "filter_pass": "free-for.dev 查證 · 官網 HTTP 200 · 免信用卡免費層",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 前往官網免費註冊帳號（常態免費層（免信用卡））。\n2. 選擇 Free / Starter 方案開通。\n3. 免費額度上限：50 個監控點、每 5 分鐘自動巡檢 HTTP／Ping／關鍵字並發斷線通知。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -342,6 +386,8 @@
       "image": null,
       "baseline_note": "免費層條件：個人無限草稿檔、線上介面設計與 FigJam 協作白板，免裝軟體瀏覽器直開｜來源：free-for.dev",
       "filter_pass": "free-for.dev 查證 · 官網 HTTP 200 · 免信用卡免費層",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 前往官網免費註冊帳號（常態免費層（免信用卡））。\n2. 選擇 Free / Starter 方案開通。\n3. 免費額度上限：個人無限草稿檔、線上介面設計與 FigJam 協作白板，免裝軟體瀏覽器直開。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -363,7 +409,8 @@
       "pinned": false,
       "image": null,
       "baseline_note": "起標底價 NT$200｜目前出價 NT$880｜截標：2026-12-24（政府公開標售，未估市價）",
-      "filter_pass": "臺北惜物網公開拍賣 · 截止日未過 · 篩選 3C／車輛／家電等一般人有感標的"
+      "filter_pass": "臺北惜物網公開拍賣 · 截止日未過 · 篩選 3C／車輛／家電等一般人有感標的",
+      "action_type": "direct_link"
     },
     {
       "id": "auction-shwoo-965997",
@@ -378,7 +425,8 @@
       "pinned": false,
       "image": null,
       "baseline_note": "起標底價 NT$500｜目前出價 NT$7,200｜截標：2026-12-24（政府公開標售，未估市價）",
-      "filter_pass": "臺北惜物網公開拍賣 · 截止日未過 · 篩選 3C／車輛／家電等一般人有感標的"
+      "filter_pass": "臺北惜物網公開拍賣 · 截止日未過 · 篩選 3C／車輛／家電等一般人有感標的",
+      "action_type": "direct_link"
     },
     {
       "id": "auction-shwoo-965676",
@@ -393,7 +441,8 @@
       "pinned": false,
       "image": null,
       "baseline_note": "起標底價 NT$50｜目前出價 NT$6,180｜截標：2026-12-24（政府公開標售，未估市價）",
-      "filter_pass": "臺北惜物網公開拍賣 · 截止日未過 · 篩選 3C／車輛／家電等一般人有感標的"
+      "filter_pass": "臺北惜物網公開拍賣 · 截止日未過 · 篩選 3C／車輛／家電等一般人有感標的",
+      "action_type": "direct_link"
     },
     {
       "id": "auction-shwoo-965975",
@@ -408,7 +457,8 @@
       "pinned": false,
       "image": null,
       "baseline_note": "起標底價 NT$600｜目前出價 NT$2,830｜截標：2026-12-24（政府公開標售，未估市價）",
-      "filter_pass": "臺北惜物網公開拍賣 · 截止日未過 · 篩選 3C／車輛／家電等一般人有感標的"
+      "filter_pass": "臺北惜物網公開拍賣 · 截止日未過 · 篩選 3C／車輛／家電等一般人有感標的",
+      "action_type": "direct_link"
     },
     {
       "id": "auction-shwoo-965969",
@@ -423,7 +473,8 @@
       "pinned": false,
       "image": null,
       "baseline_note": "起標底價 NT$600｜目前出價 NT$1,920｜截標：2026-12-24（政府公開標售，未估市價）",
-      "filter_pass": "臺北惜物網公開拍賣 · 截止日未過 · 篩選 3C／車輛／家電等一般人有感標的"
+      "filter_pass": "臺北惜物網公開拍賣 · 截止日未過 · 篩選 3C／車輛／家電等一般人有感標的",
+      "action_type": "direct_link"
     },
     {
       "id": "auction-shwoo-965977",
@@ -438,7 +489,8 @@
       "pinned": false,
       "image": null,
       "baseline_note": "起標底價 NT$500｜目前出價 NT$3,650｜截標：2026-12-24（政府公開標售，未估市價）",
-      "filter_pass": "臺北惜物網公開拍賣 · 截止日未過 · 篩選 3C／車輛／家電等一般人有感標的"
+      "filter_pass": "臺北惜物網公開拍賣 · 截止日未過 · 篩選 3C／車輛／家電等一般人有感標的",
+      "action_type": "direct_link"
     },
     {
       "id": "auction-customs-taichung-4991c4087bcf",
@@ -453,7 +505,8 @@
       "pinned": false,
       "image": null,
       "baseline_note": "發布 2026-12-15｜開標／截標 2027-01-07｜通信投標（海關公開標售，未估市價）",
-      "filter_pass": "財政部關務署公開標售 · 已排除不予開標／結果與過期場次"
+      "filter_pass": "財政部關務署公開標售 · 已排除不予開標／結果與過期場次",
+      "action_type": "direct_link"
     },
     {
       "id": "auction-tpk-123-chattel",
@@ -468,7 +521,8 @@
       "pinned": false,
       "image": null,
       "baseline_note": "每月首週二 15:00 聯拍（下場 2027-01-05）｜官方動產系統免登入但須手動輸驗證碼（未估市價）",
-      "filter_pass": "法務部行政執行署官方入口查證（HTTP 200）· 尊重驗證碼不繞過"
+      "filter_pass": "法務部行政執行署官方入口查證（HTTP 200）· 尊重驗證碼不繞過",
+      "action_type": "direct_link"
     },
     {
       "id": "auction-fnp-115-54-6-ec64c4",
@@ -483,7 +537,8 @@
       "pinned": false,
       "image": null,
       "baseline_note": "標售底價 NT$42,334｜保證金 NT$5,000｜開標 2026-12-28（政府標售公告，未估市價）",
-      "filter_pass": "財政部國有財產署 OpenAPI（od.fnp.gov.tw）· 未停標且開標日未過 · 不動產排於動產之後"
+      "filter_pass": "財政部國有財產署 OpenAPI（od.fnp.gov.tw）· 未停標且開標日未過 · 不動產排於動產之後",
+      "action_type": "direct_link"
     },
     {
       "id": "auction-fnp-115-75-21-bc5646",
@@ -498,22 +553,24 @@
       "pinned": false,
       "image": null,
       "baseline_note": "標售底價 NT$117,600｜保證金 NT$12,000｜開標 2026-12-22（政府標售公告，未估市價）",
-      "filter_pass": "財政部國有財產署 OpenAPI（od.fnp.gov.tw）· 未停標且開標日未過 · 不動產排於動產之後"
+      "filter_pass": "財政部國有財產署 OpenAPI（od.fnp.gov.tw）· 未停標且開標日未過 · 不動產排於動產之後",
+      "action_type": "direct_link"
     },
     {
       "id": "travel-tpe-hkg",
-      "title": "#1 TPE→HKG 香港（港澳）｜未來14天均雨率 9% · 12–20°C",
+      "title": "#1 TPE→HKG 香港（港澳）｜未來14天均雨率 9% · 13–20°C",
       "category": "travel",
       "original_price": null,
       "deal_price": "來回 NT$4,306",
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+HKG",
       "expire_text": "參考出發：2027-01-15｜查價日：2026-12-22",
-      "source_note": "反向旅遊第 1 名（便宜＋好天氣 93.6 分）：未來 14 天（2026-12-22～2027-01-04）有 14/14 天降雨率 ≤30%，均溫 12.5–20.0°C；直飛（UO）。追蹤狀態：追蹤中（累積第 1 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 1 名（便宜＋好天氣 93.5 分）：未來 14 天（2026-12-22～2027-01-04）有 14/14 天降雨率 ≤30%，均溫 12.5–19.8°C；直飛（UO）。追蹤狀態：追蹤中（累積第 1 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
       "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-01-15）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 9%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 93.6 分 · 追蹤中（無歷史統計極端值宣稱）"
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 93.5 分 · 追蹤中（無歷史統計極端值宣稱）",
+      "action_type": "direct_link"
     },
     {
       "id": "travel-tpe-oka",
@@ -524,26 +581,28 @@
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+OKA",
       "expire_text": "參考出發：2027-01-10｜查價日：2026-12-22",
-      "source_note": "反向旅遊第 2 名（便宜＋好天氣 85.7 分）：未來 14 天（2026-12-22～2027-01-04）有 10/14 天降雨率 ≤30%，均溫 15.3–19.4°C；直飛（VZ）。追蹤狀態：追蹤中（累積第 1 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 2 名（便宜＋好天氣 85.6 分）：未來 14 天（2026-12-22～2027-01-04）有 10/14 天降雨率 ≤30%，均溫 15.0–19.3°C；直飛（VZ）。追蹤狀態：追蹤中（累積第 1 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
       "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-01-10）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 28%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 85.7 分 · 追蹤中（無歷史統計極端值宣稱）"
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 85.6 分 · 追蹤中（無歷史統計極端值宣稱）",
+      "action_type": "direct_link"
     },
     {
       "id": "travel-tpe-pus",
-      "title": "#3 TPE→PUS 釜山（韓國）｜未來14天均雨率 4% · -3–7°C",
+      "title": "#3 TPE→PUS 釜山（韓國）｜未來14天均雨率 4% · -3–6°C",
       "category": "travel",
       "original_price": null,
       "deal_price": "來回 NT$5,372",
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+PUS",
       "expire_text": "參考出發：2027-01-05｜查價日：2026-12-22",
-      "source_note": "反向旅遊第 3 名（便宜＋好天氣 77.6 分）：未來 14 天（2026-12-22～2027-01-04）有 13/14 天降雨率 ≤30%，均溫 -3.0–6.7°C；直飛（LJ）。追蹤狀態：追蹤中（累積第 1 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 3 名（便宜＋好天氣 77.3 分）：未來 14 天（2026-12-22～2027-01-04）有 13/14 天降雨率 ≤30%，均溫 -3.0–5.7°C；直飛（LJ）。追蹤狀態：追蹤中（累積第 1 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
       "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-01-05）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 4%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 77.6 分 · 追蹤中（無歷史統計極端值宣稱）"
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 77.3 分 · 追蹤中（無歷史統計極端值宣稱）",
+      "action_type": "direct_link"
     },
     {
       "id": "travel-tpe-bkk",
@@ -554,26 +613,28 @@
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+BKK",
       "expire_text": "參考出發：2027-03-26｜查價日：2026-12-22",
-      "source_note": "反向旅遊第 4 名（便宜＋好天氣 75.8 分）：未來 14 天（2026-12-22～2027-01-04）有 13/14 天降雨率 ≤30%，均溫 22.9–32.6°C；直飛（SL）。追蹤狀態：追蹤中（累積第 1 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 4 名（便宜＋好天氣 75.8 分）：未來 14 天（2026-12-22～2027-01-04）有 13/14 天降雨率 ≤30%，均溫 22.9–32.5°C；直飛（SL）。追蹤狀態：追蹤中（累積第 1 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
       "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-03-26）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 3%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 75.8 分 · 追蹤中（無歷史統計極端值宣稱）"
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 75.8 分 · 追蹤中（無歷史統計極端值宣稱）",
+      "action_type": "direct_link"
     },
     {
       "id": "travel-tpe-sgn",
-      "title": "#5 TPE→SGN 胡志明市（越南）｜未來14天均雨率 32% · 24–34°C",
+      "title": "#5 TPE→SGN 胡志明市（越南）｜未來14天均雨率 32% · 24–33°C",
       "category": "travel",
       "original_price": null,
       "deal_price": "來回 NT$5,960",
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+SGN",
       "expire_text": "參考出發：2027-03-02｜查價日：2026-12-22",
-      "source_note": "反向旅遊第 5 名（便宜＋好天氣 71.9 分）：未來 14 天（2026-12-22～2027-01-04）有 8/14 天降雨率 ≤30%，均溫 24.3–33.7°C；直飛（VJ）。追蹤狀態：追蹤中（累積第 1 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 5 名（便宜＋好天氣 72.3 分）：未來 14 天（2026-12-22～2027-01-04）有 8/14 天降雨率 ≤30%，均溫 23.8–32.8°C；直飛（VJ）。追蹤狀態：追蹤中（累積第 1 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
       "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-03-02）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 32%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 71.9 分 · 追蹤中（無歷史統計極端值宣稱）"
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 72.3 分 · 追蹤中（無歷史統計極端值宣稱）",
+      "action_type": "direct_link"
     },
     {
       "id": "travel-tpe-icn",
@@ -584,26 +645,28 @@
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+ICN",
       "expire_text": "參考出發：2027-02-23｜查價日：2026-12-22",
-      "source_note": "反向旅遊第 6 名（便宜＋好天氣 69.9 分）：未來 14 天（2026-12-22～2027-01-04）有 12/14 天降雨率 ≤30%，均溫 -6.8–2.5°C；直飛（IT）。追蹤狀態：追蹤中（累積第 1 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 6 名（便宜＋好天氣 69.9 分）：未來 14 天（2026-12-22～2027-01-04）有 12/14 天降雨率 ≤30%，均溫 -6.6–2.4°C；直飛（IT）。追蹤狀態：追蹤中（累積第 1 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
       "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-02-23）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 11%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 69.9 分 · 追蹤中（無歷史統計極端值宣稱）"
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 69.9 分 · 追蹤中（無歷史統計極端值宣稱）",
+      "action_type": "direct_link"
     },
     {
       "id": "travel-tpe-mfm",
-      "title": "#7 TPE→MFM 澳門（港澳）｜未來14天均雨率 10% · 13–20°C",
+      "title": "#7 TPE→MFM 澳門（港澳）｜未來14天均雨率 10% · 13–19°C",
       "category": "travel",
       "original_price": null,
       "deal_price": "來回 NT$7,211",
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+MFM",
       "expire_text": "參考出發：2027-03-01｜查價日：2026-12-22",
-      "source_note": "反向旅遊第 7 名（便宜＋好天氣 68.9 分）：未來 14 天（2026-12-22～2027-01-04）有 14/14 天降雨率 ≤30%，均溫 12.8–19.5°C；直飛（JX）。追蹤狀態：追蹤中（累積第 1 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 7 名（便宜＋好天氣 68.9 分）：未來 14 天（2026-12-22～2027-01-04）有 14/14 天降雨率 ≤30%，均溫 13.1–19.2°C；直飛（JX）。追蹤狀態：追蹤中（累積第 1 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
       "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-03-01）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 10%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 68.9 分 · 追蹤中（無歷史統計極端值宣稱）"
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 68.9 分 · 追蹤中（無歷史統計極端值宣稱）",
+      "action_type": "direct_link"
     },
     {
       "id": "travel-tpe-nrt",
@@ -614,11 +677,12 @@
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+NRT",
       "expire_text": "參考出發：2027-03-15｜查價日：2026-12-22",
-      "source_note": "反向旅遊第 8 名（便宜＋好天氣 48.4 分）：未來 14 天（2026-12-22～2027-01-04）有 11/14 天降雨率 ≤30%，均溫 0.1–9.1°C；直飛（TR）。追蹤狀態：追蹤中（累積第 1 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 8 名（便宜＋好天氣 48.4 分）：未來 14 天（2026-12-22～2027-01-04）有 11/14 天降雨率 ≤30%，均溫 0.1–9.2°C；直飛（TR）。追蹤狀態：追蹤中（累積第 1 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
       "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-03-15）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 22%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 48.4 分 · 追蹤中（無歷史統計極端值宣稱）"
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 48.4 分 · 追蹤中（無歷史統計極端值宣稱）",
+      "action_type": "direct_link"
     },
     {
       "id": "travel-tpe-kix",
@@ -629,11 +693,12 @@
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+KIX",
       "expire_text": "參考出發：2027-03-04｜查價日：2026-12-22",
-      "source_note": "反向旅遊第 9 名（便宜＋好天氣 46.0 分）：未來 14 天（2026-12-22～2027-01-04）有 10/14 天降雨率 ≤30%，均溫 1.8–9.8°C；直飛（MM）。追蹤狀態：追蹤中（累積第 1 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 9 名（便宜＋好天氣 46.1 分）：未來 14 天（2026-12-22～2027-01-04）有 10/14 天降雨率 ≤30%，均溫 2.2–9.6°C；直飛（MM）。追蹤狀態：追蹤中（累積第 1 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
       "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-03-04）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 24%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 46.0 分 · 追蹤中（無歷史統計極端值宣稱）"
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 46.1 分 · 追蹤中（無歷史統計極端值宣稱）",
+      "action_type": "direct_link"
     },
     {
       "id": "travel-khh-kix",
@@ -644,11 +709,12 @@
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+KHH+to+KIX",
       "expire_text": "參考出發：2027-01-22｜查價日：2026-12-22",
-      "source_note": "反向旅遊第 10 名（便宜＋好天氣 27.5 分）：未來 14 天（2026-12-22～2027-01-04）有 10/14 天降雨率 ≤30%，均溫 1.8–9.8°C；轉機 1 次（UO）。追蹤狀態：追蹤中（累積第 1 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 10 名（便宜＋好天氣 27.6 分）：未來 14 天（2026-12-22～2027-01-04）有 10/14 天降雨率 ≤30%，均溫 2.2–9.6°C；轉機 1 次（UO）。追蹤狀態：追蹤中（累積第 1 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
       "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-01-22）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 24%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 27.5 分 · 追蹤中（無歷史統計極端值宣稱）"
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 27.6 分 · 追蹤中（無歷史統計極端值宣稱）",
+      "action_type": "direct_link"
     },
     {
       "id": "gamerpower-3328",
@@ -670,7 +736,8 @@
           "tone": "free",
           "basis": "100% 免費領取（免付費）"
         }
-      ]
+      ],
+      "action_type": "direct_link"
     },
     {
       "id": "gamerpower-3331",
@@ -692,7 +759,8 @@
           "tone": "free",
           "basis": "100% 免費領取（免付費）"
         }
-      ]
+      ],
+      "action_type": "direct_link"
     },
     {
       "id": "gamerpower-3334",
@@ -714,7 +782,8 @@
           "tone": "free",
           "basis": "100% 免費領取（免付費）"
         }
-      ]
+      ],
+      "action_type": "direct_link"
     },
     {
       "id": "gamerpower-3340",
@@ -736,7 +805,8 @@
           "tone": "free",
           "basis": "100% 免費領取（免付費）"
         }
-      ]
+      ],
+      "action_type": "direct_link"
     },
     {
       "id": "gamerpower-3346",
@@ -758,7 +828,8 @@
           "tone": "free",
           "basis": "100% 免費領取（免付費）"
         }
-      ]
+      ],
+      "action_type": "direct_link"
     },
     {
       "id": "gamerpower-3861",
@@ -780,7 +851,8 @@
           "tone": "free",
           "basis": "100% 免費領取（免付費）"
         }
-      ]
+      ],
+      "action_type": "direct_link"
     },
     {
       "id": "gamerpower-3876",
@@ -802,7 +874,8 @@
           "tone": "free",
           "basis": "100% 免費領取（免付費）"
         }
-      ]
+      ],
+      "action_type": "direct_link"
     },
     {
       "id": "gamerpower-3877",
@@ -824,7 +897,8 @@
           "tone": "free",
           "basis": "100% 免費領取（免付費）"
         }
-      ]
+      ],
+      "action_type": "direct_link"
     },
     {
       "id": "gamerpower-3878",
@@ -846,7 +920,8 @@
           "tone": "free",
           "basis": "100% 免費領取（免付費）"
         }
-      ]
+      ],
+      "action_type": "direct_link"
     },
     {
       "id": "gamerpower-3886",
@@ -868,7 +943,8 @@
           "tone": "free",
           "basis": "100% 免費領取（免付費）"
         }
-      ]
+      ],
+      "action_type": "direct_link"
     },
     {
       "id": "cheapshark-305785",
@@ -891,7 +967,8 @@
           "tone": "free",
           "basis": "100% 免費領取（免付費）"
         }
-      ]
+      ],
+      "action_type": "direct_link"
     },
     {
       "id": "cheapshark-165849",
@@ -914,7 +991,8 @@
           "tone": "fire",
           "basis": "今日有標價折扣池共 5 筆，本則折扣 92.1% 達前 10% 門檻（≥ 92.1%）"
         }
-      ]
+      ],
+      "action_type": "direct_link"
     },
     {
       "id": "cheapshark-252842",
@@ -930,7 +1008,8 @@
       "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/785847/capsule_231x87.jpg?t=1698432746",
       "anomaly_badge": "🏆 史低價 · 史詩級異常低價",
       "baseline_note": "基準對照：原價 US$69.99，CheapShark 實測歷史低價 US$5.77（目前 -92%）",
-      "filter_pass": "Steam 38,784 則評價 · 好評 90% · 折扣 ≥85%"
+      "filter_pass": "Steam 38,784 則評價 · 好評 90% · 折扣 ≥85%",
+      "action_type": "direct_link"
     },
     {
       "id": "cheapshark-237067",
@@ -953,7 +1032,8 @@
       ],
       "anomaly_badge": "🚨 史詩級異常低價",
       "baseline_note": "基準對照：原價 US$69.99，CheapShark 實測歷史低價 US$5.59（目前 -92%）",
-      "filter_pass": "Steam 154,315 則評價 · 好評 90% · 折扣 ≥85%"
+      "filter_pass": "Steam 154,315 則評價 · 好評 90% · 折扣 ≥85%",
+      "action_type": "direct_link"
     },
     {
       "id": "cheapshark-291975",
@@ -969,7 +1049,8 @@
       "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/1150220/a0ced8851916c07adebcaff392330545e078fe1d/capsule_231x87.jpg?t=1738590604",
       "anomaly_badge": "🚨 史詩級異常低價",
       "baseline_note": "基準對照：原價 US$69.99，CheapShark 實測歷史低價 US$6.09（目前 -90%）",
-      "filter_pass": "Steam 169,196 則評價 · 好評 79% · 折扣 ≥85%"
+      "filter_pass": "Steam 169,229 則評價 · 好評 79% · 折扣 ≥85%",
+      "action_type": "direct_link"
     },
     {
       "id": "cheapshark-256277",
@@ -985,7 +1066,8 @@
       "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1677350/capsule_231x87.jpg?t=1777395708",
       "anomaly_badge": "🏆 史低價 · 史詩級異常低價",
       "baseline_note": "基準對照：原價 US$69.99，CheapShark 實測歷史低價 US$6.99（目前 -90%）",
-      "filter_pass": "Steam 1,998 則評價 · 好評 55% · 折扣 ≥85%"
+      "filter_pass": "Steam 1,998 則評價 · 好評 55% · 折扣 ≥85%",
+      "action_type": "direct_link"
     },
     {
       "id": "gotd-mobikin-assistant-for-android-5-4-67",
@@ -1006,7 +1088,8 @@
           "tone": "free",
           "basis": "100% 免費領取（免付費）"
         }
-      ]
+      ],
+      "action_type": "direct_link"
     },
     {
       "id": "gotd-display-fonts-collection",
@@ -1027,7 +1110,8 @@
           "tone": "free",
           "basis": "100% 免費領取（免付費）"
         }
-      ]
+      ],
+      "action_type": "direct_link"
     },
     {
       "id": "gotd-leawo-dvd-ripper-13-0-2-0",
@@ -1048,7 +1132,8 @@
           "tone": "free",
           "basis": "100% 免費領取（免付費）"
         }
-      ]
+      ],
+      "action_type": "direct_link"
     },
     {
       "id": "gotd-coolmuster-pdf-creator-pro-2-7-3-2",
@@ -1069,7 +1154,8 @@
           "tone": "free",
           "basis": "100% 免費領取（免付費）"
         }
-      ]
+      ],
+      "action_type": "direct_link"
     },
     {
       "id": "gotd-softorbits-photo-retoucher-pro-14-10",
@@ -1090,7 +1176,8 @@
           "tone": "free",
           "basis": "100% 免費領取（免付費）"
         }
-      ]
+      ],
+      "action_type": "direct_link"
     },
     {
       "id": "sos-free-ai-automator-100-discount",
@@ -1111,7 +1198,8 @@
           "tone": "free",
           "basis": "100% 免費領取（免付費）"
         }
-      ]
+      ],
+      "action_type": "direct_link"
     },
     {
       "id": "sos-free-25-christmas-fonts-100-discount",
@@ -1132,7 +1220,8 @@
           "tone": "free",
           "basis": "100% 免費領取（免付費）"
         }
-      ]
+      ],
+      "action_type": "direct_link"
     },
     {
       "id": "sos-free-aomei-backupper-home-100-discount",
@@ -1153,7 +1242,8 @@
           "tone": "free",
           "basis": "100% 免費領取（免付費）"
         }
-      ]
+      ],
+      "action_type": "direct_link"
     },
     {
       "id": "resource-hyread-library",
@@ -1169,6 +1259,8 @@
       "image": null,
       "baseline_note": "免費條件：持任一縣市公共圖書館借閱證（北市圖／新北圖／國資圖等）免費借電子書與當期雜誌",
       "filter_pass": "官方公共圖書館合作平台查證",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 準備任一縣市公共圖書館借閱證帳密。\n2. 前往 HyRead 網頁或下載 App，選擇所屬圖書館登入。\n3. 免費借閱電子書與當期雜誌（到期自動歸還不罰錢）。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -1191,6 +1283,8 @@
       "image": null,
       "baseline_note": "免費條件：登入合作縣市公共圖書館借閱證，免費借閱中文電子書與雜誌（免排隊借閱制）",
       "filter_pass": "台灣雲端書庫官方平台查證",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 開啟台灣雲端書庫，點選自己有辦證的縣市圖書館。\n2. 輸入借書證帳密免費登入。\n3. 挑選中文電子書／雜誌免排隊直接借閱。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -1213,6 +1307,8 @@
       "image": null,
       "baseline_note": "免費條件：持中華民國身分證即可線上免費申辦數位借閱證，免費使用國資圖電子書與資料庫",
       "filter_pass": "國立公共資訊圖書館官網查證",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 前往國資圖官網點選「數位借閱證」線上申辦。\n2. 準備中華民國身分證填寫資料完成審核。\n3. 開通後即可免費使用電子書與電子資料庫。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -1235,6 +1331,8 @@
       "image": null,
       "baseline_note": "免費條件：常設展與多數特展常年免票入場（週二～五 09:00–17:00、週六日 09:00–18:00）",
       "filter_pass": "國立臺灣美術館官網查證",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 避開週一休館日，依開館時段前往臺中館。\n2. 直接免費入館參觀常設展與多數特展（出發前確認官網特展公告）。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -1257,6 +1355,8 @@
       "image": null,
       "baseline_note": "免費條件：每週六 17:00–20:30 星光免票入場；平日／週日 17:00 停止售票後亦可免費入館",
       "filter_pass": "臺北市立美術館官網查證",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 週六 17:00–20:30 星光免票時段前往北美館（週一休館）。\n2. 平日／週日 17:00 停止售票後亦可免費入場，現場直接進館免購票。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -1279,6 +1379,8 @@
       "image": null,
       "baseline_note": "免費條件：30–39 歲每 5 年 1 次、40–64 歲每 3 年 1 次、65 歲以上每年 1 次，持健保卡至特約院所免費檢查（院所可能另收掛號費）",
       "filter_pass": "衛福部國民健康署官網查證",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 確認年齡符合公費週期（30–39 歲每 5 年、40–64 歲每 3 年、65 歲以上每年 1 次）。\n2. 至國健署官網查詢特約醫療院所並預約。\n3. 攜帶健保卡空腹報到（部分院所另收掛號費）。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -1301,6 +1403,8 @@
       "image": null,
       "baseline_note": "免費條件：5/18 國際博物館日、10/17 臺灣文化日免費參觀；未滿 6 歲與身心障礙者常年免費",
       "filter_pass": "國立故宮博物院官網查證",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 記好 5/18 國際博物館日與 10/17 臺灣文化日。\n2. 免費日直接入館參觀（未滿 6 歲或身心障礙者常年免費，建議帶證件備查）。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -1323,6 +1427,8 @@
       "image": null,
       "baseline_note": "免費條件：5/18 國際博物館日、10/10 國慶日、10/17 臺灣文化日免票；未滿 6 歲及平日 65 歲以上免費",
       "filter_pass": "國立臺灣歷史博物館官網查證",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 記好 5/18、10/10、10/17 免票日。\n2. 出發前至官網確認開館時間後直接免費入館（65 歲以上平日免票請攜帶證件）。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -1345,6 +1451,8 @@
       "image": null,
       "baseline_note": "免費條件：環境部資源循環署公開查詢地圖，免註冊免費查找全台不用品交換、維修與物資站點",
       "filter_pass": "環境部資源循環署官網查證（HTTP 200）",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 免註冊直接開啟環境部全國不用品藏寶地圖。\n2. 選擇縣市與站點類型（二手交換、家電維修、免費物資站）。\n3. 查看各站開放時間與收件規則後前往。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -1381,6 +1489,9 @@
         11,
         12
       ],
+      "month": "all",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 下載「31 俱樂部 APP」並免費註冊會員（填寫生日）。\n2. 生日當月 1 日自動發放單球免費兌換券。\n3. 憑 APP 券畫面＋實體身分證件至門市兌換（不接受截圖）。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -1417,6 +1528,9 @@
         11,
         12
       ],
+      "month": "all",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 加入鮮茶道官方 LINE 並免費綁定會員生日。\n2. 生日當月領取電子兌換券。\n3. 自取免費兌換琥珀紅茶 1 杯（免低消、可調甜度冰塊）。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -1453,6 +1567,9 @@
         11,
         12
       ],
+      "month": "all",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 年滿 12 歲先預約生日當日時段（避免客滿）。\n2. 加入官方 LINE 會員。\n3. 生日當天本人出示身分證免費製作指定款 4 吋蛋糕（陪同親友需另購）。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -1489,6 +1606,9 @@
         11,
         12
       ],
+      "month": "all",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 至少提前 1 天免費註冊 Ocard 會員並填寫生日。\n2. 生日當月收到乾拌麵 1 包免費兌換券。\n3. 至門市出示券兌換（依各店庫存為準）。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -1525,6 +1645,9 @@
         11,
         12
       ],
+      "month": "all",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 下載「大魯閣 APP」並完成免費數位會員綁定。\n2. 生日當月系統自動派發免費電子體驗券。\n3. 至門市體驗棒壘球打擊／投球／籃球機／飛鏢機。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -1561,6 +1684,9 @@
         11,
         12
       ],
+      "month": "all",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 記得在「生日前一個月 24 日前」免費註冊 Global Mall APP（iMall 會員）。\n2. 前月 25 日自動匯入 100 元無折抵門檻電子禮券。\n3. 當月於指定專櫃折抵使用。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -1597,6 +1723,9 @@
         11,
         12
       ],
+      "month": "all",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 揪滿 3 人以上並提前一日預約指定主題（台北館線上／台中館電話）。\n2. 生日當天本人出示身分證並分享指定貼文。\n3. 享壽星本人免費玩 1 場。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -1633,6 +1762,9 @@
         11,
         12
       ],
+      "month": "all",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 生日當月預約場次時主動告知為壽星。\n2. 現場出示附照片身分證件。\n3. 享個人免費券 1 張（成團人數與劇本以官方 LINE 公告為準）。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -1669,6 +1801,9 @@
         11,
         12
       ],
+      "month": "all",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 限既有有效會員（玫瑰／金卡以上，依卡別不同）。\n2. 生日當月查看官方 LINE 或簡訊兌換券。\n3. 建議先電詢櫃點確認有貨，免消費靠櫃領取。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -1705,6 +1840,9 @@
         11,
         12
       ],
+      "month": "all",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 限既有金卡／鑽石卡有效會員。\n2. 生日當月確認系統生日禮通知訊息。\n3. 免當筆消費靠櫃領取貴賓禮（內容依會籍不同）。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -1741,6 +1879,9 @@
         11,
         12
       ],
+      "month": "all",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 限既有金卡／鑽石卡有效會員。\n2. 生日當月打開官方 LINE 兌換券。\n3. 免消費靠櫃領取明星小樣（建議先確認櫃點庫存）。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -1777,6 +1918,9 @@
         11,
         12
       ],
+      "month": "all",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 限既有有效會員（名媛／白金／VVIP）。\n2. 生日當月查看官方 LINE 或簡訊通知。\n3. 免消費靠櫃兌換香氛／保養小樣。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -1813,6 +1957,9 @@
         11,
         12
       ],
+      "month": "all",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 限既有有效會員（享愛／獻愛等）。\n2. 生日當月出示官方 LINE 兌換券。\n3. 靠櫃免消費領實體生日禮（附贈的折價金仍須消費折抵）。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -1849,6 +1996,9 @@
         11,
         12
       ],
+      "month": "all",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 限既有銀卡／金卡有效會員。\n2. 生日當月打開官方 LINE 電子券。\n3. 靠櫃免消費領實體生日小禮（滿額折抵金須消費使用）。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -1875,6 +2025,9 @@
         7,
         8
       ],
+      "month": "7,8",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 確認為 7–8 月暑假檔期當月壽星。\n2. 現場出示國曆身分證正本（孩童持健保卡）與官方活動畫面。\n3. 享壽星本人免費入園（非 7–8 月請先確認官網公告）。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -1895,7 +2048,8 @@
       "source_note": "★ 61,127 · 多語言。A list of cool features of Git and GitHub. 多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
       "image": "https://avatars.githubusercontent.com/u/4130574?v=4",
-      "filter_pass": "★ 61,127 · MIT 授權 · 未封存 · 最後更新 2024-04-15"
+      "filter_pass": "★ 61,127 · MIT 授權 · 未封存 · 最後更新 2024-04-15",
+      "action_type": "direct_link"
     },
     {
       "id": "github-139824423",
@@ -1909,7 +2063,8 @@
       "source_note": "★ 52,090 · 多語言。100 Days of ML Coding 多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
       "image": "https://avatars.githubusercontent.com/u/30073708?v=4",
-      "filter_pass": "★ 52,090 · MIT 授權 · 未封存 · 最後更新 2023-12-29"
+      "filter_pass": "★ 52,090 · MIT 授權 · 未封存 · 最後更新 2023-12-29",
+      "action_type": "direct_link"
     },
     {
       "id": "github-40416236",
@@ -1923,7 +2078,8 @@
       "source_note": "★ 47,714 · Python。The Big List of Naughty Strings is a list of strings which have a high probability of causing issues when used as user-input data. 多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
       "image": "https://avatars.githubusercontent.com/u/2179708?v=4",
-      "filter_pass": "★ 47,714 · MIT 授權 · 未封存 · 最後更新 2024-04-18"
+      "filter_pass": "★ 47,714 · MIT 授權 · 未封存 · 最後更新 2024-04-18",
+      "action_type": "direct_link"
     },
     {
       "id": "github-80990461",
@@ -1937,7 +2093,8 @@
       "source_note": "★ 33,548 · Python。Machine Learning From Scratch. Bare bones NumPy implementations of machine learning models and algorithms with a focus on accessibility. Aims to cover everything from linear regression to deep learning. 多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
       "image": "https://avatars.githubusercontent.com/u/7977505?v=4",
-      "filter_pass": "★ 33,548 · MIT 授權 · 未封存 · 最後更新 2023-10-15"
+      "filter_pass": "★ 33,548 · MIT 授權 · 未封存 · 最後更新 2023-10-15",
+      "action_type": "direct_link"
     },
     {
       "id": "github-84533158",
@@ -1951,7 +2108,8 @@
       "source_note": "★ 32,534 · Python。PyTorch Tutorial for Deep Learning Researchers 多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
       "image": "https://avatars.githubusercontent.com/u/15663219?v=4",
-      "filter_pass": "★ 32,534 · MIT 授權 · 未封存 · 最後更新 2023-08-15"
+      "filter_pass": "★ 32,534 · MIT 授權 · 未封存 · 最後更新 2023-08-15",
+      "action_type": "direct_link"
     },
     {
       "id": "github-23736449",
@@ -1965,7 +2123,8 @@
       "source_note": "★ 30,163 · JavaScript。A lightweight JavaScript library for creating particles 多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
       "image": "https://avatars.githubusercontent.com/u/961898?v=4",
-      "filter_pass": "★ 30,163 · MIT 授權 · 未封存 · 最後更新 2024-03-28"
+      "filter_pass": "★ 30,163 · MIT 授權 · 未封存 · 最後更新 2024-03-28",
+      "action_type": "direct_link"
     },
     {
       "id": "github-30969188",
@@ -1979,7 +2138,8 @@
       "source_note": "★ 29,424 · JavaScript。🔥 A highly scalable, offline-first foundation with the best developer experience and a focus on performance and best practices. 多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
       "image": "https://avatars.githubusercontent.com/u/25323389?v=4",
-      "filter_pass": "★ 29,424 · MIT 授權 · 未封存 · 最後更新 2023-03-23"
+      "filter_pass": "★ 29,424 · MIT 授權 · 未封存 · 最後更新 2023-03-23",
+      "action_type": "direct_link"
     },
     {
       "id": "github-17375436",
@@ -1993,7 +2153,8 @@
       "source_note": "★ 28,966 · 多語言。Overview of ECMAScript 6 features 多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
       "image": "https://avatars.githubusercontent.com/u/223467?v=4",
-      "filter_pass": "★ 28,966 · MIT 授權 · 未封存 · 最後更新 2023-01-27"
+      "filter_pass": "★ 28,966 · MIT 授權 · 未封存 · 最後更新 2023-01-27",
+      "action_type": "direct_link"
     }
   ]
 }

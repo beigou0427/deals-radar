@@ -47,6 +47,8 @@ def fetch_resources() -> list[dict]:
             source_note="持任一縣市公共圖書館借閱證登入，用 App 或網頁免費借閱電子書與當期雜誌。",
             baseline_note="免費條件：持任一縣市公共圖書館借閱證（北市圖／新北圖／國資圖等）免費借電子書與當期雜誌",
             filter_pass="官方公共圖書館合作平台查證",
+            action_type="guide_modal",
+            how_to_claim="1. 準備任一縣市公共圖書館借閱證帳密。\n2. 前往 HyRead 網頁或下載 App，選擇所屬圖書館登入。\n3. 免費借閱電子書與當期雜誌（到期自動歸還不罰錢）。",
         ),
         _base_item(
             id="resource-ebookservice-tw",
@@ -58,6 +60,8 @@ def fetch_resources() -> list[dict]:
             source_note="免排隊借閱制，登入合作縣市公共圖書館借書證就能直接借中文電子書與雜誌。",
             baseline_note="免費條件：登入合作縣市公共圖書館借閱證，免費借閱中文電子書與雜誌（免排隊借閱制）",
             filter_pass="台灣雲端書庫官方平台查證",
+            action_type="guide_modal",
+            how_to_claim="1. 開啟台灣雲端書庫，點選自己有辦證的縣市圖書館。\n2. 輸入借書證帳密免費登入。\n3. 挑選中文電子書／雜誌免排隊直接借閱。",
         ),
         _base_item(
             id="resource-nlpi-digital",
@@ -69,6 +73,8 @@ def fetch_resources() -> list[dict]:
             source_note="不用跑現場，持中華民國身分證即可線上免費申辦數位借閱證，開通電子書與資料庫。",
             baseline_note="免費條件：持中華民國身分證即可線上免費申辦數位借閱證，免費使用國資圖電子書與資料庫",
             filter_pass="國立公共資訊圖書館官網查證",
+            action_type="guide_modal",
+            how_to_claim="1. 前往國資圖官網點選「數位借閱證」線上申辦。\n2. 準備中華民國身分證填寫資料完成審核。\n3. 開通後即可免費使用電子書與電子資料庫。",
         ),
         _base_item(
             id="resource-ntmofa-free",
@@ -80,6 +86,8 @@ def fetch_resources() -> list[dict]:
             source_note="台中週末免費室內吹冷氣好去處，常設展與多數特展常年免票入場。",
             baseline_note="免費條件：常設展與多數特展常年免票入場（週二～五 09:00–17:00、週六日 09:00–18:00）",
             filter_pass="國立臺灣美術館官網查證",
+            action_type="guide_modal",
+            how_to_claim="1. 避開週一休館日，依開館時段前往臺中館。\n2. 直接免費入館參觀常設展與多數特展（出發前確認官網特展公告）。",
         ),
         _base_item(
             id="resource-tfam-free-slot",
@@ -91,6 +99,8 @@ def fetch_resources() -> list[dict]:
             source_note="週六晚間星光免票，平日／週日傍晚停止售票後也免票入場，看展省門票。",
             baseline_note="免費條件：每週六 17:00–20:30 星光免票入場；平日／週日 17:00 停止售票後亦可免費入館",
             filter_pass="臺北市立美術館官網查證",
+            action_type="guide_modal",
+            how_to_claim="1. 週六 17:00–20:30 星光免票時段前往北美館（週一休館）。\n2. 平日／週日 17:00 停止售票後亦可免費入場，現場直接進館免購票。",
         ),
         _base_item(
             id="resource-hpa-healthcheck",
@@ -102,6 +112,8 @@ def fetch_resources() -> list[dict]:
             source_note="滿 30 歲就有公費免費健檢！持健保卡至特約院所檢查，別讓政府補助睡著。",
             baseline_note="免費條件：30–39 歲每 5 年 1 次、40–64 歲每 3 年 1 次、65 歲以上每年 1 次，持健保卡至特約院所免費檢查（院所可能另收掛號費）",
             filter_pass="衛福部國民健康署官網查證",
+            action_type="guide_modal",
+            how_to_claim="1. 確認年齡符合公費週期（30–39 歲每 5 年、40–64 歲每 3 年、65 歲以上每年 1 次）。\n2. 至國健署官網查詢特約醫療院所並預約。\n3. 攜帶健保卡空腹報到（部分院所另收掛號費）。",
         ),
         _base_item(
             id="resource-npm-free-days",
@@ -113,6 +125,8 @@ def fetch_resources() -> list[dict]:
             source_note="記好國際博物館日與臺灣文化日免票日，未滿 6 歲與身心障礙者則是常年免費。",
             baseline_note="免費條件：5/18 國際博物館日、10/17 臺灣文化日免費參觀；未滿 6 歲與身心障礙者常年免費",
             filter_pass="國立故宮博物院官網查證",
+            action_type="guide_modal",
+            how_to_claim="1. 記好 5/18 國際博物館日與 10/17 臺灣文化日。\n2. 免費日直接入館參觀（未滿 6 歲或身心障礙者常年免費，建議帶證件備查）。",
         ),
         _base_item(
             id="resource-nmth-free-days",
@@ -124,6 +138,8 @@ def fetch_resources() -> list[dict]:
             source_note="臺南常態熱門館舍，特定節日全館免票，出發前順手核對官網最新開館時間。",
             baseline_note="免費條件：5/18 國際博物館日、10/10 國慶日、10/17 臺灣文化日免票；未滿 6 歲及平日 65 歲以上免費",
             filter_pass="國立臺灣歷史博物館官網查證",
+            action_type="guide_modal",
+            how_to_claim="1. 記好 5/18、10/10、10/17 免票日。\n2. 出發前至官網確認開館時間後直接免費入館（65 歲以上平日免票請攜帶證件）。",
         ),
         _base_item(
             id="resource-moenv-utmap",
@@ -135,6 +151,8 @@ def fetch_resources() -> list[dict]:
             source_note="環境部資源循環署官方地圖，一鍵查詢全台二手物交換站、家電維修據點與惜物分享站，省錢又環保。",
             baseline_note="免費條件：環境部資源循環署公開查詢地圖，免註冊免費查找全台不用品交換、維修與物資站點",
             filter_pass="環境部資源循環署官網查證（HTTP 200）",
+            action_type="guide_modal",
+            how_to_claim="1. 免註冊直接開啟環境部全國不用品藏寶地圖。\n2. 選擇縣市與站點類型（二手交換、家電維修、免費物資站）。\n3. 查看各站開放時間與收件規則後前往。",
         ),
     ]
     return items[:9]
@@ -154,6 +172,9 @@ def fetch_birthday_freebies() -> list[dict]:
             baseline_note="免低消條件：下載「31 俱樂部 APP」註冊免費會員，當月 1 日發券，憑 APP 券＋實體身分證件免費兌換單球（不接受截圖）",
             filter_pass="免消費免低消 · 需免費 APP 會員＋身分證正本",
             applicable_months=list(ALL_MONTHS),
+            month="all",
+            action_type="guide_modal",
+            how_to_claim="1. 下載「31 俱樂部 APP」並免費註冊會員（填寫生日）。\n2. 生日當月 1 日自動發放單球免費兌換券。\n3. 憑 APP 券畫面＋實體身分證件至門市兌換（不接受截圖）。",
         ),
         _base_item(
             id="birthday-presotea",
@@ -166,6 +187,9 @@ def fetch_birthday_freebies() -> list[dict]:
             baseline_note="免低消條件：加入鮮茶道官方 LINE 免費會員，生日當月憑電子券自取免費兌換琥珀紅茶 1 杯（可調甜度冰塊，1 人即可領）",
             filter_pass="免消費免低消 · 需免費 LINE 會員",
             applicable_months=list(ALL_MONTHS),
+            month="all",
+            action_type="guide_modal",
+            how_to_claim="1. 加入鮮茶道官方 LINE 並免費綁定會員生日。\n2. 生日當月領取電子兌換券。\n3. 自取免費兌換琥珀紅茶 1 杯（免低消、可調甜度冰塊）。",
         ),
         _base_item(
             id="birthday-mydiybc",
@@ -178,6 +202,9 @@ def fetch_birthday_freebies() -> list[dict]:
             baseline_note="免低消條件：年滿 12 歲當日壽星本人出示身分證＋加官方 LINE 免費製作指定款 4 吋蛋糕（建議預約；陪同親友需另獨立製作一份）",
             filter_pass="壽星本人免消費 · 限生日當日＋身分證＋官方 LINE",
             applicable_months=list(ALL_MONTHS),
+            month="all",
+            action_type="guide_modal",
+            how_to_claim="1. 年滿 12 歲先預約生日當日時段（避免客滿）。\n2. 加入官方 LINE 會員。\n3. 生日當天本人出示身分證免費製作指定款 4 吋蛋糕（陪同親友需另購）。",
         ),
         _base_item(
             id="birthday-masterspicy",
@@ -190,6 +217,9 @@ def fetch_birthday_freebies() -> list[dict]:
             baseline_note="免低消條件：提前至少 1 天免費加入 Ocard 會員，生日當月領乾拌麵 1 包兌換券，依各門市庫存兌換",
             filter_pass="免消費免低消 · 需提前 1 天加入 Ocard 會員",
             applicable_months=list(ALL_MONTHS),
+            month="all",
+            action_type="guide_modal",
+            how_to_claim="1. 至少提前 1 天免費註冊 Ocard 會員並填寫生日。\n2. 生日當月收到乾拌麵 1 包免費兌換券。\n3. 至門市出示券兌換（依各店庫存為準）。",
         ),
         _base_item(
             id="birthday-trk",
@@ -202,6 +232,9 @@ def fetch_birthday_freebies() -> list[dict]:
             baseline_note="免低消條件：下載「大魯閣 APP」完成免費數位會員綁定，生日當月自動發放電子體驗券（可用於棒壘球打擊／投球／籃球機／飛鏢機）",
             filter_pass="免消費免低消 · 需免費 APP 數位會員綁定",
             applicable_months=list(ALL_MONTHS),
+            month="all",
+            action_type="guide_modal",
+            how_to_claim="1. 下載「大魯閣 APP」並完成免費數位會員綁定。\n2. 生日當月系統自動派發免費電子體驗券。\n3. 至門市體驗棒壘球打擊／投球／籃球機／飛鏢機。",
         ),
         _base_item(
             id="birthday-globalmall",
@@ -214,6 +247,9 @@ def fetch_birthday_freebies() -> list[dict]:
             baseline_note="免低消條件：生日前一個月 24 日前免費註冊 Global Mall APP（iMall 會員），前月 25 日自動匯入 100 元無折抵門檻電子禮券（限指定專櫃）",
             filter_pass="無折抵門檻（免低消）· 需前月 24 日前免費註冊 APP",
             applicable_months=list(ALL_MONTHS),
+            month="all",
+            action_type="guide_modal",
+            how_to_claim="1. 記得在「生日前一個月 24 日前」免費註冊 Global Mall APP（iMall 會員）。\n2. 前月 25 日自動匯入 100 元無折抵門檻電子禮券。\n3. 當月於指定專櫃折抵使用。",
         ),
         _base_item(
             id="birthday-funlock",
@@ -226,6 +262,9 @@ def fetch_birthday_freebies() -> list[dict]:
             baseline_note="免低消條件：當日壽星本人免費玩指定主題 1 場；台北館需提前一日線上預約（台中館電話預約），該場次須達 3 人以上開場＋出示證件並分享指定貼文",
             filter_pass="壽星本人免門票 · 限生日當日＋3 人以上開場＋提前預約",
             applicable_months=list(ALL_MONTHS),
+            month="all",
+            action_type="guide_modal",
+            how_to_claim="1. 揪滿 3 人以上並提前一日預約指定主題（台北館線上／台中館電話）。\n2. 生日當天本人出示身分證並分享指定貼文。\n3. 享壽星本人免費玩 1 場。",
         ),
         _base_item(
             id="birthday-bglarp",
@@ -238,6 +277,9 @@ def fetch_birthday_freebies() -> list[dict]:
             baseline_note="免低消條件：當月壽星預約時主動告知並出示附照片身分證件，享個人免費券 1 張（成團人數與指定劇本依官方 LINE 公告為準）",
             filter_pass="壽星本人免門票 · 需預約告知＋出示身分證",
             applicable_months=list(ALL_MONTHS),
+            month="all",
+            action_type="guide_modal",
+            how_to_claim="1. 生日當月預約場次時主動告知為壽星。\n2. 現場出示附照片身分證件。\n3. 享個人免費券 1 張（成團人數與劇本以官方 LINE 公告為準）。",
         ),
         _base_item(
             id="birthday-lancome",
@@ -250,6 +292,9 @@ def fetch_birthday_freebies() -> list[dict]:
             baseline_note="免低消條件：既有有效會員（玫瑰／金卡以上，依卡別不同）當月憑官方 LINE 或簡訊兌換券可直接免消費靠櫃領取生日禮（建議先電詢庫存）",
             filter_pass="免當筆消費靠櫃 · 限既有有效會員＋官方 LINE 券",
             applicable_months=list(ALL_MONTHS),
+            month="all",
+            action_type="guide_modal",
+            how_to_claim="1. 限既有有效會員（玫瑰／金卡以上，依卡別不同）。\n2. 生日當月查看官方 LINE 或簡訊兌換券。\n3. 建議先電詢櫃點確認有貨，免消費靠櫃領取。",
         ),
         _base_item(
             id="birthday-sabon",
@@ -262,6 +307,9 @@ def fetch_birthday_freebies() -> list[dict]:
             baseline_note="免低消條件：既有金卡／鑽石卡有效會員當月憑系統通知訊息免消費靠櫃領取生日貴賓禮（小樣或正貨依會籍不同）",
             filter_pass="免當筆消費靠櫃 · 限既有金／鑽石卡會員",
             applicable_months=list(ALL_MONTHS),
+            month="all",
+            action_type="guide_modal",
+            how_to_claim="1. 限既有金卡／鑽石卡有效會員。\n2. 生日當月確認系統生日禮通知訊息。\n3. 免當筆消費靠櫃領取貴賓禮（內容依會籍不同）。",
         ),
         _base_item(
             id="birthday-esteelauder",
@@ -274,6 +322,9 @@ def fetch_birthday_freebies() -> list[dict]:
             baseline_note="免低消條件：既有金卡／鑽石卡有效會員當月憑官方 LINE 兌換券免消費靠櫃領取明星小樣（如小棕瓶 7ml，依會籍為準）",
             filter_pass="免當筆消費靠櫃 · 限既有金卡以上會員＋LINE 券",
             applicable_months=list(ALL_MONTHS),
+            month="all",
+            action_type="guide_modal",
+            how_to_claim="1. 限既有金卡／鑽石卡有效會員。\n2. 生日當月打開官方 LINE 兌換券。\n3. 免消費靠櫃領取明星小樣（建議先確認櫃點庫存）。",
         ),
         _base_item(
             id="birthday-guerlain",
@@ -286,6 +337,9 @@ def fetch_birthday_freebies() -> list[dict]:
             baseline_note="免低消條件：既有有效會員（名媛／白金／VVIP）當月憑官方 LINE 或簡訊通知免消費靠櫃領取香氛／保養小樣",
             filter_pass="免當筆消費靠櫃 · 限既有有效會員＋官方通知",
             applicable_months=list(ALL_MONTHS),
+            month="all",
+            action_type="guide_modal",
+            how_to_claim="1. 限既有有效會員（名媛／白金／VVIP）。\n2. 生日當月查看官方 LINE 或簡訊通知。\n3. 免消費靠櫃兌換香氛／保養小樣。",
         ),
         _base_item(
             id="birthday-kiehls",
@@ -298,6 +352,9 @@ def fetch_birthday_freebies() -> list[dict]:
             baseline_note="免低消條件：既有有效會員（享愛／獻愛等）當月憑官方 LINE 兌換券免消費領取實體生日禮（註：附贈之生日折價金仍須消費折抵）",
             filter_pass="實體生日禮免消費 · 限既有有效會員＋LINE 券",
             applicable_months=list(ALL_MONTHS),
+            month="all",
+            action_type="guide_modal",
+            how_to_claim="1. 限既有有效會員（享愛／獻愛等）。\n2. 生日當月出示官方 LINE 兌換券。\n3. 靠櫃免消費領實體生日禮（附贈的折價金仍須消費折抵）。",
         ),
         _base_item(
             id="birthday-loccitane",
@@ -310,6 +367,9 @@ def fetch_birthday_freebies() -> list[dict]:
             baseline_note="免低消條件：既有銀卡／金卡有效會員當月憑官方 LINE 電子券免消費領取實體生日小禮（註：附贈之滿額折抵金須消費使用）",
             filter_pass="實體生日小禮免消費 · 限既有銀／金卡會員＋LINE 券",
             applicable_months=list(ALL_MONTHS),
+            month="all",
+            action_type="guide_modal",
+            how_to_claim="1. 限既有銀卡／金卡有效會員。\n2. 生日當月打開官方 LINE 電子券。\n3. 靠櫃免消費領實體生日小禮（滿額折抵金須消費使用）。",
         ),
         _base_item(
             id="birthday-dingdong",
@@ -322,5 +382,8 @@ def fetch_birthday_freebies() -> list[dict]:
             baseline_note="免低消條件：暑假指定月份（7–8 月）當月壽星本人免費入園，須出示國曆身分證正本（孩童健保卡）與官方活動畫面（其餘月份以官網公告為準）",
             filter_pass="壽星本人免門票 · 限定 7–8 月暑假檔期＋身分證正本",
             applicable_months=[7, 8],
+            month="7,8",
+            action_type="guide_modal",
+            how_to_claim="1. 確認為 7–8 月暑假檔期當月壽星。\n2. 現場出示國曆身分證正本（孩童持健保卡）與官方活動畫面。\n3. 享壽星本人免費入園（非 7–8 月請先確認官網公告）。",
         ),
     ]
