@@ -88,6 +88,28 @@ Flutter 端直接 `http.get('https://deals.mintung.com/public/data/deals.json')`
 - **現階段**：不註冊任何聯盟帳號、不花錢，先把自動抓取穩定度與 Threads 導流節奏跑順。
 - **後續放大**：等流量與回訪穩定後，再視情況接入聯盟 Feed（台灣聯盟網、iChannels 通路王、蝦皮分潤）與商家投稿合作。
 
+## 機票價格歷史累積（Travelpayouts / Aviasales Data API）
+
+- 航線清單：[scripts/flight_routes.json](scripts/flight_routes.json)（依官方統計選出的 10 條台灣出發熱門／高波動航線，TPE 為主、KHH 為輔）。
+- 抓取腳本：`scripts/fetch_flights.py`（已併入 `scripts/run_and_push.sh` 與 Mac `launchd` 每日 `09:00` / `15:00` 排程）。
+- 原始歷史檔：`data/flight_history.jsonl`（**已被 `.gitignore` 排除，僅存本機不公開**）。
+- 公開彙總檔：`public/data/flights_summary.json`（不含金鑰、不含原始歷史；**累積未滿 14 天前僅標示「追蹤中」，禁止宣稱 Mean-2SD**）。
+
+### Token 存放方式（切勿寫入 repo）
+
+優先讀取環境變數，若未設定則自動讀取本機 `~/.config/deals-radar/travelpayouts.env`（權限設 `chmod 600`）：
+
+```bash
+mkdir -p ~/.config/deals-radar
+cat <<'EOF' > ~/.config/deals-radar/travelpayouts.env
+TRAVELPAYOUTS_TOKEN=<你的 Travelpayouts API token>
+TRAVELPAYOUTS_MARKER=<你的 Travelpayouts marker>
+EOF
+chmod 600 ~/.config/deals-radar/travelpayouts.env
+```
+
+`.gitignore` 已排除 `.env`、`*.env`、`data/flight_history.jsonl`、`data/*.jsonl`。
+
 ## MacBook 部署
 
 公開 GitHub repo：`https://github.com/beigou0427/deals-radar`

@@ -1,0 +1,149 @@
+{
+  "status": "active_history_collecting",
+  "note": "已啟動本機機票價格歷史累積（寫入本機 data/flight_history.jsonl，不公開）；累積滿 14 天前僅顯示「追蹤中」，不宣稱 Mean-2SD。",
+  "updated_at": "2026-12-22",
+  "sources": [
+    {
+      "name": "交通部觀光署觀光統計資料庫（2025 年／民國 114 年國人出國目的地統計）",
+      "url": "https://stat.taiwan.net.tw/"
+    },
+    {
+      "name": "內政部移民署出入境統計",
+      "url": "https://www.immigration.gov.tw/"
+    },
+    {
+      "name": "交通部民用航空局 國際及兩岸定期航線統計",
+      "url": "https://www.caa.gov.tw/"
+    },
+    {
+      "name": "OAG Busiest International Flight Routes 2025",
+      "url": "https://www.oag.com/"
+    },
+    {
+      "name": "AeroRoutes 桃園機場（TPE）前 20 大最繁忙航線座位供給分析",
+      "url": "https://www.aeroroutes.com/"
+    }
+  ],
+  "routes": [
+    {
+      "id": "tpe-nrt",
+      "origin": "TPE",
+      "origin_city": "台北桃園",
+      "destination": "NRT",
+      "destination_city": "東京成田",
+      "region": "日本",
+      "airport_route_rank": "TPE #2 / OAG 全球 #9（2025 年 402.1 萬座位）",
+      "motc_2025_destination_rank": 1,
+      "motc_2025_outbound_pax": 6730817,
+      "selection_reason": "國人赴日冠軍目的地，約 10 家傳統與廉航競爭，淡旺季與促銷價差極大。"
+    },
+    {
+      "id": "tpe-kix",
+      "origin": "TPE",
+      "origin_city": "台北桃園",
+      "destination": "KIX",
+      "destination_city": "大阪關西",
+      "region": "日本",
+      "airport_route_rank": "TPE #3",
+      "motc_2025_destination_rank": 1,
+      "motc_2025_outbound_pax": 6730817,
+      "selection_reason": "關西自由行主力，賞楓賞櫻與廉航閃促價格波動明顯。"
+    },
+    {
+      "id": "tpe-oka",
+      "origin": "TPE",
+      "origin_city": "台北桃園",
+      "destination": "OKA",
+      "destination_city": "沖繩那霸",
+      "region": "日本",
+      "airport_route_rank": "TPE #10",
+      "motc_2025_destination_rank": 1,
+      "motc_2025_outbound_pax": 6730817,
+      "selection_reason": "短程廉航競爭激烈，常出現極低價特惠票，最適合 Threads 推播。"
+    },
+    {
+      "id": "tpe-icn",
+      "origin": "TPE",
+      "origin_city": "台北桃園",
+      "destination": "ICN",
+      "destination_city": "首爾仁川",
+      "region": "韓國",
+      "airport_route_rank": "TPE #5",
+      "motc_2025_destination_rank": 3,
+      "motc_2025_outbound_pax": 1835061,
+      "selection_reason": "韓國為第 3 大出國目的地，韓系廉航多、促銷頻率高。"
+    },
+    {
+      "id": "tpe-pus",
+      "origin": "TPE",
+      "origin_city": "台北桃園",
+      "destination": "PUS",
+      "destination_city": "釜山",
+      "region": "韓國",
+      "airport_route_rank": "TPE #13",
+      "motc_2025_destination_rank": 3,
+      "motc_2025_outbound_pax": 1835061,
+      "selection_reason": "兼顧韓國熱門二線航點與較高價格彈性，容易挖到亮眼低價。"
+    },
+    {
+      "id": "tpe-bkk",
+      "origin": "TPE",
+      "origin_city": "台北桃園",
+      "destination": "BKK",
+      "destination_city": "曼谷",
+      "region": "泰國",
+      "airport_route_rank": "TPE #4",
+      "motc_2025_destination_rank": 6,
+      "motc_2025_outbound_pax": 1026976,
+      "selection_reason": "東南亞運量龍頭，免簽＋傳統與廉航並存，價差空間大。"
+    },
+    {
+      "id": "tpe-sgn",
+      "origin": "TPE",
+      "origin_city": "台北桃園",
+      "destination": "SGN",
+      "destination_city": "胡志明市",
+      "region": "越南",
+      "airport_route_rank": "TPE #9",
+      "motc_2025_destination_rank": 5,
+      "motc_2025_outbound_pax": 1214362,
+      "selection_reason": "越南為第 5 大出國目的地，旅遊與商務探親兼備、廉航促銷多。"
+    },
+    {
+      "id": "tpe-hkg",
+      "origin": "TPE",
+      "origin_city": "台北桃園",
+      "destination": "HKG",
+      "destination_city": "香港",
+      "region": "港澳",
+      "airport_route_rank": "TPE #1 / OAG 全球 #1（2025 年 683.2 萬座位）",
+      "motc_2025_destination_rank": 4,
+      "motc_2025_outbound_pax": 1626176,
+      "selection_reason": "全球最繁忙國際航線，7 家航司競價，基準樣本最完整。"
+    },
+    {
+      "id": "tpe-mfm",
+      "origin": "TPE",
+      "origin_city": "台北桃園",
+      "destination": "MFM",
+      "destination_city": "澳門",
+      "region": "港澳",
+      "airport_route_rank": "TPE #19",
+      "motc_2025_destination_rank": null,
+      "motc_2025_outbound_pax": 567529,
+      "selection_reason": "2025 港澳合計 219.37 萬人次扣除香港後推估約 56.75 萬人次；周末快閃常有低價（2024 單列 487,441 人次）。"
+    },
+    {
+      "id": "khh-kix",
+      "origin": "KHH",
+      "origin_city": "高雄小港",
+      "destination": "KIX",
+      "destination_city": "大阪關西",
+      "region": "日本",
+      "airport_route_rank": "KHH 主力航線（載客率常態 83%–88%）",
+      "motc_2025_destination_rank": 1,
+      "motc_2025_outbound_pax": 6730817,
+      "selection_reason": "南台灣出發代表航線，5 家以上航司飛航，補足中南部讀者需求。"
+    }
+  ]
+}
