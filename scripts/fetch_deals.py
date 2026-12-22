@@ -4,8 +4,11 @@
 
 資料來源（免 API Key）：
   A. GamerPower API  — PC 限免遊戲 / 序號
-  B. GitHub Search API — 高星、MIT、多年未更新的開源工具（可撿來改的資產）
-  C. MANUAL_DEALS    — 站長手動補的台灣優惠券 / 私心推薦（置頂）
+  B. CheapShark API  — Steam/Epic/GOG 等史低特價（篩高折扣＋有評價量）
+  C. Reddit .json    — r/udemyfreebies 免費課程券、r/AppHookup App 限免
+                       （Reddit 可能 429/擋爬，失敗自動保留舊資料）
+  D. GitHub Search API — 高星、MIT、多年未更新的開源工具（可撿來改的資產）
+  E. MANUAL_DEALS    — 站長手動補的台灣優惠券 / 私心推薦（置頂）
 
 輸出：public/data/deals.json
   { "updated_at": "<ISO8601>", "items": [ {...}, ... ] }
@@ -20,9 +23,12 @@ category ∈ game_code | dev_tool | coupon | app_free
 from __future__ import annotations
 
 import json
+import re
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import parse_qs, quote, urlparse
 
 import requests
 
@@ -38,11 +44,38 @@ GITHUB_URL = (
     "?q=stars:>500+pushed:<2024-06-01+archived:false+license:mit"
     "&sort=stars&order=desc&per_page=8"
 )
+CHEAPSHARK_URL = (
+    "https://www.cheapshark.com/api/1.0/deals"
+    "?upperPrice=10&onSale=1&sortBy=Deal%20Rating&pageSize=60"
+)
+# CheapShark storeID → 商店名（只列常見，查不到就顯示 CheapShark 比價）
+CHEAPSHARK_STORES = {
+    "1": "Steam", "2": "GamersGate", "3": "GreenManGaming", "7": "GOG",
+    "11": "Humble Store", "13": "Ubisoft Store", "15": "Fanatical",
+    "21": "WinGameStore", "23": "GameBillet", "25": "Epic Games Store",
+    "27": "Gamesplanet", "30": "IndieGala",
+}
 HEADERS = {
-    "User-Agent": "DealsRadar/1.0 (+https://deals.mingtung.com)",
+    # CheapShark / Reddit 都要求可識別的 User-Agent，通用 UA 會被擋
+    "User-Agent": "DealsRadar/1.0 (deals.mingtung.com; contact via Threads @beigou0427)",
     "Accept": "application/json",
 }
-TIMEOUT = 20
+TIMEOUT = 25
+
+
+def get_json(url: str, headers: dict | None = None):
+    """GET JSON，失敗重試 3 次（網路抖動/分塊傳輸中斷很常見）。"""
+    last_exc: Exception | None = None
+    for attempt in range(3):
+        try:
+            resp = requests.get(url, headers=headers or HEADERS, timeout=TIMEOUT)
+            resp.raise_for_status()
+            return resp.json()
+        except Exception as exc:  # noqa: BLE001
+            last_exc = exc
+            if attempt < 2:
+                time.sleep(2 * (attempt + 1))
+    raise last_exc  # type: ignore[misc]
 
 # ---------------------------------------------------------------------------
 # 站長手動清單：隨時在這裡補序號 / 自己的推廣連結，改完重跑本腳本即可。
@@ -98,9 +131,7 @@ def _item(**kw) -> dict:
 
 
 def fetch_gamerpower() -> list[dict]:
-    resp = requests.get(GAMERPOWER_URL, headers=HEADERS, timeout=TIMEOUT)
-    resp.raise_for_status()
-    data = resp.json()
+    data = get_json(GAMERPOWER_URL)
     if not isinstance(data, list):
         raise ValueError(f"GamerPower 回傳非陣列: {str(data)[:200]}")
 
@@ -129,13 +160,9 @@ def fetch_gamerpower() -> list[dict]:
 
 
 def fetch_github() -> list[dict]:
-    resp = requests.get(
-        GITHUB_URL,
-        headers={**HEADERS, "Accept": "application/vnd.github+json"},
-        timeout=TIMEOUT,
-    )
-    resp.raise_for_status()
-    repos = resp.json().get("items", [])
+    repos = get_json(
+        GITHUB_URL, headers={**HEADERS, "Accept": "application/vnd.github+json"}
+    ).get("items", [])
 
     items = []
     for r in repos[:8]:
@@ -164,19 +191,161 @@ def fetch_github() -> list[dict]:
     return items
 
 
-def load_previous(category: str) -> list[dict]:
-    """來源失敗時，從上次的 deals.json 撈同分類舊資料頂著，不讓頁面開天窗。"""
+def _f(value, default=0.0) -> float:
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return default
+
+
+def fetch_cheapshark() -> list[dict]:
+    """史低特價：只留折扣 ≥85%、US$10 內、且有真實評價量的，避免灌水小品洗版。"""
+    data = get_json(CHEAPSHARK_URL)
+    if not isinstance(data, list):
+        raise ValueError(f"CheapShark 回傳非陣列: {str(data)[:200]}")
+
+    best_by_game: dict[str, dict] = {}
+    for d in data:
+        savings = _f(d.get("savings"))
+        sale = _f(d.get("salePrice"), 999)
+        steam_pct = _f(d.get("steamRatingPercent"))
+        steam_count = _f(d.get("steamRatingCount"))
+        metacritic = _f(d.get("metacriticScore"))
+        if savings < 85 or sale > 10:
+            continue
+        if not ((steam_count >= 300 and steam_pct >= 65) or metacritic >= 70):
+            continue
+        game_id = str(d.get("gameID") or d.get("dealID"))
+        prev = best_by_game.get(game_id)
+        if prev is None or sale < _f(prev.get("salePrice"), 999):
+            best_by_game[game_id] = d
+
+    ranked = sorted(
+        best_by_game.values(),
+        key=lambda d: (_f(d.get("savings")), _f(d.get("steamRatingPercent"))),
+        reverse=True,
+    )[:8]
+
+    items = []
+    for d in ranked:
+        sale = _f(d.get("salePrice"))
+        normal = _f(d.get("normalPrice"))
+        savings = _f(d.get("savings"))
+        store = CHEAPSHARK_STORES.get(str(d.get("storeID")), "CheapShark 比價")
+        rating = ""
+        if _f(d.get("steamRatingCount")) >= 300:
+            rating = f"，Steam 好評 {int(_f(d.get('steamRatingPercent')))}%"
+        items.append(
+            _item(
+                id=f"cheapshark-{d.get('gameID')}",
+                title=(d.get("title") or "特價遊戲").strip(),
+                category="game_code",
+                original_price=f"US${normal:.2f}" if normal else None,
+                deal_price="免費" if sale == 0 else f"US${sale:.2f}",
+                code=None,
+                url="https://www.cheapshark.com/redirect?dealID="
+                + quote(str(d.get("dealID") or ""), safe=""),
+                expire_text=f"{store} 特價中，折扣隨時結束",
+                source_note=f"史低級折扣 -{savings:.0f}%{rating}，{store} 領取。",
+                pinned=False,
+                image=d.get("thumb") or None,
+            )
+        )
+    return items
+
+
+def _reddit_posts(subreddit: str, limit: int = 25) -> list[dict]:
+    data = get_json(
+        f"https://www.reddit.com/r/{subreddit}/new.json?limit={limit}&raw_json=1"
+    )
+    children = (data.get("data") or {}).get("children") or []
+    return [c.get("data") or {} for c in children]
+
+
+def _recent(post: dict, hours: float = 72) -> bool:
+    created = _f(post.get("created_utc"))
+    return created > 0 and (time.time() - created) <= hours * 3600
+
+
+def fetch_reddit_udemy() -> list[dict]:
+    """r/udemyfreebies：近 72 小時 Udemy 100% 免費課程券（券量有限、先搶先贏）。"""
+    items = []
+    for post in _reddit_posts("udemyfreebies"):
+        if not _recent(post):
+            continue
+        url = post.get("url") or ""
+        if "udemy.com" not in url:
+            continue
+        title = re.sub(r"\s+", " ", post.get("title") or "Udemy 免費課程").strip()
+        code = (parse_qs(urlparse(url).query).get("couponCode") or [None])[0]
+        items.append(
+            _item(
+                id=f"reddit-udemy-{post.get('id')}",
+                title=title[:120],
+                category="coupon",
+                original_price=None,
+                deal_price="免費課程",
+                code=code,
+                url=url,
+                expire_text="免費券數量有限，隨時失效",
+                source_note="Udemy 100% 折扣券，點進去先加入課程再說，過期就沒了。",
+                pinned=False,
+                image=None,
+            )
+        )
+        if len(items) >= 5:
+            break
+    return items
+
+
+def fetch_reddit_apphookup() -> list[dict]:
+    """r/AppHookup：近 72 小時標題含 Free/$0 的 iOS/macOS App 限免。"""
+    items = []
+    for post in _reddit_posts("AppHookup"):
+        if not _recent(post):
+            continue
+        title = re.sub(r"\s+", " ", post.get("title") or "").strip()
+        if not re.search(r"\bfree\b|\$0(\.00)?\b|100%\s*off", title, re.I):
+            continue
+        url = post.get("url") or ""
+        if not url.startswith("http"):
+            url = "https://www.reddit.com" + (post.get("permalink") or "")
+        items.append(
+            _item(
+                id=f"reddit-apphookup-{post.get('id')}",
+                title=title[:120],
+                category="app_free",
+                original_price=None,
+                deal_price="限免",
+                code=None,
+                url=url,
+                expire_text="限免隨時恢復原價",
+                source_note="AppHookup 社群回報限免，下載前確認價格顯示免費。",
+                pinned=False,
+                image=None,
+            )
+        )
+        if len(items) >= 5:
+            break
+    return items
+
+
+def load_previous(id_prefix: str) -> list[dict]:
+    """來源失敗時，從上次 deals.json 撈同來源（id 前綴）舊資料頂著，不開天窗。"""
     try:
         old = json.loads(OUTPUT.read_text(encoding="utf-8"))
-        return [i for i in old.get("items", []) if i.get("category") == category]
+        return [i for i in old.get("items", []) if str(i.get("id", "")).startswith(id_prefix)]
     except Exception:
         return []
 
 
 def main() -> int:
     sources = [
-        ("GamerPower 遊戲限免", fetch_gamerpower, "game_code"),
-        ("GitHub 開發者撿漏", fetch_github, "dev_tool"),
+        ("GamerPower 遊戲限免", fetch_gamerpower, "gamerpower-"),
+        ("CheapShark 史低特價", fetch_cheapshark, "cheapshark-"),
+        ("Reddit Udemy 免費課程", fetch_reddit_udemy, "reddit-udemy-"),
+        ("Reddit AppHookup 限免", fetch_reddit_apphookup, "reddit-apphookup-"),
+        ("GitHub 開發者撿漏", fetch_github, "github-"),
     ]
     items: list[dict] = [_item(**d) for d in MANUAL_DEALS]
 

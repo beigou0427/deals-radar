@@ -21,6 +21,9 @@ deals-radar/
 | 來源 | 分類 | 內容 |
 |---|---|---|
 | GamerPower API | `game_code` | PC 限免遊戲/序號，前 10 筆熱門 |
+| CheapShark API | `game_code` | 史低特價：折扣 ≥85%、US$10 內、Steam 評價 ≥300 則且好評 ≥65%（或 Metacritic ≥70），同遊戲只留最便宜，前 8 筆 |
+| Reddit r/udemyfreebies `.json` | `coupon` | 近 72 小時 Udemy 免費課程券，前 5 筆（自動抽 couponCode） |
+| Reddit r/AppHookup `.json` | `app_free` | 近 72 小時標題含 Free/$0 的 App 限免，前 5 筆 |
 | GitHub Search API | `dev_tool` | ★>500、MIT、2024-06 前未再更新的開源工具 8 個 |
 | `MANUAL_DEALS`（腳本內） | `coupon` / `app_free` | 站長手動補：蝦皮折扣碼、自己的 App/課程置頂（`pinned: true`） |
 

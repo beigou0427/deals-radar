@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T10:37:36+08:00",
+  "updated_at": "2026-12-22T10:44:58+08:00",
   "items": [
     {
       "id": "manual-pinned-beigou",
@@ -156,6 +156,84 @@
       "source_note": "PC, Epic Games Store 限免，點進去照步驟領取入庫，領了就是你的。",
       "pinned": false,
       "image": "https://www.gamerpower.com/offers/1b/6b207153c5fa5.jpg"
+    },
+    {
+      "id": "cheapshark-305785",
+      "title": "- Demonic Mahjong",
+      "category": "game_code",
+      "original_price": "US$16.99",
+      "deal_price": "免費",
+      "code": null,
+      "url": "https://www.cheapshark.com/redirect?dealID=SJ2h0kQOCwBwAyqk32j9AIakcGEvXcIqBCAs1B%252F10fY%253D",
+      "expire_text": "Epic Games Store 特價中，折扣隨時結束",
+      "source_note": "史低級折扣 -100%，Steam 好評 93%，Epic Games Store 領取。",
+      "pinned": false,
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3444020/206b262204aad30e225f430e89486c95192baff1/capsule_231x87.jpg?t=1793351047"
+    },
+    {
+      "id": "cheapshark-165849",
+      "title": "The Incredible Adventures of Van Helsing Anthology",
+      "category": "game_code",
+      "original_price": "US$74.99",
+      "deal_price": "US$5.95",
+      "code": null,
+      "url": "https://www.cheapshark.com/redirect?dealID=tbfhAnpKWgIw3AyPA%252BDmIaYpwSY8JzEReS2X69F3zo4%253D",
+      "expire_text": "GameBillet 特價中，折扣隨時結束",
+      "source_note": "史低級折扣 -92%，Steam 好評 79%，GameBillet 領取。",
+      "pinned": false,
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/75825/capsule_231x87.jpg?t=1705948029"
+    },
+    {
+      "id": "cheapshark-252842",
+      "title": "LEGO Star Wars: The Skywalker Saga Galactic Edition",
+      "category": "game_code",
+      "original_price": "US$69.99",
+      "deal_price": "US$5.77",
+      "code": null,
+      "url": "https://www.cheapshark.com/redirect?dealID=o1xlhLpb3VyKF7qgLENW3eVPY0GWlZJTHsDUoEY%252FUvU%253D",
+      "expire_text": "GameBillet 特價中，折扣隨時結束",
+      "source_note": "史低級折扣 -92%，Steam 好評 90%，GameBillet 領取。",
+      "pinned": false,
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/785847/capsule_231x87.jpg?t=1698432746"
+    },
+    {
+      "id": "cheapshark-237067",
+      "title": "Middle-earth: The Shadow Bundle",
+      "category": "game_code",
+      "original_price": "US$69.99",
+      "deal_price": "US$5.90",
+      "code": null,
+      "url": "https://www.cheapshark.com/redirect?dealID=GbuwYYGcMsW8hFsmf9xqtSqxJDG2ePqShKtL%252B3hcgdM%253D",
+      "expire_text": "GameBillet 特價中，折扣隨時結束",
+      "source_note": "史低級折扣 -92%，Steam 好評 90%，GameBillet 領取。",
+      "pinned": false,
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/648168/capsule_231x87.jpg?t=1773778564"
+    },
+    {
+      "id": "cheapshark-291975",
+      "title": "Dying Light 2: Stay Human Digital Extras Edition",
+      "category": "game_code",
+      "original_price": "US$69.99",
+      "deal_price": "US$6.99",
+      "code": null,
+      "url": "https://www.cheapshark.com/redirect?dealID=R8HMZp4cBuAht96%252BmDNh3j4d6D1v6OXm2z1y33qBJnk%253D",
+      "expire_text": "IndieGala 特價中，折扣隨時結束",
+      "source_note": "史低級折扣 -90%，Steam 好評 79%，IndieGala 領取。",
+      "pinned": false,
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/1150220/a0ced8851916c07adebcaff392330545e078fe1d/capsule_231x87.jpg?t=1738590604"
+    },
+    {
+      "id": "cheapshark-256277",
+      "title": "EA SPORTS PGA TOUR",
+      "category": "game_code",
+      "original_price": "US$69.99",
+      "deal_price": "US$6.99",
+      "code": null,
+      "url": "https://www.cheapshark.com/redirect?dealID=d%252F76kKc8wzdFvnXE2GTj0ruDps28NPqKIfIvQ4AjZ8c%253D",
+      "expire_text": "Epic Games Store 特價中，折扣隨時結束",
+      "source_note": "史低級折扣 -90%，Steam 好評 55%，Epic Games Store 領取。",
+      "pinned": false,
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1677350/capsule_231x87.jpg?t=1777395708"
     },
     {
       "id": "github-18708860",
