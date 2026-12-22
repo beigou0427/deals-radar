@@ -34,8 +34,10 @@ deals-radar/
 | CheapShark API | `game_code` | 史低特價：折扣 ≥85%、US$10 內、Steam 評價 ≥300 則且好評 ≥65%（或 Metacritic ≥70），同遊戲只留最便宜，前 8 筆 |
 | Giveaway of the Day RSS | `app_free` | 每日正版限免軟體（`gotd-`，最新前 5 筆，標準庫 `xml` 解析） |
 | SharewareOnSale RSS | `app_free` | active feed 只篩 `(100% discount)` 限時免費（`sos-`，前 5 筆，標準庫 `xml` 解析） |
-| Reddit r/udemyfreebies `.json` | `coupon` | 近 72 小時 Udemy 免費課程券，前 5 筆（目前免認證回 403/429，保留 fallback） |
-| Reddit r/AppHookup `.json` | `app_free` | 近 72 小時標題含 Free/$0 的 App 限免，前 5 筆（目前免認證回 403/429，保留 fallback） |
+| Reddit r/udemyfreebies（待 Key） | `coupon` | 需免費 Reddit OAuth（`~/.config/deals-radar/reddit.env` 填 `REDDIT_CLIENT_ID`／`REDDIT_CLIENT_SECRET`）；未設定時自動 `[skip-待Key]` 跳過不阻斷 |
+| Reddit r/AppHookup（待 Key） | `app_free` | 同上，設定免費 Reddit OAuth 後自動抓取 iOS／Android／macOS 限免；未設定時 `[skip-待Key]` |
+| IsThereAnyDeal API（待 Key） | `game_code` | `scripts/fetch_itad.py` 需免費 API Key（`~/.config/deals-radar/itad.env` 填 `ITAD_API_KEY`）；未設定時 `[skip-待Key]` 跳過不阻斷 |
+| 免費開放課程與合法電子書 | `resource`（`course-`／`ebook-`） | `scripts/fetch_evergreen.py` 免金鑰查證 5 項：臺大 OCW、陽明交大 OCW、均一教育平台、MIT OCW、Project Gutenberg |
 | 常駐免費資源庫 | `resource`（顯示為「📚 常駐免費」） | `scripts/fetch_evergreen.py` 靜態策展（上限 9 筆，`resource-`）：HyRead／台灣雲端書庫／國資圖數位借閱證、國美館／北美館免票時段、衛福部國健署免費成人健檢、故宮／臺史博免費日、[環境部全國不用品藏寶地圖](https://recycle.moenv.gov.tw/utmap/)；歸🎁免費拿區 |
 | 學生／教育免費禮包 | `student`（免費歸「🎒 學生免費」／折價歸「🎒 學生優惠」） | `scripts/fetch_evergreen.py` 查證 7 項官方教育方案（GitHub Student Pack、Figma、Notion、JetBrains、Canva K-12、Microsoft 365、Spotify 學生優惠） |
 | 台灣中油每週官方油價 | 首頁工具條（`public/data/oil_price.json`） | `scripts/fetch_oil.py` 讀取中油公開 XML API `getCPCMainProdListPrice_XML`（免 Key），每日更新，失敗保留舊檔 |

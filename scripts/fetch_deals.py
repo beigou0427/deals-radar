@@ -43,6 +43,7 @@ import hashlib
 import html
 import json
 import math
+import os
 import re
 import sys
 import time
@@ -68,10 +69,12 @@ from fetch_auction import (  # noqa: E402
 from fetch_evergreen import (  # noqa: E402
     fetch_birthday_freebies,
     fetch_ecommerce_calendar,
+    fetch_free_courses_and_ebooks,
     fetch_phase2_curated,
     fetch_resources,
     fetch_student_deals,
 )
+from fetch_itad import fetch_itad_deals  # noqa: E402
 from fetch_oil import fetch_oil_price  # noqa: E402
 from fetch_grants import (  # noqa: E402
     fetch_devpost_grants,
@@ -586,11 +589,47 @@ def fetch_sharewareonsale() -> list[dict]:
     return items
 
 
+def _load_reddit_oauth_creds() -> tuple[str, str]:
+    cid = os.environ.get("REDDIT_CLIENT_ID", "").strip()
+    csec = os.environ.get("REDDIT_CLIENT_SECRET", "").strip()
+    env_file = Path.home() / ".config" / "deals-radar" / "reddit.env"
+    if (not cid or not csec) and env_file.exists():
+        for raw in env_file.read_text(encoding="utf-8").splitlines():
+            line = raw.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            k, v = k.strip(), v.strip().strip('"').strip("'")
+            if k == "REDDIT_CLIENT_ID" and not cid:
+                cid = v
+            elif k == "REDDIT_CLIENT_SECRET" and not csec:
+                csec = v
+    return cid, csec
+
+
 def _reddit_posts(subreddit: str, limit: int = 25) -> list[dict]:
-    data = get_json(
-        f"https://www.reddit.com/r/{subreddit}/new.json?limit={limit}&raw_json=1"
+    cid, csec = _load_reddit_oauth_creds()
+    if not cid or not csec:
+        print(f"[skip-待Key] Reddit OAuth 尚未設定，跳過 r/{subreddit}（不影響其餘來源）")
+        return []
+    tok_resp = requests.post(
+        "https://www.reddit.com/api/v1/access_token",
+        auth=(cid, csec),
+        data={"grant_type": "client_credentials"},
+        headers={"User-Agent": UA},
+        timeout=TIMEOUT,
     )
-    children = (data.get("data") or {}).get("children") or []
+    tok_resp.raise_for_status()
+    access_token = tok_resp.json().get("access_token") or ""
+    if not access_token:
+        raise ValueError("Reddit OAuth 未回傳 access_token")
+    resp = requests.get(
+        f"https://oauth.reddit.com/r/{subreddit}/new?limit={limit}&raw_json=1",
+        headers={"User-Agent": UA, "Authorization": f"Bearer {access_token}"},
+        timeout=TIMEOUT,
+    )
+    resp.raise_for_status()
+    children = ((resp.json().get("data") or {}).get("children")) or []
     return [c.get("data") or {} for c in children]
 
 
@@ -1088,6 +1127,8 @@ def main() -> int:
         ("SharewareOnSale 免費限免", fetch_sharewareonsale, "sos-"),
         ("Reddit Udemy 免費課程", fetch_reddit_udemy, "reddit-udemy-"),
         ("Reddit AppHookup 限免", fetch_reddit_apphookup, "reddit-apphookup-"),
+        ("IsThereAnyDeal 授權跨店史低", fetch_itad_deals, "itad-"),
+        ("免費開放課程與合法電子書", fetch_free_courses_and_ebooks, "course-"),
         ("常駐免費資源庫", fetch_resources, "resource-"),
         ("壽星免費領（免低消）", fetch_birthday_freebies, "birthday-"),
         ("學生／教育免費禮包", fetch_student_deals, "student-"),

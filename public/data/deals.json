@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T15:21:14+08:00",
+  "updated_at": "2026-12-22T15:23:22+08:00",
   "items": [
     {
       "id": "ptt-life-m-1797784995-a-7f6",
@@ -1340,6 +1340,126 @@
         }
       ],
       "action_type": "direct_link"
+    },
+    {
+      "id": "course-ntu-ocw",
+      "title": "臺大開放式課程 NTU OCW（全免費大學影音課程）",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "常駐免費",
+      "code": null,
+      "url": "https://ocw.aca.ntu.edu.tw/",
+      "expire_text": "常駐免費（免註冊直接觀看）",
+      "source_note": "台灣大學公開大學部／研究所影音課程與講義，涵蓋人文、管理、經濟、資工、醫學等領域。",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "免費條件：免付費、免註冊即可線上觀看完整課程影音與下載講義",
+      "filter_pass": "臺大 OCW 官網實測 HTTP 200",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 開啟臺大開放式課程官網，免註冊即可瀏覽。\n2. 依學院或關鍵字挑選課程。\n3. 直接觀看影音並下載開放授權講義。",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "常駐免費公共資源"
+        }
+      ]
+    },
+    {
+      "id": "course-nycu-ocw",
+      "title": "陽明交大開放式課程 NYCU OCW（理工／資工強項）",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "常駐免費",
+      "code": null,
+      "url": "https://ocw.nycu.edu.tw/",
+      "expire_text": "常駐免費（免註冊直接觀看）",
+      "source_note": "微積分、線性代數、物理、程式設計與生醫等熱門免費中文課程，自學轉職超實用。",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "免費條件：免註冊免費觀看完整大學影音課程",
+      "filter_pass": "陽明交大 OCW 官網實測 HTTP 200",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 前往陽明交大 OCW 官網依科目篩選課程。\n2. 免登入即可連續觀看課程影音。\n3. 可搭配筆記工具安排自學進度。",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "常駐免費公共資源"
+        }
+      ]
+    },
+    {
+      "id": "course-junyi",
+      "title": "均一教育平台（國中小至高中免費數理程式課）",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "常駐免費",
+      "code": null,
+      "url": "https://www.junyiacademy.org/",
+      "expire_text": "常駐免費（公益教育平台）",
+      "source_note": "台灣本土公益免費學習平台，涵蓋國中小至高中數學、自然、英文與程式素養。",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "免費條件：公益免費平台，註冊免費帳號即可紀錄學習進度與練習題",
+      "filter_pass": "均一教育平台官網實測 HTTP 200",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 開啟均一教育平台並依年級與科目進入課程。\n2. 觀看短影音教學並做即時互動練習。\n3. 家長／學生可免費註冊追蹤進度。",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "常駐免費公共資源"
+        }
+      ]
+    },
+    {
+      "id": "course-mit-ocw",
+      "title": "MIT OpenCourseWare（麻省理工 2,500+ 門免費課程）",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "常駐免費",
+      "code": null,
+      "url": "https://ocw.mit.edu/",
+      "expire_text": "常駐免費（免註冊免付費）",
+      "source_note": "全球最知名免費開放式課程庫，含講義、作業、考題與完整 CS／AI／商管影音。",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "免費條件：完全免費開放取用（免註冊帳號，含英文影音與字幕）",
+      "filter_pass": "MIT OCW 官網實測 HTTP 200",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 進入 MIT OCW 依系所或主題搜尋（如 AI、Algorithms）。\n2. 免註冊即可下載全套講義、作業與考古題。\n3. 影音支援 YouTube 自動翻譯字幕。",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "常駐免費公共資源"
+        }
+      ]
+    },
+    {
+      "id": "ebook-gutenberg",
+      "title": "Project Gutenberg（70,000+ 本合法免費公版電子書）",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "常駐免費",
+      "code": null,
+      "url": "https://www.gutenberg.org/",
+      "expire_text": "常駐免費（合法公版授權）",
+      "source_note": "收錄超過 7 萬本版權期滿的經典名著電子書（含 Kindle／EPUB／HTML），免註冊直接下載。",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "免費條件：100% 合法公版電子書，免註冊可下載 EPUB／Kindle 格式",
+      "filter_pass": "Project Gutenberg 官網實測 HTTP 200",
+      "action_type": "guide_modal",
+      "how_to_claim": "1. 前往 Project Gutenberg 搜尋書名、作者或熱門排行。\n2. 選擇 EPUB3／Kindle／純文字格式直接免費下載。\n3. 匯入手機閱讀器或電子紙即可離線閱讀。",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "常駐免費公共資源"
+        }
+      ]
     },
     {
       "id": "resource-hyread-library",
