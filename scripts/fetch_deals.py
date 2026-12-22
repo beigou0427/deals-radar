@@ -76,6 +76,7 @@ from fetch_evergreen import (  # noqa: E402
     fetch_student_deals,
 )
 from fetch_itad import fetch_itad_deals  # noqa: E402
+from fetch_line_stickers import fetch_line_free_stickers  # noqa: E402
 from fetch_oil import fetch_oil_price  # noqa: E402
 from fetch_grants import (  # noqa: E402
     fetch_devpost_grants,
@@ -1259,6 +1260,9 @@ def apply_pool_tags(items: list[dict]) -> None:
         if dp == "壽星免費（免低消）":
             _add_tag(it, "免費拿", "free", "查證免低消壽星免費領取")
             continue
+        if dp == "免費貼圖":
+            _add_tag(it, "免費拿", "free", "LINE 官方加好友免費領取")
+            continue
 
         orig_num = _parse_price_num(it.get("original_price"))
         deal_num = _parse_price_num(it.get("deal_price"))
@@ -1377,6 +1381,7 @@ def main() -> int:
         ("IsThereAnyDeal 授權跨店史低", fetch_itad_deals, "itad-"),
         ("免費開放課程與合法電子書", fetch_free_courses_and_ebooks, "course-"),
         ("常駐免費資源庫", fetch_resources, "resource-"),
+        ("LINE 官方免費貼圖直領", fetch_line_free_stickers, "sticker-line-"),
         ("壽星免費領（免低消）", fetch_birthday_freebies, "birthday-"),
         ("學生／教育免費禮包", fetch_student_deals, "student-"),
         ("電商常態大促免運日曆", fetch_ecommerce_calendar, "promo-cal-"),

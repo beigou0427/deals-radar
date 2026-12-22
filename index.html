@@ -698,7 +698,7 @@ function friendlyCta(it, isCompare) {
   if (id.startsWith("promo-cal-")) return "去活動頁查看 →";
   if (id.startsWith("fastfood-")) return "去官方券專區 →";
   if (id.startsWith("coffee-starbucks")) return "去星巴克公告 →";
-  if (id.startsWith("sticker-line-")) return "去 LINE 貼圖小舖 →";
+  if (id.startsWith("sticker-line-")) return "去 LINE 免費領貼圖 →";
   if (id.startsWith("delivery-")) return "去官方領優惠 →";
   if (id.startsWith("ride-linego")) return "去 LINE GO →";
   if (id.startsWith("card-")) return "去銀行官網查 →";
@@ -758,13 +758,14 @@ function isAnomalyOrViral(it) {
 }
 
 function freePriorityTier(it) {
-  // 1: 異常／爆紅的泛用免費 → 2: 泛用免費（速食/LINE貼圖/吃喝/優惠券/壽星/補助/學生/常駐）→ 3: 其他免費（如軟體限免）→ 4: 遊戲限免 → 5: 開發者
-  if (it.category === "dev_tool") return 5;
-  if (it.category === "game_code") return 4;
+  // 1: 異常／爆紅的泛用免費 → 2: 限時直領泛用免費（LINE 貼圖／PTT 吃喝速食免費）→ 3: 常駐泛用免費（補助/學生/常駐/壽星）→ 4: 其他免費（如軟體限免）→ 5: 遊戲限免 → 6: 開發者
+  if (it.category === "dev_tool") return 6;
+  if (it.category === "game_code") return 5;
   if (isGeneralFree(it) && isAnomalyOrViral(it)) return 1;
-  if (isGeneralFree(it)) return 2;
-  if (isFreeDeal(it)) return 3;
-  return 4;
+  if (isGeneralFree(it) && (String(it.id || "").startsWith("sticker-line-") || it.category === "eat_drink" || it.category === "fastfood")) return 2;
+  if (isGeneralFree(it)) return 3;
+  if (isFreeDeal(it)) return 4;
+  return 5;
 }
 
 function sortDeals(items) {
@@ -818,22 +819,22 @@ function sortDeals(items) {
     return a.idx - b.idx;
   });
 
-  // 在「熱門」模式下，對第 2 層泛用免費（無異常）做輕度多樣性穿插，避免前 10 筆全被單一類別佔滿
+  // 在「熱門」模式下，對第 3 層常駐泛用免費（無異常）做輕度多樣性穿插，保留限時直領（LINE 貼圖／PTT 免費）穩居最前段
   if (sortMode === "hot" && primaryTab === "free" && subTab === "all" && !keyword.trim()) {
     const out = [];
-    const tier2 = [];
-    let t2Start = -1;
+    const tier3 = [];
+    let t3Start = -1;
     for (const x of mapped) {
-      if (votes[x.item.id] !== "dead" && !x.item.pinned && x.item.direct_claim !== false && freePriorityTier(x.item) === 2) {
-        if (t2Start === -1) t2Start = out.length;
-        tier2.push(x);
+      if (votes[x.item.id] !== "dead" && !x.item.pinned && x.item.direct_claim !== false && freePriorityTier(x.item) === 3) {
+        if (t3Start === -1) t3Start = out.length;
+        tier3.push(x);
       } else {
         out.push(x);
       }
     }
-    if (tier2.length && t2Start !== -1) {
+    if (tier3.length && t3Start !== -1) {
       const buckets = new Map();
-      for (const x of tier2) {
+      for (const x of tier3) {
         const bk = freeBucketKey(x.item);
         if (!buckets.has(bk)) buckets.set(bk, []);
         buckets.get(bk).push(x);
@@ -843,14 +844,14 @@ function sortDeals(items) {
       );
       const interleaved = [];
       let round = 0;
-      while (interleaved.length < tier2.length) {
+      while (interleaved.length < tier3.length) {
         for (const k of orderKeys) {
           const arr = buckets.get(k);
           if (round < arr.length) interleaved.push(arr[round]);
         }
         round++;
       }
-      out.splice(t2Start, 0, ...interleaved);
+      out.splice(t3Start, 0, ...interleaved);
       return out.map((x) => x.item);
     }
   }

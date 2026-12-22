@@ -43,7 +43,8 @@ deals-radar/
 | 台灣中油每週官方油價 | 首頁工具條（`public/data/oil_price.json`） | `scripts/fetch_oil.py` 讀取中油公開 XML API `getCPCMainProdListPrice_XML`（免 Key），每日更新，失敗保留舊檔 |
 | 電商常態大促免運日曆 | `coupon`（已暫停） | P0 直達原則下架：原 4 筆（蝦皮／PChome／momo／博客來）僅落官網首頁、無直接領券頁，待取得真實直達券頁再補 |
 | 速食優惠碼／官方券專區 | `fastfood`（顯示為「🍔 速食優惠」） | PTT 擴大至 5 頁／上限 14 筆自動將速食情報分入 `fastfood`（有碼即 `copy_and_open` 並直達肯德基／必勝客／漢堡王官方券頁）＋3 大品牌官方券專區（不杜撰過期碼） |
-| 咖啡買一送一活動公告 | `eat_drink` | 星巴克官方活動公告頁（誠實標註 `direct_claim: false` 需手動查找當日活動）；原 LINE 貼圖／外送／乘車金首頁項已依 P0 直達原則下架。另支援 `data/manual_coupons.json` 人工補充（具 `expires_at` 自動下架） |
+| 咖啡買一送一活動公告 | `eat_drink` | 星巴克官方活動公告頁（誠實標註 `direct_claim: false` 需手動查找當日活動）；原外送／乘車首頁項已依 P0 直達原則下架。另支援 `data/manual_coupons.json` 人工補充（具 `expires_at` 自動下架） |
+| LINE 官方免費貼圖直領 | `resource`（`sticker-line-`） | `scripts/fetch_line_stickers.py` 逐組實測 `store.line.me/officialaccount/event/sticker/<id>/zh-Hant`（`HTTP 200`、加官方帳號好友即可直領，`direct_claim: true`），即時解析下載期限寫入 `expires_at` 到期自動下架；目前 **8 組**置於「🎁 免費拿」最前段 |
 | 信用卡單卡回饋速查／哩程甜點位 | `credit_card` / `travel` | 4 張台灣熱門單卡直達頁（國泰 CUBE、玉山 Unicard、富邦 J 卡、永豐 DAWHO）＋5 筆人工實掃 TPE 60 天哩程甜點位（`seats.aero/i/...` 單班直達，**明顯標註來源且不進自動排程，附 `expires_at` 到期自動下架**）；原台新總覽頁與全聯首頁已下架 |
 | 壽星免費領（免低消） | `birthday`（顯示為「🎂 壽星免費」） | `scripts/fetch_evergreen.py` 逐家查證確定**免消費／免低消／壽星本人免門票**清單（15 家，`birthday-`），附 `applicable_months` 供前端月份篩選；未通過免低消查證或已停辦者一律不列入；歸🎁免費拿區 |
 | GitHub Search API | `dev_tool` | ★>500、MIT、2024-06 前未再更新的開源工具 8 個 |

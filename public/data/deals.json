@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T16:31:51+08:00",
+  "updated_at": "2026-12-22T16:52:48+08:00",
   "items": [
     {
       "id": "ptt-life-m-1797784995-a-7f6",
@@ -108,15 +108,15 @@
       "title": "[情報] 露得清洗面乳49元",
       "category": "eat_drink",
       "original_price": null,
-      "deal_price": "🔥 22 推",
+      "deal_price": "🔥 23 推",
       "code": null,
       "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1797775795.A.58A.html",
       "expire_text": "PTT 情報日期：12/20",
-      "source_note": "PTT Lifeismoney 省錢板（22 推 · 12/20），點下方看 PTT 原文與推文回報。",
+      "source_note": "PTT Lifeismoney 省錢板（23 推 · 12/20），點下方看 PTT 原文與推文回報。",
       "pinned": false,
       "image": null,
-      "baseline_note": "社群熱度：PTT Lifeismoney 22 推（12/20，未附市價基準）",
-      "filter_pass": "PTT [情報] 非回文 · 22 推（門檻 ≥10 推）· 近 3 天內",
+      "baseline_note": "社群熱度：PTT Lifeismoney 23 推（12/20，未附市價基準）",
+      "filter_pass": "PTT [情報] 非回文 · 23 推（門檻 ≥10 推）· 近 3 天內",
       "action_type": "direct_link",
       "direct_claim": true
     },
@@ -189,6 +189,23 @@
       "direct_claim": true
     },
     {
+      "id": "ptt-life-m-1797925551-a-426",
+      "title": "[情報] LG 27G411A 27吋螢幕 2608元",
+      "category": "eat_drink",
+      "original_price": null,
+      "deal_price": "🔥 13 推",
+      "code": null,
+      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1797925551.A.426.html",
+      "expire_text": "PTT 情報日期：12/22",
+      "source_note": "PTT Lifeismoney 省錢板（13 推 · 12/22），點下方看 PTT 原文與推文回報。",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "社群熱度：PTT Lifeismoney 13 推（12/22，未附市價基準）",
+      "filter_pass": "PTT [情報] 非回文 · 13 推（門檻 ≥10 推）· 近 3 天內",
+      "action_type": "direct_link",
+      "direct_claim": true
+    },
+    {
       "id": "ptt-life-m-1797817377-a-794",
       "title": "[情報] 12月第三輪JCB悠遊聯名卡自動加值10%回饋",
       "category": "eat_drink",
@@ -218,23 +235,6 @@
       "pinned": false,
       "image": null,
       "baseline_note": "社群熱度：PTT Lifeismoney 10 推（12/21，未附市價基準）",
-      "filter_pass": "PTT [情報] 非回文 · 10 推（門檻 ≥10 推）· 近 3 天內",
-      "action_type": "direct_link",
-      "direct_claim": true
-    },
-    {
-      "id": "ptt-life-m-1797673153-a-012",
-      "title": "[情報] 加入江粉明年免費獲得江賢二藝術園區門票",
-      "category": "eat_drink",
-      "original_price": null,
-      "deal_price": "🔥 10 推",
-      "code": null,
-      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1797673153.A.012.html",
-      "expire_text": "PTT 情報日期：12/19",
-      "source_note": "PTT Lifeismoney 省錢板（10 推 · 12/19），點下方看 PTT 原文與推文回報。",
-      "pinned": false,
-      "image": null,
-      "baseline_note": "社群熱度：PTT Lifeismoney 10 推（12/19，未附市價基準）",
       "filter_pass": "PTT [情報] 非回文 · 10 推（門檻 ≥10 推）· 近 3 天內",
       "action_type": "direct_link",
       "direct_claim": true
@@ -558,14 +558,14 @@
       "title": "【臺北市士林區】數位照相機",
       "category": "auction",
       "original_price": null,
-      "deal_price": "出價 NT$6,180",
+      "deal_price": "出價 NT$7,280",
       "code": null,
       "url": "https://shwoo.gov.taipei/shwoo/newproduct/newproduct00/product?AUID=965676",
       "expire_text": "截標：2026-12-24",
       "source_note": "臺北惜物網公開拍賣標的，須依原站規定註冊與競標（未估市價、不宣稱折數）。",
       "pinned": false,
       "image": null,
-      "baseline_note": "起標底價 NT$50｜目前出價 NT$6,180｜截標：2026-12-24（政府公開標售，未估市價）",
+      "baseline_note": "起標底價 NT$50｜目前出價 NT$7,280｜截標：2026-12-24（政府公開標售，未估市價）",
       "filter_pass": "臺北惜物網公開拍賣 · 截止日未過 · 篩選 3C／車輛／家電等一般人有感標的",
       "direct_claim": true,
       "action_type": "direct_link"
@@ -1748,6 +1748,206 @@
       ]
     },
     {
+      "id": "sticker-line-38436",
+      "title": "LINE 免費貼圖｜星巴克歡慶熊夥伴",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "免費貼圖",
+      "code": null,
+      "url": "https://store.line.me/officialaccount/event/sticker/38436/zh-Hant",
+      "expire_text": "截止：2027-01-14（使用效期 180 天）",
+      "expires_at": "2027-01-14",
+      "source_note": "加「星巴克 Starbucks」官方帳號好友即可免費下載；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
+      "pinned": false,
+      "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38436/LINEStorePC/main.png?v=1",
+      "baseline_note": "領取條件：加「星巴克 Starbucks」LINE 官方帳號好友免費下載｜使用效期 180 天｜截止 2027-01-14",
+      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
+      "direct_claim": true,
+      "action_type": "direct_link",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "LINE 官方加好友免費領取"
+        }
+      ]
+    },
+    {
+      "id": "sticker-line-38365",
+      "title": "LINE 免費貼圖｜胖鯊魚鯊西米×合庫 超鯊可愛!",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "免費貼圖",
+      "code": null,
+      "url": "https://store.line.me/officialaccount/event/sticker/38365/zh-Hant",
+      "expire_text": "截止：2027-01-14（使用效期 180 天）",
+      "expires_at": "2027-01-14",
+      "source_note": "加「合作金庫銀行」官方帳號好友即可免費下載；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
+      "pinned": false,
+      "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38365/LINEStorePC/main.png?v=1",
+      "baseline_note": "領取條件：加「合作金庫銀行」LINE 官方帳號好友免費下載｜使用效期 180 天｜截止 2027-01-14",
+      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
+      "direct_claim": true,
+      "action_type": "direct_link",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "LINE 官方加好友免費領取"
+        }
+      ]
+    },
+    {
+      "id": "sticker-line-38429",
+      "title": "LINE 免費貼圖｜華南銀行與嗚比的朋友 羊年開運大禮包",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "免費貼圖",
+      "code": null,
+      "url": "https://store.line.me/officialaccount/event/sticker/38429/zh-Hant",
+      "expire_text": "截止：2027-01-21（使用效期 180 天）",
+      "expires_at": "2027-01-21",
+      "source_note": "加「華南銀行」官方帳號好友即可免費下載；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
+      "pinned": false,
+      "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38429/LINEStorePC/main.png?v=1",
+      "baseline_note": "領取條件：加「華南銀行」LINE 官方帳號好友免費下載｜使用效期 180 天｜截止 2027-01-21",
+      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
+      "direct_claim": true,
+      "action_type": "direct_link",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "LINE 官方加好友免費領取"
+        }
+      ]
+    },
+    {
+      "id": "sticker-line-38437",
+      "title": "LINE 免費貼圖｜信義房屋｜暖萌黃金獵犬TuTu陪你過好節",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "免費貼圖",
+      "code": null,
+      "url": "https://store.line.me/officialaccount/event/sticker/38437/zh-Hant",
+      "expire_text": "截止：2027-01-21（使用效期 180 天）",
+      "expires_at": "2027-01-21",
+      "source_note": "加「信義房屋」官方帳號好友即可免費下載；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
+      "pinned": false,
+      "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38437/LINEStorePC/main.png?v=1",
+      "baseline_note": "領取條件：加「信義房屋」LINE 官方帳號好友免費下載｜使用效期 180 天｜截止 2027-01-21",
+      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
+      "direct_claim": true,
+      "action_type": "direct_link",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "LINE 官方加好友免費領取"
+        }
+      ]
+    },
+    {
+      "id": "sticker-line-38360",
+      "title": "LINE 免費貼圖｜保誠女神×周氏喵喵 日常神隊友隨你填",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "免費貼圖",
+      "code": null,
+      "url": "https://store.line.me/officialaccount/event/sticker/38360/zh-Hant",
+      "expire_text": "截止：2027-01-07（使用效期 180 天）",
+      "expires_at": "2027-01-07",
+      "source_note": "加「保誠人壽e顧問」官方帳號好友即可免費下載（可自填文字）；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
+      "pinned": false,
+      "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38360/LINEStorePC/main.png?v=1",
+      "baseline_note": "領取條件：加「保誠人壽e顧問」LINE 官方帳號好友免費下載（可自填文字）｜使用效期 180 天｜截止 2027-01-07",
+      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
+      "direct_claim": true,
+      "action_type": "direct_link",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "LINE 官方加好友免費領取"
+        }
+      ]
+    },
+    {
+      "id": "sticker-line-38381",
+      "title": "LINE 免費貼圖｜JCB × 87小兔 歡樂應援篇",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "免費貼圖",
+      "code": null,
+      "url": "https://store.line.me/officialaccount/event/sticker/38381/zh-Hant",
+      "expire_text": "截止：2027-01-05（使用效期 90 天）",
+      "expires_at": "2027-01-05",
+      "source_note": "加「JCB Taiwan」官方帳號好友即可免費下載（限前 200,000 名）；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
+      "pinned": false,
+      "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38381/LINEStorePC/main.png?v=1",
+      "baseline_note": "領取條件：加「JCB Taiwan」LINE 官方帳號好友免費下載（限前 200,000 名）｜使用效期 90 天｜截止 2027-01-05",
+      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
+      "direct_claim": true,
+      "action_type": "direct_link",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "LINE 官方加好友免費領取"
+        }
+      ]
+    },
+    {
+      "id": "sticker-line-38449",
+      "title": "LINE 免費貼圖｜小美洲豹非凡篇章限定貼圖",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "免費貼圖",
+      "code": null,
+      "url": "https://store.line.me/officialaccount/event/sticker/38449/zh-Hant",
+      "expire_text": "截止：2027-01-14（使用效期 180 天）",
+      "expires_at": "2027-01-14",
+      "source_note": "加「Cartier 卡地亞」官方帳號好友即可免費下載；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
+      "pinned": false,
+      "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38449/LINEStorePC/main.png?v=1",
+      "baseline_note": "領取條件：加「Cartier 卡地亞」LINE 官方帳號好友免費下載｜使用效期 180 天｜截止 2027-01-14",
+      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
+      "direct_claim": true,
+      "action_type": "direct_link",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "LINE 官方加好友免費領取"
+        }
+      ]
+    },
+    {
+      "id": "sticker-line-38268",
+      "title": "LINE 免費貼圖｜LINE TV ｜ ㄅㄅㄐ",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "免費貼圖",
+      "code": null,
+      "url": "https://store.line.me/officialaccount/event/sticker/38268/zh-Hant",
+      "expire_text": "截止：2027-01-20（使用效期 90 天）",
+      "expires_at": "2027-01-20",
+      "source_note": "加「LINE TV」官方帳號好友即可免費下載；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
+      "pinned": false,
+      "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38268/LINEStorePC/main.png?v=1",
+      "baseline_note": "領取條件：加「LINE TV」LINE 官方帳號好友免費下載｜使用效期 90 天｜截止 2027-01-20",
+      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
+      "direct_claim": true,
+      "action_type": "direct_link",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "LINE 官方加好友免費領取"
+        }
+      ]
+    },
+    {
       "id": "birthday-br31",
       "title": "31 冰淇淋（Baskin-Robbins）｜當月壽星免費標準單球 1 球",
       "category": "birthday",
@@ -2807,10 +3007,10 @@
       "code": null,
       "url": "https://github.com/VincentGarreau/particles.js",
       "expire_text": "最後更新 2024-03-28，MIT 授權可商用改造",
-      "source_note": "GitHub 高星 MIT 開源專案（★ 30,163・主要語言：JavaScript），多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
+      "source_note": "GitHub 高星 MIT 開源專案（★ 30,162・主要語言：JavaScript），多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
       "image": "https://avatars.githubusercontent.com/u/961898?v=4",
-      "filter_pass": "★ 30,163 · MIT 授權 · 未封存 · 最後更新 2024-03-28",
+      "filter_pass": "★ 30,162 · MIT 授權 · 未封存 · 最後更新 2024-03-28",
       "direct_claim": true,
       "action_type": "direct_link"
     },
