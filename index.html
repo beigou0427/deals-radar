@@ -125,7 +125,7 @@
       </div>
       <div class="flex shrink-0 items-center gap-1.5">
         <span id="total-count" class="hidden rounded-full bg-zinc-100 px-2.5 py-1 text-[11px] font-semibold text-zinc-600 sm:inline-flex">載入中</span>
-        <a href="#tools-section" class="hidden min-h-[36px] items-center rounded-full border border-zinc-200 bg-white px-3 py-1 text-[11.5px] font-semibold text-zinc-700 transition hover:bg-zinc-50 sm:inline-flex">🧰 工具</a>
+        <button type="button" id="desktop-scratch-btn" class="hidden min-h-[36px] items-center rounded-full border border-zinc-200 bg-white px-3 py-1 text-[11.5px] font-semibold text-zinc-700 transition hover:bg-zinc-50 sm:inline-flex">🪙 刮除好價</button>
       </div>
     </div>
 
@@ -153,6 +153,15 @@
     <span class="skel inline-block h-[36px] w-24 shrink-0 rounded-full" aria-hidden="true"></span>
     <span class="skel inline-block h-[36px] w-20 shrink-0 rounded-full" aria-hidden="true"></span>
   </div>
+
+  <!-- 刮除好價專區標題條（僅切到「🪙 刮除好價」時顯示） -->
+  <section id="scratch-zone-banner" class="deal-card mb-2.5 hidden rounded-xl border border-amber-300 bg-amber-50/80 px-3 py-2.5" aria-label="刮除好價專區">
+    <div class="flex items-center justify-between gap-2">
+      <h1 class="text-[14px] font-extrabold text-zinc-900">🪙 刮除好價專區</h1>
+      <span id="scratch-zone-count" class="shrink-0 rounded-full border border-amber-400 bg-white px-2.5 py-0.5 text-[11px] font-bold text-amber-900">15 張刮刮樂</span>
+    </div>
+    <p class="mt-0.5 text-[11.5px] font-medium text-zinc-700">卡面直接看 PChome 參考價，左右刮開看蝦皮好價與幾折（刮不動點右下直接開）。</p>
+  </section>
 
   <!-- 排序與狀態列（熱門 / 最新 / 快到期 + 筆數與更新時間） -->
   <div id="sort-bar" class="mb-2.5 flex items-center justify-between gap-2">
@@ -189,9 +198,17 @@
   <p id="empty" class="hidden rounded-xl border border-dashed border-zinc-300 bg-white px-5 py-10 text-center text-sm font-medium text-zinc-500">找不到符合條件的好康，試試清除搜尋或切換其他分類。</p>
   <p id="error" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-5 py-8 text-center text-sm font-semibold text-rose-700">暫時載入不到資料，請稍後重新整理。</p>
 
-  <!-- 下收工具區：跑馬燈 / 超商即期倒數 / 中油油價 / 機票走勢入口 / 單價換算器 -->
-  <section id="tools-section" aria-label="省錢工具箱與即時快訊" class="mt-8 scroll-mt-28 space-y-2.5 border-t border-zinc-200 pt-5">
-    <h2 class="text-sm font-bold text-zinc-800">🧰 省錢工具箱＆即時快訊</h2>
+  <!-- 頁尾工具箱（預設摺疊保留全部功能：跑馬燈 / 超商即期倒數 / 中油油價 / 機票走勢入口 / 單價換算器） -->
+  <section id="tools-section" aria-label="省錢工具箱與即時快訊" class="mt-6 border-t border-zinc-200 pt-4">
+    <button id="tools-toggle" type="button" aria-expanded="false" aria-controls="tools-drawer"
+      class="deal-card flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl border border-zinc-200 bg-white px-3 py-2.5 text-left transition hover:bg-zinc-50">
+      <div class="min-w-0">
+        <span class="block text-[13px] font-bold text-zinc-900">🧰 省錢工具箱＆即時快訊</span>
+        <span class="block truncate text-[11px] font-medium text-zinc-500">超商即期 · 中油油價 · 機票走勢 · 單價換算</span>
+      </div>
+      <span id="tools-chevron" class="shrink-0 rounded-full bg-zinc-100 px-2.5 py-1 text-[11px] font-semibold text-zinc-700">展開 ▾</span>
+    </button>
+    <div id="tools-drawer" class="mt-2.5 hidden space-y-2.5">
 
     <!-- 即時撿漏快訊跑馬燈 -->
     <div id="ticker" aria-label="即時撿漏快訊跑馬燈" class="no-scrollbar hidden overflow-hidden rounded-lg bg-zinc-900 text-amber-200">
@@ -296,6 +313,7 @@
       <button type="button" id="calc-reset" class="rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50">清空</button>
     </div>
   </section><!-- end unit-calc -->
+    </div><!-- end tools-drawer -->
   </section><!-- end tools-section -->
 
   <!-- 精簡頁尾 -->
@@ -321,7 +339,7 @@
   <button type="button" data-bnav="featured" class="flex min-h-[48px] flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-bold text-orange-600 transition"><span>🔥</span><span>精選</span></button>
   <button type="button" data-bnav="free" class="flex min-h-[48px] flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold text-zinc-500 transition"><span>🎁</span><span>免費拿</span></button>
   <button type="button" data-bnav="bargain" class="flex min-h-[48px] flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold text-zinc-500 transition"><span>💰</span><span>撿便宜</span></button>
-  <button type="button" data-bnav="tools" class="flex min-h-[48px] flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold text-zinc-500 transition"><span>🧰</span><span>工具</span></button>
+  <button type="button" data-bnav="scratch" class="flex min-h-[48px] flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold text-zinc-500 transition"><span>🪙</span><span>刮除好價</span></button>
 </nav>
 
 <!-- 領取步驟說明彈窗（guide_modal） -->
@@ -515,9 +533,7 @@ let hideDead = false;
 let activeMonth = 0;
 let keyword = "";
 let cvsExpanded = false;
-let bottomToolsActive = false;
-let _toolsLockUntil = 0;
-let _skipAutoLoad = false;
+let toolsExpanded = false;
 let renderedCount = 0;
 let currentFilteredItems = [];
 let loadMoreObserver = null;
@@ -1235,6 +1251,7 @@ function itemsInPrimary(tab) {
   if (tab === "free") return allItems.filter(isFreeDeal);
   if (tab === "bargain") return allItems.filter((it) => !isFreeDeal(it));
   if (tab === "anomaly") return allItems.filter((it) => Boolean(it.anomaly_badge));
+  if (tab === "scratch") return allItems.filter((it) => it.category === "price_compare");
   return allItems;
 }
 
@@ -1398,13 +1415,18 @@ function syncBottomNavHighlight() {
   const isSearching = Boolean(keyword.trim());
   document.querySelectorAll("[data-bnav]").forEach((btn) => {
     const k = btn.dataset.bnav;
-    const active = k === "tools"
-      ? bottomToolsActive
-      : (!bottomToolsActive && !isSearching && primaryTab === k);
+    const active = !isSearching && primaryTab === k;
     btn.className = `flex min-h-[48px] flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] transition ${
       active ? "font-bold text-orange-600" : "font-semibold text-zinc-500"
     }`;
   });
+  const dBtn = $("desktop-scratch-btn");
+  if (dBtn) {
+    const active = !isSearching && primaryTab === "scratch";
+    dBtn.className = active
+      ? "hidden min-h-[36px] items-center rounded-full border border-orange-500 bg-orange-50 px-3 py-1 text-[11.5px] font-bold text-orange-700 transition sm:inline-flex"
+      : "hidden min-h-[36px] items-center rounded-full border border-zinc-200 bg-white px-3 py-1 text-[11.5px] font-semibold text-zinc-700 transition hover:bg-zinc-50 sm:inline-flex";
+  }
 }
 
 function renderNav() {
@@ -1432,7 +1454,6 @@ function renderNav() {
       primaryTab = btn.dataset.ptab;
       subTab = "all";
       activeMonth = 0;
-      bottomToolsActive = false;
       if (keyword.trim()) {
         keyword = "";
         $("search").value = "";
@@ -1443,6 +1464,19 @@ function renderNav() {
     }));
 
   syncBottomNavHighlight();
+
+  const bannerEl = $("scratch-zone-banner");
+  const showBanner = !isLoading && !isSearching && primaryTab === "scratch";
+  if (bannerEl) {
+    bannerEl.classList.toggle("hidden", !showBanner);
+    if (showBanner) {
+      const scPool = hideDead
+        ? itemsInPrimary("scratch").filter((it) => votes[it.id] !== "dead")
+        : itemsInPrimary("scratch");
+      const cntEl = $("scratch-zone-count");
+      if (cntEl) cntEl.textContent = `${scPool.length} 張刮刮樂`;
+    }
+  }
 
   const subTabsEl = $("sub-tabs");
   if (isLoading) {
@@ -1459,28 +1493,43 @@ function renderNav() {
   }
   subTabsEl.classList.remove("hidden");
 
-  // 次分類膠囊（動態依主分類只顯示有資料項目；隱藏失效時同步扣除）
-  const rawPool = itemsInPrimary(primaryTab);
-  const pool = hideDead ? rawPool.filter((it) => votes[it.id] !== "dead") : rawPool;
-  const catCounts = {};
-  pool.forEach((it) => {
-    const sk = subKeyForPrimary(primaryTab, it);
-    catCounts[sk] = (catCounts[sk] || 0) + 1;
-  });
-  const orderBase = primaryTab === "featured"
-    ? SUB_ORDER_FEATURED
-    : primaryTab === "free"
-      ? SUB_ORDER_FREE
-      : SUB_ORDER_BARGAIN;
-  const subKeys = orderBase.filter((k) => (catCounts[k] || 0) > 0);
-  Object.keys(catCounts).forEach((k) => {
-    if (!subKeys.includes(k)) subKeys.push(k);
-  });
-  if (subTab !== "all" && !subKeys.includes(subTab)) subTab = "all";
+  let subArr;
+  if (primaryTab === "scratch") {
+    const rawPool = itemsInPrimary("scratch");
+    const pool = hideDead ? rawPool.filter((it) => votes[it.id] !== "dead") : rawPool;
+    const realN = pool.filter((it) => Number(it.shopee_price_min) > 0).length;
+    const pchomeN = pool.filter((it) => Array.isArray(it.competitors) && it.competitors.some((c) => c && Number(c.price) > 0)).length;
+    const allowed = new Set(["all", "real_deal", "with_pchome"]);
+    if (!allowed.has(subTab)) subTab = "all";
+    subArr = [
+      { key: "all", label: `全部 ${pool.length}` },
+      { key: "real_deal", label: `🔥 有真實好價 ${realN}` },
+      { key: "with_pchome", label: `🏪 有 PChome 對照 ${pchomeN}` },
+    ];
+  } else {
+    // 次分類膠囊（動態依主分類只顯示有資料項目；隱藏失效時同步扣除）
+    const rawPool = itemsInPrimary(primaryTab);
+    const pool = hideDead ? rawPool.filter((it) => votes[it.id] !== "dead") : rawPool;
+    const catCounts = {};
+    pool.forEach((it) => {
+      const sk = subKeyForPrimary(primaryTab, it);
+      catCounts[sk] = (catCounts[sk] || 0) + 1;
+    });
+    const orderBase = primaryTab === "featured"
+      ? SUB_ORDER_FEATURED
+      : primaryTab === "free"
+        ? SUB_ORDER_FREE
+        : SUB_ORDER_BARGAIN;
+    const subKeys = orderBase.filter((k) => (catCounts[k] || 0) > 0);
+    Object.keys(catCounts).forEach((k) => {
+      if (!subKeys.includes(k)) subKeys.push(k);
+    });
+    if (subTab !== "all" && !subKeys.includes(subTab)) subTab = "all";
 
-  const subArr = [{ key: "all", label: `全部 ${pool.length}` }].concat(
-    subKeys.map((k) => ({ key: k, label: `${subTabLabel(primaryTab, k)} ${catCounts[k]}` }))
-  );
+    subArr = [{ key: "all", label: `全部 ${pool.length}` }].concat(
+      subKeys.map((k) => ({ key: k, label: `${subTabLabel(primaryTab, k)} ${catCounts[k]}` }))
+    );
+  }
   subTabsEl.innerHTML = subArr.map((s) => {
     const active = subTab === s.key;
     return `<button type="button" data-stab="${s.key}" class="inline-flex min-h-[36px] shrink-0 items-center rounded-full border px-3 py-1.5 text-[12px] font-semibold transition ${
@@ -1493,7 +1542,6 @@ function renderNav() {
     btn.addEventListener("click", () => {
       subTab = btn.dataset.stab;
       activeMonth = 0;
-      bottomToolsActive = false;
       renderNav();
       renderList();
     }));
@@ -1594,7 +1642,12 @@ function visibleItems() {
   hintEl.classList.remove("flex");
 
   let pool = itemsInPrimary(primaryTab);
-  if (subTab !== "all") pool = pool.filter((it) => subKeyForPrimary(primaryTab, it) === subTab);
+  if (primaryTab === "scratch") {
+    if (subTab === "real_deal") pool = pool.filter((it) => Number(it.shopee_price_min) > 0);
+    else if (subTab === "with_pchome") pool = pool.filter((it) => Array.isArray(it.competitors) && it.competitors.some((c) => c && Number(c.price) > 0));
+  } else if (subTab !== "all") {
+    pool = pool.filter((it) => subKeyForPrimary(primaryTab, it) === subTab);
+  }
   if (subTab === "birthday" && activeMonth > 0) {
     pool = pool.filter((it) => matchesBirthdayMonth(it, activeMonth));
   }
@@ -2094,7 +2147,6 @@ function ensureLoadMoreObserver() {
   const wrap = $("load-more-wrap");
   if (!wrap) return;
   loadMoreObserver = new IntersectionObserver((entries) => {
-    if (_skipAutoLoad || bottomToolsActive) return;
     if (entries.some((e) => e.isIntersecting) && renderedCount < currentFilteredItems.length) {
       appendNextBatch(PAGE_SIZE);
     }
@@ -2239,12 +2291,19 @@ $("cvs-toggle").addEventListener("click", () => {
   $("cvs-chevron").textContent = cvsExpanded ? "收合 ▴" : "展開 ▾";
 });
 
+// 頁尾工具箱摺疊展開/收合
+$("tools-toggle").addEventListener("click", () => {
+  toolsExpanded = !toolsExpanded;
+  $("tools-drawer").classList.toggle("hidden", !toolsExpanded);
+  $("tools-toggle").setAttribute("aria-expanded", String(toolsExpanded));
+  $("tools-chevron").textContent = toolsExpanded ? "收合 ▴" : "展開 ▾";
+});
+
 // 品牌回到精選首頁
 $("brand-home").addEventListener("click", () => {
   primaryTab = "featured";
   subTab = "all";
   activeMonth = 0;
-  bottomToolsActive = false;
   keyword = "";
   $("search").value = "";
   renderNav();
@@ -2252,17 +2311,30 @@ $("brand-home").addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
+// 桌機右上角「刮除好價」專區按鈕
+const desktopScratchBtn = $("desktop-scratch-btn");
+if (desktopScratchBtn) {
+  desktopScratchBtn.addEventListener("click", () => {
+    primaryTab = "scratch";
+    subTab = "all";
+    activeMonth = 0;
+    keyword = "";
+    $("search").value = "";
+    renderNav();
+    renderList();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
 // 搜尋與清除
 $("search").addEventListener("input", (e) => {
   keyword = e.target.value;
-  bottomToolsActive = false;
   renderNav();
   renderList();
 });
 function clearSearchAndFocus() {
   keyword = "";
   $("search").value = "";
-  bottomToolsActive = false;
   renderNav();
   renderList();
   $("search").focus();
@@ -2282,23 +2354,10 @@ $("toggle-hide-dead").addEventListener("click", () => {
   renderList();
 });
 
-// 手機底部導航
+// 手機底部導航（精選 / 免費拿 / 撿便宜 / 刮除好價專區）
 document.querySelectorAll("[data-bnav]").forEach((btn) =>
   btn.addEventListener("click", () => {
-    const k = btn.dataset.bnav;
-    if (k === "tools") {
-      bottomToolsActive = true;
-      _skipAutoLoad = true;
-      _toolsLockUntil = Date.now() + 600;
-      syncBottomNavHighlight();
-      $("tools-section").scrollIntoView({ behavior: "instant", block: "start" });
-      setTimeout(() => { _skipAutoLoad = false; }, 400);
-      return;
-    }
-    _toolsLockUntil = 0;
-    _skipAutoLoad = false;
-    bottomToolsActive = false;
-    primaryTab = k;
+    primaryTab = btn.dataset.bnav;
     subTab = "all";
     activeMonth = 0;
     keyword = "";
@@ -2307,30 +2366,6 @@ document.querySelectorAll("[data-bnav]").forEach((btn) =>
     renderList();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }));
-
-// 捲動時即時同步底部導航「工具」高亮
-let _scrollTick = false;
-window.addEventListener("scroll", () => {
-  if (_scrollTick) return;
-  _scrollTick = true;
-  requestAnimationFrame(() => {
-    if (Date.now() < _toolsLockUntil) {
-      _scrollTick = false;
-      return;
-    }
-    const toolsEl = $("tools-section");
-    if (toolsEl) {
-      const rect = toolsEl.getBoundingClientRect();
-      const nearBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 80;
-      const inTools = (rect.top <= window.innerHeight * 0.5 && rect.bottom >= 80) || nearBottom;
-      if (inTools !== bottomToolsActive) {
-        bottomToolsActive = inTools;
-        syncBottomNavHighlight();
-      }
-    }
-    _scrollTick = false;
-  });
-}, { passive: true });
 
 // 單價換算器（純前端）
 let calcMode = "weight";
