@@ -61,6 +61,9 @@ GOTD_RSS_URL = "https://www.giveawayoftheday.com/feed/"
 SOS_RSS_URL = "https://sharewareonsale.com/feed"
 PCHOME_SEARCH_URL = "https://ecshweb.pchome.com.tw/search/v4.3/all/results"
 
+# 公開發布開關：預設 False，隱藏所有標記 "_is_example": True 的範例佔位資料
+INCLUDE_EXAMPLE_DEALS = False
+
 # 蝦皮分潤連結模板（預設空字串＝使用原網址，不杜撰 affiliate_id）
 # 日後有正式聯盟連結格式時可填例如 "https://example.com/?url={encoded_url}"（支援 {url} / {encoded_url}）
 SHOPEE_AFFILIATE_TEMPLATE = ""
@@ -77,6 +80,7 @@ PCHOME_EXCLUDE_WORDS = (
 # 人工精選蝦皮 vs 一般通路比價清單（禁止爬蝦皮；蝦皮端價格／連結／碼皆手動維護）
 PRICE_COMPARE_DEALS: list[dict] = [
     {
+        "_is_example": True,
         "id": "price-compare-mx-master-3s-example",
         "title": "Logitech 羅技 MX Master 3S 無線藍牙滑鼠（範例，換成當期真品）",
         "shopee_url": "https://shopee.tw/search?keyword=Logitech%20MX%20Master%203S",
@@ -172,6 +176,7 @@ def _slug_id(url: str, fallback: str) -> str:
 # ---------------------------------------------------------------------------
 MANUAL_DEALS: list[dict] = [
     {
+        "_is_example": True,
         "id": "manual-shopee-coupon-example",
         "title": "蝦皮隱藏折扣碼（範例，換成當期真碼）",
         "category": "coupon",
@@ -185,6 +190,7 @@ MANUAL_DEALS: list[dict] = [
         "image": None,
     },
     {
+        "_is_example": True,
         "id": "manual-pinned-beigou",
         "title": "貝伊果屋站長私心推薦（換成你的 App／課程連結）",
         "category": "app_free",
@@ -559,8 +565,11 @@ def fetch_pchome_min_price(keyword: str, shopee_price: int) -> int | None:
 
 def fetch_price_compare() -> list[dict]:
     """組裝蝦皮人工精選比價卡，並以 PChome v4.3 公開搜尋補上對照價。"""
+    active_deals = [
+        d for d in PRICE_COMPARE_DEALS if INCLUDE_EXAMPLE_DEALS or not d.get("_is_example")
+    ]
     items: list[dict] = []
-    for d in PRICE_COMPARE_DEALS:
+    for d in active_deals:
         item_id = d["id"]
         shopee_price = int(d["shopee_price"])
         keyword = (d.get("search_keyword") or "").strip()
@@ -626,7 +635,11 @@ def main() -> int:
         ("Reddit AppHookup 限免", fetch_reddit_apphookup, "reddit-apphookup-"),
         ("GitHub 開發者撿漏", fetch_github, "github-"),
     ]
-    items: list[dict] = [_item(**d) for d in MANUAL_DEALS]
+    items: list[dict] = [
+        _item(**{k: v for k, v in d.items() if k != "_is_example"})
+        for d in MANUAL_DEALS
+        if INCLUDE_EXAMPLE_DEALS or not d.get("_is_example")
+    ]
 
     for name, fn, category in sources:
         try:

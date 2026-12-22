@@ -1,51 +1,6 @@
 {
-  "updated_at": "2026-12-22T11:22:30+08:00",
+  "updated_at": "2026-12-22T12:20:45+08:00",
   "items": [
-    {
-      "id": "manual-pinned-beigou",
-      "title": "貝伊果屋站長私心推薦（換成你的 App／課程連結）",
-      "category": "app_free",
-      "original_price": null,
-      "deal_price": "站長推薦",
-      "code": null,
-      "url": "https://www.threads.net/@beigou0427",
-      "expire_text": "長期置頂",
-      "source_note": "每天在 Threads 分享沒路用的冷知識，限免與序號整理在這裡一次刷完。",
-      "pinned": true,
-      "image": null
-    },
-    {
-      "id": "manual-shopee-coupon-example",
-      "title": "蝦皮隱藏折扣碼（範例，換成當期真碼）",
-      "category": "coupon",
-      "original_price": null,
-      "deal_price": "折扣碼",
-      "code": "EXAMPLE2026",
-      "url": "https://shopee.tw/",
-      "expire_text": "數量有限，領完為止",
-      "source_note": "結帳前先貼碼再比價；範例碼請換成你談到／找到的當期真碼再公開。",
-      "pinned": false,
-      "image": null
-    },
-    {
-      "id": "price-compare-mx-master-3s-example",
-      "title": "Logitech 羅技 MX Master 3S 無線藍牙滑鼠（範例，換成當期真品）",
-      "category": "price_compare",
-      "original_price": "NT$2,990",
-      "deal_price": "NT$2,390",
-      "code": "EXAMPLE90",
-      "url": "https://shopee.tw/search?keyword=Logitech%20MX%20Master%203S",
-      "expire_text": "範例比價項目，公開前請換成當期真品與真碼",
-      "source_note": "人工精選蝦皮神價對照一般通路（範例資料，請替換為實際活動連結與折扣碼）。",
-      "pinned": false,
-      "image": null,
-      "competitors": [
-        {
-          "store": "PChome 24h",
-          "price": 2990
-        }
-      ]
-    },
     {
       "id": "gamerpower-3328",
       "title": "Best Plumber (IndieGala) Giveaway",
@@ -419,7 +374,7 @@
       "code": null,
       "url": "https://github.com/yunjey/pytorch-tutorial",
       "expire_text": "最後更新 2023-08-15，MIT 授權可商用改造",
-      "source_note": "★ 32,534 · Python。PyTorch Tutorial for Deep Learning Researchers 多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
+      "source_note": "★ 32,532 · Python。PyTorch Tutorial for Deep Learning Researchers 多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
       "image": "https://avatars.githubusercontent.com/u/15663219?v=4"
     },

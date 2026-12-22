@@ -51,6 +51,7 @@ deals-radar/
 
 - `competitors` 為**可選欄位**（向後相容）：僅 `price_compare` 分類會輸出 `competitors: [{ "store", "price" }]`，其餘分類維持原有 11 個基礎欄位不變，既有前端與未來 Flutter App 解析不中斷。
 - `SHOPEE_AFFILIATE_TEMPLATE`（位於 `scripts/fetch_deals.py`）預設為空字串 `""`，直接輸出原蝦皮網址；日後有正式分潤模板再填入（支援 `{url}` / `{encoded_url}`），不杜撰 `affiliate_id`。
+- `INCLUDE_EXAMPLE_DEALS` 預設為 `False`：公開產出的 `deals.json` 自動隱藏所有標記 `"_is_example": True` 的範例佔位資料（換成真品／真碼後移除 `_is_example` 即會顯示）。
 
 Flutter 端直接 `http.get('https://deals.mingtung.com/public/data/deals.json')` 後
 `jsonDecode` 對欄位建 model 即可；投票/已失效是前端 localStorage，不進資料層。
@@ -71,8 +72,10 @@ Flutter 端直接 `http.get('https://deals.mingtung.com/public/data/deals.json')
 
 ## MacBook 部署
 
+公開 GitHub repo：`https://github.com/beigou0427/deals-radar`
+
 ```bash
-git clone <你的 repo> deals-radar && cd deals-radar
+git clone https://github.com/beigou0427/deals-radar.git && cd deals-radar
 pip3 install -r scripts/requirements.txt   # 或用 venv
 python3 scripts/fetch_deals.py             # 手動跑一次，確認 deals.json 有資料
 open index.html                            # 本機預覽（或 python3 -m http.server）
