@@ -136,6 +136,9 @@
   <!-- 壽星免費月份篩選（僅切到「🎂 壽星免費」時顯示） -->
   <div id="month-filter" class="mb-2.5 hidden w-full flex-col gap-1.5 rounded-xl border-2 border-pink-800 bg-pink-50 px-2.5 py-2" aria-label="生日月份篩選"></div>
 
+  <!-- 機票 10 航線歷史價格走勢圖（僅切到「✈️ 反向旅遊」時顯示，純 SVG 無外部套件） -->
+  <section id="flight-trend-panel" class="pop-shadow mb-3 hidden rounded-2xl border-2 border-zinc-900 bg-sky-50 p-3.5" aria-label="機票歷史價格走勢圖"></section>
+
   <!-- 卡片列表（手機單欄清爽、電腦雙欄齊高） -->
   <main id="list" class="grid grid-cols-1 items-stretch gap-2.5 sm:grid-cols-2 sm:gap-3"></main>
   <p id="empty" class="hidden rounded-2xl border-2 border-dashed border-zinc-400 bg-white/80 px-5 py-10 text-center text-sm font-bold text-zinc-600">這格空空的 🫠 換個關鍵字或切別的籤看看！</p>
@@ -173,6 +176,13 @@
         <span id="oil-eff-date" class="shrink-0 rounded-full border border-sky-800 bg-white px-2 py-0.5 text-[10px] font-black text-sky-900">中油</span>
       </a>
     </section>
+
+    <!-- 快捷入口：機票 10 航線歷史價格走勢圖 -->
+    <button type="button" id="flight-trend-shortcut"
+      class="pop-shadow-sm pop-btn flex w-full items-center justify-between gap-2 rounded-xl border-2 border-zinc-900 bg-indigo-50 px-2.5 py-1.5 text-left text-[11px] font-extrabold text-zinc-900 transition hover:bg-indigo-100">
+      <span class="truncate">📈 機票 10 航線歷史走勢圖</span>
+      <span id="flight-trend-shortcut-pill" class="shrink-0 rounded-full border border-indigo-800 bg-white px-2 py-0.5 text-[10px] font-black text-indigo-900">查看追蹤進度 →</span>
+    </button>
 
     <!-- 省錢照妖鏡：單價換算器（純前端） -->
     <section id="unit-calc" aria-label="單價換算器" class="pop-shadow rounded-2xl border-2 border-zinc-900 bg-amber-50 p-4">
@@ -1171,6 +1181,7 @@ function renderNav() {
     }));
 
   renderMonthFilter();
+  renderFlightTrend();
 }
 
 function parseMonthList(it) {
@@ -1685,10 +1696,373 @@ async function loadOilPrice() {
   }
 }
 
+const FLIGHT_MIN_DAYS = 14;
+const FLIGHT_ROUTES_META = [
+  { id: "tpe-nrt", label: "TPE→NRT 東京", color: "#ef4444" },
+  { id: "tpe-kix", label: "TPE→KIX 大阪", color: "#f97316" },
+  { id: "tpe-oka", label: "TPE→OKA 沖繩", color: "#ca8a04" },
+  { id: "tpe-icn", label: "TPE→ICN 首爾", color: "#10b981" },
+  { id: "tpe-pus", label: "TPE→PUS 釜山", color: "#0891b2" },
+  { id: "tpe-bkk", label: "TPE→BKK 曼谷", color: "#2563eb" },
+  { id: "tpe-sgn", label: "TPE→SGN 胡志明", color: "#4f46e5" },
+  { id: "tpe-hkg", label: "TPE→HKG 香港", color: "#7c3aed" },
+  { id: "tpe-mfm", label: "TPE→MFM 澳門", color: "#db2777" },
+  { id: "khh-kix", label: "KHH→KIX 高雄大阪", color: "#0d9488" },
+];
+let flightHistoryRecords = [];
+let flightHistoryLoaded = false;
+let flightHistoryError = false;
+let selectedFlightRoute = "all";
+
+function computeFlightSeries(records) {
+  const byRouteDay = new Map();
+  for (const r of (Array.isArray(records) ? records : [])) {
+    if (!r || r.status !== "ok") continue;
+    const price = Number(r.price);
+    const rid = String(r.route_id || "").trim();
+    const day = String(r.date || "").trim();
+    if (!rid || !day || !Number.isFinite(price) || price <= 0) continue;
+    if (!byRouteDay.has(rid)) byRouteDay.set(rid, new Map());
+    const dm = byRouteDay.get(rid);
+    if (!dm.has(day) || price < dm.get(day)) dm.set(day, price);
+  }
+  return FLIGHT_ROUTES_META.map((meta) => {
+    const dm = byRouteDay.get(meta.id) || new Map();
+    const points = [...dm.entries()]
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([date, price]) => ({ date, price }));
+    const daysCollected = points.length;
+    const prices = points.map((p) => p.price);
+    const latest = daysCollected ? points[daysCollected - 1] : null;
+    const minPrice = daysCollected ? Math.min(...prices) : null;
+    const avgPrice = daysCollected ? prices.reduce((s, v) => s + v, 0) / daysCollected : null;
+    const statsReady = daysCollected >= FLIGHT_MIN_DAYS;
+    let mean = null;
+    let sd = null;
+    let meanMinus2Sd = null;
+    let isAnomaly2Sd = false;
+    if (statsReady && daysCollected >= 2) {
+      mean = avgPrice;
+      const variance = prices.reduce((s, v) => s + (v - mean) ** 2, 0) / (daysCollected - 1);
+      sd = Math.sqrt(variance);
+      meanMinus2Sd = Math.max(0, mean - 2 * sd);
+      isAnomaly2Sd = sd > 0 && latest.price <= mean - 2 * sd;
+    }
+    return {
+      ...meta,
+      points,
+      daysCollected,
+      latestDate: latest ? latest.date : null,
+      todayPrice: latest ? Math.round(latest.price) : null,
+      minPrice: minPrice !== null ? Math.round(minPrice) : null,
+      avgPrice: avgPrice !== null ? Math.round(avgPrice) : null,
+      statsReady,
+      mean: mean !== null ? Math.round(mean) : null,
+      sd: sd !== null ? Math.round(sd) : null,
+      meanMinus2Sd: meanMinus2Sd !== null ? Math.round(meanMinus2Sd) : null,
+      isAnomaly2Sd,
+    };
+  });
+}
+
+function renderFlightTrendSvg(seriesList, focusRouteId = "all") {
+  const W = 640;
+  const H = 250;
+  const pad = { top: 24, right: 18, bottom: 34, left: 60 };
+  const plotW = W - pad.left - pad.right;
+  const plotH = H - pad.top - pad.bottom;
+
+  const visible = focusRouteId === "all"
+    ? seriesList
+    : seriesList.filter((s) => s.id === focusRouteId);
+  const allDates = [...new Set(visible.flatMap((s) => s.points.map((p) => p.date)))].sort();
+  const maxDays = visible.reduce((m, s) => Math.max(m, s.daysCollected), 0);
+
+  if (!allDates.length) {
+    return `<svg viewBox="0 0 ${W} ${H}" class="block h-auto w-full" role="img" aria-label="機票歷史價格走勢圖（尚無資料）">
+      <rect x="0" y="0" width="${W}" height="${H}" rx="12" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.5"/>
+      <text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-size="13" font-weight="700" fill="#52525b">尚無可用機票歷史紀錄</text>
+    </svg>`;
+  }
+
+  // 決定是否顯示 Mean-2SD 帶（僅滿 14 天時自動繪製）
+  const statsCandidates = visible.filter((s) => s.statsReady && s.mean !== null && s.meanMinus2Sd !== null);
+  const bandSeries = focusRouteId === "all"
+    ? (statsCandidates.length ? statsCandidates.slice().sort((a, b) => a.meanMinus2Sd - b.meanMinus2Sd)[0] : null)
+    : (statsCandidates[0] || null);
+
+  const vals = visible.flatMap((s) => s.points.map((p) => p.price));
+  if (bandSeries) {
+    vals.push(bandSeries.mean, bandSeries.meanMinus2Sd);
+  }
+  const rawMin = Math.min(...vals);
+  const rawMax = Math.max(...vals);
+  const spread = Math.max(500, rawMax - rawMin);
+  const yMin = Math.max(0, Math.floor((rawMin - spread * 0.14) / 200) * 200);
+  const yMax = Math.ceil((rawMax + spread * 0.14) / 200) * 200;
+  const ySpan = Math.max(200, yMax - yMin);
+
+  const xAt = (dateStr) => {
+    if (allDates.length <= 1) return pad.left + plotW / 2;
+    const idx = allDates.indexOf(dateStr);
+    return pad.left + (idx / (allDates.length - 1)) * plotW;
+  };
+  const yAt = (price) => pad.top + ((yMax - price) / ySpan) * plotH;
+
+  // 4 條水平網格線
+  let gridSvg = "";
+  const ticks = 4;
+  for (let i = 0; i <= ticks; i++) {
+    const v = Math.round(yMin + (ySpan * i) / ticks);
+    const y = yAt(v);
+    gridSvg += `<line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${W - pad.right}" y2="${y.toFixed(1)}" stroke="#e4e4e7" stroke-width="1" stroke-dasharray="${i === 0 ? "" : "3,3"}"/>`;
+    gridSvg += `<text x="${pad.left - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="700" fill="#52525b">NT$${v.toLocaleString("zh-TW")}</text>`;
+  }
+
+  // X 軸日期標籤（最多顯示 5 個避免重疊）
+  const xLabels = [];
+  if (allDates.length === 1) {
+    xLabels.push({ x: pad.left + plotW / 2, txt: `${allDates[0].slice(5).replace("-", "/")}（第 1 天）` });
+  } else {
+    const step = Math.max(1, Math.ceil((allDates.length - 1) / 4));
+    for (let i = 0; i < allDates.length; i += step) {
+      xLabels.push({ x: xAt(allDates[i]), txt: allDates[i].slice(5).replace("-", "/") });
+    }
+    const lastIdx = allDates.length - 1;
+    if ((lastIdx % step) !== 0) {
+      xLabels.push({ x: xAt(allDates[lastIdx]), txt: allDates[lastIdx].slice(5).replace("-", "/") });
+    }
+  }
+  const xAxisSvg = xLabels.map((l) =>
+    `<text x="${l.x.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#52525b">${esc(l.txt)}</text>`
+  ).join("");
+
+  // Mean-2SD 異常低價帶（僅滿 14 天自動出現）
+  let bandSvg = "";
+  if (bandSeries) {
+    const yMean = yAt(bandSeries.mean);
+    const yThresh = yAt(bandSeries.meanMinus2Sd);
+    const yBottom = pad.top + plotH;
+    const bandH = Math.max(0, yBottom - yThresh);
+    const bandTag = focusRouteId === "all" ? `（${bandSeries.label}）` : "";
+    bandSvg = `
+      <g data-mean-2sd-band="true" data-band-route="${esc(bandSeries.id)}">
+        <rect x="${pad.left}" y="${yThresh.toFixed(1)}" width="${plotW}" height="${bandH.toFixed(1)}" fill="#10b981" fill-opacity="0.13"/>
+        <line x1="${pad.left}" y1="${yMean.toFixed(1)}" x2="${W - pad.right}" y2="${yMean.toFixed(1)}" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,4"/>
+        <text x="${W - pad.right - 4}" y="${Math.max(pad.top + 11, yMean - 4).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="800" fill="#475569">均價 NT$${bandSeries.mean.toLocaleString("zh-TW")}${esc(bandTag)}</text>
+        <line x1="${pad.left}" y1="${yThresh.toFixed(1)}" x2="${W - pad.right}" y2="${yThresh.toFixed(1)}" stroke="#059669" stroke-width="1.8" stroke-dasharray="6,4"/>
+        <text x="${pad.left + 6}" y="${Math.min(yBottom - 4, yThresh + 12).toFixed(1)}" text-anchor="start" font-size="10" font-weight="900" fill="#047857">Mean-2SD 門檻 NT$${bandSeries.meanMinus2Sd.toLocaleString("zh-TW")}${esc(bandTag)}</text>
+      </g>`;
+  }
+
+  // 折線與實測點位（誠實原則：< 2 天只畫真實點位，絕不畫假趨勢線）
+  let linesSvg = "";
+  let dotsSvg = "";
+  const sortedForDots = visible.slice().sort((a, b) => (a.todayPrice || 0) - (b.todayPrice || 0));
+  const usedLabelYs = [];
+  for (const s of sortedForDots) {
+    if (!s.points.length) continue;
+    if (s.points.length >= 2) {
+      const pts = s.points.map((p) => `${xAt(p.date).toFixed(1)},${yAt(p.price).toFixed(1)}`).join(" ");
+      linesSvg += `<polyline data-route="${esc(s.id)}" fill="none" stroke="${esc(s.color)}" stroke-width="${focusRouteId === "all" ? "2" : "2.8"}" stroke-linejoin="round" stroke-linecap="round" opacity="${focusRouteId === "all" ? "0.9" : "1"}" points="${pts}"/>`;
+    }
+    for (let i = 0; i < s.points.length; i++) {
+      const p = s.points[i];
+      const cx = xAt(p.date);
+      const cy = yAt(p.price);
+      const isAnomPt = s.statsReady && s.sd > 0 && p.price <= s.mean - 2 * s.sd;
+      if (isAnomPt) {
+        dotsSvg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="7" fill="none" stroke="#e11d48" stroke-width="2"/>`;
+      }
+      const r = focusRouteId === "all" && s.points.length >= 2 ? 2.6 : 4.6;
+      dotsSvg += `<circle data-dot-route="${esc(s.id)}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="${esc(s.color)}" stroke="#ffffff" stroke-width="1.3"><title>${esc(s.label)}｜${esc(p.date)}｜NT$${Math.round(p.price).toLocaleString("zh-TW")}</title></circle>`;
+    }
+    // 僅累積 1 天時，把真實價格與航線名標在點位旁（錯開避免重疊）
+    if (maxDays < 2) {
+      const p = s.points[0];
+      const cx = xAt(p.date);
+      const cy = yAt(p.price);
+      const sideRight = usedLabelYs.length % 2 === 0;
+      let ly = cy + 3.5;
+      while (usedLabelYs.some((uy) => uy.side === sideRight && Math.abs(uy.y - ly) < 12.5)) {
+        ly -= 12.5;
+      }
+      usedLabelYs.push({ side: sideRight, y: ly });
+      const lx = sideRight ? cx + 14 : cx - 14;
+      dotsSvg += `<line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${(sideRight ? cx + 10 : cx - 10).toFixed(1)}" y2="${(ly - 3).toFixed(1)}" stroke="${esc(s.color)}" stroke-width="1" opacity="0.65"/>`;
+      dotsSvg += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${sideRight ? "start" : "end"}" font-size="9.5" font-weight="800" fill="#18181b">${esc(s.label.split(" ")[1] || s.id)} NT$${Math.round(p.price).toLocaleString("zh-TW")}</text>`;
+    }
+  }
+
+  // 未滿 14 天頂部誠實浮標
+  let noticeSvg = "";
+  if (maxDays < 2) {
+    noticeSvg = `<text x="${pad.left + plotW / 2}" y="15" text-anchor="middle" font-size="10.5" font-weight="900" fill="#92400e">追蹤中第 ${maxDays} / 14 天（僅 1 天真實點位，不畫假趨勢折線）</text>`;
+  } else if (maxDays < FLIGHT_MIN_DAYS) {
+    noticeSvg = `<text x="${pad.left + plotW / 2}" y="15" text-anchor="middle" font-size="10.5" font-weight="900" fill="#92400e">追蹤中第 ${maxDays} / 14 天（累積滿 14 天自動顯示 Mean-2SD 帶）</text>`;
+  } else {
+    noticeSvg = `<text x="${pad.left + plotW / 2}" y="15" text-anchor="middle" font-size="10.5" font-weight="900" fill="#065f46">已累積 ${maxDays} 天 · Mean-2SD 異常低價帶已啟用</text>`;
+  }
+
+  return `<svg viewBox="0 0 ${W} ${H}" class="block h-auto w-full" role="img" aria-label="機票 10 航線歷史價格走勢圖">
+    <rect x="0" y="0" width="${W}" height="${H}" rx="12" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.2"/>
+    ${noticeSvg}
+    ${gridSvg}
+    ${bandSvg}
+    ${linesSvg}
+    ${dotsSvg}
+    ${xAxisSvg}
+  </svg>`;
+}
+
+function renderFlightTrend() {
+  const panel = $("flight-trend-panel");
+  if (!panel) return;
+  if (subTab !== "travel" || keyword.trim()) {
+    panel.classList.add("hidden");
+    return;
+  }
+  panel.classList.remove("hidden");
+
+  if (!flightHistoryLoaded) {
+    panel.innerHTML = `<p class="py-3 text-center text-xs font-bold text-zinc-600">載入機票歷史價格資料中…</p>`;
+    return;
+  }
+  if (flightHistoryError || !flightHistoryRecords.length) {
+    panel.innerHTML = `<p class="py-3 text-center text-xs font-bold text-rose-700">暫時讀不到機票歷史紀錄（data/flight_history.jsonl），請稍後再試。</p>`;
+    return;
+  }
+
+  const series = computeFlightSeries(flightHistoryRecords);
+  const maxDays = series.reduce((m, s) => Math.max(m, s.daysCollected), 0);
+  const pillCls = maxDays >= FLIGHT_MIN_DAYS
+    ? "border-emerald-800 bg-emerald-200 text-emerald-950"
+    : "border-amber-800 bg-amber-200 text-amber-950";
+  const pillTxt = maxDays >= FLIGHT_MIN_DAYS
+    ? `已累積 ${maxDays} 天 · Mean-2SD 啟用`
+    : `追蹤中第 ${maxDays} / 14 天`;
+
+  const routePills = [{ id: "all", label: "全部 10 航線", color: "#18181b" }].concat(series).map((s) => {
+    const active = selectedFlightRoute === s.id;
+    return `<button type="button" data-froute="${esc(s.id)}" class="shrink-0 inline-flex items-center gap-1 rounded-full border-2 border-zinc-900 px-2 py-0.5 text-[10.5px] font-extrabold transition ${
+      active ? "bg-zinc-900 text-amber-300" : "bg-white text-zinc-800 hover:bg-sky-100"
+    }">${s.id !== "all" ? `<span class="inline-block h-2 w-2 rounded-full" style="background:${esc(s.color)}"></span>` : ""}${esc(s.label)}</button>`;
+  }).join("");
+
+  const cardsHtml = series.map((s) => {
+    const active = selectedFlightRoute === s.id;
+    const statusTxt = s.statsReady
+      ? `已累積 ${s.daysCollected} 天${s.isAnomaly2Sd ? " · 🚨 ≤Mean-2SD" : ""}`
+      : `追蹤中 第 ${s.daysCollected} 天`;
+    const statusCls = s.isAnomaly2Sd
+      ? "text-rose-700 font-black"
+      : (s.statsReady ? "text-emerald-800 font-extrabold" : "text-amber-800 font-bold");
+    const threshLine = s.statsReady && s.meanMinus2Sd !== null
+      ? `<p class="mt-0.5 text-[10px] font-extrabold text-emerald-800">Mean-2SD：NT$${s.meanMinus2Sd.toLocaleString("zh-TW")}</p>`
+      : "";
+    return `
+      <button type="button" data-froute="${esc(s.id)}" class="w-full rounded-xl border-2 px-2.5 py-2 text-left transition ${
+        active ? "border-zinc-900 bg-amber-100" : "border-zinc-200 bg-white hover:border-zinc-900"
+      }">
+        <div class="flex items-center justify-between gap-1.5">
+          <span class="inline-flex min-w-0 items-center gap-1.5 text-[11px] font-black text-zinc-900">
+            <span class="inline-block h-2.5 w-2.5 shrink-0 rounded-full" style="background:${esc(s.color)}"></span>
+            <span class="truncate">${esc(s.label)}</span>
+          </span>
+          <span class="shrink-0 text-xs font-black text-emerald-700">${s.todayPrice !== null ? `NT$${s.todayPrice.toLocaleString("zh-TW")}` : "—"}</span>
+        </div>
+        <div class="mt-1 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[10px]">
+          <span class="${statusCls}">${esc(statusTxt)}</span>
+          <span class="font-bold text-zinc-600">低 ${s.minPrice !== null ? `$${s.minPrice.toLocaleString("zh-TW")}` : "—"} · 均 ${s.avgPrice !== null ? `$${s.avgPrice.toLocaleString("zh-TW")}` : "—"}</span>
+        </div>
+        ${threshLine}
+      </button>`;
+  }).join("");
+
+  const honestCaption = maxDays < 2
+    ? `目前為追蹤中第 ${maxDays} / 14 天：僅顯示今日真實查價點位，不畫假趨勢折線；累積滿 2 天自動連線、滿 14 天自動顯示 Mean-2SD 異常低價帶。`
+    : (maxDays < FLIGHT_MIN_DAYS
+      ? `目前為追蹤中第 ${maxDays} / 14 天：折線反映真實歷史查價，未滿 14 天前不顯示 Mean-2SD 基準帶。`
+      : `已累積 ${maxDays} 天有效紀錄：圖表綠色區間為 Mean-2SD 異常低價帶，跌破門檻時將自動標示紅圈。`);
+
+  panel.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 class="text-sm font-black text-zinc-900 sm:text-base">📈 機票 10 航線歷史價格走勢圖</h2>
+      <span class="shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-black ${pillCls}">${esc(pillTxt)}</span>
+    </div>
+    <p class="mt-1 text-[11px] font-semibold text-zinc-700">${esc(honestCaption)}</p>
+    <div class="no-scrollbar mt-2.5 flex gap-1.5 overflow-x-auto pb-0.5">${routePills}</div>
+    <div class="mt-2 overflow-hidden rounded-xl">${renderFlightTrendSvg(series, selectedFlightRoute)}</div>
+    <div class="mt-2.5 grid grid-cols-1 gap-1.5 sm:grid-cols-2">${cardsHtml}</div>
+    <p class="mt-2 text-[10px] font-semibold text-zinc-500">資料來源：Travelpayouts / Aviasales 每日 09:00 與 15:00 匿名快取紀錄（data/flight_history.jsonl，純 SVG 繪製無外部套件）。點選任一航線可單獨放大檢視。</p>
+  `;
+
+  panel.querySelectorAll("[data-froute]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const next = btn.dataset.froute;
+      selectedFlightRoute = (next === selectedFlightRoute && next !== "all") ? "all" : next;
+      renderFlightTrend();
+    }));
+}
+
+async function loadFlightHistory() {
+  for (const path of ["data/flight_history.jsonl", "public/data/flight_history.jsonl"]) {
+    try {
+      const resp = await fetch(path, { cache: "no-cache" });
+      if (!resp.ok) continue;
+      const txt = await resp.text();
+      const parsed = [];
+      for (const raw of txt.split(/\r?\n/)) {
+        const line = raw.trim();
+        if (!line) continue;
+        try {
+          const obj = JSON.parse(line);
+          if (obj && obj.status === "ok" && Number(obj.price) > 0) parsed.push(obj);
+        } catch (e) { /* 略過單行損壞資料 */ }
+      }
+      flightHistoryRecords = parsed;
+      flightHistoryLoaded = true;
+      flightHistoryError = false;
+      const maxDays = computeFlightSeries(parsed).reduce((m, s) => Math.max(m, s.daysCollected), 0);
+      const pill = $("flight-trend-shortcut-pill");
+      if (pill && maxDays > 0) {
+        pill.textContent = maxDays >= FLIGHT_MIN_DAYS ? `已累積 ${maxDays} 天 →` : `追蹤中第 ${maxDays} 天 →`;
+      }
+      renderFlightTrend();
+      return;
+    } catch (e) { /* 試下一個路徑 */ }
+  }
+  flightHistoryLoaded = true;
+  flightHistoryError = true;
+  renderFlightTrend();
+}
+
+window.__flightTrendTest = { computeFlightSeries, renderFlightTrendSvg };
+
+const flightShortcutBtn = $("flight-trend-shortcut");
+if (flightShortcutBtn) {
+  flightShortcutBtn.addEventListener("click", () => {
+    primaryTab = "bargain";
+    subTab = "travel";
+    activeMonth = 0;
+    keyword = "";
+    $("search").value = "";
+    $("more-filters").open = true;
+    renderMustGrab();
+    renderNav();
+    renderList();
+    setTimeout(() => {
+      const panel = $("flight-trend-panel");
+      if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 50);
+  });
+}
+
 renderCvsBar();
 setInterval(renderCvsBar, 30000);
 renderNav();
 loadOilPrice();
+loadFlightHistory();
 loadData();
 </script>
 </body>

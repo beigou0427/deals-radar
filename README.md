@@ -142,6 +142,7 @@ Flutter 端直接 `http.get('https://deals.mintung.com/public/data/deals.json')`
 - 抓取腳本：`scripts/fetch_flights.py`（已併入 `.github/workflows/update.yml` 與 Mac `scripts/run_and_push.sh` 每日 `09:00` / `15:00` 排程，皆先 `git pull --rebase` 防衝突）。
 - 原始歷史檔：`data/flight_history.jsonl`（**只含公開匿名航線參考價、不含任何金鑰**，已納入版控確保雲端與本機累積不遺失）。
 - 公開彙總檔：`public/data/flights_summary.json`（不含金鑰、不含原始歷史；**累積未滿 14 天前僅標示「追蹤中」，禁止宣稱 Mean-2SD**）。
+- **純 SVG 10 航線歷史價格走勢圖**（位於「✈️ 反向旅遊」分區，工具區亦有快捷入口）：直接讀取 `data/flight_history.jsonl`、無任何外部圖表套件；顯示已累積天數、今日價、期間最低與平均。未滿 14 天誠實標示「追蹤中第 N / 14 天」（累積僅 1 天只畫真實點位、不畫假趨勢折線）；滿 14 天自動繪製 `Mean-2SD` 異常低價帶並標紅圈警示。
 - **雲端排程金鑰**：於 GitHub repo Secrets 設定 `TRAVELPAYOUTS_TOKEN` 與 `TRAVELPAYOUTS_MARKER`（切勿寫入 repo）。
 
 ### Token 存放方式（切勿寫入 repo）
