@@ -106,6 +106,7 @@ GOTD_RSS_URL = "https://www.giveawayoftheday.com/feed/"
 SOS_RSS_URL = "https://sharewareonsale.com/feed"
 PTT_BASE_URL = "https://www.ptt.cc"
 PTT_LIFE_INDEX_URL = "https://www.ptt.cc/bbs/Lifeismoney/index.html"
+PTT_FASTFOOD_INDEX_URL = "https://www.ptt.cc/bbs/fastfood/index.html"
 PCHOME_SEARCH_URL = "https://ecshweb.pchome.com.tw/search/v4.3/all/results"
 
 # 公開發布開關：預設 False，隱藏所有標記 "_is_example": True 的範例佔位資料
@@ -1215,6 +1216,122 @@ def fetch_ptt_lifeismoney() -> list[dict]:
     return [c[2] for c in candidates[:14]]
 
 
+def fetch_ptt_fastfood() -> list[dict]:
+    """PTT fastfood 速食板：抓首頁＋前 4 頁（共 5 頁），只留 [情報]、非回文、排除歇業／漲價公告、
+    近 14 天、推文 ≥8 或爆，最多 6 筆。僅取標題、推文數、日期、原文連結（絕不複製內文）。
+    """
+    exclude_words = ("結束營業", "停業", "歇業", "漲價", "停售", "下架", "公告", "心得", "食記")
+    session = requests.Session()
+    now_ts = time.time()
+    cutoff_ts = now_ts - 14 * 86400
+    next_url: str | None = PTT_FASTFOOD_INDEX_URL
+    seen_ids: set[str] = set()
+    candidates: list[tuple[int, int, dict]] = []
+
+    for page_idx in range(5):
+        if not next_url:
+            break
+        if page_idx > 0:
+            time.sleep(1.0)
+        page_html = _ptt_get_html(session, next_url)
+        prev_m = re.search(
+            r'<a[^>]+href="(/bbs/fastfood/index\d+\.html)"[^>]*>&lsaquo;\s*上頁</a>',
+            page_html,
+        )
+        next_url = f"{PTT_BASE_URL}{prev_m.group(1)}" if prev_m else None
+
+        list_html = page_html.split('<div class="r-list-sep">', 1)[0]
+        for block in re.split(r'<div class="r-ent">', list_html)[1:]:
+            link_m = re.search(r'<a href="(/bbs/fastfood/(M\.[^"]+)\.html)">([^<]+)</a>', block)
+            if not link_m:
+                continue
+            href, art_id, raw_title = link_m.group(1), link_m.group(2), link_m.group(3)
+            title = re.sub(r"\s+", " ", html.unescape(raw_title)).strip()
+            if "[情報]" not in title or title.lower().startswith("re:"):
+                continue
+            if any(bad in title for bad in exclude_words):
+                continue
+
+            ts_m = re.match(r"M\.(\d+)\.", art_id)
+            if not ts_m:
+                continue
+            post_ts = int(ts_m.group(1))
+            if post_ts < cutoff_ts:
+                continue
+
+            nrec_m = re.search(r'<div class="nrec">(?:<span[^>]*>([^<]*)</span>)?</div>', block)
+            score, nrec_label = _parse_ptt_nrec(nrec_m.group(1) if nrec_m and nrec_m.group(1) else "")
+            if score < 8:
+                continue
+
+            if art_id in seen_ids:
+                continue
+            seen_ids.add(art_id)
+
+            date_m = re.search(r'<div class="date">\s*([^<]+?)\s*</div>', block)
+            date_str = date_m.group(1).strip() if date_m else ""
+            slug = re.sub(r"[^a-z0-9-]+", "-", art_id.lower()).strip("-")
+            ptt_url = f"{PTT_BASE_URL}{href}"
+            code = _extract_ptt_code(title)
+            target_url = ptt_url
+            extra_note = ""
+            if code:
+                if re.search(r"肯德基|KFC", title, re.I):
+                    target_url = "https://www.kfcclub.com.tw/coupon"
+                    extra_note = f"｜原情報：{ptt_url}"
+                elif re.search(r"必勝客|Pizza\s*Hut", title, re.I):
+                    target_url = "https://www.pizzahut.com.tw/promotions/"
+                    extra_note = f"｜原情報：{ptt_url}"
+                elif re.search(r"漢堡王", title, re.I):
+                    target_url = "https://www.burgerking.com.tw/category/4"
+                    extra_note = f"｜原情報：{ptt_url}"
+            action_type = "copy_and_open" if code else "direct_link"
+            how_to_claim = (
+                (
+                    f"點「複製代碼＋直達」自動複製優惠碼 {code} 並開啟官方兌換頁（PTT 原文：{ptt_url}）。"
+                    if target_url != ptt_url
+                    else f"點「複製代碼＋直達」自動複製優惠碼 {code} 並前往 PTT 原文確認適用門市與效期。"
+                )
+                if code
+                else None
+            )
+            candidates.append(
+                (
+                    score,
+                    post_ts,
+                    _item(
+                        id=f"ptt-ff-{slug}",
+                        title=title[:120],
+                        category="fastfood",
+                        original_price=None,
+                        deal_price=f"🔥 {nrec_label}",
+                        code=code,
+                        url=target_url,
+                        expire_text=f"PTT 情報日期：{date_str}" if date_str else "PTT 速食情報",
+                        source_note=(
+                            f"PTT fastfood 速食板（{nrec_label}"
+                            + (f" · {date_str}" if date_str else "")
+                            + f"），{'已直達官方兌換頁' if target_url != ptt_url else '點下方看 PTT 原文與推文回報'}。{extra_note}"
+                        ),
+                        pinned=False,
+                        image=None,
+                        anomaly_badge="🚨 PTT 爆推情報" if score >= 100 else None,
+                        baseline_note=(
+                            f"社群熱度：PTT fastfood {nrec_label}"
+                            + (f"（{date_str}，未附市價基準）" if date_str else "（未附市價基準）")
+                        ),
+                        filter_pass=f"PTT [情報] 排除歇業漲價 · {nrec_label}（門檻 ≥8 推）· 近 14 天內",
+                        direct_claim=True,
+                        action_type=action_type,
+                        how_to_claim=how_to_claim,
+                    ),
+                )
+            )
+
+    candidates.sort(key=lambda x: (x[0], x[1]), reverse=True)
+    return [c[2] for c in candidates[:6]]
+
+
 def fetch_manual_coupons() -> list[dict]:
     """讀取站長人工補充之 data/manual_coupons.json（可放 LINE 貼圖、外送／速食實測碼與 expires_at）。"""
     path = ROOT / "data" / "manual_coupons.json"
@@ -1362,6 +1479,7 @@ def load_previous(id_prefix: str) -> list[dict]:
 def main() -> int:
     sources = [
         ("PTT Lifeismoney 吃喝省錢", fetch_ptt_lifeismoney, "ptt-life-"),
+        ("PTT Fastfood 速食優惠情報", fetch_ptt_fastfood, "ptt-ff-"),
         ("蝦皮神價比價 (PChome 查價)", fetch_price_compare, "price-compare-"),
         ("官方補助與雲端免費額度", fetch_official_grants, "grant-official-"),
         ("Devpost 線上競賽獎金", fetch_devpost_grants, "grant-devpost-"),
@@ -1413,12 +1531,19 @@ def main() -> int:
                   file=sys.stderr)
             items.extend(old)
 
-    # 去重（同 id 只留第一筆，MANUAL 優先）＋ 置頂排最前，其餘維持來源順序
+    # 去重（同 id 只留第一筆，MANUAL 優先）＋ 代碼去重（同分類＋同優惠碼只留第一筆）＋ 置頂排最前
     seen: set[str] = set()
+    seen_codes: set[tuple[str, str]] = set()
     deduped = []
     for it in items:
         if it["id"] in seen:
             continue
+        code_norm = str(it.get("code") or "").strip().upper()
+        if code_norm:
+            ckey = (str(it.get("category") or ""), code_norm)
+            if ckey in seen_codes:
+                continue
+            seen_codes.add(ckey)
         seen.add(it["id"])
         deduped.append(it)
     deduped.sort(key=lambda i: not i.get("pinned"))

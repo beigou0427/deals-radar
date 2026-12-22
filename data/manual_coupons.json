@@ -1,4 +1,65 @@
 {
-  "note": "站長人工補充專區（LINE 免費貼圖、外送折扣碼、速食優惠碼等）。每筆若填 expires_at (YYYY-MM-DD)，過期後自動下架不顯示。切勿填入未驗證之假折扣碼。",
-  "items": []
+  "note": "站長人工補充專區（已逐筆查證來源與效期）。每筆若填 expires_at (YYYY-MM-DD)，過期後自動下架不顯示。切勿填入未驗證之假折扣碼。",
+  "items": [
+    {
+      "id": "manual-coupon-fp-pizzahut-202612",
+      "title": "foodpanda × 必勝客｜滿 NT$399 輸碼享最高 5.5 折起",
+      "category": "fastfood",
+      "original_price": null,
+      "deal_price": "最高 5.5 折",
+      "code": "年末叫必勝客",
+      "url": "https://www.foodpanda.com.tw/",
+      "expire_text": "截止：2026-12-30（12/16–12/30）",
+      "expires_at": "2026-12-30",
+      "source_note": "經濟日報 12 月外送活動整理實查（https://money.udn.com/money/story/122328/9925377）；實際適用門市與門檻以 foodpanda App 結帳頁為準。",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "門檻：foodpanda 訂購必勝客單筆滿 NT$399｜活動期間 2026-12-16～12-30",
+      "filter_pass": "經濟日報 2026-12-22 實查有效 · 未過期 · 零杜撰碼",
+      "direct_claim": false,
+      "manual_reason": "點按鈕先複製代碼，再於 foodpanda App 結帳頁輸入",
+      "action_type": "copy_and_open",
+      "how_to_claim": "1. 點「複製代碼＋直達」自動複製「年末叫必勝客」。\n2. 開啟 foodpanda App 選擇必勝客滿 NT$399。\n3. 結帳頁貼上優惠碼確認折抵金額（12/30 截止）。"
+    },
+    {
+      "id": "manual-coupon-fp-starbucks-tue-202612",
+      "title": "foodpanda × 星巴克｜每週二輸碼現折 NT$70",
+      "category": "eat_drink",
+      "original_price": null,
+      "deal_price": "現折 NT$70",
+      "code": "週二星享日",
+      "url": "https://www.foodpanda.com.tw/",
+      "expire_text": "截止：2026-12-31（12 月每週二）",
+      "expires_at": "2026-12-31",
+      "source_note": "經濟日報 12 月外送活動整理實查（https://money.udn.com/money/story/122328/9925377）；限週二檔期，實際門檻以 foodpanda App 為準。",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "條件：每週二於 foodpanda 訂購星巴克｜折抵金額與低消依 App 顯示為準",
+      "filter_pass": "經濟日報 2026-12-22 實查有效 · 未過期 · 零杜撰碼",
+      "direct_claim": false,
+      "manual_reason": "點按鈕先複製代碼，再於 foodpanda App 結帳頁輸入",
+      "action_type": "copy_and_open",
+      "how_to_claim": "1. 點「複製代碼＋直達」自動複製「週二星享日」。\n2. 週二開啟 foodpanda App 選購星巴克。\n3. 結帳頁貼上優惠碼確認現折 NT$70。"
+    },
+    {
+      "id": "manual-coupon-ue-hola-202612",
+      "title": "Uber Eats × HOLA 首訂｜單筆滿 NT$599 輸碼現折 NT$100",
+      "category": "coupon",
+      "original_price": null,
+      "deal_price": "滿 599 折 100",
+      "code": "HOLA99",
+      "url": "https://www.ubereats.com/tw",
+      "expire_text": "截止：2026-12-31（限 HOLA 首訂新客）",
+      "expires_at": "2026-12-31",
+      "source_note": "經濟日報 12 月外送活動整理實查（https://money.udn.com/money/story/122328/9925377）；限首次訂購 HOLA，實際門檻以 Uber Eats App 為準。",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "門檻：Uber Eats 首次訂購 HOLA 和樂家居單筆滿 NT$599 折 NT$100",
+      "filter_pass": "經濟日報 2026-12-22 實查有效 · 未過期 · 零杜撰碼",
+      "direct_claim": false,
+      "manual_reason": "點按鈕先複製代碼，再於 Uber Eats App 結帳頁輸入",
+      "action_type": "copy_and_open",
+      "how_to_claim": "1. 點「複製代碼＋直達」自動複製「HOLA99」。\n2. 開啟 Uber Eats App 搜尋 HOLA 和樂家居（限首訂新客滿 NT$599）。\n3. 結帳頁貼上優惠碼確認折抵 NT$100（12/31 截止）。"
+    }
+  ]
 }

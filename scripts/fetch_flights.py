@@ -24,9 +24,11 @@ ROOT = Path(__file__).resolve().parent.parent
 ROUTES_FILE = ROOT / "scripts" / "flight_routes.json"
 HISTORY_FILE = ROOT / "data" / "flight_history.jsonl"
 SUMMARY_FILE = ROOT / "public" / "data" / "flights_summary.json"
+MONTHLY_FILE = ROOT / "public" / "data" / "flights_monthly.json"
 ENV_FILE = Path.home() / ".config" / "deals-radar" / "travelpayouts.env"
 
 AVIASALES_PRICES_URL = "https://api.travelpayouts.com/aviasales/v3/prices_for_dates"
+AVIASALES_MONTHLY_URL = "https://api.travelpayouts.com/v1/prices/monthly"
 UA = "DealsRadar/1.0 (deals.mintung.com; contact via Threads @beigou0427)"
 TIMEOUT = 20
 MIN_DAYS_FOR_STATS = 14
@@ -115,7 +117,10 @@ def write_summary(routes_cfg: list[dict], now_iso: str) -> None:
     for r in routes_cfg:
         rid = r["id"]
         recs = by_route.get(rid, [])
-        ok_recs = [x for x in recs if x.get("status") == "ok" and isinstance(x.get("price"), (int, float))]
+        ok_recs = sorted(
+            (x for x in recs if x.get("status") == "ok" and isinstance(x.get("price"), (int, float))),
+            key=lambda x: (str(x.get("date") or ""), str(x.get("fetched_at") or "")),
+        )
         unique_days = len({x.get("date") for x in ok_recs if x.get("date")})
         latest_ok = ok_recs[-1] if ok_recs else None
         stats_ready = unique_days >= MIN_DAYS_FOR_STATS
@@ -151,7 +156,75 @@ def write_summary(routes_cfg: list[dict], now_iso: str) -> None:
     )
 
 
+def fetch_and_write_monthly(token: str, routes_cfg: list[dict], now_iso: str) -> int:
+    """抓取 Travelpayouts v1/prices/monthly 未來 12 個月出發參考低價月曆（非過去歷史查價）。"""
+    headers = {
+        "User-Agent": UA,
+        "Accept": "application/json",
+        "X-Access-Token": token,
+    }
+    out_routes: list[dict] = []
+    ok_routes = 0
+    for idx, r in enumerate(routes_cfg):
+        if idx > 0:
+            time.sleep(0.15)
+        months_list: list[dict] = []
+        try:
+            resp = requests.get(
+                AVIASALES_MONTHLY_URL,
+                headers=headers,
+                params={"origin": r["origin"], "destination": r["destination"], "currency": "twd"},
+                timeout=TIMEOUT,
+            )
+            if resp.status_code == 200:
+                raw_data = (resp.json() or {}).get("data") or {}
+                if isinstance(raw_data, dict):
+                    for mo in sorted(raw_data.keys()):
+                        entry = raw_data[mo] or {}
+                        price = entry.get("price")
+                        if not isinstance(price, (int, float)) or price <= 0:
+                            continue
+                        months_list.append(
+                            {
+                                "month": mo,
+                                "price": int(round(price)),
+                                "airline": entry.get("airline"),
+                                "departure_at": entry.get("departure_at"),
+                                "return_at": entry.get("return_at"),
+                                "transfers": entry.get("transfers"),
+                            }
+                        )
+            if months_list:
+                ok_routes += 1
+        except Exception as exc:  # noqa: BLE001 — 單條失敗不中斷
+            print(f"[warn] 月曆查詢失敗 {r['id']} ({exc})", file=sys.stderr)
+        out_routes.append(
+            {
+                "route_id": r["id"],
+                "origin": r["origin"],
+                "destination": r["destination"],
+                "destination_city": r["destination_city"],
+                "months": months_list,
+            }
+        )
+
+    payload = {
+        "updated_at": now_iso,
+        "type": "future_departure_calendar",
+        "source": "Travelpayouts / Aviasales v1/prices/monthly（未來出發月份參考低價）",
+        "currency": "TWD",
+        "trip_type": "round_trip",
+        "note": "此為未來 12 個月出發日期之參考低價月曆，非過去 12 個月歷史查價紀錄。",
+        "routes": out_routes,
+    }
+    MONTHLY_FILE.parent.mkdir(parents=True, exist_ok=True)
+    MONTHLY_FILE.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"[done] 未來 12 個月月曆已寫入 {MONTHLY_FILE}（命中 {ok_routes}/{len(routes_cfg)} 航線）")
+    return ok_routes
+
+
 def main() -> int:
+    monthly_only = "--monthly-only" in sys.argv[1:]
     token, _marker = load_credentials()
     if not token:
         print(
@@ -162,9 +235,15 @@ def main() -> int:
 
     cfg = json.loads(ROUTES_FILE.read_text(encoding="utf-8"))
     routes = cfg.get("routes") or []
-    months = next_months(3)
     now_dt = datetime.now(timezone.utc).astimezone()
     now_iso = now_dt.isoformat(timespec="seconds")
+
+    if monthly_only:
+        fetch_and_write_monthly(token, routes, now_iso)
+        write_summary(routes, now_iso)
+        return 0
+
+    months = next_months(3)
     today_str = now_dt.strftime("%Y-%m-%d")
 
     HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)
@@ -265,6 +344,10 @@ def main() -> int:
             fh.write(line + "\n")
 
     write_summary(routes, now_iso)
+    try:
+        fetch_and_write_monthly(token, routes, now_iso)
+    except Exception as exc:  # noqa: BLE001 — 月曆失敗不影響每日歷史
+        print(f"[warn] 未來 12 個月月曆更新失敗（{exc}）", file=sys.stderr)
     print(
         f"[done] 機票歷史已追加至 {HISTORY_FILE}，命中 {hits}/{len(routes)} 條 "
         f"（miss={misses}, error={errors}），彙總已寫入 {SUMMARY_FILE}"

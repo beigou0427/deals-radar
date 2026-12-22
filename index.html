@@ -533,6 +533,8 @@ function sourceTag(it) {
   const note = String(it.source_note || "");
   const exp = String(it.expire_text || "");
   if (id.startsWith("ptt-life-")) return "PTT";
+  if (id.startsWith("ptt-ff-")) return "PTT 速食";
+  if (id.startsWith("manual-coupon-")) return "實查優惠碼";
   if (id.startsWith("gamerpower-")) {
     const m = note.match(/^(Steam|Epic Games|GOG|IndieGala|PC|Itch\.io)/i);
     return m ? m[1].replace("Epic Games", "Epic") : "GamerPower";
@@ -658,6 +660,9 @@ function friendlyCta(it, isCompare) {
   const id = String(it.id || "");
   const src = sourceTag(it);
   if (id.startsWith("ptt-life-")) return "去 PTT 看原文 →";
+  if (id.startsWith("ptt-ff-")) {
+    return String(it.url || "").includes("ptt.cc") ? "去 PTT 速食板 →" : "去官方券專區 →";
+  }
   if (id.startsWith("gamerpower-")) {
     return ["Steam", "Epic", "GOG", "IndieGala", "Itch.io"].includes(src)
       ? `去 ${src} 免費領 →`
@@ -1712,6 +1717,8 @@ const FLIGHT_ROUTES_META = [
 let flightHistoryRecords = [];
 let flightHistoryLoaded = false;
 let flightHistoryError = false;
+let flightMonthlyData = null;
+let flightChartMode = "history";
 let selectedFlightRoute = "all";
 
 function computeFlightSeries(records) {
@@ -1721,16 +1728,19 @@ function computeFlightSeries(records) {
     const price = Number(r.price);
     const rid = String(r.route_id || "").trim();
     const day = String(r.date || "").trim();
+    const fetchedAt = String(r.fetched_at || "");
     if (!rid || !day || !Number.isFinite(price) || price <= 0) continue;
     if (!byRouteDay.has(rid)) byRouteDay.set(rid, new Map());
     const dm = byRouteDay.get(rid);
-    if (!dm.has(day) || price < dm.get(day)) dm.set(day, price);
+    const prev = dm.get(day);
+    // 同日多筆統一採最新一次抓取紀錄，與 flights_summary.json / travel-* 卡片 100% 一致
+    if (!prev || fetchedAt >= prev.fetchedAt) dm.set(day, { price, fetchedAt });
   }
   return FLIGHT_ROUTES_META.map((meta) => {
     const dm = byRouteDay.get(meta.id) || new Map();
     const points = [...dm.entries()]
       .sort((a, b) => a[0].localeCompare(b[0]))
-      .map(([date, price]) => ({ date, price }));
+      .map(([date, obj]) => ({ date, price: obj.price }));
     const daysCollected = points.length;
     const prices = points.map((p) => p.price);
     const latest = daysCollected ? points[daysCollected - 1] : null;
@@ -1915,6 +1925,74 @@ function renderFlightTrendSvg(seriesList, focusRouteId = "all") {
   </svg>`;
 }
 
+function renderFlightMonthlySvg(monthlyRoutes, focusRouteId = "all") {
+  const W = 640;
+  const H = 250;
+  const pad = { top: 24, right: 18, bottom: 34, left: 60 };
+  const plotW = W - pad.left - pad.right;
+  const plotH = H - pad.top - pad.bottom;
+
+  const metaById = new Map(FLIGHT_ROUTES_META.map((m) => [m.id, m]));
+  const enriched = (Array.isArray(monthlyRoutes) ? monthlyRoutes : [])
+    .filter((r) => metaById.has(r.route_id))
+    .map((r) => ({ ...metaById.get(r.route_id), months: Array.isArray(r.months) ? r.months : [] }));
+  const visible = focusRouteId === "all" ? enriched : enriched.filter((r) => r.id === focusRouteId);
+  const allMonths = [...new Set(visible.flatMap((r) => r.months.map((m) => m.month)))].sort();
+
+  if (!allMonths.length) {
+    return `<svg viewBox="0 0 ${W} ${H}" class="block h-auto w-full" role="img" aria-label="未來 12 個月出發參考低價月曆（尚無資料）">
+      <rect x="0" y="0" width="${W}" height="${H}" rx="12" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.2"/>
+      <text x="${W / 2}" y="${H / 2}" text-anchor="middle" font-size="13" font-weight="700" fill="#52525b">尚無未來月曆資料</text>
+    </svg>`;
+  }
+
+  const vals = visible.flatMap((r) => r.months.map((m) => Number(m.price)).filter((v) => v > 0));
+  const rawMin = Math.min(...vals);
+  const rawMax = Math.max(...vals);
+  const spread = Math.max(500, rawMax - rawMin);
+  const yMin = Math.max(0, Math.floor((rawMin - spread * 0.12) / 500) * 500);
+  const yMax = Math.ceil((rawMax + spread * 0.12) / 500) * 500;
+  const ySpan = Math.max(500, yMax - yMin);
+  const xAt = (mo) => allMonths.length <= 1 ? pad.left + plotW / 2 : pad.left + (allMonths.indexOf(mo) / (allMonths.length - 1)) * plotW;
+  const yAt = (price) => pad.top + ((yMax - price) / ySpan) * plotH;
+
+  let gridSvg = "";
+  for (let i = 0; i <= 4; i++) {
+    const v = Math.round(yMin + (ySpan * i) / 4);
+    const y = yAt(v);
+    gridSvg += `<line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${W - pad.right}" y2="${y.toFixed(1)}" stroke="#e4e4e7" stroke-width="1" stroke-dasharray="${i === 0 ? "" : "3,3"}"/>`;
+    gridSvg += `<text x="${pad.left - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="700" fill="#52525b">NT$${v.toLocaleString("zh-TW")}</text>`;
+  }
+  const step = Math.max(1, Math.ceil(allMonths.length / 7));
+  const xAxisSvg = allMonths.map((mo, idx) => {
+    if (idx % step !== 0 && idx !== allMonths.length - 1) return "";
+    const lbl = `${mo.slice(2, 4)}/${mo.slice(5, 7)}`;
+    return `<text x="${xAt(mo).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" font-weight="700" fill="#52525b">${esc(lbl)}</text>`;
+  }).join("");
+
+  let linesSvg = "";
+  let dotsSvg = "";
+  for (const r of visible) {
+    const ptsArr = r.months.slice().sort((a, b) => a.month.localeCompare(b.month));
+    if (ptsArr.length >= 2) {
+      const pts = ptsArr.map((m) => `${xAt(m.month).toFixed(1)},${yAt(Number(m.price)).toFixed(1)}`).join(" ");
+      linesSvg += `<polyline data-monthly-route="${esc(r.id)}" fill="none" stroke="${esc(r.color)}" stroke-width="${focusRouteId === "all" ? "2" : "2.8"}" stroke-linejoin="round" stroke-linecap="round" opacity="${focusRouteId === "all" ? "0.9" : "1"}" points="${pts}"/>`;
+    }
+    for (const m of ptsArr) {
+      dotsSvg += `<circle data-monthly-dot="${esc(r.id)}" cx="${xAt(m.month).toFixed(1)}" cy="${yAt(Number(m.price)).toFixed(1)}" r="${focusRouteId === "all" ? "2.6" : "4.2"}" fill="${esc(r.color)}" stroke="#ffffff" stroke-width="1.2"><title>${esc(r.label)}｜${esc(m.month)} 出發｜NT$${Math.round(Number(m.price)).toLocaleString("zh-TW")}</title></circle>`;
+    }
+  }
+
+  return `<svg viewBox="0 0 ${W} ${H}" class="block h-auto w-full" role="img" aria-label="未來 12 個月出發參考低價月曆">
+    <rect x="0" y="0" width="${W}" height="${H}" rx="12" fill="#ffffff" stroke="#d4d4d8" stroke-width="1.2"/>
+    <text x="${pad.left + plotW / 2}" y="15" text-anchor="middle" font-size="10.5" font-weight="900" fill="#1e3a8a">未來 12 個月出發參考低價月曆（非過去歷史查價）</text>
+    ${gridSvg}
+    ${linesSvg}
+    ${dotsSvg}
+    ${xAxisSvg}
+  </svg>`;
+}
+
 function renderFlightTrend() {
   const panel = $("flight-trend-panel");
   if (!panel) return;
@@ -1935,12 +2013,15 @@ function renderFlightTrend() {
 
   const series = computeFlightSeries(flightHistoryRecords);
   const maxDays = series.reduce((m, s) => Math.max(m, s.daysCollected), 0);
-  const pillCls = maxDays >= FLIGHT_MIN_DAYS
-    ? "border-emerald-800 bg-emerald-200 text-emerald-950"
-    : "border-amber-800 bg-amber-200 text-amber-950";
-  const pillTxt = maxDays >= FLIGHT_MIN_DAYS
-    ? `已累積 ${maxDays} 天 · Mean-2SD 啟用`
-    : `追蹤中第 ${maxDays} / 14 天`;
+  const modeTabsHtml = `
+    <div class="mt-2 flex flex-wrap gap-1.5">
+      <button type="button" data-fmode="history" class="rounded-full border-2 border-zinc-900 px-2.5 py-0.5 text-[11px] font-black transition ${
+        flightChartMode === "history" ? "bg-zinc-900 text-amber-300" : "bg-white text-zinc-800 hover:bg-amber-100"
+      }">📈 過去查價走勢（${maxDays} 天＋累積）</button>
+      <button type="button" data-fmode="monthly" class="rounded-full border-2 border-zinc-900 px-2.5 py-0.5 text-[11px] font-black transition ${
+        flightChartMode === "monthly" ? "bg-zinc-900 text-amber-300" : "bg-white text-zinc-800 hover:bg-sky-100"
+      }">📅 未來 12 個月出發月曆</button>
+    </div>`;
 
   const routePills = [{ id: "all", label: "全部 10 航線", color: "#18181b" }].concat(series).map((s) => {
     const active = selectedFlightRoute === s.id;
@@ -1948,6 +2029,63 @@ function renderFlightTrend() {
       active ? "bg-zinc-900 text-amber-300" : "bg-white text-zinc-800 hover:bg-sky-100"
     }">${s.id !== "all" ? `<span class="inline-block h-2 w-2 rounded-full" style="background:${esc(s.color)}"></span>` : ""}${esc(s.label)}</button>`;
   }).join("");
+
+  if (flightChartMode === "monthly") {
+    const mRoutes = (flightMonthlyData && Array.isArray(flightMonthlyData.routes)) ? flightMonthlyData.routes : [];
+    const metaById = new Map(FLIGHT_ROUTES_META.map((m) => [m.id, m]));
+    const cardsHtml = mRoutes.filter((r) => metaById.has(r.route_id)).map((r) => {
+      const meta = metaById.get(r.route_id);
+      const active = selectedFlightRoute === r.route_id;
+      const ms = (Array.isArray(r.months) ? r.months : []).filter((m) => Number(m.price) > 0);
+      const cheapest = ms.length ? ms.slice().sort((a, b) => a.price - b.price)[0] : null;
+      const avgP = ms.length ? Math.round(ms.reduce((s, m) => s + Number(m.price), 0) / ms.length) : null;
+      return `
+        <button type="button" data-froute="${esc(r.route_id)}" class="w-full rounded-xl border-2 px-2.5 py-2 text-left transition ${
+          active ? "border-zinc-900 bg-amber-100" : "border-zinc-200 bg-white hover:border-zinc-900"
+        }">
+          <div class="flex items-center justify-between gap-1.5">
+            <span class="inline-flex min-w-0 items-center gap-1.5 text-[11px] font-black text-zinc-900">
+              <span class="inline-block h-2.5 w-2.5 shrink-0 rounded-full" style="background:${esc(meta.color)}"></span>
+              <span class="truncate">${esc(meta.label)}</span>
+            </span>
+            <span class="shrink-0 text-xs font-black text-sky-800">${cheapest ? `NT$${Number(cheapest.price).toLocaleString("zh-TW")}` : "—"}</span>
+          </div>
+          <div class="mt-1 flex flex-wrap items-center justify-between gap-x-2 text-[10px] font-bold text-zinc-600">
+            <span>可查 ${ms.length} 個月</span>
+            <span>最便宜 ${cheapest ? cheapest.month : "—"} · 均 ${avgP ? `$${avgP.toLocaleString("zh-TW")}` : "—"}</span>
+          </div>
+        </button>`;
+    }).join("");
+
+    panel.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm font-black text-zinc-900 sm:text-base">📅 機票 10 航線未來出發月曆</h2>
+        <span class="shrink-0 rounded-full border border-sky-800 bg-sky-200 px-2 py-0.5 text-[10px] font-black text-sky-950">未來出發參考價</span>
+      </div>
+      ${modeTabsHtml}
+      <p class="mt-1.5 text-[11px] font-semibold text-zinc-700">誠實說明：免費公開 API 無過去 12 個月歷史封存庫，本圖顯示未來 12 個月出發日期的參考低價月曆，供判斷淡旺季。</p>
+      <div class="no-scrollbar mt-2 flex gap-1.5 overflow-x-auto pb-0.5">${routePills}</div>
+      <div class="mt-2 overflow-hidden rounded-xl">${renderFlightMonthlySvg(mRoutes, selectedFlightRoute)}</div>
+      <div class="mt-2.5 grid grid-cols-1 gap-1.5 sm:grid-cols-2">${cardsHtml || `<p class="text-xs font-bold text-zinc-500">載入未來月曆資料中…</p>`}</div>
+      <p class="mt-2 text-[10px] font-semibold text-zinc-500">資料來源：Travelpayouts / Aviasales v1/prices/monthly（public/data/flights_monthly.json，非過去歷史查價）。</p>
+    `;
+    panel.querySelectorAll("[data-fmode]").forEach((btn) =>
+      btn.addEventListener("click", () => { flightChartMode = btn.dataset.fmode; renderFlightTrend(); }));
+    panel.querySelectorAll("[data-froute]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const next = btn.dataset.froute;
+        selectedFlightRoute = (next === selectedFlightRoute && next !== "all") ? "all" : next;
+        renderFlightTrend();
+      }));
+    return;
+  }
+
+  const pillCls = maxDays >= FLIGHT_MIN_DAYS
+    ? "border-emerald-800 bg-emerald-200 text-emerald-950"
+    : "border-amber-800 bg-amber-200 text-amber-950";
+  const pillTxt = maxDays >= FLIGHT_MIN_DAYS
+    ? `已累積 ${maxDays} 天 · Mean-2SD 啟用`
+    : `追蹤中第 ${maxDays} / 14 天`;
 
   const cardsHtml = series.map((s) => {
     const active = selectedFlightRoute === s.id;
@@ -1996,13 +2134,16 @@ function renderFlightTrend() {
       <h2 class="text-sm font-black text-zinc-900 sm:text-base">📈 機票 10 航線歷史價格走勢圖</h2>
       <span class="shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-black ${pillCls}">${esc(pillTxt)}</span>
     </div>
-    <p class="mt-1 text-[11px] font-semibold text-zinc-700">${esc(honestCaption)}</p>
-    <div class="no-scrollbar mt-2.5 flex gap-1.5 overflow-x-auto pb-0.5">${routePills}</div>
+    ${modeTabsHtml}
+    <p class="mt-1.5 text-[11px] font-semibold text-zinc-700">${esc(honestCaption)}</p>
+    <div class="no-scrollbar mt-2 flex gap-1.5 overflow-x-auto pb-0.5">${routePills}</div>
     <div class="mt-2 overflow-hidden rounded-xl">${renderFlightTrendSvg(series, selectedFlightRoute)}</div>
     <div class="mt-2.5 grid grid-cols-1 gap-1.5 sm:grid-cols-2">${cardsHtml}</div>
     <p class="mt-2 text-[10px] font-semibold text-zinc-500">資料來源：Travelpayouts / Aviasales 搜尋快取回填（上限約 7–8 天）＋每日 09:00 / 15:00 定時追蹤｜日期範圍：${esc(rangeTxt)}（data/flight_history.jsonl，純 SVG 無外部套件）。點選任一航線可單獨放大檢視。</p>
   `;
 
+  panel.querySelectorAll("[data-fmode]").forEach((btn) =>
+    btn.addEventListener("click", () => { flightChartMode = btn.dataset.fmode; renderFlightTrend(); }));
   panel.querySelectorAll("[data-froute]").forEach((btn) =>
     btn.addEventListener("click", () => {
       const next = btn.dataset.froute;
@@ -2043,7 +2184,19 @@ async function loadFlightHistory() {
   renderFlightTrend();
 }
 
-window.__flightTrendTest = { computeFlightSeries, renderFlightTrendSvg };
+async function loadFlightMonthly() {
+  for (const path of ["public/data/flights_monthly.json", "data/flights_monthly.json"]) {
+    try {
+      const resp = await fetch(path, { cache: "no-cache" });
+      if (!resp.ok) continue;
+      flightMonthlyData = await resp.json();
+      if (flightChartMode === "monthly") renderFlightTrend();
+      return;
+    } catch (e) { /* 試下一個路徑 */ }
+  }
+}
+
+window.__flightTrendTest = { computeFlightSeries, renderFlightTrendSvg, renderFlightMonthlySvg };
 
 const flightShortcutBtn = $("flight-trend-shortcut");
 if (flightShortcutBtn) {
@@ -2069,6 +2222,7 @@ setInterval(renderCvsBar, 30000);
 renderNav();
 loadOilPrice();
 loadFlightHistory();
+loadFlightMonthly();
 loadData();
 </script>
 </body>
