@@ -68,6 +68,7 @@ from fetch_auction import (  # noqa: E402
 from fetch_evergreen import (  # noqa: E402
     fetch_birthday_freebies,
     fetch_ecommerce_calendar,
+    fetch_phase2_curated,
     fetch_resources,
     fetch_student_deals,
 )
@@ -859,8 +860,15 @@ def _extract_ptt_code(title: str) -> str | None:
     return None
 
 
+_PTT_FASTFOOD_CAT_RE = re.compile(
+    r"肯德基|KFC|必勝客|Pizza\s*Hut|漢堡王|麥當勞|摩斯|拿坡里|21世紀|達美樂|繼光香香雞|頂呱呱",
+    re.IGNORECASE,
+)
+
+
 def fetch_ptt_lifeismoney() -> list[dict]:
-    """PTT Lifeismoney 吃喝省錢：抓首頁＋前 2 頁，只留 [情報]、推文 >=10 或爆、近 3 天，最多 8 筆。
+    """PTT Lifeismoney 吃喝省錢：抓首頁＋前 4 頁（共 5 頁），只留 [情報]、推文 >=10 或爆、近 3 天，最多 14 筆。
+    符合速食品牌者自動歸入 fastfood 分類，有明顯優惠碼則自動填 code 與 copy_and_open。
     僅取標題、推文數、日期、原文連結（不抓／不複製內文）。
     """
     session = requests.Session()
@@ -870,7 +878,7 @@ def fetch_ptt_lifeismoney() -> list[dict]:
     seen_ids: set[str] = set()
     candidates: list[tuple[int, int, dict]] = []
 
-    for page_idx in range(3):
+    for page_idx in range(5):
         if not next_url:
             break
         if page_idx > 0:
@@ -914,6 +922,7 @@ def fetch_ptt_lifeismoney() -> list[dict]:
             date_str = date_m.group(1).strip() if date_m else ""
             slug = re.sub(r"[^a-z0-9-]+", "-", art_id.lower()).strip("-")
             code = _extract_ptt_code(title)
+            ptt_cat = "fastfood" if _PTT_FASTFOOD_CAT_RE.search(title) else "eat_drink"
             action_type = "copy_and_open" if code else "direct_link"
             how_to_claim = (
                 f"點「複製代碼＋直達」自動複製優惠碼 {code} 並前往 PTT 原文確認適用門市、餐點與效期。"
@@ -927,7 +936,7 @@ def fetch_ptt_lifeismoney() -> list[dict]:
                     _item(
                         id=f"ptt-life-{slug}",
                         title=title[:120],
-                        category="eat_drink",
+                        category=ptt_cat,
                         original_price=None,
                         deal_price=f"🔥 {nrec_label}",
                         code=code,
@@ -953,7 +962,19 @@ def fetch_ptt_lifeismoney() -> list[dict]:
             )
 
     candidates.sort(key=lambda x: (x[0], x[1]), reverse=True)
-    return [c[2] for c in candidates[:8]]
+    return [c[2] for c in candidates[:14]]
+
+
+def fetch_manual_coupons() -> list[dict]:
+    """讀取站長人工補充之 data/manual_coupons.json（可放 LINE 貼圖、外送／速食實測碼與 expires_at）。"""
+    path = ROOT / "data" / "manual_coupons.json"
+    if not path.exists():
+        return []
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    rows = raw.get("items") if isinstance(raw, dict) else []
+    if not isinstance(rows, list):
+        return []
+    return [_item(**r) for r in rows if isinstance(r, dict) and r.get("id") and r.get("url")]
 
 
 def _parse_price_num(raw: str | None) -> float | None:
@@ -1071,6 +1092,8 @@ def main() -> int:
         ("壽星免費領（免低消）", fetch_birthday_freebies, "birthday-"),
         ("學生／教育免費禮包", fetch_student_deals, "student-"),
         ("電商常態大促免運日曆", fetch_ecommerce_calendar, "promo-cal-"),
+        ("速食／咖啡／貼圖／外送官方入口", fetch_phase2_curated, "fastfood-"),
+        ("站長人工優惠補充檔", fetch_manual_coupons, "manual-coupon-"),
         ("GitHub 開發者撿漏", fetch_github, "github-"),
     ]
     # 更新台灣中油官方零售牌價工具條（失敗保留既有 public/data/oil_price.json 不中斷）

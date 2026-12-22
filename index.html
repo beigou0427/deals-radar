@@ -276,7 +276,7 @@ const PRIMARY_TABS = [
   { key: "anomaly", label: "🚨異常神價", activeCls: "pop-shadow-sm bg-rose-500 text-white",       idleCls: "bg-white text-zinc-900 hover:bg-rose-50" },
 ];
 const SUB_ORDER_FREE = ["game_code", "app_free", "grant", "student", "resource", "birthday", "eat_drink", "coupon"];
-const SUB_ORDER_BARGAIN = ["eat_drink", "travel", "auction", "game_code", "price_compare", "coupon", "student", "app_free", "dev_tool"];
+const SUB_ORDER_BARGAIN = ["eat_drink", "fastfood", "travel", "auction", "game_code", "price_compare", "coupon", "student", "app_free", "dev_tool"];
 const SUB_LABELS_FREE = {
   game_code: "🎮 遊戲限免",
   app_free:  "📱 限免軟體",
@@ -289,6 +289,7 @@ const SUB_LABELS_FREE = {
 };
 const SUB_LABELS_BARGAIN = {
   eat_drink:     "💰 省錢情報",
+  fastfood:      "🍔 速食優惠",
   travel:        "✈️ 反向旅遊(機票)",
   auction:       "🏛️ 政府拍賣",
   game_code:     "🎮 高折扣遊戲",
@@ -304,6 +305,7 @@ function subTabLabel(primary, cat) {
 }
 const CATEGORY_ORDER = {
   eat_drink: 0,
+  fastfood: 1,
   travel: 1,
   auction: 2,
   grant: 2,
@@ -317,6 +319,7 @@ const CATEGORY_ORDER = {
 };
 const BADGES = {
   eat_drink:     ["💰 情報", "bg-orange-100 text-orange-900 border-orange-900"],
+  fastfood:      ["🍔 速食", "bg-red-100 text-red-900 border-red-900"],
   price_compare: ["🔥 比價", "bg-rose-100 text-rose-800 border-rose-800"],
   grant:         ["🎓 補助", "bg-teal-100 text-teal-900 border-teal-900"],
   auction:       ["🏛️ 拍賣", "bg-indigo-100 text-indigo-900 border-indigo-900"],
@@ -511,6 +514,11 @@ function sourceTag(it) {
   if (id.startsWith("birthday-")) return "壽星官方";
   if (id.startsWith("student-")) return "官方教育";
   if (id.startsWith("promo-cal-")) return "檔期日曆";
+  if (id.startsWith("fastfood-")) return "速食官方";
+  if (id.startsWith("coffee-")) return "星巴克";
+  if (id.startsWith("sticker-line-")) return "LINE官方";
+  if (id.startsWith("delivery-")) return "外送官方";
+  if (id.startsWith("ride-")) return "LINE GO";
   if (id.startsWith("github-")) return "GitHub";
   if (id.startsWith("price-compare-")) return "蝦皮比價";
   return "";
@@ -650,6 +658,11 @@ function friendlyCta(it, isCompare) {
   }
   if (id.startsWith("student-")) return "去官方申請 →";
   if (id.startsWith("promo-cal-")) return "去活動頁查看 →";
+  if (id.startsWith("fastfood-")) return "去官方券專區 →";
+  if (id.startsWith("coffee-starbucks")) return "去星巴克公告 →";
+  if (id.startsWith("sticker-line-")) return "去 LINE 貼圖小舖 →";
+  if (id.startsWith("delivery-")) return "去官方領優惠 →";
+  if (id.startsWith("ride-linego")) return "去 LINE GO →";
   if (isCompare) return "去蝦皮搶 →";
   if (it.category === "dev_tool") return "去 GitHub 看專案 →";
   if (isFreeDeal(it)) return "免費領取 →";
