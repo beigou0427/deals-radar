@@ -32,9 +32,9 @@
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  details.deal-more summary { list-style: none; }
-  details.deal-more summary::-webkit-details-marker { display: none; }
-  details.deal-more[open] .more-arrow { transform: rotate(180deg); }
+  details.deal-more summary, details#more-filters summary { list-style: none; }
+  details.deal-more summary::-webkit-details-marker, details#more-filters summary::-webkit-details-marker { display: none; }
+  details.deal-more[open] .more-arrow, details#more-filters[open] .more-arrow { transform: rotate(180deg); }
   #toast { transition: opacity .22s ease, transform .22s ease; }
   @keyframes ticker-scroll {
     0% { transform: translateX(0); }
@@ -61,93 +61,112 @@
 <body class="min-h-screen text-zinc-900 antialiased">
 <div class="mx-auto w-full max-w-2xl px-3 pb-24 pt-2 sm:max-w-3xl sm:px-4 sm:pb-14 sm:pt-4">
 
-  <!-- 精簡單行招牌（~40px） -->
-  <header class="pop-shadow mb-1 flex items-center justify-between gap-2 rounded-2xl border-2 border-zinc-900 bg-amber-300 px-3 py-1.5 sm:px-4 sm:py-2">
+  <!-- 精簡單行招牌 -->
+  <header class="pop-shadow mb-2.5 flex items-center justify-between gap-2 rounded-2xl border-2 border-zinc-900 bg-amber-300 px-3.5 py-2 sm:px-4">
     <div class="flex min-w-0 items-baseline gap-2">
-      <h1 class="shrink-0 text-lg font-black leading-none tracking-tight text-zinc-900 sm:text-2xl">🎯 撿漏吧</h1>
-      <p class="truncate text-[11px] font-extrabold text-zinc-800 sm:text-xs">免費先拿，貴的先比</p>
+      <h1 class="shrink-0 text-xl font-black leading-none tracking-tight text-zinc-900 sm:text-2xl">🎯 撿漏吧</h1>
+      <p class="truncate text-xs font-extrabold text-zinc-800">免費先拿，貴的先比</p>
     </div>
     <div class="flex shrink-0 items-center gap-1.5 text-[11px] font-bold">
       <span id="updated-at" class="hidden rounded-full border border-zinc-900/20 bg-white/75 px-2 py-0.5 text-zinc-800 sm:inline">--/-- --:--</span>
-      <span id="total-count" class="rounded-full border border-zinc-900 bg-zinc-900 px-2 py-0.5 text-[11px] font-black text-amber-300">盤點中</span>
-      <a href="#unit-calc" class="hidden rounded-full border-2 border-zinc-900 bg-white px-2.5 py-0.5 font-black text-zinc-900 transition hover:bg-orange-100 sm:inline-flex">🧮 換算器</a>
+      <span id="total-count" class="rounded-full border border-zinc-900 bg-zinc-900 px-2.5 py-0.5 text-xs font-black text-amber-300">盤點中</span>
+      <a href="#tools-section" class="hidden rounded-full border-2 border-zinc-900 bg-white px-2.5 py-0.5 font-black text-zinc-900 transition hover:bg-orange-100 sm:inline-flex">🧰 工具</a>
     </div>
   </header>
 
-  <!-- 即時撿漏快訊跑馬燈（真資料驅動，hover/觸控按住暫停，支援 prefers-reduced-motion） -->
-  <div id="ticker" aria-label="即時撿漏快訊跑馬燈" class="no-scrollbar pop-shadow-sm mb-1 hidden overflow-hidden rounded-xl border-2 border-zinc-900 bg-zinc-900 text-amber-200">
-    <div id="ticker-track" class="ticker-track items-center whitespace-nowrap py-1 text-[11px] font-extrabold"></div>
-  </div>
+  <!-- 首屏兩大主按鈕：🎁 免費拿 / 💰 撿便宜 -->
+  <nav id="primary-tabs" class="mb-2.5 grid grid-cols-2 gap-2.5" aria-label="主分類"></nav>
 
-  <!-- 單行可展開：超商即期打折即時倒數條 -->
-  <section id="cvs-bar" aria-label="超商即期打折即時倒數" class="pop-shadow-sm mb-1 overflow-hidden rounded-xl border-2 border-zinc-900 bg-white">
-    <button id="cvs-toggle" type="button" aria-expanded="false" aria-controls="cvs-drawer"
-      class="flex w-full items-center justify-between gap-2 px-2.5 py-1 text-left transition hover:bg-amber-50">
-      <div class="flex min-w-0 items-center gap-1.5 text-[11px]">
-        <span class="shrink-0 font-black text-zinc-900">🍱 <span id="cvs-clock">--:--</span></span>
-        <span id="cvs-summary-line" class="truncate font-bold text-emerald-800">計算中…</span>
+  <!-- 首屏焦點：今日必拿 5 張大卡（左滑瀏覽，每卡單徽章＋標題・價格・CTA） -->
+  <section id="must-grab" aria-label="今日必拿" class="mb-3 hidden">
+    <div class="mb-1.5 flex items-center justify-between gap-2 px-0.5">
+      <h2 class="text-sm font-black text-zinc-900">🔥 今日必拿 Top 5</h2>
+      <span class="text-[11px] font-bold text-rose-700">左滑看全部 →</span>
+    </div>
+    <div id="must-grab-track" class="no-scrollbar flex snap-x snap-mandatory gap-2.5 overflow-x-auto pb-1 pr-2"></div>
+  </section>
+
+  <!-- 摺疊篩選區（預設收合：搜尋、細分類、異常神價、排序） -->
+  <details id="more-filters" class="pop-shadow-sm mb-2.5 overflow-hidden rounded-2xl border-2 border-zinc-900 bg-white">
+    <summary class="flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-xs font-black text-zinc-900 transition hover:bg-amber-50">
+      <span class="truncate">🔎 搜尋・細分類・異常神價・排序</span>
+      <span class="flex shrink-0 items-center gap-1.5">
+        <span id="active-filter-pill" class="hidden rounded-full border border-zinc-900 bg-rose-500 px-2 py-0.5 text-[10px] font-black text-white"></span>
+        <span class="more-arrow text-xs transition-transform">▾</span>
+      </span>
+    </summary>
+    <div class="space-y-2 border-t-2 border-dashed border-zinc-200 px-3 pb-3 pt-2.5">
+      <!-- 單行搜尋（有輸入時自動全站搜尋） -->
+      <div class="relative">
+        <input id="search" type="search" inputmode="search" autocomplete="off"
+          placeholder="搜全站（遊戲、軟體、壽星、速食、航線…）"
+          class="w-full rounded-xl border-2 border-zinc-900 bg-zinc-50 py-1.5 pl-3 pr-8 text-xs font-semibold text-zinc-900 placeholder:font-medium placeholder:text-zinc-400 focus:border-orange-500 focus:bg-white focus:outline-none sm:text-sm">
+        <button id="search-clear" type="button" aria-label="清除搜尋"
+          class="absolute right-2 top-1/2 hidden -translate-y-1/2 rounded-full bg-zinc-200 px-1.5 py-0.5 text-[10px] font-black text-zinc-700 hover:bg-zinc-300">✕</button>
       </div>
-      <span id="cvs-chevron" class="shrink-0 rounded-full border border-zinc-900/20 bg-amber-100 px-2 py-0.5 text-[10px] font-black text-zinc-900">展開 ▾</span>
-    </button>
-    <div id="cvs-drawer" class="hidden border-t-2 border-dashed border-zinc-200 px-3 pb-3 pt-2.5">
-      <div id="cvs-grid" class="grid grid-cols-1 gap-2 sm:grid-cols-2"></div>
-      <p class="mt-2 text-[11px] font-semibold text-zinc-500">依本機時間即時計算；實際貼標與庫存以各超商 App 地圖與門市公告為準。</p>
+      <p id="search-hint" class="hidden text-[11px] font-extrabold text-orange-700"></p>
+
+      <!-- 異常神價跨類快捷＋細分類橫滑 -->
+      <div class="flex items-center gap-1.5">
+        <button type="button" id="btn-anomaly" class="shrink-0 rounded-full border-2 border-zinc-900 bg-white px-2.5 py-0.5 text-[11px] font-black text-rose-700 transition hover:bg-rose-50">🚨 異常神價</button>
+        <div id="sub-tabs" class="no-scrollbar flex min-w-0 flex-1 gap-1.5 overflow-x-auto pb-0.5" aria-label="細分類"></div>
+      </div>
+
+      <!-- 排序列：熱門 / 最新 / 快到期 + 隱藏失效 -->
+      <div id="sort-bar" class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1" role="group" aria-label="排序方式">
+          <button type="button" data-sort="hot" class="rounded-full border-2 border-zinc-900 bg-zinc-900 px-2.5 py-0.5 text-[10.5px] font-black text-amber-300 transition">🔥 熱門</button>
+          <button type="button" data-sort="latest" class="rounded-full border-2 border-zinc-300 bg-white px-2.5 py-0.5 text-[10.5px] font-extrabold text-zinc-700 transition hover:border-zinc-900">🕒 最新</button>
+          <button type="button" data-sort="expiring" class="rounded-full border-2 border-zinc-300 bg-white px-2.5 py-0.5 text-[10.5px] font-extrabold text-zinc-700 transition hover:border-zinc-900">⏳ 快到期</button>
+        </div>
+        <button type="button" id="toggle-hide-dead" class="hidden shrink-0 rounded-full border-2 border-zinc-300 bg-white px-2.5 py-0.5 text-[10.5px] font-extrabold text-zinc-600 transition hover:border-zinc-900"></button>
+      </div>
     </div>
-  </section>
-
-  <!-- 單行精簡：台灣中油每週官方零售牌價（載入 public/data/oil_price.json，無檔自動隱藏） -->
-  <section id="oil-bar" aria-label="台灣中油油價" class="pop-shadow-sm mb-1 hidden rounded-xl border-2 border-zinc-900 bg-sky-50 px-2 py-1 text-[10.5px] sm:px-2.5 sm:text-[11px]">
-    <a id="oil-link" href="https://www.cpc.com.tw/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2">
-      <span id="oil-summary-line" class="truncate font-extrabold text-zinc-900">⛽ 載入中油牌價…</span>
-      <span id="oil-eff-date" class="shrink-0 rounded-full border border-sky-800 bg-white px-2 py-0.5 text-[10px] font-black text-sky-900">中油</span>
-    </a>
-  </section>
-
-  <!-- 首屏跨類置頂：今日必拿熱門榜 Top 4 -->
-  <section id="must-grab" aria-label="今日必拿熱門榜" class="pop-shadow-sm mb-1 hidden rounded-2xl border-2 border-zinc-900 bg-rose-50 px-2 py-1">
-    <div class="flex items-center justify-between gap-2">
-      <h2 class="text-[11px] font-black leading-none text-zinc-900">🔥 今日必拿</h2>
-      <span class="text-[10px] font-bold leading-none text-rose-700">跨類熱門 Top 4 · 左滑 →</span>
-    </div>
-    <div id="must-grab-track" class="no-scrollbar mt-1 flex snap-x gap-1.5 overflow-x-auto pb-0.5"></div>
-  </section>
-
-  <!-- 第一層主分類（固定 3 格滿版，零橫滑） -->
-  <nav id="primary-tabs" class="mb-1 grid grid-cols-3 gap-1.5" aria-label="主分類"></nav>
-
-  <!-- 第二層次分類（橫滑，僅顯示有資料分類，開發者墊底） -->
-  <div id="sub-tabs" class="no-scrollbar mb-1 flex w-full gap-1.5 overflow-x-auto pb-0.5" aria-label="細分類"></div>
+  </details>
 
   <!-- 壽星免費月份篩選（僅切到「🎂 壽星免費」時顯示） -->
-  <div id="month-filter" class="mb-1.5 hidden w-full flex-col gap-1.5 rounded-xl border-2 border-pink-800 bg-pink-50 px-2.5 py-2" aria-label="生日月份篩選"></div>
+  <div id="month-filter" class="mb-2.5 hidden w-full flex-col gap-1.5 rounded-xl border-2 border-pink-800 bg-pink-50 px-2.5 py-2" aria-label="生日月份篩選"></div>
 
-  <!-- 單行搜尋（有輸入時自動全站搜尋） -->
-  <div class="relative mb-1">
-    <input id="search" type="search" inputmode="search" autocomplete="off"
-      placeholder="🔍 搜全站（遊戲、軟體、壽星、航線…）"
-      class="pop-shadow-sm w-full rounded-xl border-2 border-zinc-900 bg-white py-1 pl-3 pr-8 text-xs font-semibold text-zinc-900 placeholder:font-medium placeholder:text-zinc-400 focus:border-orange-500 focus:outline-none sm:text-sm">
-    <button id="search-clear" type="button" aria-label="清除搜尋"
-      class="absolute right-2 top-1/2 hidden -translate-y-1/2 rounded-full bg-zinc-200 px-1.5 py-0.5 text-[10px] font-black text-zinc-700 hover:bg-zinc-300">✕</button>
-  </div>
-  <p id="search-hint" class="mb-1 hidden text-[11px] font-extrabold text-orange-700"></p>
-
-  <!-- 同類聚合站排序列：熱門 / 最新 / 快到期 + 隱藏失效 -->
-  <div id="sort-bar" class="mb-1.5 flex items-center justify-between gap-2">
-    <div class="flex items-center gap-1" role="group" aria-label="排序方式">
-      <button type="button" data-sort="hot" class="rounded-full border-2 border-zinc-900 bg-zinc-900 px-2.5 py-0.5 text-[10.5px] font-black text-amber-300 transition">🔥 熱門</button>
-      <button type="button" data-sort="latest" class="rounded-full border-2 border-zinc-300 bg-white px-2.5 py-0.5 text-[10.5px] font-extrabold text-zinc-700 transition hover:border-zinc-900">🕒 最新</button>
-      <button type="button" data-sort="expiring" class="rounded-full border-2 border-zinc-300 bg-white px-2.5 py-0.5 text-[10.5px] font-extrabold text-zinc-700 transition hover:border-zinc-900">⏳ 快到期</button>
-    </div>
-    <button type="button" id="toggle-hide-dead" class="hidden shrink-0 rounded-full border-2 border-zinc-300 bg-white px-2.5 py-0.5 text-[10.5px] font-extrabold text-zinc-600 transition hover:border-zinc-900"></button>
-  </div>
-
-  <!-- 卡片列表（手機單欄精實、電腦雙欄齊高） -->
-  <main id="list" class="grid grid-cols-1 items-stretch gap-2 sm:grid-cols-2 sm:gap-3"></main>
+  <!-- 卡片列表（手機單欄清爽、電腦雙欄齊高） -->
+  <main id="list" class="grid grid-cols-1 items-stretch gap-2.5 sm:grid-cols-2 sm:gap-3"></main>
   <p id="empty" class="hidden rounded-2xl border-2 border-dashed border-zinc-400 bg-white/80 px-5 py-10 text-center text-sm font-bold text-zinc-600">這格空空的 🫠 換個關鍵字或切別的籤看看！</p>
   <p id="error" class="hidden rounded-2xl border-2 border-zinc-900 bg-rose-100 px-5 py-8 text-center text-sm font-bold text-rose-800">清單暫時搬不動 😵‍💫 晚點重新整理再來！</p>
 
-  <!-- 省錢照妖鏡：單價換算器（純前端） -->
-  <section id="unit-calc" aria-label="單價換算器" class="pop-shadow mt-7 rounded-2xl border-2 border-zinc-900 bg-amber-50 p-4">
+  <!-- 下收工具區：跑馬燈 / 超商即期倒數 / 中油油價 / 單價換算器 -->
+  <section id="tools-section" aria-label="省錢工具箱與即時快訊" class="mt-8 space-y-2.5 border-t-2 border-dashed border-zinc-300 pt-5">
+    <h2 class="text-sm font-black text-zinc-900">🧰 省錢工具箱＆即時快訊</h2>
+
+    <!-- 即時撿漏快訊跑馬燈 -->
+    <div id="ticker" aria-label="即時撿漏快訊跑馬燈" class="no-scrollbar pop-shadow-sm hidden overflow-hidden rounded-xl border-2 border-zinc-900 bg-zinc-900 text-amber-200">
+      <div id="ticker-track" class="ticker-track items-center whitespace-nowrap py-1.5 text-[11px] font-extrabold"></div>
+    </div>
+
+    <!-- 單行可展開：超商即期打折即時倒數條 -->
+    <section id="cvs-bar" aria-label="超商即期打折即時倒數" class="pop-shadow-sm overflow-hidden rounded-xl border-2 border-zinc-900 bg-white">
+      <button id="cvs-toggle" type="button" aria-expanded="false" aria-controls="cvs-drawer"
+        class="flex w-full items-center justify-between gap-2 px-2.5 py-1.5 text-left transition hover:bg-amber-50">
+        <div class="flex min-w-0 items-center gap-1.5 text-[11px]">
+          <span class="shrink-0 font-black text-zinc-900">🍱 <span id="cvs-clock">--:--</span></span>
+          <span id="cvs-summary-line" class="truncate font-bold text-emerald-800">計算中…</span>
+        </div>
+        <span id="cvs-chevron" class="shrink-0 rounded-full border border-zinc-900/20 bg-amber-100 px-2 py-0.5 text-[10px] font-black text-zinc-900">展開 ▾</span>
+      </button>
+      <div id="cvs-drawer" class="hidden border-t-2 border-dashed border-zinc-200 px-3 pb-3 pt-2.5">
+        <div id="cvs-grid" class="grid grid-cols-1 gap-2 sm:grid-cols-2"></div>
+        <p class="mt-2 text-[11px] font-semibold text-zinc-500">依本機時間即時計算；實際貼標與庫存以各超商 App 地圖與門市公告為準。</p>
+      </div>
+    </section>
+
+    <!-- 單行精簡：台灣中油每週官方零售牌價 -->
+    <section id="oil-bar" aria-label="台灣中油油價" class="pop-shadow-sm hidden rounded-xl border-2 border-zinc-900 bg-sky-50 px-2.5 py-1.5 text-[10.5px] sm:text-[11px]">
+      <a id="oil-link" href="https://www.cpc.com.tw/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2">
+        <span id="oil-summary-line" class="truncate font-extrabold text-zinc-900">⛽ 載入中油牌價…</span>
+        <span id="oil-eff-date" class="shrink-0 rounded-full border border-sky-800 bg-white px-2 py-0.5 text-[10px] font-black text-sky-900">中油</span>
+      </a>
+    </section>
+
+    <!-- 省錢照妖鏡：單價換算器（純前端） -->
+    <section id="unit-calc" aria-label="單價換算器" class="pop-shadow rounded-2xl border-2 border-zinc-900 bg-amber-50 p-4">
     <div class="flex items-center justify-between gap-2">
       <h2 class="text-base font-black text-zinc-900 sm:text-lg">🧮 省錢照妖鏡：單價換算器</h2>
       <span class="shrink-0 rounded-full border border-zinc-900 bg-white px-2 py-0.5 text-[10px] font-black text-orange-600">純本機</span>
@@ -212,7 +231,8 @@
       <button type="button" id="calc-demo" class="pop-btn rounded-xl border-2 border-zinc-900 bg-amber-300 px-3 py-1.5 text-xs font-black text-zinc-900 hover:bg-amber-400">🎲 塞衛生紙範例</button>
       <button type="button" id="calc-reset" class="pop-btn rounded-xl border-2 border-zinc-900 bg-white px-3 py-1.5 text-xs font-black text-zinc-900 hover:bg-zinc-100">🧹 清空</button>
     </div>
-  </section>
+  </section><!-- end unit-calc -->
+  </section><!-- end tools-section -->
 
   <!-- 精簡頁尾（零廢話，雙行動按鈕） -->
   <footer class="mt-6 border-t-2 border-dashed border-zinc-300 pt-5 text-center text-[11px] font-semibold text-zinc-500">
@@ -236,8 +256,8 @@
   style="padding-bottom: max(0.4rem, env(safe-area-inset-bottom));">
   <button type="button" data-bnav="free" class="whitespace-nowrap rounded-xl border-2 py-1.5 text-[10.5px] font-black transition">🎁 免費拿</button>
   <button type="button" data-bnav="bargain" class="whitespace-nowrap rounded-xl border-2 py-1.5 text-[10.5px] font-black transition">💰 撿便宜</button>
-  <button type="button" data-bnav="anomaly" class="whitespace-nowrap rounded-xl border-2 py-1.5 text-[10.5px] font-black transition">🚨 異常神價</button>
-  <button type="button" data-bnav="calc" class="whitespace-nowrap rounded-xl border-2 border-zinc-300 bg-white py-1.5 text-[10.5px] font-black text-zinc-800 transition active:bg-amber-100">🧮 換算器</button>
+  <button type="button" data-bnav="filters" class="whitespace-nowrap rounded-xl border-2 border-zinc-300 bg-white py-1.5 text-[10.5px] font-black text-zinc-800 transition active:bg-amber-100">🔎 篩選</button>
+  <button type="button" data-bnav="tools" class="whitespace-nowrap rounded-xl border-2 border-zinc-300 bg-white py-1.5 text-[10.5px] font-black text-zinc-800 transition active:bg-amber-100">🧰 工具</button>
 </nav>
 
 <!-- 領取步驟說明彈窗（guide_modal） -->
@@ -271,9 +291,8 @@
 <script>
 "use strict";
 const PRIMARY_TABS = [
-  { key: "free",    label: "🎁免費拿",   activeCls: "pop-shadow-sm bg-emerald-300 text-zinc-900", idleCls: "bg-white text-zinc-900 hover:bg-emerald-50" },
-  { key: "bargain", label: "💰撿便宜",   activeCls: "pop-shadow-sm bg-amber-300 text-zinc-900",   idleCls: "bg-white text-zinc-900 hover:bg-amber-50" },
-  { key: "anomaly", label: "🚨異常神價", activeCls: "pop-shadow-sm bg-rose-500 text-white",       idleCls: "bg-white text-zinc-900 hover:bg-rose-50" },
+  { key: "free",    label: "🎁 免費拿", activeCls: "pop-shadow bg-emerald-300 text-zinc-900", idleCls: "bg-white text-zinc-900 hover:bg-emerald-50" },
+  { key: "bargain", label: "💰 撿便宜", activeCls: "pop-shadow bg-amber-300 text-zinc-900",   idleCls: "bg-white text-zinc-900 hover:bg-amber-50" },
 ];
 const SUB_ORDER_FREE = ["game_code", "app_free", "grant", "student", "resource", "birthday", "eat_drink", "coupon"];
 const SUB_ORDER_BARGAIN = ["eat_drink", "fastfood", "travel", "auction", "game_code", "price_compare", "coupon", "credit_card", "student", "app_free", "dev_tool"];
@@ -783,14 +802,14 @@ function pickMustGrab() {
     if (usedBuckets.has(bucket)) continue;
     usedBuckets.add(bucket);
     picked.push(it);
-    if (picked.length >= 4) break;
+    if (picked.length >= 5) break;
   }
-  if (picked.length < 4) {
+  if (picked.length < 5) {
     const seen = new Set(picked.map((x) => x.id));
     for (const { it } of eligible) {
       if (seen.has(it.id)) continue;
       picked.push(it);
-      if (picked.length >= 4) break;
+      if (picked.length >= 5) break;
     }
   }
   return picked;
@@ -886,6 +905,21 @@ function renderTicker() {
     `<span class="ticker-dup inline-flex items-center pr-6" aria-hidden="true">${chunk}<span class="mx-4 text-orange-400">•</span></span>`;
 }
 
+function singleBadge(it, dead, saved) {
+  if (dead) return { label: "已失效", cls: "border-zinc-900 bg-zinc-800 text-white" };
+  const anomalyText = String(it.anomaly_badge || "").trim();
+  if (anomalyText) {
+    const shortAnom = anomalyText.length > 12 ? anomalyText.split("·")[0].trim() : anomalyText;
+    return { label: shortAnom, cls: "border-zinc-900 bg-rose-500 text-white" };
+  }
+  if (saved > 0) return { label: `省 $${saved.toLocaleString("zh-TW")}`, cls: "border-zinc-900 bg-rose-500 text-white" };
+  const discPct = extractDiscountPct(it);
+  if (discPct === 100) return { label: "-100%", cls: "border-emerald-800 bg-emerald-300 text-zinc-900" };
+  if (discPct >= 10) return { label: `-${discPct}%`, cls: "border-rose-800 bg-rose-500 text-white" };
+  const [badgeLabel, badgeCls] = BADGES[it.category] || ["好康", "bg-zinc-100 text-zinc-800 border-zinc-800"];
+  return { label: badgeLabel, cls: badgeCls };
+}
+
 function renderMustGrab() {
   const sec = $("must-grab");
   const track = $("must-grab-track");
@@ -900,43 +934,46 @@ function renderMustGrab() {
     return;
   }
   sec.classList.remove("hidden");
-  track.innerHTML = picks.map((it, idx) => {
-    const src = sourceTag(it);
-    const disc = extractDiscountPct(it);
-    const pill = disc === 100
-      ? `<span class="rounded bg-emerald-300 px-1 text-[9px] font-black text-zinc-900">-100%</span>`
-      : (disc >= 10
-        ? `<span class="rounded bg-rose-500 px-1 text-[9px] font-black text-white">-${disc}%</span>`
-        : (it.anomaly_badge
-          ? `<span class="truncate rounded bg-rose-500 px-1 text-[9px] font-black text-white">${esc(String(it.anomaly_badge).split("·")[0].trim())}</span>`
-          : `<span class="rounded bg-amber-200 px-1 text-[9px] font-black text-zinc-900">${esc((BADGES[it.category] || ["好康"])[0])}</span>`));
+  track.innerHTML = picks.map((it) => {
+    const badge = singleBadge(it, false, 0);
+    const original = it.original_price
+      ? `<span class="text-xs font-bold text-zinc-400 line-through">${esc(it.original_price)}</span>`
+      : "";
+    const isGuide = !String(it.code || "").trim() && it.action_type === "guide_modal" && String(it.how_to_claim || "").trim();
+    const ctaHtml = isGuide
+      ? `<button type="button" data-guide-id="${esc(it.id)}" class="pop-shadow-sm pop-btn mt-3 w-full rounded-xl border-2 border-zinc-900 bg-amber-300 py-2 text-center text-sm font-black text-zinc-900 transition hover:bg-amber-400">看領取步驟 →</button>`
+      : `<a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer" class="pop-shadow-sm pop-btn mt-3 block w-full rounded-xl border-2 border-zinc-900 bg-orange-500 py-2 text-center text-sm font-black text-white transition hover:bg-orange-600">${friendlyCta(it, it.category === "price_compare")}</a>`;
     return `
-      <a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer"
-         class="pop-btn flex w-[206px] shrink-0 snap-start flex-col justify-between rounded-xl border-2 border-zinc-900 bg-white px-2 py-1 transition hover:bg-amber-50">
-        <div class="flex min-w-0 items-center gap-1 leading-tight">
-          <span class="shrink-0 rounded bg-zinc-900 px-1 text-[9px] font-black text-amber-300">#${idx + 1}</span>
-          ${src ? `<span class="shrink-0 text-[9.5px] font-extrabold text-zinc-500">${esc(src)}</span>` : ""}
-          ${pill}
+      <article class="pop-shadow flex w-[82%] max-w-[290px] shrink-0 snap-start flex-col rounded-2xl border-2 border-zinc-900 bg-white p-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <span data-badge class="truncate rounded-full border px-2 py-0.5 text-[11px] font-black leading-none ${badge.cls}">${esc(badge.label)}</span>
+          ${it.id.startsWith("award-") ? `<span class="text-[10px] font-bold text-zinc-500">seats.aero</span>` : ""}
         </div>
-        <p class="mt-0.5 truncate text-[11px] font-black leading-tight text-zinc-900">${esc(it.title)}</p>
-        <div class="mt-0.5 flex items-center justify-between gap-2 leading-tight">
-          <span class="truncate text-[11px] font-black text-emerald-700">${esc(it.deal_price || "免費")}</span>
-          <span class="shrink-0 rounded border border-zinc-900 bg-orange-500 px-1.5 text-[9.5px] font-black text-white">開搶 →</span>
+        <h3 class="line-clamp-2 mt-2 min-h-[2.75rem] text-[15px] font-black leading-snug text-zinc-900">${esc(it.title)}</h3>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span class="text-xl font-black tracking-tight text-emerald-700">${esc(it.deal_price || "免費")}</span>
+          ${original}
         </div>
-      </a>`;
+        ${ctaHtml}
+      </article>`;
   }).join("");
+  track.querySelectorAll("[data-guide-id]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const target = allItems.find((x) => x.id === btn.dataset.guideId);
+      if (target) openClaimModal(target);
+    }));
 }
 
 function renderNav() {
   const freeN = allItems.filter(isFreeDeal).length;
   const bargainN = allItems.length - freeN;
   const anomalyN = allItems.filter((it) => Boolean(it.anomaly_badge)).length;
-  const counts = { free: freeN, bargain: bargainN, anomaly: anomalyN };
+  const counts = { free: freeN, bargain: bargainN };
 
   $("primary-tabs").innerHTML = PRIMARY_TABS.map((t) => {
     const active = primaryTab === t.key;
-    const cnt = allItems.length ? ` <span class="opacity-75">${counts[t.key]}</span>` : "";
-    return `<button type="button" data-ptab="${t.key}" class="pop-btn whitespace-nowrap rounded-xl border-2 border-zinc-900 px-1 py-1 text-[11px] font-black transition sm:px-2 sm:py-1.5 sm:text-sm ${active ? t.activeCls : t.idleCls}">${t.label}${cnt}</button>`;
+    const cnt = allItems.length ? ` <span class="text-sm opacity-70">${counts[t.key]}</span>` : "";
+    return `<button type="button" data-ptab="${t.key}" class="pop-btn whitespace-nowrap rounded-2xl border-2 border-zinc-900 px-3 py-2.5 text-base font-black transition ${active ? t.activeCls : t.idleCls}">${t.label}${cnt}</button>`;
   }).join("");
   $("primary-tabs").querySelectorAll("[data-ptab]").forEach((btn) =>
     btn.addEventListener("click", () => {
@@ -947,15 +984,39 @@ function renderNav() {
       renderList();
     }));
 
+  // 摺疊區內的異常神價快捷鈕與狀態提示
+  const anomBtn = $("btn-anomaly");
+  if (anomBtn) {
+    const activeAnom = primaryTab === "anomaly";
+    anomBtn.textContent = allItems.length ? `🚨 異常神價 ${anomalyN}` : "🚨 異常神價";
+    anomBtn.className = activeAnom
+      ? "shrink-0 rounded-full border-2 border-zinc-900 bg-rose-500 px-2.5 py-0.5 text-[11px] font-black text-white transition"
+      : "shrink-0 rounded-full border-2 border-zinc-900 bg-white px-2.5 py-0.5 text-[11px] font-black text-rose-700 transition hover:bg-rose-50";
+  }
+  const activePill = $("active-filter-pill");
+  if (activePill) {
+    if (primaryTab === "anomaly") {
+      activePill.textContent = "異常神價";
+      activePill.classList.remove("hidden");
+    } else if (subTab !== "all") {
+      activePill.textContent = subTabLabel(primaryTab, subTab).replace(/^[^\s]+\s/, "");
+      activePill.classList.remove("hidden");
+    } else if (keyword.trim()) {
+      activePill.textContent = "搜尋中";
+      activePill.classList.remove("hidden");
+    } else {
+      activePill.classList.add("hidden");
+    }
+  }
+
   // 同步手機底部導航
   document.querySelectorAll("[data-bnav]").forEach((btn) => {
     const k = btn.dataset.bnav;
-    if (k === "calc") return;
+    if (k === "filters" || k === "tools") return;
     const active = primaryTab === k;
     const activeMap = {
       free: "border-zinc-900 bg-emerald-300 text-zinc-900 pop-shadow-sm",
       bargain: "border-zinc-900 bg-amber-300 text-zinc-900 pop-shadow-sm",
-      anomaly: "border-zinc-900 bg-rose-500 text-white pop-shadow-sm",
     };
     btn.className = `whitespace-nowrap rounded-xl border-2 py-1.5 text-[10.5px] font-black transition ${
       active ? activeMap[k] : "border-zinc-300 bg-white text-zinc-700"
@@ -1090,7 +1151,6 @@ function visibleItems() {
 }
 
 function cardHtml(it) {
-  const [badgeLabel, badgeCls] = BADGES[it.category] || ["好康", "bg-zinc-100 text-zinc-800 border-zinc-800"];
   const vote = votes[it.id];
   const dead = vote === "dead";
   const isCompare = it.category === "price_compare";
@@ -1100,74 +1160,25 @@ function cardHtml(it) {
   const shopeePrice = isCompare ? parseNTPrice(it.deal_price) : 0;
   const refPrice = competitors.length ? Math.min(...competitors.map((c) => Number(c.price))) : 0;
   const saved = shopeePrice > 0 && refPrice > shopeePrice ? Math.round(refPrice - shopeePrice) : 0;
-  const foldRaw = shopeePrice > 0 && refPrice > shopeePrice ? Math.round((shopeePrice / refPrice) * 100) / 10 : 0;
-  const foldText = foldRaw > 0 ? `${Number.isInteger(foldRaw) ? foldRaw : foldRaw.toFixed(1)}折` : "";
 
-  // 左上最多 1 個分類徽章 + 1 個高優先亮點徽章（失效優先警示） + 極簡來源標籤
-  const srcLabel = sourceTag(it);
-  const srcHtml = srcLabel ? `<span class="shrink-0 text-[10px] font-extrabold text-zinc-500">${esc(srcLabel)}</span>` : "";
-  const anomalyText = String(it.anomaly_badge || "").trim();
-  const dealTags = Array.isArray(it.deal_tags) ? it.deal_tags : [];
-  let highlightHtml = "";
-  if (dead) {
-    highlightHtml = `<span class="shrink-0 rounded-full border border-zinc-900 bg-zinc-800 px-2 py-0.5 text-[10px] font-black text-white">已失效</span>`;
-  } else if (anomalyText) {
-    const shortAnom = anomalyText.length > 14 ? anomalyText.split("·")[0].trim() : anomalyText;
-    highlightHtml = `<span class="truncate rounded-full border border-zinc-900 bg-rose-500 px-2 py-0.5 text-[10px] font-black text-white">${esc(shortAnom)}</span>`;
-  } else if (saved > 0) {
-    highlightHtml = `<span class="shrink-0 rounded-full border border-zinc-900 bg-rose-500 px-2 py-0.5 text-[10px] font-black text-white">省 $${saved.toLocaleString("zh-TW")}</span>`;
-  } else if (it.category === "birthday") {
-    const mList = parseMonthList(it);
-    if (mList && mList.length) {
-      highlightHtml = `<span class="shrink-0 rounded-full border border-pink-800 bg-pink-50 px-2 py-0.5 text-[10px] font-black text-pink-900">${esc(mList.join("/"))}月</span>`;
-    }
-  } else if (dealTags.length > 0 && dealTags[0].label !== "免費拿") {
-    const t = dealTags[0];
-    const cls = TAG_STYLES[t.tone] || "border-zinc-900 bg-zinc-100 text-zinc-900";
-    highlightHtml = `<span title="${esc(t.basis || "")}" class="shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-black ${cls}">${esc(t.label)}</span>`;
-  }
+  // 嚴格遵守：每卡最多 1 個徽章
+  const badge = singleBadge(it, dead, saved);
+  const attribText = it.id.startsWith("award-") ? "seats.aero" : "";
 
-  const deadlineChip = shortExpire(it);
-  const discPct = extractDiscountPct(it);
-  const discPill = discPct === 100
-    ? `<span class="rounded-md border border-emerald-800 bg-emerald-300 px-1.5 py-0.5 text-[10px] font-black text-zinc-900">-100%</span>`
-    : (discPct >= 10
-      ? `<span class="rounded-md border border-rose-800 bg-rose-500 px-1.5 py-0.5 text-[10px] font-black text-white">-${discPct}%</span>`
-      : "");
   const priceText = it.deal_price ? esc(it.deal_price) : "";
   const original = it.original_price
-    ? `<span class="text-xs font-bold text-zinc-400 line-through">${esc(it.original_price)}</span><span class="text-xs font-black text-zinc-400">→</span>`
+    ? `<span class="text-xs font-bold text-zinc-400 line-through">${esc(it.original_price)}</span>`
     : "";
   const price = priceText
-    ? `<span class="text-lg font-black tracking-tight text-emerald-700">${priceText}</span>`
+    ? `<span class="text-xl font-black tracking-tight text-emerald-700">${priceText}</span>`
     : "";
-  const extraFold = foldText && !discPill ? `<span class="rounded-md bg-rose-100 px-1.5 py-0.5 text-[10px] font-black text-rose-700">${foldText}</span>` : "";
+  const compareHint = isCompare && competitors.length
+    ? `<p class="mt-0.5 text-[11px] font-bold text-zinc-500">${esc(competitors[0].store)} NT$${Number(competitors[0].price).toLocaleString("zh-TW")}</p>`
+    : "";
 
   const image = it.image
     ? `<img src="${esc(it.image)}" alt="" loading="lazy" onerror="this.remove()"
-         class="h-14 w-14 shrink-0 rounded-xl border-2 border-zinc-900 bg-zinc-100 object-cover sm:h-16 sm:w-16">`
-    : "";
-
-  const compareBox = isCompare && competitors.length
-    ? `<div class="mb-2 rounded-xl border border-amber-300 bg-amber-50 px-2.5 py-2 text-xs">
-         ${competitors.map((c) => `<div class="flex justify-between font-bold text-zinc-700"><span>${esc(c.store)} 一般價</span><span class="line-through">NT$${Number(c.price).toLocaleString("zh-TW")}</span></div>`).join("")}
-       </div>`
-    : "";
-  const hasDetails = Boolean(compareBox || it.baseline_note || it.filter_pass || it.source_note);
-  const detailsHtml = hasDetails
-    ? `<details class="deal-more mb-1.5">
-         <summary class="flex cursor-pointer select-none items-center justify-between gap-1.5 rounded-lg bg-zinc-100/90 px-2 py-0.5 text-[10.5px] font-bold text-zinc-700 hover:bg-amber-100">
-           <span class="shrink-0 font-black text-zinc-900">細節／條件</span>
-           <span class="min-w-0 flex-1 truncate text-zinc-500">· ${esc(it.baseline_note || it.source_note || "展開查看")}</span>
-           <span class="more-arrow shrink-0 font-black transition-transform">▾</span>
-         </summary>
-         <div class="mt-1.5 space-y-1.5 rounded-xl border border-zinc-200 bg-zinc-50 px-2.5 py-2 text-[11px] leading-relaxed text-zinc-700">
-           ${compareBox}
-           ${it.baseline_note ? `<p class="font-bold text-zinc-800">📊 ${esc(it.baseline_note)}</p>` : ""}
-           ${it.filter_pass ? `<p class="font-semibold text-emerald-800">🛡️ ${esc(it.filter_pass)}</p>` : ""}
-           ${it.source_note ? `<p>${esc(it.source_note)}</p>` : ""}
-         </div>
-       </details>`
+         class="h-14 w-14 shrink-0 rounded-xl border-2 border-zinc-900 bg-zinc-100 object-cover">`
     : "";
 
   const ctaLabel = friendlyCta(it, isCompare);
@@ -1180,45 +1191,40 @@ function cardHtml(it) {
   let primaryActionHtml = "";
   if (actionType === "copy_and_open") {
     primaryActionHtml = `<button type="button" data-copy-open="${esc(codeStr)}" data-url="${esc(it.url)}"
-         class="pop-shadow-sm pop-btn flex-1 truncate rounded-xl border-2 border-zinc-900 bg-orange-500 px-2.5 py-1 text-center text-[12.5px] font-black text-white transition hover:bg-orange-600 sm:py-1.5 sm:text-sm">📋 複製代碼＋直達（${esc(codeStr)}）</button>`;
+         class="pop-shadow-sm pop-btn flex-1 truncate rounded-xl border-2 border-zinc-900 bg-orange-500 px-3 py-2 text-center text-sm font-black text-white transition hover:bg-orange-600">📋 複製代碼＋直達（${esc(codeStr)}）</button>`;
   } else if (actionType === "guide_modal") {
     primaryActionHtml = `<button type="button" data-guide-id="${esc(it.id)}"
-         class="pop-shadow-sm pop-btn flex-1 truncate rounded-xl border-2 border-zinc-900 bg-amber-300 px-2.5 py-1 text-center text-[12.5px] font-black text-zinc-900 transition hover:bg-amber-400 sm:py-1.5 sm:text-sm">📖 領取步驟＋直達</button>`;
+         class="pop-shadow-sm pop-btn flex-1 truncate rounded-xl border-2 border-zinc-900 bg-amber-300 px-3 py-2 text-center text-sm font-black text-zinc-900 transition hover:bg-amber-400">領取步驟＋直達</button>`;
   } else {
     primaryActionHtml = `<a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer"
-         class="pop-shadow-sm pop-btn flex-1 truncate rounded-xl border-2 border-zinc-900 bg-orange-500 px-2.5 py-1 text-center text-[13px] font-black text-white transition hover:bg-orange-600 sm:py-1.5 sm:text-sm">${ctaLabel}</a>`;
+         class="pop-shadow-sm pop-btn flex-1 truncate rounded-xl border-2 border-zinc-900 bg-orange-500 px-3 py-2 text-center text-sm font-black text-white transition hover:bg-orange-600">${ctaLabel}</a>`;
   }
 
   return `
-  <article class="pop-shadow flex h-full flex-col rounded-2xl border-2 border-zinc-900 bg-white p-2.5 sm:p-3 ${it.pinned ? "ring-2 ring-amber-400" : ""} ${dead ? "card-dead" : ""}">
-    <!-- Zone 1: 分類 + 來源 + 亮點/失效徽章 + 截止 -->
-    <div class="flex items-center justify-between gap-1.5">
-      <div class="flex min-w-0 items-center gap-1">
-        <span class="shrink-0 rounded-full border px-1.5 py-0.5 text-[10px] font-black leading-none ${badgeCls}">${badgeLabel}</span>
-        ${srcHtml}
-        ${highlightHtml}
-      </div>
-      ${deadlineChip ? `<span class="shrink-0 text-[10.5px] font-extrabold leading-none text-rose-600">${esc(deadlineChip)}</span>` : ""}
+  <article class="pop-shadow flex h-full flex-col rounded-2xl border-2 border-zinc-900 bg-white p-3.5 ${it.pinned ? "ring-2 ring-amber-400" : ""} ${dead ? "card-dead" : ""}">
+    <!-- 單徽章（每卡最多 1 顆） -->
+    <div class="mb-2 flex items-center justify-between gap-2">
+      <span data-badge class="truncate rounded-full border px-2 py-0.5 text-[11px] font-black leading-none ${badge.cls}">${esc(badge.label)}</span>
+      ${attribText ? `<span class="shrink-0 text-[10px] font-bold text-zinc-500">${esc(attribText)}</span>` : ""}
     </div>
 
-    <!-- Zone 2: 圖 + 2 行標題 + 大字價格 + 折扣% -->
-    <div class="mb-1.5 mt-1 flex flex-1 gap-2">
+    <!-- 標題 ＋ 價格 -->
+    <div class="mb-3 flex flex-1 gap-2.5">
       ${image}
       <div class="flex min-w-0 flex-1 flex-col">
-        <h2 class="line-clamp-2 min-h-[2.2rem] text-[14px] font-black leading-snug text-zinc-900 sm:text-[15px]">${esc(it.title)}</h2>
-        <div class="mt-0.5 flex flex-wrap items-center gap-1">${original}${price}${discPill}${extraFold}</div>
+        <h2 class="line-clamp-2 min-h-[2.6rem] text-[15px] font-black leading-snug text-zinc-900">${esc(it.title)}</h2>
+        <div class="mt-1 flex flex-wrap items-baseline gap-2">${price}${original}</div>
+        ${compareHint}
       </div>
     </div>
 
-    ${detailsHtml}
-
-    <!-- Zone 3: 一鍵動作（複製代碼＋直達 / 步驟彈窗 / 直達原站） + 熱度/失效投票 -->
-    <div class="mt-auto flex items-center gap-1.5 border-t border-dashed border-zinc-200 pt-1.5">
+    <!-- CTA（附安靜投票圖示） -->
+    <div class="mt-auto flex items-center gap-1.5">
       ${primaryActionHtml}
       <button type="button" data-vote="useful" data-id="${esc(it.id)}" aria-label="還能領"
-        class="shrink-0 rounded-xl border-2 px-2 py-0.5 text-xs font-black transition ${vote === "useful" ? "border-zinc-900 bg-emerald-300 text-zinc-900" : "border-zinc-200 bg-zinc-50 hover:border-zinc-900"}">${vote === "useful" ? "🔥 +1" : "👍"}</button>
+        class="shrink-0 rounded-xl px-1.5 py-1.5 text-sm transition ${vote === "useful" ? "bg-emerald-200 font-black text-zinc-900" : "opacity-55 hover:opacity-100"}">${vote === "useful" ? "🔥" : "👍"}</button>
       <button type="button" data-vote="dead" data-id="${esc(it.id)}" aria-label="涼了失效"
-        class="shrink-0 rounded-xl border-2 px-2 py-0.5 text-xs font-black transition ${dead ? "border-zinc-900 bg-rose-300 text-rose-950" : "border-zinc-200 bg-zinc-50 hover:border-zinc-900"}">${dead ? "🥶 失效" : "🪦"}</button>
+        class="shrink-0 rounded-xl px-1.5 py-1.5 text-sm transition ${dead ? "bg-rose-200 font-black text-rose-950" : "opacity-55 hover:opacity-100"}">${dead ? "🥶" : "🪦"}</button>
     </div>
   </article>`;
 }
@@ -1369,18 +1375,27 @@ $("cvs-toggle").addEventListener("click", () => {
   $("cvs-chevron").textContent = cvsExpanded ? "收合 ▴" : "展開 ▾";
 });
 
+// 異常神價跨類切換
+$("btn-anomaly").addEventListener("click", () => {
+  primaryTab = primaryTab === "anomaly" ? "free" : "anomaly";
+  subTab = "all";
+  activeMonth = 0;
+  renderNav();
+  renderList();
+});
+
 // 搜尋與清除
 $("search").addEventListener("input", (e) => {
   keyword = e.target.value;
   renderMustGrab();
-  renderMonthFilter();
+  renderNav();
   renderList();
 });
 $("search-clear").addEventListener("click", () => {
   keyword = "";
   $("search").value = "";
   renderMustGrab();
-  renderMonthFilter();
+  renderNav();
   renderList();
   $("search").focus();
 });
@@ -1400,8 +1415,14 @@ $("toggle-hide-dead").addEventListener("click", () => {
 document.querySelectorAll("[data-bnav]").forEach((btn) =>
   btn.addEventListener("click", () => {
     const k = btn.dataset.bnav;
-    if (k === "calc") {
-      $("unit-calc").scrollIntoView({ behavior: "smooth", block: "start" });
+    if (k === "tools") {
+      $("tools-section").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (k === "filters") {
+      const f = $("more-filters");
+      f.open = true;
+      f.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
     primaryTab = k;
@@ -1409,6 +1430,7 @@ document.querySelectorAll("[data-bnav]").forEach((btn) =>
     activeMonth = 0;
     keyword = "";
     $("search").value = "";
+    renderMustGrab();
     renderNav();
     renderList();
     window.scrollTo({ top: 0, behavior: "smooth" });
