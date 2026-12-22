@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>撿漏吧 Deals Radar｜每日限免、序號與值得撿的數位資產</title>
+<meta name="description" content="貝伊果屋每日自動整理：遊戲限免、序號、優惠券、限免 App 與可撿的開源工具。1 分鐘刷完，不錯過免費的。">
+<meta property="og:title" content="撿漏吧 Deals Radar">
+<meta property="og:description" content="每日自動整理限免、序號與值得撿的數位資產">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0f14">
+<link rel="manifest" href="public/manifest.json">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AF%3C/text%3E%3C/svg%3E">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  html { -webkit-tap-highlight-color: transparent; }
+  body { background:#0b0f14; }
+  .no-scrollbar::-webkit-scrollbar { display:none; }
+  .no-scrollbar { -ms-overflow-style:none; scrollbar-width:none; }
+  .card-dead { opacity:.45; filter:grayscale(1); }
+  .card-dead .card-body { display:none; }
+  #toast { transition: opacity .25s ease, transform .25s ease; }
+</style>
+</head>
+<body class="text-slate-100 antialiased min-h-screen">
+<div class="mx-auto max-w-2xl px-4 pb-16 pt-6 sm:max-w-3xl">
+
+  <!-- 頂部列 -->
+  <header class="mb-4">
+    <div class="flex items-baseline gap-2">
+      <h1 class="text-3xl font-extrabold tracking-tight">🎯 撿漏吧</h1>
+      <span class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Deals Radar</span>
+    </div>
+    <p class="mt-1 text-sm text-slate-400">每日自動整理限免、序號與值得撿的數位資產</p>
+    <p class="mt-1 text-xs text-slate-500">貝伊果屋出品 · 資料最後更新：<span id="updated-at">載入中…</span></p>
+  </header>
+
+  <!-- 可關閉提示條 -->
+  <div id="install-banner" class="mb-4 hidden items-start gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
+    <p class="flex-1">怕錯過限免？點選瀏覽器分享 → <strong>加到主畫面</strong>，每天 1 分鐘刷完。</p>
+    <button id="install-close" aria-label="關閉提示" class="shrink-0 rounded-md px-2 py-0.5 text-emerald-300 hover:bg-emerald-500/20">✕</button>
+  </div>
+
+  <!-- 分類標籤 -->
+  <nav id="tabs" class="no-scrollbar -mx-4 mb-3 flex gap-2 overflow-x-auto px-4 pb-1" aria-label="分類"></nav>
+
+  <!-- 搜尋 -->
+  <div class="mb-5">
+    <input id="search" type="search" inputmode="search" autocomplete="off"
+      placeholder="🔍 搜尋標題或說明…"
+      class="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-base placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none">
+  </div>
+
+  <!-- 卡片列表 -->
+  <main id="list" class="space-y-3"></main>
+  <p id="empty" class="hidden py-12 text-center text-sm text-slate-500">這個分類目前沒有東西，換個關鍵字或分類看看。</p>
+  <p id="error" class="hidden py-12 text-center text-sm text-rose-400">資料載入失敗，請稍後重新整理。</p>
+
+  <footer class="mt-10 border-t border-slate-800 pt-4 text-center text-xs leading-relaxed text-slate-500">
+    <p>限免與序號數量有限，領取前請以原站頁面為準。</p>
+    <p class="mt-1">每天的冷知識在 <a class="text-emerald-400 underline-offset-2 hover:underline" href="https://www.threads.net/@beigou0427" target="_blank" rel="noopener">Threads @beigou0427 貝伊果屋</a></p>
+  </footer>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="pointer-events-none fixed inset-x-0 bottom-6 z-50 mx-auto w-fit max-w-[90vw] translate-y-3 rounded-full bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-white opacity-0 shadow-lg">已複製！</div>
+
+<script>
+"use strict";
+const CATEGORIES = [
+  { key: "all",       label: "全部" },
+  { key: "pinned",    label: "⭐ 站長推薦" },
+  { key: "game_code", label: "🎮 遊戲限免" },
+  { key: "dev_tool",  label: "🛠️ 開發者撿漏" },
+  { key: "coupon",    label: "🎟️ 優惠券" },
+  { key: "app_free",  label: "📱 限免 App" },
+];
+const BADGES = {
+  game_code: ["遊戲限免", "bg-violet-500/15 text-violet-300 border-violet-500/30"],
+  dev_tool:  ["開發者撿漏", "bg-sky-500/15 text-sky-300 border-sky-500/30"],
+  coupon:    ["優惠券", "bg-amber-500/15 text-amber-300 border-amber-500/30"],
+  app_free:  ["限免 App", "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"],
+};
+const VOTE_KEY = "deals-radar-votes-v1";
+const BANNER_KEY = "deals-radar-banner-dismissed-v1";
+
+let allItems = [];
+let activeTab = "all";
+let keyword = "";
+let votes = {};
+try { votes = JSON.parse(localStorage.getItem(VOTE_KEY) || "{}"); } catch (e) { votes = {}; }
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function showToast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.remove("opacity-0", "translate-y-3");
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => t.classList.add("opacity-0", "translate-y-3"), 1800);
+}
+
+function renderTabs() {
+  $("tabs").innerHTML = CATEGORIES.map((c) => {
+    const active = c.key === activeTab;
+    return `<button data-tab="${c.key}" class="shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition ${
+      active
+        ? "border-emerald-500 bg-emerald-500 text-white"
+        : "border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500"
+    }">${c.label}</button>`;
+  }).join("");
+  $("tabs").querySelectorAll("[data-tab]").forEach((btn) =>
+    btn.addEventListener("click", () => { activeTab = btn.dataset.tab; renderTabs(); renderList(); }));
+}
+
+function visibleItems() {
+  const kw = keyword.trim().toLowerCase();
+  const filtered = allItems.filter((it) => {
+    if (activeTab === "pinned" && !it.pinned) return false;
+    if (activeTab !== "all" && activeTab !== "pinned" && it.category !== activeTab) return false;
+    if (kw && !(`${it.title} ${it.source_note}`.toLowerCase().includes(kw))) return false;
+    return true;
+  });
+  // 已失效（自己投的）沉到底部；其餘 pinned 優先、維持資料順序
+  return filtered.sort((a, b) => {
+    const deadA = votes[a.id] === "dead" ? 1 : 0;
+    const deadB = votes[b.id] === "dead" ? 1 : 0;
+    if (deadA !== deadB) return deadA - deadB;
+    return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
+  });
+}
+
+function cardHtml(it) {
+  const [badgeLabel, badgeCls] = BADGES[it.category] || ["好康", "bg-slate-500/15 text-slate-300 border-slate-500/30"];
+  const vote = votes[it.id];
+  const dead = vote === "dead";
+  const price = it.deal_price
+    ? `<span class="text-lg font-extrabold text-emerald-400">${esc(it.deal_price)}</span>` : "";
+  const original = it.original_price
+    ? `<span class="text-sm text-slate-500 line-through">${esc(it.original_price)}</span>` : "";
+  const image = it.image
+    ? `<img src="${esc(it.image)}" alt="" loading="lazy" onerror="this.remove()"
+         class="h-20 w-28 shrink-0 rounded-lg object-cover sm:h-24 sm:w-36">` : "";
+  const copyBtn = it.code
+    ? `<button data-copy="${esc(it.code)}"
+         class="flex-1 rounded-lg border border-dashed border-amber-400/60 bg-amber-400/10 px-3 py-2.5 text-sm font-bold text-amber-300 active:scale-[.98]">
+         📋 一鍵複製序號：${esc(it.code)}</button>` : "";
+  return `
+  <article class="rounded-2xl border bg-slate-900/80 p-4 shadow-sm ${
+      it.pinned ? "border-amber-400/70 ring-1 ring-amber-400/40" : "border-slate-800"
+    } ${dead ? "card-dead" : ""}">
+    ${it.pinned ? `<p class="mb-2 inline-block rounded-full bg-amber-400 px-2.5 py-0.5 text-xs font-extrabold text-slate-900">⭐ 站長私心推薦</p>` : ""}
+    <div class="flex gap-3">
+      ${image}
+      <div class="min-w-0 flex-1">
+        <h2 class="text-base font-bold leading-snug">${esc(it.title)}</h2>
+        <div class="mt-1.5 flex flex-wrap items-center gap-2">
+          <span class="rounded-full border px-2 py-0.5 text-xs font-semibold ${badgeCls}">${badgeLabel}</span>
+          ${it.expire_text ? `<span class="text-xs text-rose-300">⏰ ${esc(it.expire_text)}</span>` : ""}
+        </div>
+        <div class="mt-1.5 flex items-baseline gap-2">${original}${price}</div>
+      </div>
+    </div>
+    <div class="card-body">
+      ${it.source_note ? `<p class="mt-3 text-sm leading-relaxed text-slate-300">${esc(it.source_note)}</p>` : ""}
+      <div class="mt-3 flex gap-2">
+        ${copyBtn}
+        <a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer"
+           class="flex-1 rounded-lg bg-emerald-500 px-3 py-2.5 text-center text-sm font-bold text-white active:scale-[.98] hover:bg-emerald-400">前往領取 →</a>
+      </div>
+    </div>
+    <div class="mt-3 flex items-center gap-2 border-t border-slate-800 pt-3 text-xs">
+      <span class="text-slate-500">${dead ? "你標記已失效，已折疊到底部" : "這則還有用嗎？"}</span>
+      <span class="flex-1"></span>
+      <button data-vote="useful" data-id="${esc(it.id)}"
+        class="rounded-full border px-3 py-1.5 font-semibold ${vote === "useful" ? "border-emerald-500 bg-emerald-500/20 text-emerald-300" : "border-slate-700 text-slate-300"}">還有用 👍</button>
+      <button data-vote="dead" data-id="${esc(it.id)}"
+        class="rounded-full border px-3 py-1.5 font-semibold ${dead ? "border-rose-500 bg-rose-500/20 text-rose-300" : "border-slate-700 text-slate-300"}">已失效 👎</button>
+    </div>
+  </article>`;
+}
+
+function renderList() {
+  const items = visibleItems();
+  $("list").innerHTML = items.map(cardHtml).join("");
+  $("empty").classList.toggle("hidden", items.length > 0);
+
+  $("list").querySelectorAll("[data-copy]").forEach((btn) =>
+    btn.addEventListener("click", async () => {
+      const code = btn.dataset.copy;
+      try {
+        await navigator.clipboard.writeText(code);
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = code; document.body.appendChild(ta);
+        ta.select(); document.execCommand("copy"); ta.remove();
+      }
+      const original = btn.innerHTML;
+      btn.innerHTML = "✅ 已複製！";
+      btn.classList.add("!bg-emerald-500", "!text-white", "!border-emerald-500");
+      showToast(`序號 ${code} 已複製`);
+      setTimeout(() => { btn.innerHTML = original; btn.classList.remove("!bg-emerald-500", "!text-white", "!border-emerald-500"); }, 2000);
+    }));
+
+  $("list").querySelectorAll("[data-vote]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const { vote, id } = btn.dataset;
+      if (votes[id] === vote) delete votes[id]; else votes[id] = vote;
+      localStorage.setItem(VOTE_KEY, JSON.stringify(votes));
+      renderList();
+      if (vote === "dead" && votes[id] === "dead") showToast("已標記失效，下次自動沉到底部");
+    }));
+}
+
+async function loadData() {
+  // 根目錄部署讀 public/data/；若把 public/ 當輸出目錄部署，自動退回 data/
+  for (const path of ["public/data/deals.json", "data/deals.json"]) {
+    try {
+      const resp = await fetch(path, { cache: "no-cache" });
+      if (!resp.ok) continue;
+      const data = await resp.json();
+      allItems = Array.isArray(data.items) ? data.items : [];
+      const d = new Date(data.updated_at);
+      $("updated-at").textContent = isNaN(d)
+        ? (data.updated_at || "—")
+        : d.toLocaleString("zh-TW", { hour12: false });
+      renderList();
+      return;
+    } catch (e) { /* 試下一個路徑 */ }
+  }
+  $("updated-at").textContent = "—";
+  $("error").classList.remove("hidden");
+}
+
+// 提示條（關閉後不再出現）
+if (!localStorage.getItem(BANNER_KEY)) {
+  $("install-banner").classList.remove("hidden");
+  $("install-banner").classList.add("flex");
+}
+$("install-close").addEventListener("click", () => {
+  localStorage.setItem(BANNER_KEY, "1");
+  $("install-banner").classList.add("hidden");
+  $("install-banner").classList.remove("flex");
+});
+
+$("search").addEventListener("input", (e) => { keyword = e.target.value; renderList(); });
+renderTabs();
+loadData();
+</script>
+</body>
+</html>

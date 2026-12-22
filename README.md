@@ -1,0 +1,141 @@
+# 🎯 撿漏吧 Deals Radar
+
+MacBook 當自動化抓取機產出靜態 JSON，Cloudflare Pages / GitHub Pages 免費託管公開網頁，
+未來綁 `deals.mingtung.com`；同一份 `deals.json` 未來 Flutter App 直接共用，不用改資料層。
+
+```
+deals-radar/
+├── scripts/
+│   ├── fetch_deals.py     # 抓 GamerPower + GitHub + 手動清單 → deals.json
+│   ├── requirements.txt   # 只需 requests
+│   └── run_and_push.sh    # 一鍵抓取，有變更才 git commit + push
+├── public/
+│   ├── data/deals.json    # 靜態資料（前端與未來 Flutter App 共用）
+│   └── manifest.json      # PWA：手機「加到主畫面」
+├── index.html             # 單頁前端（Tailwind CDN + 原生 JS，Mobile-First）
+└── README.md
+```
+
+## 資料來源（免 API Key）
+
+| 來源 | 分類 | 內容 |
+|---|---|---|
+| GamerPower API | `game_code` | PC 限免遊戲/序號，前 10 筆熱門 |
+| GitHub Search API | `dev_tool` | ★>500、MIT、2024-06 前未再更新的開源工具 8 個 |
+| `MANUAL_DEALS`（腳本內） | `coupon` / `app_free` | 站長手動補：蝦皮折扣碼、自己的 App/課程置頂（`pinned: true`） |
+
+任一 API 失敗不會 crash：該分類保留上次 `deals.json` 的舊資料，其他來源照常更新。
+
+### deals.json schema（Flutter 共用）
+
+```json
+{
+  "updated_at": "2026-12-22T10:32:00+08:00",
+  "items": [{
+    "id": "gamerpower-123", "title": "…",
+    "category": "game_code | dev_tool | coupon | app_free",
+    "original_price": "$19.99 或 null", "deal_price": "免費",
+    "code": "序號或 null", "url": "https://…",
+    "expire_text": "截止：…", "source_note": "一句話亮點",
+    "pinned": false, "image": "https://… 或 null"
+  }]
+}
+```
+
+Flutter 端直接 `http.get('https://deals.mingtung.com/public/data/deals.json')` 後
+`jsonDecode` 對欄位建 model 即可；投票/已失效是前端 localStorage，不進資料層。
+
+## MacBook 部署
+
+```bash
+git clone <你的 repo> deals-radar && cd deals-radar
+pip3 install -r scripts/requirements.txt   # 或用 venv
+python3 scripts/fetch_deals.py             # 手動跑一次，確認 deals.json 有資料
+open index.html                            # 本機預覽（或 python3 -m http.server）
+chmod +x scripts/run_and_push.sh
+./scripts/run_and_push.sh                  # 抓取 + 有變更才 push
+```
+
+> 注意：直接用 `file://` 開 index.html 時瀏覽器會擋 `fetch` 本機 JSON，
+> 本機預覽請用 `python3 -m http.server 8000` 後開 `http://localhost:8000`。
+
+### 定時排程（二選一）
+
+**launchd（推薦，Mac 睡醒會補跑）** — 存成 `~/Library/LaunchAgents/com.mingtung.deals-radar.plist`，
+把路徑換成你的專案路徑，每天早上 9:00 與下午 15:00 各跑一次：
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.mingtung.deals-radar</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/你的帳號/deals-radar/scripts/run_and_push.sh</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Hour</key><integer>9</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>15</integer><key>Minute</key><integer>0</integer></dict>
+  </array>
+  <key>StandardOutPath</key><string>/tmp/deals-radar.log</string>
+  <key>StandardErrorPath</key><string>/tmp/deals-radar.err.log</string>
+</dict></plist>
+```
+
+```bash
+launchctl load ~/Library/LaunchAgents/com.mingtung.deals-radar.plist
+launchctl start com.mingtung.deals-radar   # 立刻試跑一次
+tail -f /tmp/deals-radar.log
+```
+
+**cron（簡單版）** — `crontab -e` 加一行（Mac 睡著時錯過的排程不會補跑）：
+
+```cron
+0 9,15 * * * /bin/bash /Users/你的帳號/deals-radar/scripts/run_and_push.sh >> /tmp/deals-radar.log 2>&1
+```
+
+Git push 需要 Mac 已設定好 GitHub SSH key 或 credential helper，排程才能無人值守。
+
+## 託管（免費）
+
+### Cloudflare Pages（推薦，綁自訂網域最順）
+1. 把專案 push 到 GitHub repo。
+2. Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git，選該 repo。
+3. Build 設定：Framework preset = `None`，Build command 留空，**Build output directory = `/`（專案根目錄）**。
+4. Deploy 後到 Custom domains 加 `deals.mingtung.com`（網域在 Cloudflare 就一鍵完成 DNS）。
+5. 之後 Mac 每次 push 新 `deals.json`，Pages 自動重新部署，約 1 分鐘生效。
+
+### GitHub Pages（備選）
+Repo → Settings → Pages → Source 選 `main` 分支、目錄 `/ (root)`。
+自訂網域在同一頁填 `deals.mingtung.com`，並在 DNS 加 CNAME 指向 `<帳號>.github.io`。
+
+## 配合貝伊果屋（Threads @beigou0427）怎麼寫
+
+定位一句話：**冷知識負責流量，撿漏吧負責承接「免費」意圖。**
+看冷知識的人沒有購物意圖（蝦皮導購已證實死），但「免費領遊戲/序號」不用掏錢，
+跟冷知識同屬「不花錢的爽感」，是帳號流量接得住的變現前站；站內置頂再放自己的 App/課程。
+
+固定版位（不要用連結主文殺流量）：
+1. **主文照舊**：沒路用的冷知識，無連結，拿搜尋流量。
+2. **自回覆廣告位**：主文發出後立刻自回覆放撿漏吧連結（取代單一 App 連結，
+   一個連結承接全部，站內置頂卡再導 App/課程）。
+3. **個人檔案連結**：放 `deals.mingtung.com`，搜尋流量點進主頁的人直接進站。
+4. **置頂文**：一則「限免/序號每天整理在這」說明文 + 連結，長期掛著。
+
+自回覆文案範本（短行、補刀、不用說明書式，每天換當天最強一則當鉤子）：
+
+```
+本文由貝伊果屋自己贊助自己播出
+
+今天有遊戲限免，原價 US$XX 現在免費領。
+還有其他序號跟優惠券，我每天整理在撿漏吧：
+deals.mingtung.com
+
+領完記得回來按「還有用」，失效的我會沉底。
+```
+
+節奏建議：每天主文照發冷知識；只有當天有「原價夠高/名字夠大」的限免時，
+才另外發一則撿漏主文（圖先行：遊戲封面 + 原價劃掉），沒有強貨就只放自回覆，
+不要為了發而發，把帳號洗成導購號。
