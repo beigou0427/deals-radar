@@ -41,10 +41,10 @@ deals-radar/
 | 常駐免費資源庫 | `resource`（顯示為「📚 常駐免費」） | `scripts/fetch_evergreen.py` 靜態策展（上限 9 筆，`resource-`）：HyRead／台灣雲端書庫／國資圖數位借閱證、國美館／北美館免票時段、衛福部國健署免費成人健檢、故宮／臺史博免費日、[環境部全國不用品藏寶地圖](https://recycle.moenv.gov.tw/utmap/)；歸🎁免費拿區 |
 | 學生／教育免費禮包 | `student`（免費歸「🎒 學生免費」／折價歸「🎒 學生優惠」） | `scripts/fetch_evergreen.py` 查證 7 項官方教育方案（GitHub Student Pack、Figma、Notion、JetBrains、Canva K-12、Microsoft 365、Spotify 學生優惠） |
 | 台灣中油每週官方油價 | 首頁工具條（`public/data/oil_price.json`） | `scripts/fetch_oil.py` 讀取中油公開 XML API `getCPCMainProdListPrice_XML`（免 Key），每日更新，失敗保留舊檔 |
-| 電商常態大促免運日曆 | `coupon`（`promo-cal-`） | 蝦皮 18/25、PChome 24h、momo、博客來每月 7 日等靜態檔期提醒，不爬電商頁面 |
-| 速食優惠碼／官方券專區 | `fastfood`（顯示為「🍔 速食優惠」） | PTT 擴大至 5 頁／上限 14 筆自動將速食情報分入 `fastfood`（有碼即 `copy_and_open`）＋肯德基／必勝客／漢堡王官方券入口（不杜撰過期碼） |
-| 咖啡買一送一／LINE 貼圖／外送＆乘車金 | `eat_drink` / `resource` / `coupon` | 星巴克活動頁、LINE 貼圖小舖領取指引（不硬爬）、Uber Eats／foodpanda／LINE GO 官方入口；另支援 `data/manual_coupons.json` 人工補充（具 `expires_at` 自動下架） |
-| 信用卡回饋速查／全聯 DM／哩程甜點位 | `credit_card` / `eat_drink` / `travel` | 5 張台灣熱門卡官網速查（國泰 CUBE、台新、玉山 Unicard、富邦 J、永豐）、全聯官方 DM 入口、5 筆人工實掃 TPE 60 天哩程甜點位（**明顯標註 `seats.aero` 且不進自動排程，附 `expires_at` 到期自動下架**） |
+| 電商常態大促免運日曆 | `coupon`（已暫停） | P0 直達原則下架：原 4 筆（蝦皮／PChome／momo／博客來）僅落官網首頁、無直接領券頁，待取得真實直達券頁再補 |
+| 速食優惠碼／官方券專區 | `fastfood`（顯示為「🍔 速食優惠」） | PTT 擴大至 5 頁／上限 14 筆自動將速食情報分入 `fastfood`（有碼即 `copy_and_open` 並直達肯德基／必勝客／漢堡王官方券頁）＋3 大品牌官方券專區（不杜撰過期碼） |
+| 咖啡買一送一活動公告 | `eat_drink` | 星巴克官方活動公告頁（誠實標註 `direct_claim: false` 需手動查找當日活動）；原 LINE 貼圖／外送／乘車金首頁項已依 P0 直達原則下架。另支援 `data/manual_coupons.json` 人工補充（具 `expires_at` 自動下架） |
+| 信用卡單卡回饋速查／哩程甜點位 | `credit_card` / `travel` | 4 張台灣熱門單卡直達頁（國泰 CUBE、玉山 Unicard、富邦 J 卡、永豐 DAWHO）＋5 筆人工實掃 TPE 60 天哩程甜點位（`seats.aero/i/...` 單班直達，**明顯標註來源且不進自動排程，附 `expires_at` 到期自動下架**）；原台新總覽頁與全聯首頁已下架 |
 | 壽星免費領（免低消） | `birthday`（顯示為「🎂 壽星免費」） | `scripts/fetch_evergreen.py` 逐家查證確定**免消費／免低消／壽星本人免門票**清單（15 家，`birthday-`），附 `applicable_months` 供前端月份篩選；未通過免低消查證或已停辦者一律不列入；歸🎁免費拿區 |
 | GitHub Search API | `dev_tool` | ★>500、MIT、2024-06 前未再更新的開源工具 8 個 |
 | 蝦皮神價比價（8 項常駐清單＋PChome v4.3 查價） | `price_compare` | 用戶核准常駐監控 8 品項（AirPods Pro、Switch 2、PS5 手把、Apple Watch、Dyson 吹風機、MX Master 3S、羅技無線鍵盤、掃地機器人）；PChome 自動查價結果寫入 `public/data/price_compare_watchlist.json`（排除配件與福利品，查無誠實標示）。`SHOPEE_AFFILIATE_TEMPLATE` 與蝦皮實價未填入前**暫不上架 `deals.json`，不放假連結或範例碼** |
@@ -82,17 +82,23 @@ deals-radar/
     "filter_pass": "Steam 12,345 則評價 · 好評 90% · 折扣 ≥85%",
     "applicable_months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
     "action_type": "copy_and_open | direct_link | guide_modal",
+    "direct_claim": true,
+    "manual_reason": "選填，僅 direct_claim=false 時說明為何需手動／App／現場領取",
     "how_to_claim": "簡短領取步驟說明（copy_and_open / guide_modal 選填）",
     "month": "all 或逗號分隔月份如 7,8（birthday 專用）"
   }]
 }
 ```
 
-- `competitors`、`deal_tags`、`anomaly_badge`、`baseline_note`、`filter_pass`、`applicable_months`、`action_type`、`how_to_claim`、`month` 皆為**可選欄位**（向後相容）：維持既有 11 個基礎欄位，既有前端與未來 Flutter App 解析不中斷。
+- `competitors`、`deal_tags`、`anomaly_badge`、`baseline_note`、`filter_pass`、`applicable_months`、`action_type`、`direct_claim`、`manual_reason`、`how_to_claim`、`month` 皆為**可選欄位**（向後相容）：維持既有 11 個基礎欄位，既有前端與未來 Flutter App 解析不中斷。
+- **P0 直達原則（`direct_claim` 與 `manual_reason`）**：
+  - 產生端內建裸首頁自動防護閘門（`apply_direct_claim_audit`），無直接可領取／兌換／報名深連結的純首頁填充項已下架（電商大促首頁、外送／乘車首頁、LINE 貼圖首頁、全聯首頁、台新總覽頁）。
+  - 確實無法由網頁一鍵直領的真實好康（如壽星 App／靠櫃禮、實體美術館免票、圖書館帳密登入、執行署含驗證碼查詢、星巴克活動列表）標記 `direct_claim: false` 與中文 `manual_reason`；**前端強制排除出「今日必拿精選」與跑馬燈，並在列表排序沉底於所有直達項目之後**，CTA 誠實顯示「需手動領取 · 看步驟」。
+  - `direct_claim: true` 項目一律 `direct_link` 一鍵直達目標頁（或 `copy_and_open` 複製優惠碼並直開官方兌換頁），不再被多餘彈窗攔截。
 - **一鍵領取動作（`action_type`）**：
-  - `copy_and_open`：項目有 `code` 時自動標記，主按鈕顯示「複製代碼＋直達」，單次點擊同時複製代碼至剪貼簿並開啟原站新分頁（含 PTT `eat_drink` 速食優惠碼自動解析，支援肯德基／KFC／必勝客／漢堡王／麥當勞等常見代碼格式，並排除年份／價格／電話誤判）。
-  - `guide_modal`：步驟型好康（如 `birthday`、`resource`、官方／`free-for.dev` `grant`），點擊開啟輕量「領取步驟」彈窗顯示 `how_to_claim` 與直達按鈕。
-  - `direct_link`：預設直接連往原站 CTA。
+  - `copy_and_open`：項目有 `code` 時自動標記，主按鈕顯示「複製代碼＋直達」，單次點擊同時複製代碼至剪貼簿並開啟原站／官方兌換頁（含 PTT 速食優惠碼自動解析，支援肯德基／KFC／必勝客／漢堡王／麥當勞等常見代碼格式，並排除年份／價格／電話誤判）。
+  - `guide_modal`：僅用於 `direct_claim: false` 的需手動／App／現場領取項目，點擊顯示明確原因、`how_to_claim` 步驟與前往官網按鈕。
+  - `direct_link`：所有 `direct_claim: true` 且無需複製代碼的項目，點擊直接開往領取／報名／商品／課程／公告深連結。
 - **壽星免費月份篩選（`month`）**：切到「🎂 壽星免費」時顯示生日月份選擇器（下拉＋快捷月份鈕），`month: "all"` 表示全年可領，`month: "7,8"` 僅在選 7 月、8 月或全部時顯示。
 - `anomaly_badge` 與 `deal_tags` 自動合併去重（避免同一張卡片出現重複標籤），前端最左側 `🎁 免費拿` → `💰 撿便宜` → `🚨 異常神價` 為三大主篩選。
 - **首頁「免費 vs 撿便宜」誠實分區**：`deal_price` 為 `0 / 免費 / 限免 / 100% off`、`grant`、`resource`、`birthday`（或 PTT `eat_drink` 標題明示免費）歸入「🎁 先拿免費的，不拿白不拿」；其餘特價、比價、`auction`、`travel`、非明示免費之 PTT 情報與 `dev_tool`（永久開源）歸入「💰 再來撿便宜的」（`dev_tool` 墊底）。

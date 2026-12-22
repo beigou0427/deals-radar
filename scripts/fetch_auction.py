@@ -214,6 +214,7 @@ def fetch_shwoo(limit: int = 6) -> list[dict]:
                     "image": None,
                     "baseline_note": f"起標底價 NT${base_price:,}｜{bid_note}｜{expire_text}（政府公開標售，未估市價）",
                     "filter_pass": "臺北惜物網公開拍賣 · 截止日未過 · 篩選 3C／車輛／家電等一般人有感標的",
+                    "direct_claim": True,
                 }
             )
             if len(items) >= limit:
@@ -282,6 +283,7 @@ def fetch_fnp(limit: int = 2) -> list[dict]:
                     "image": None,
                     "baseline_note": f"標售底價 NT${base_price:,}｜保證金 {earnest_txt}｜開標 {bid_date}（政府標售公告，未估市價）",
                     "filter_pass": "財政部國有財產署 OpenAPI（od.fnp.gov.tw）· 未停標且開標日未過 · 不動產排於動產之後",
+                    "direct_claim": True,
                 },
             )
         )
@@ -357,6 +359,7 @@ def fetch_customs(limit: int = 2) -> list[dict]:
                         "image": None,
                         "baseline_note": f"發布 {pub_ymd}｜開標／截標 {bid_ymd}｜通信投標（海關公開標售，未估市價）",
                         "filter_pass": "財政部關務署公開標售 · 已排除不予開標／結果與過期場次",
+                        "direct_claim": True,
                     },
                 )
             )
@@ -411,6 +414,7 @@ def fetch_moj_auction(limit: int = 2) -> list[dict]:
                     "image": None,
                     "baseline_note": f"{pub_txt}拍賣日 {auc_ymd}（法務部查扣變價專區，未估市價）",
                     "filter_pass": "法務部查扣變價專區公開公告 · 拍賣日未過",
+                    "direct_claim": True,
                 },
             )
         )
@@ -442,6 +446,10 @@ def fetch_tpk_auction(limit: int = 1) -> list[dict]:
             "image": None,
             "baseline_note": f"每月首週二 15:00 聯拍（下場 {next_123_ymd}）｜官方動產系統免登入但須手動輸驗證碼（未估市價）",
             "filter_pass": "法務部行政執行署官方入口查證（HTTP 200）· 尊重驗證碼不繞過",
+            "direct_claim": False,
+            "manual_reason": "官方查詢系統含驗證碼，需手動輸入驗證碼搜尋標的",
+            "action_type": "guide_modal",
+            "how_to_claim": "1. 點下方連結開啟法務部行政執行署動產拍賣系統。\n2. 手動輸入圖形驗證碼並選取分署與拍賣類別（車輛／3C／精品）。\n3. 查詢下場 123 全國聯合拍賣標的與底價。",
         }
     ]
     return items[:limit]

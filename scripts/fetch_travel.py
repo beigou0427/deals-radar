@@ -14,6 +14,7 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 from pathlib import Path
 
@@ -144,6 +145,7 @@ def fetch_travel() -> list[dict]:
             else f"已累積 {days_collected} 天"
         )
 
+        dep_url_part = f"+on+{dep_ymd}" if re.match(r"^\d{4}-\d{2}-\d{2}$", dep_ymd) else ""
         items.append(
             {
                 "id": f"travel-{r['route_id']}",
@@ -155,7 +157,7 @@ def fetch_travel() -> list[dict]:
                 "original_price": None,
                 "deal_price": f"來回 NT${price:,}",
                 "code": None,
-                "url": f"https://www.google.com/travel/flights?q=Flights+from+{origin}+to+{dest}",
+                "url": f"https://www.google.com/travel/flights?q=Flights+from+{origin}+to+{dest}{dep_url_part}",
                 "expire_text": f"參考出發：{dep_ymd}｜查價日：{price_date}",
                 "source_note": (
                     f"反向旅遊第 {rank} 名（便宜＋好天氣 {total_score} 分）："
@@ -175,6 +177,8 @@ def fetch_travel() -> list[dict]:
                     f"10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 {total_score} 分"
                     f" · {status}（無歷史統計極端值宣稱）"
                 ),
+                "direct_claim": True,
+                "action_type": "direct_link",
             }
         )
     return items

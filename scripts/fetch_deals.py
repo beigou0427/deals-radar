@@ -349,6 +349,8 @@ def _item(**kw) -> dict:
     how_to_claim = kw.pop("how_to_claim", None)
     month = kw.pop("month", None)
     expires_at = kw.pop("expires_at", None)
+    direct_claim = kw.pop("direct_claim", None)
+    manual_reason = kw.pop("manual_reason", None)
     base = {
         "id": "",
         "title": "",
@@ -383,6 +385,10 @@ def _item(**kw) -> dict:
         base["month"] = str(month).strip()
     if expires_at is not None and str(expires_at).strip() != "":
         base["expires_at"] = str(expires_at).strip()
+    if direct_claim is not None:
+        base["direct_claim"] = bool(direct_claim)
+    if manual_reason is not None and str(manual_reason).strip() != "":
+        base["manual_reason"] = str(manual_reason).strip()
     return base
 
 
@@ -1146,11 +1152,28 @@ def fetch_ptt_lifeismoney() -> list[dict]:
             date_m = re.search(r'<div class="date">\s*([^<]+?)\s*</div>', block)
             date_str = date_m.group(1).strip() if date_m else ""
             slug = re.sub(r"[^a-z0-9-]+", "-", art_id.lower()).strip("-")
+            ptt_url = f"{PTT_BASE_URL}{href}"
             code = _extract_ptt_code(title)
             ptt_cat = "fastfood" if _PTT_FASTFOOD_CAT_RE.search(title) else "eat_drink"
+            target_url = ptt_url
+            extra_note = ""
+            if code:
+                if re.search(r"肯德基|KFC", title, re.I):
+                    target_url = "https://www.kfcclub.com.tw/coupon"
+                    extra_note = f"｜原情報：{ptt_url}"
+                elif re.search(r"必勝客|Pizza\s*Hut", title, re.I):
+                    target_url = "https://www.pizzahut.com.tw/promotions/"
+                    extra_note = f"｜原情報：{ptt_url}"
+                elif re.search(r"漢堡王", title, re.I):
+                    target_url = "https://www.burgerking.com.tw/category/4"
+                    extra_note = f"｜原情報：{ptt_url}"
             action_type = "copy_and_open" if code else "direct_link"
             how_to_claim = (
-                f"點「複製代碼＋直達」自動複製優惠碼 {code} 並前往 PTT 原文確認適用門市、餐點與效期。"
+                (
+                    f"點「複製代碼＋直達」自動複製優惠碼 {code} 並直接開啟官方兌換頁（PTT 原文：{ptt_url}）。"
+                    if target_url != ptt_url
+                    else f"點「複製代碼＋直達」自動複製優惠碼 {code} 並前往 PTT 原文確認適用門市、餐點與效期。"
+                )
                 if code
                 else None
             )
@@ -1165,12 +1188,12 @@ def fetch_ptt_lifeismoney() -> list[dict]:
                         original_price=None,
                         deal_price=f"🔥 {nrec_label}",
                         code=code,
-                        url=f"{PTT_BASE_URL}{href}",
+                        url=target_url,
                         expire_text=f"PTT 情報日期：{date_str}" if date_str else "PTT 近期情報",
                         source_note=(
                             f"PTT Lifeismoney 省錢板（{nrec_label}"
                             + (f" · {date_str}" if date_str else "")
-                            + "），點下方看 PTT 原文與推文回報。"
+                            + f"），{'已直達官方兌換頁' if target_url != ptt_url else '點下方看 PTT 原文與推文回報'}。{extra_note}"
                         ),
                         pinned=False,
                         image=None,
@@ -1180,6 +1203,7 @@ def fetch_ptt_lifeismoney() -> list[dict]:
                             + (f"（{date_str}，未附市價基準）" if date_str else "（未附市價基準）")
                         ),
                         filter_pass=f"PTT [情報] 非回文 · {nrec_label}（門檻 ≥10 推）· 近 3 天內",
+                        direct_claim=True,
                         action_type=action_type,
                         how_to_claim=how_to_claim,
                     ),
@@ -1262,8 +1286,41 @@ def apply_pool_tags(items: list[dict]) -> None:
                     it["source_note"] = f"{note}{tag_note}"
 
 
+_BARE_HOME_PATHS = {"", "/index.html", "/index.aspx", "/home", "/home/zh-hant", "/tw", "/zh-tw"}
+
+
+def _is_bare_homepage(url: str) -> bool:
+    """偵測落點是否為裸官網首頁（排除獨立競賽子網域 *.devpost.com）。"""
+    parsed = urlparse((url or "").strip())
+    host = (parsed.hostname or "").lower()
+    if host.endswith(".devpost.com") and host != "devpost.com":
+        return False
+    norm_path = (parsed.path or "").lower().rstrip("/")
+    return norm_path in _BARE_HOME_PATHS and not parsed.query
+
+
+def apply_direct_claim_audit(items: list[dict]) -> None:
+    """P0 直達防護閘門：自動偵測裸官網首頁，強制標為 direct_claim=False 與中文說明，
+    防止未來任何資料源把首頁假裝成直達領取。
+    """
+    for it in items:
+        url = str(it.get("url") or "").strip()
+        explicit = it.get("direct_claim")
+        if _is_bare_homepage(url):
+            it["direct_claim"] = False
+            if not str(it.get("manual_reason") or "").strip():
+                it["manual_reason"] = "落點為官網首頁，需手動搜尋優惠位置"
+        elif explicit is False:
+            it["direct_claim"] = False
+            if not str(it.get("manual_reason") or "").strip():
+                it["manual_reason"] = "需手動搜尋／App 或現場領取"
+        else:
+            it["direct_claim"] = True
+            it.pop("manual_reason", None)
+
+
 def apply_action_defaults(items: list[dict]) -> None:
-    """保證每筆資料皆具合法 action_type（copy_and_open | guide_modal | direct_link），
+    """保證每筆資料皆具合法 direct_claim 與 action_type（copy_and_open | guide_modal | direct_link），
     並確保所有 birthday 項目皆具備 month 欄位（"all" 或逗號分隔月份）。
     """
     for it in items:
@@ -1272,8 +1329,12 @@ def apply_action_defaults(items: list[dict]) -> None:
             it["action_type"] = "copy_and_open"
             if not it.get("how_to_claim"):
                 it["how_to_claim"] = f"點「複製代碼＋直達」自動複製代碼 {code} 並前往領取頁貼上使用。"
-        elif it.get("action_type") == "guide_modal" and str(it.get("how_to_claim") or "").strip():
+        elif it.get("direct_claim") is False:
             it["action_type"] = "guide_modal"
+            if not str(it.get("manual_reason") or "").strip():
+                it["manual_reason"] = "需手動搜尋／App 或現場領取"
+            if not str(it.get("how_to_claim") or "").strip():
+                it["how_to_claim"] = it.get("baseline_note") or it.get("source_note") or "請前往官網查看最新領取方式。"
         else:
             it["action_type"] = "direct_link"
 
@@ -1377,6 +1438,7 @@ def main() -> int:
     if len(deduped) < before_exp:
         print(f"[info] 已自動下架 {before_exp - len(deduped)} 筆過期項目（< {today_tpe}）")
     apply_pool_tags(deduped)
+    apply_direct_claim_audit(deduped)
     apply_action_defaults(deduped)
 
     payload = {
