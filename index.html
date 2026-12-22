@@ -749,17 +749,19 @@ function isFreeDeal(it) {
 const EASE_SUB_PRIORITY = {
   sticker: 1,
   code: 2,
-  app_free: 3,
-  game_code: 4,
-  fastfood: 5,
-  eat_drink: 6,
-  resource: 7,
-  travel: 8,
-  credit_card: 9,
-  birthday: 10,
-  grant: 20,
-  student: 21,
-  auction: 22,
+  fastfood: 3,
+  eat_drink: 4,
+  coupon: 5,
+  price_compare: 6,
+  resource: 10,
+  birthday: 11,
+  travel: 12,
+  credit_card: 13,
+  app_free: 20,
+  game_code: 30,
+  grant: 40,
+  student: 41,
+  auction: 42,
   dev_tool: 99,
 };
 
@@ -770,27 +772,28 @@ function easeBucketKey(it) {
 }
 
 function claimEaseTier(it) {
-  // 拿到手容易度排序（用戶定：補助／拍賣／學生驗證等需填表審核項沉底）：
-  // 1: 一鍵直達秒拿（LINE 貼圖／真碼複製／限免軟體／限免遊戲）
-  // 2: 直達領取／免審核（速食券、省錢情報、免登入資源、旅遊、信用卡等直達連結）
-  // 3: 需註冊／辦證／App 或現場手動領取（如國資圖辦證、壽星禮、實體免票）
-  // 4: 需填表審核／競標／學生驗證（補助、政府拍賣、學生禮包 — 沉底）
-  // 5: 開發者工具（永遠墊底）
-  if (it.category === "dev_tool") return 5;
-  if (it.category === "grant" || it.category === "auction" || it.category === "student") return 4;
-  if (it.id === "resource-nlpi-digital") return 3;
-  const hasCode = Boolean(String(it.code || "").trim());
-  const isDirect = it.direct_claim !== false;
+  // 泛用＋易領六層排序（general-purpose-first）：
+  // 1: 貼圖／真碼／吃喝省錢（sticker-line-* / code / fastfood / eat_drink / coupon / price_compare）
+  // 2: 常駐免費／壽星（resource / birthday）與泛用旅遊／信用卡（travel / credit_card）
+  // 3: 限免軟體（app_free）
+  // 4: 遊戲限免／特價（game_code）
+  // 5: 補助／拍賣／學生（grant / auction / student — 沉底）
+  // 6: 開發者工具（dev_tool — 永遠墊底）
+  if (it.category === "dev_tool") return 6;
+  if (it.category === "grant" || it.category === "auction" || it.category === "student") return 5;
+  if (it.category === "game_code") return 4;
+  if (it.category === "app_free") return 3;
   if (
     String(it.id || "").startsWith("sticker-line-") ||
-    hasCode ||
-    (it.category === "app_free" && isDirect) ||
-    (it.category === "game_code" && isFreeDeal(it) && isDirect)
+    Boolean(String(it.code || "").trim()) ||
+    it.category === "fastfood" ||
+    it.category === "eat_drink" ||
+    it.category === "coupon" ||
+    it.category === "price_compare"
   ) {
     return 1;
   }
-  if (isDirect) return 2;
-  return 3;
+  return 2;
 }
 
 function isAnomalyOrViral(it) {
@@ -831,12 +834,29 @@ function sortDeals(items) {
     const easeB = claimEaseTier(b.item);
     if (easeA !== easeB) return easeA - easeB;
 
-    // Tier 1 內部先依易領類型排（貼圖 → 真碼複製 → 限免軟體 → 限免遊戲）
+    // Tier 1 內部先依「貼圖 → 真碼複製 → 吃喝省錢／優惠券／比價」排，避免吃喝被推到貼圖前
     if (easeA === 1) {
-      const bA = EASE_SUB_PRIORITY[easeBucketKey(a.item)] ?? 20;
-      const bB = EASE_SUB_PRIORITY[easeBucketKey(b.item)] ?? 20;
-      if (bA !== bB) return bA - bB;
+      const grp1 = (x) => {
+        const bk = easeBucketKey(x);
+        if (bk === "sticker") return 1;
+        if (bk === "code") return 2;
+        return 3;
+      };
+      const gDiff = grp1(a.item) - grp1(b.item);
+      if (gDiff !== 0) return gDiff;
     }
+
+    // Tier 2 內部先依「常駐免費 → 壽星 → 旅遊／信用卡」排
+    if (easeA === 2) {
+      const grp2 = (c) => (c === "resource" ? 1 : c === "birthday" ? 2 : 3);
+      const gDiff = grp2(a.item.category) - grp2(b.item.category);
+      if (gDiff !== 0) return gDiff;
+    }
+
+    // 同層內直達優先於非直達／需辦證，且不將常駐免費／壽星降到軟體或遊戲之後
+    const nonDirectA = (a.item.direct_claim === false && !String(a.item.code || "").trim()) || a.item.id === "resource-nlpi-digital" ? 1 : 0;
+    const nonDirectB = (b.item.direct_claim === false && !String(b.item.code || "").trim()) || b.item.id === "resource-nlpi-digital" ? 1 : 0;
+    if (nonDirectA !== nonDirectB) return nonDirectA - nonDirectB;
 
     const baseDiff = cmpBase(a, b);
     if (baseDiff !== 0) return baseDiff;
@@ -880,11 +900,12 @@ function itemsInPrimary(tab) {
 }
 
 function pickMustGrab() {
-  // 今日必拿嚴格排除：已失效、非直達、補助／拍賣／學生驗證／開發者工具
+  // 今日必拿嚴格排除：已失效、非直達、遊戲／補助／拍賣／學生驗證／開發者工具
   const eligible = allItems
     .filter((it) =>
       votes[it.id] !== "dead" &&
       it.direct_claim !== false &&
+      it.category !== "game_code" &&
       it.category !== "grant" &&
       it.category !== "auction" &&
       it.category !== "student" &&
@@ -893,7 +914,7 @@ function pickMustGrab() {
     .map((it) => ({
       it,
       ease: claimEaseTier(it),
-      subPri: EASE_SUB_PRIORITY[easeBucketKey(it)] ?? 20,
+      subPri: EASE_SUB_PRIORITY[easeBucketKey(it)] ?? 50,
       score: extractHotScore(it),
       urg: extractDeadlineInfo(it).urgency,
     }))
@@ -907,7 +928,7 @@ function pickMustGrab() {
   const picked = [];
   const usedBuckets = new Set();
   for (const { it } of eligible) {
-    const bucket = `${easeBucketKey(it)}:${isFreeDeal(it) ? "free" : "bargain"}`;
+    const bucket = easeBucketKey(it);
     if (usedBuckets.has(bucket)) continue;
     usedBuckets.add(bucket);
     picked.push(it);
