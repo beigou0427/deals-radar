@@ -379,6 +379,12 @@ def _item(**kw) -> dict:
     direct_claim = kw.pop("direct_claim", None)
     manual_reason = kw.pop("manual_reason", None)
     published_at = kw.pop("published_at", None)
+    shopee_price_min = kw.pop("shopee_price_min", None)
+    shopee_price_max = kw.pop("shopee_price_max", None)
+    spec_details = kw.pop("spec_details", None)
+    multi_spec_range = kw.pop("multi_spec_range", None)
+    mechanism_type = kw.pop("mechanism_type", None)
+    source_platform = kw.pop("source_platform", None)
     base = {
         "id": "",
         "title": "",
@@ -419,6 +425,18 @@ def _item(**kw) -> dict:
         base["manual_reason"] = str(manual_reason).strip()
     if published_at is not None and str(published_at).strip() != "":
         base["published_at"] = str(published_at).strip()
+    if shopee_price_min is not None:
+        base["shopee_price_min"] = shopee_price_min
+    if shopee_price_max is not None:
+        base["shopee_price_max"] = shopee_price_max
+    if spec_details:
+        base["spec_details"] = spec_details
+    if multi_spec_range is not None:
+        base["multi_spec_range"] = bool(multi_spec_range)
+    if mechanism_type is not None and str(mechanism_type).strip() != "":
+        base["mechanism_type"] = str(mechanism_type).strip()
+    if source_platform is not None and str(source_platform).strip() != "":
+        base["source_platform"] = str(source_platform).strip()
     return base
 
 
@@ -1052,17 +1070,51 @@ def fetch_shopee_picks() -> list[dict]:
         )
         deal_price = str(r.get("deal_price") or "").strip() or "點入看即時價"
         has_both = bool(r.get("title") and r.get("deal_price"))
-        source_note = (
-            f"{display_prefix}（分潤連結）；價格與庫存以蝦皮賣場為準。"
-            if has_both
-            else f"{display_prefix}（分潤連結）；蝦皮未公開免登入品名與即時價（不爬蟲、不造價），點擊直達商品頁查看。"
-        )
-        baseline_note = (
-            f"賣場編號 {shop_id} · 商品編號 {item_id}"
-            + ("" if has_both else "（查無免登入公開價，以蝦皮頁面為準）")
-            if shop_id and item_id
-            else "點擊直達蝦皮商品頁確認規格與價格"
-        )
+        competitors = r.get("competitors") if isinstance(r.get("competitors"), list) else None
+        pmin = r.get("shopee_price_min")
+        pmax = r.get("shopee_price_max")
+        spec_details = r.get("spec_details") if isinstance(r.get("spec_details"), list) else None
+        multi_spec_range = bool(r.get("multi_spec_range", False))
+        has_real_price = isinstance(pmin, (int, float)) and pmin > 0
+        comp_min = 0
+        comp_store = "PChome 24h"
+        if competitors:
+            valid_comps = [c for c in competitors if isinstance(c, dict) and isinstance(c.get("price"), (int, float)) and c["price"] > 0]
+            if valid_comps:
+                cheapest = min(valid_comps, key=lambda c: c["price"])
+                comp_min = int(round(cheapest["price"]))
+                comp_store = str(cheapest.get("store") or "PChome 24h")
+        if has_real_price:
+            pmin_i = int(round(pmin))
+            pmax_i = int(round(pmax)) if isinstance(pmax, (int, float)) and pmax >= pmin else pmin_i
+            price_label = f"NT${pmin_i:,}" if pmin_i == pmax_i else f"NT${pmin_i:,}–{pmax_i:,}"
+            source_note = f"{display_prefix}（分潤連結）；依規格 {price_label}，實際優惠與庫存以蝦皮賣場為準。"
+            if comp_min > pmin_i:
+                fold_min = f"{(pmin_i / comp_min) * 10:.1f}".rstrip("0").rstrip(".")
+                saved_max = comp_min - pmin_i
+                baseline_note = (
+                    f"{comp_store} 參考價 NT${comp_min:,} vs 蝦皮 {price_label}"
+                    f"（起價約 {fold_min} 折 · 省 NT${saved_max:,}）"
+                )
+            elif comp_min > 0:
+                baseline_note = f"{comp_store} 參考價 NT${comp_min:,} vs 蝦皮 {price_label}"
+            else:
+                baseline_note = f"蝦皮實測價 {price_label}（無 PChome 同品對照價）"
+            filter_pass = "已核實蝦皮價格區間＋PChome 實測對照" if comp_min > 0 else "已核實蝦皮價格區間"
+        else:
+            source_note = (
+                f"{display_prefix}（分潤連結）；蝦皮觸發流量驗證，無法免登入抓取價格區間（不繞過、不造假），點擊直達商品頁查看。"
+            )
+            baseline_note = (
+                f"{comp_store} 參考價 NT${comp_min:,}｜蝦皮價格因流量驗證未取得"
+                if comp_min > 0
+                else (
+                    f"賣場編號 {shop_id} · 商品編號 {item_id}（蝦皮觸發流量驗證，以賣場為準）"
+                    if shop_id and item_id
+                    else "點擊直達蝦皮商品頁確認規格與價格"
+                )
+            )
+            filter_pass = "站長精選分潤短鏈 · HTTP 301 實測直達蝦皮商品頁"
         pub_date = str(r.get("updated_at") or "").strip()[:10] or None
         out.append(
             _item(
@@ -1077,13 +1129,19 @@ def fetch_shopee_picks() -> list[dict]:
                 source_note=source_note,
                 pinned=False,
                 image=r.get("image"),
+                competitors=competitors,
                 baseline_note=baseline_note,
-                filter_pass="站長精選分潤短鏈 · HTTP 301 實測直達蝦皮商品頁",
+                filter_pass=filter_pass,
                 direct_claim=True,
                 action_type="direct_link",
                 published_at=pub_date,
+                shopee_price_min=int(round(pmin)) if has_real_price else None,
+                shopee_price_max=(int(round(pmax)) if isinstance(pmax, (int, float)) and pmax >= pmin else int(round(pmin))) if has_real_price else None,
+                spec_details=spec_details,
+                multi_spec_range=multi_spec_range if has_real_price else None,
             )
         )
+    out.sort(key=lambda x: (0 if x.get("shopee_price_min") else 1))
     return out
 
 
@@ -1693,6 +1751,25 @@ def main() -> int:
             print(f"[warn] {name} 失敗（{exc}），保留舊資料 {len(old)} 筆",
                   file=sys.stderr)
             items.extend(old)
+
+    # 整合「⚡ 信息差」分類：復用已抓回之 PTT Lifeismoney 貼文（避免重複請求與雙卡重複）+ Threads 公開新聞 RSS + 人工 Threads 檔
+    try:
+        from fetch_info_gap import fetch_info_gap as _fetch_info_gap
+
+        ptt_seed = [it for it in items if str(it.get("id", "")).startswith("ptt-life-")]
+        ig_items, consumed_ptt_ids = _fetch_info_gap(ptt_seed)
+        if consumed_ptt_ids:
+            items = [it for it in items if str(it.get("id", "")) not in consumed_ptt_ids]
+        ig_normalized = [
+            _item(**{k: v for k, v in d.items() if k != "_is_example"})
+            for d in ig_items
+        ]
+        items.extend(ig_normalized)
+        print(f"[ok] 信息差分類 (info_gap): {len(ig_normalized)} 筆（已自 eat_drink 去重 {len(consumed_ptt_ids)} 筆）")
+    except Exception as exc:  # noqa: BLE001 — 失敗保留既有 infogap- 舊資料
+        old_ig = load_previous("infogap-")
+        print(f"[warn] 信息差分類更新失敗（{exc}），保留舊資料 {len(old_ig)} 筆", file=sys.stderr)
+        items.extend(old_ig)
 
     # 去重（同 id 只留第一筆，MANUAL 優先）＋ 全域優惠碼去重（不分分類，同碼只留第一筆）＋ 置頂排最前
     seen: set[str] = set()

@@ -1,20 +1,123 @@
 {
-  "note": "站長精選蝦皮分潤暢銷商品清單（不含原始 affiliate_id，短鏈已含官方分潤跳轉；查無免登入公開品名／價格者誠實留空，可隨時補填 title 與 deal_price）。",
+  "note": "站長精選蝦皮分潤暢銷商品清單（不含原始 affiliate_id，短鏈已含官方分潤跳轉；價格僅填已核實之真實數據，蝦皮開頁觸發流量驗證者誠實標示，絕不造假）。",
   "items": [
+    {
+      "id": "shopee-pick-46610979749",
+      "shop": "蝦皮精選",
+      "shop_id": "3143855",
+      "item_id": "46610979749",
+      "short_url": "https://s.shopee.tw/5VXsB4RXET",
+      "title": "UCC 職人冷萃浸泡式／冠軍監修濾掛咖啡",
+      "deal_price": "NT$105–118",
+      "shopee_price_min": 105,
+      "shopee_price_max": 118,
+      "original_price": null,
+      "competitors": [
+        {
+          "store": "PChome 24h",
+          "price": 122,
+          "spec": "冷萃浸泡式 8g×10入",
+          "prod_id": "DBATHM-A900JTY60"
+        }
+      ],
+      "spec_details": [
+        "蝦皮賣場各口味／入數規格：NT$105–118",
+        "對照 PChome 24h（冷萃 8g×10入）：NT$122"
+      ],
+      "multi_spec_range": false,
+      "image": null,
+      "aff_tracked": true,
+      "http_code": 301,
+      "meta_status": "用戶實測價區間＋PChome 同規格實測價",
+      "updated_at": "2026-12-22T23:08:00+08:00"
+    },
+    {
+      "id": "shopee-pick-29588478831",
+      "shop": "蝦皮精選",
+      "shop_id": "50662979",
+      "item_id": "29588478831",
+      "short_url": "https://s.shopee.tw/BWLpLALWS",
+      "title": "【蝦皮直營】P&G Ariel 4D 抗菌洗衣球補充包（30顆/袋）",
+      "deal_price": "NT$209",
+      "shopee_price_min": 209,
+      "shopee_price_max": 209,
+      "original_price": null,
+      "competitors": [
+        {
+          "store": "PChome 24h",
+          "price": 299,
+          "spec": "30顆袋裝",
+          "prod_id": "DAAK05-A900I3IOY"
+        }
+      ],
+      "spec_details": [
+        "蝦皮直營 30 顆補充包：NT$209（約 7.0 元/顆）",
+        "對照 PChome 24h 30 顆袋裝：NT$299（約 10.0 元/顆）"
+      ],
+      "multi_spec_range": false,
+      "image": null,
+      "aff_tracked": true,
+      "http_code": 301,
+      "meta_status": "用戶實測價＋PChome 同規格實測價",
+      "updated_at": "2026-12-22T23:08:00+08:00"
+    },
+    {
+      "id": "shopee-pick-2478169989",
+      "shop": "蝦皮精選",
+      "shop_id": "12480951",
+      "item_id": "2478169989",
+      "short_url": "https://s.shopee.tw/3g6DzxjVqN",
+      "title": "【ARIEL】4D 抗菌洗衣膠囊 30顆袋裝（多入組）",
+      "deal_price": "NT$349–899",
+      "shopee_price_min": 349,
+      "shopee_price_max": 899,
+      "original_price": null,
+      "competitors": [
+        {
+          "store": "PChome 24h",
+          "price": 399,
+          "spec": "30顆單袋（2袋組 NT$699）",
+          "prod_id": "DAAK2S-A900KP5G6"
+        }
+      ],
+      "spec_details": [
+        "依賣場袋數／組數規格：NT$349–899（單組起～多袋箱購）",
+        "對照 PChome 24h：30 顆單袋 NT$299–399｜2 袋組 NT$699"
+      ],
+      "multi_spec_range": true,
+      "image": null,
+      "aff_tracked": true,
+      "http_code": 301,
+      "meta_status": "用戶實測價區間＋PChome 實測參考價",
+      "updated_at": "2026-12-22T23:08:00+08:00"
+    },
     {
       "id": "shopee-pick-25850234168",
       "shop": "Q哥",
       "shop_id": "109728068",
       "item_id": "25850234168",
       "short_url": "https://s.shopee.tw/qm2TcCq1M",
-      "title": null,
+      "title": "Q哥｜Sony PlayStation DualSense PS5 原廠無線控制器手把",
       "deal_price": null,
+      "shopee_price_min": null,
+      "shopee_price_max": null,
       "original_price": null,
+      "competitors": [
+        {
+          "store": "PChome 24h",
+          "price": 2380,
+          "spec": "原廠無線控制器"
+        }
+      ],
+      "spec_details": [
+        "開頁觸發蝦皮流量驗證（/verify/traffic/error），未抓取價格區間；請點擊直達賣場確認即時價"
+      ],
+      "multi_spec_range": false,
       "image": null,
       "aff_tracked": true,
       "http_code": 301,
-      "meta_status": "蝦皮未公開免登入品名與即時價",
-      "updated_at": "2026-12-22T20:37:09+08:00"
+      "meta_status": "已讀公開品名；價格因蝦皮流量驗證未取得",
+      "updated_at": "2026-12-22T23:08:00+08:00"
     },
     {
       "id": "shopee-pick-54268552349",
@@ -24,12 +127,19 @@
       "short_url": "https://s.shopee.tw/8Ks3Pa19bN",
       "title": null,
       "deal_price": null,
+      "shopee_price_min": null,
+      "shopee_price_max": null,
       "original_price": null,
+      "competitors": null,
+      "spec_details": [
+        "開頁觸發蝦皮流量驗證（/verify/traffic/error），無法免登入抓取價格區間；不繞過驗證、不造假折數"
+      ],
+      "multi_spec_range": false,
       "image": null,
       "aff_tracked": true,
       "http_code": 301,
-      "meta_status": "蝦皮未公開免登入品名與即時價",
-      "updated_at": "2026-12-22T20:37:09+08:00"
+      "meta_status": "蝦皮觸發流量驗證，免登入查無品名與價格區間",
+      "updated_at": "2026-12-22T23:08:00+08:00"
     },
     {
       "id": "shopee-pick-10635547325",
@@ -39,12 +149,19 @@
       "short_url": "https://s.shopee.tw/40j4Gj7NRA",
       "title": null,
       "deal_price": null,
+      "shopee_price_min": null,
+      "shopee_price_max": null,
       "original_price": null,
+      "competitors": null,
+      "spec_details": [
+        "開頁觸發蝦皮流量驗證（/verify/traffic/error），無法免登入抓取價格區間；不繞過驗證、不造假折數"
+      ],
+      "multi_spec_range": false,
       "image": null,
       "aff_tracked": true,
       "http_code": 301,
-      "meta_status": "蝦皮未公開免登入品名與即時價",
-      "updated_at": "2026-12-22T20:37:09+08:00"
+      "meta_status": "蝦皮觸發流量驗證，免登入查無品名與價格區間",
+      "updated_at": "2026-12-22T23:08:00+08:00"
     },
     {
       "id": "shopee-pick-28824679496",
@@ -54,58 +171,20 @@
       "short_url": "https://s.shopee.tw/30qX4u9gE4",
       "title": null,
       "deal_price": null,
+      "shopee_price_min": null,
+      "shopee_price_max": null,
       "original_price": null,
+      "competitors": null,
+      "spec_details": [
+        "開頁觸發蝦皮流量驗證（/verify/traffic/error），無法免登入抓取價格區間；不繞過驗證、不造假折數"
+      ],
+      "multi_spec_range": false,
       "image": null,
       "aff_tracked": true,
       "http_code": 301,
-      "meta_status": "蝦皮未公開免登入品名與即時價",
-      "updated_at": "2026-12-22T20:37:09+08:00"
-    },
-    {
-      "id": "shopee-pick-46610979749",
-      "shop": "蝦皮精選",
-      "shop_id": "3143855",
-      "item_id": "46610979749",
-      "short_url": "https://s.shopee.tw/5VXsB4RXET",
-      "title": null,
-      "deal_price": null,
-      "original_price": null,
-      "image": null,
-      "aff_tracked": true,
-      "http_code": 301,
-      "meta_status": "蝦皮未公開免登入品名與即時價",
-      "updated_at": "2026-12-22T22:36:00+08:00"
-    },
-    {
-      "id": "shopee-pick-29588478831",
-      "shop": "蝦皮精選",
-      "shop_id": "50662979",
-      "item_id": "29588478831",
-      "short_url": "https://s.shopee.tw/BWLpLALWS",
-      "title": null,
-      "deal_price": null,
-      "original_price": null,
-      "image": null,
-      "aff_tracked": true,
-      "http_code": 301,
-      "meta_status": "蝦皮未公開免登入品名與即時價",
-      "updated_at": "2026-12-22T22:36:00+08:00"
-    },
-    {
-      "id": "shopee-pick-2478169989",
-      "shop": "蝦皮精選",
-      "shop_id": "12480951",
-      "item_id": "2478169989",
-      "short_url": "https://s.shopee.tw/3g6DzxjVqN",
-      "title": null,
-      "deal_price": null,
-      "original_price": null,
-      "image": null,
-      "aff_tracked": true,
-      "http_code": 301,
-      "meta_status": "蝦皮未公開免登入品名與即時價",
-      "updated_at": "2026-12-22T22:36:00+08:00"
+      "meta_status": "蝦皮觸發流量驗證，免登入查無品名與價格區間",
+      "updated_at": "2026-12-22T23:08:00+08:00"
     }
   ],
-  "updated_at": "2026-12-22T22:36:00+08:00"
+  "updated_at": "2026-12-22T23:08:00+08:00"
 }
