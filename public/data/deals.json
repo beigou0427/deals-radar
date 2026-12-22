@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T10:44:58+08:00",
+  "updated_at": "2026-12-22T10:55:15+08:00",
   "items": [
     {
       "id": "manual-pinned-beigou",
@@ -234,6 +234,110 @@
       "source_note": "史低級折扣 -90%，Steam 好評 55%，Epic Games Store 領取。",
       "pinned": false,
       "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1677350/capsule_231x87.jpg?t=1777395708"
+    },
+    {
+      "id": "gotd-mobikin-assistant-for-android-5-4-67",
+      "title": "MobiKin Assistant for Android 5.4.67",
+      "category": "app_free",
+      "original_price": null,
+      "deal_price": "限免",
+      "code": null,
+      "url": "https://www.giveawayoftheday.com/mobikin-assistant-for-android-5-4-67/",
+      "expire_text": "發佈：2026-12-21，通常 24 小時內限免（點擊確認是否有效）",
+      "source_note": "Giveaway of the Day 每日正版限免。Looking for a simple way to manage your Android device? Then this MobiKin Assistant for Android could be the i",
+      "pinned": false,
+      "image": "https://giveawayoftheday.com/wp-content/uploads/2022/05/170b3ee2dc23246d29789dc6b73cc11c.png"
+    },
+    {
+      "id": "gotd-display-fonts-collection",
+      "title": "Display Fonts Collection",
+      "category": "app_free",
+      "original_price": null,
+      "deal_price": "限免",
+      "code": null,
+      "url": "https://www.giveawayoftheday.com/display-fonts-collection/",
+      "expire_text": "發佈：2026-12-20，通常 24 小時內限免（點擊確認是否有效）",
+      "source_note": "Giveaway of the Day 每日正版限免。This pack includes 19 wonderful fonts with a unique, detailed and handmade look. These fonts look amazing in a",
+      "pinned": false,
+      "image": "https://giveawayoftheday.com/wp-content/uploads/2026/11/2adfb7c53f39040adceac05f520873a9.jpg"
+    },
+    {
+      "id": "gotd-leawo-dvd-ripper-13-0-2-0",
+      "title": "Leawo DVD Ripper 13.0.2.0",
+      "category": "app_free",
+      "original_price": null,
+      "deal_price": "限免",
+      "code": null,
+      "url": "https://www.giveawayoftheday.com/leawo-dvd-ripper-13-0-2-0/",
+      "expire_text": "發佈：2026-12-19，通常 24 小時內限免（點擊確認是否有效）",
+      "source_note": "Giveaway of the Day 每日正版限免。Please note: Leawo DVD Ripper works as a module of Leawo Prof. Media suite! Leawo DVD Ripper allows you to dec",
+      "pinned": false,
+      "image": "https://giveawayoftheday.com/wp-content/uploads/2018/06/f5db8b0e79df4b7362266543eb458696.png"
+    },
+    {
+      "id": "gotd-coolmuster-pdf-creator-pro-2-7-3-2",
+      "title": "Coolmuster PDF Creator Pro 2.7.3",
+      "category": "app_free",
+      "original_price": null,
+      "deal_price": "限免",
+      "code": null,
+      "url": "https://www.giveawayoftheday.com/coolmuster-pdf-creator-pro-2-7-3-2/",
+      "expire_text": "發佈：2026-12-18，通常 24 小時內限免（點擊確認是否有效）",
+      "source_note": "Giveaway of the Day 每日正版限免。Manage various files on computer is a panic thing. So why don't you convert all similar or related files into",
+      "pinned": false,
+      "image": "https://giveawayoftheday.com/wp-content/uploads/2024/01/d8b24e5631d3bfc2f0f5b3f57a7c3dfd.png"
+    },
+    {
+      "id": "gotd-softorbits-photo-retoucher-pro-14-10",
+      "title": "SoftOrbits Photo Retoucher Pro 14.10",
+      "category": "app_free",
+      "original_price": null,
+      "deal_price": "限免",
+      "code": null,
+      "url": "https://www.giveawayoftheday.com/softorbits-photo-retoucher-pro-14-10/",
+      "expire_text": "發佈：2026-12-17，通常 24 小時內限免（點擊確認是否有效）",
+      "source_note": "Giveaway of the Day 每日正版限免。Enhance your photography experience with SoftOrbits Photo Retoucher PRO, a versatile software designed to brin",
+      "pinned": false,
+      "image": "https://giveawayoftheday.com/wp-content/uploads/2019/09/536ca017f3cd396989f9052acac8a5b3.png"
+    },
+    {
+      "id": "sos-free-ai-automator-100-discount",
+      "title": "AI Automator",
+      "category": "app_free",
+      "original_price": null,
+      "deal_price": "限免",
+      "code": null,
+      "url": "https://sharewareonsale.com/s/free-ai-automator-100-discount",
+      "expire_text": "發佈：2026-12-21，SharewareOnSale 限時 100% 免費",
+      "source_note": "SharewareOnSale 正版限免。Run scheduled prompts AI Automator is a lightweight Windows desktop utility that lets you schedule, manage, an",
+      "pinned": false,
+      "image": null
+    },
+    {
+      "id": "sos-free-25-christmas-fonts-100-discount",
+      "title": "25 Christmas Fonts",
+      "category": "app_free",
+      "original_price": null,
+      "deal_price": "限免",
+      "code": null,
+      "url": "https://sharewareonsale.com/s/free-25-christmas-fonts-100-discount",
+      "expire_text": "發佈：2026-12-20，SharewareOnSale 限時 100% 免費",
+      "source_note": "SharewareOnSale 正版限免。These fonts are suitable for Christmas cards, wedding invitations, branding, stationery, blog design, custom a",
+      "pinned": false,
+      "image": null
+    },
+    {
+      "id": "sos-free-aomei-backupper-home-100-discount",
+      "title": "AOMEI Backupper Home",
+      "category": "app_free",
+      "original_price": null,
+      "deal_price": "限免",
+      "code": null,
+      "url": "https://sharewareonsale.com/s/free-aomei-backupper-home-100-discount",
+      "expire_text": "發佈：2026-12-19，SharewareOnSale 限時 100% 免費",
+      "source_note": "SharewareOnSale 正版限免。AOMEI Backupper is reliable Windows backup software for PCs and Servers. Protect your OS, files, and apps with",
+      "pinned": false,
+      "image": null
     },
     {
       "id": "github-18708860",

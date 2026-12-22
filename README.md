@@ -6,7 +6,7 @@ MacBook 當自動化抓取機產出靜態 JSON，Cloudflare Pages / GitHub Pages
 ```
 deals-radar/
 ├── scripts/
-│   ├── fetch_deals.py     # 抓 GamerPower + GitHub + 手動清單 → deals.json
+│   ├── fetch_deals.py     # 抓 GamerPower + CheapShark + GOTD/SOS RSS + GitHub + 手動清單 → deals.json
 │   ├── requirements.txt   # 只需 requests
 │   └── run_and_push.sh    # 一鍵抓取，有變更才 git commit + push
 ├── public/
@@ -22,8 +22,10 @@ deals-radar/
 |---|---|---|
 | GamerPower API | `game_code` | PC 限免遊戲/序號，前 10 筆熱門 |
 | CheapShark API | `game_code` | 史低特價：折扣 ≥85%、US$10 內、Steam 評價 ≥300 則且好評 ≥65%（或 Metacritic ≥70），同遊戲只留最便宜，前 8 筆 |
-| Reddit r/udemyfreebies `.json` | `coupon` | 近 72 小時 Udemy 免費課程券，前 5 筆（自動抽 couponCode） |
-| Reddit r/AppHookup `.json` | `app_free` | 近 72 小時標題含 Free/$0 的 App 限免，前 5 筆 |
+| Giveaway of the Day RSS | `app_free` | 每日正版限免軟體（`gotd-`，最新前 5 筆，標準庫 `xml` 解析） |
+| SharewareOnSale RSS | `app_free` | active feed 只篩 `(100% discount)` 限時免費（`sos-`，前 5 筆，標準庫 `xml` 解析） |
+| Reddit r/udemyfreebies `.json` | `coupon` | 近 72 小時 Udemy 免費課程券，前 5 筆（目前免認證回 403/429，保留 fallback） |
+| Reddit r/AppHookup `.json` | `app_free` | 近 72 小時標題含 Free/$0 的 App 限免，前 5 筆（目前免認證回 403/429，保留 fallback） |
 | GitHub Search API | `dev_tool` | ★>500、MIT、2024-06 前未再更新的開源工具 8 個 |
 | `MANUAL_DEALS`（腳本內） | `coupon` / `app_free` | 站長手動補：蝦皮折扣碼、自己的 App/課程置頂（`pinned: true`） |
 

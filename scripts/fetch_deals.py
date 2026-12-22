@@ -3,12 +3,14 @@
 撿漏吧 (Deals Radar) — 自動抓取真實資料並輸出靜態 JSON。
 
 資料來源（免 API Key）：
-  A. GamerPower API  — PC 限免遊戲 / 序號
-  B. CheapShark API  — Steam/Epic/GOG 等史低特價（篩高折扣＋有評價量）
-  C. Reddit .json    — r/udemyfreebies 免費課程券、r/AppHookup App 限免
-                       （Reddit 可能 429/擋爬，失敗自動保留舊資料）
-  D. GitHub Search API — 高星、MIT、多年未更新的開源工具（可撿來改的資產）
-  E. MANUAL_DEALS    — 站長手動補的台灣優惠券 / 私心推薦（置頂）
+  A. GamerPower API     — PC 限免遊戲 / 序號
+  B. CheapShark API     — Steam/Epic/GOG 等史低特價（篩高折扣＋有評價量）
+  C. Giveaway of the Day RSS — 每日正版限免軟體
+  D. SharewareOnSale RSS     — 進行中 100% 免費正版限免
+  E. Reddit .json       — r/udemyfreebies 免費課程券、r/AppHookup App 限免
+                          （Reddit 目前免認證回 403/429，失敗自動保留舊資料）
+  F. GitHub Search API  — 高星、MIT、多年未更新的開源工具（可撿來改的資產）
+  G. MANUAL_DEALS       — 站長手動補的台灣優惠券 / 私心推薦（置頂）
 
 輸出：public/data/deals.json
   { "updated_at": "<ISO8601>", "items": [ {...}, ... ] }
@@ -22,11 +24,15 @@ category ∈ game_code | dev_tool | coupon | app_free
 """
 from __future__ import annotations
 
+import hashlib
+import html
 import json
 import re
 import sys
 import time
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import parse_qs, quote, urlparse
 
@@ -48,6 +54,8 @@ CHEAPSHARK_URL = (
     "https://www.cheapshark.com/api/1.0/deals"
     "?upperPrice=10&onSale=1&sortBy=Deal%20Rating&pageSize=60"
 )
+GOTD_RSS_URL = "https://www.giveawayoftheday.com/feed/"
+SOS_RSS_URL = "https://sharewareonsale.com/feed"
 # CheapShark storeID → 商店名（只列常見，查不到就顯示 CheapShark 比價）
 CHEAPSHARK_STORES = {
     "1": "Steam", "2": "GamersGate", "3": "GreenManGaming", "7": "GOG",
@@ -76,6 +84,55 @@ def get_json(url: str, headers: dict | None = None):
             if attempt < 2:
                 time.sleep(2 * (attempt + 1))
     raise last_exc  # type: ignore[misc]
+
+
+def get_xml(url: str) -> ET.Element:
+    """GET RSS/XML，失敗重試 3 次，僅用標準庫 xml.etree.ElementTree 解析。"""
+    headers = {
+        "User-Agent": HEADERS["User-Agent"],
+        "Accept": "application/rss+xml, application/xml, text/xml",
+    }
+    last_exc: Exception | None = None
+    for attempt in range(3):
+        try:
+            resp = requests.get(url, headers=headers, timeout=TIMEOUT)
+            resp.raise_for_status()
+            return ET.fromstring(resp.content)
+        except Exception as exc:  # noqa: BLE001
+            last_exc = exc
+            if attempt < 2:
+                time.sleep(2 * (attempt + 1))
+    raise last_exc  # type: ignore[misc]
+
+
+def _strip_html(raw: str) -> str:
+    text = html.unescape(raw or "")
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    text = re.sub(r"\s*The post\b.*?appeared first on\b.*$", "", text, flags=re.I).strip()
+    return text
+
+
+def _extract_img(raw: str) -> str | None:
+    m = re.search(r'<img[^>]+src=["\'](https?://[^"\']+)["\']', raw or "", re.I)
+    return m.group(1) if m else None
+
+
+def _pub_ymd(pub_date: str) -> str:
+    try:
+        dt = parsedate_to_datetime(pub_date)
+        return dt.strftime("%Y-%m-%d")
+    except Exception:
+        return ""
+
+
+def _slug_id(url: str, fallback: str) -> str:
+    parts = [p for p in urlparse(url or "").path.split("/") if p]
+    raw = parts[-1].lower() if parts else ""
+    slug = re.sub(r"[^a-z0-9-]+", "-", raw).strip("-")[:60]
+    if slug:
+        return slug
+    return hashlib.sha1((fallback or "").encode("utf-8")).hexdigest()[:12]
 
 # ---------------------------------------------------------------------------
 # 站長手動清單：隨時在這裡補序號 / 自己的推廣連結，改完重跑本腳本即可。
@@ -254,6 +311,87 @@ def fetch_cheapshark() -> list[dict]:
     return items
 
 
+def fetch_giveawayoftheday() -> list[dict]:
+    """Giveaway of the Day：每日正版限免軟體 RSS（取最新 5 筆）。"""
+    root = get_xml(GOTD_RSS_URL)
+    items = []
+    for node in root.findall(".//item")[:5]:
+        title = re.sub(r"\s+", " ", node.findtext("title") or "").strip()
+        link = (node.findtext("link") or "").strip()
+        guid = (node.findtext("guid") or "").strip()
+        desc = node.findtext("description") or ""
+        ymd = _pub_ymd((node.findtext("pubDate") or "").strip())
+        snippet = _strip_html(desc)[:110].strip()
+        note = (
+            f"Giveaway of the Day 每日正版限免。{snippet}"
+            if snippet
+            else "Giveaway of the Day 每日正版限免，點擊確認安裝與領取期限。"
+        )
+        items.append(
+            _item(
+                id=f"gotd-{_slug_id(link, guid or title)}",
+                title=(title or "每日限免軟體")[:120],
+                category="app_free",
+                original_price=None,
+                deal_price="限免",
+                code=None,
+                url=link,
+                expire_text=(
+                    f"發佈：{ymd}，通常 24 小時內限免（點擊確認是否有效）"
+                    if ymd
+                    else "每日正版限免，點擊確認是否仍在領取期"
+                ),
+                source_note=note,
+                pinned=False,
+                image=_extract_img(desc),
+            )
+        )
+    return items
+
+
+def fetch_sharewareonsale() -> list[dict]:
+    """SharewareOnSale：從 active RSS 只篩 100% 免費限免（最多 5 筆）。"""
+    root = get_xml(SOS_RSS_URL)
+    items = []
+    for node in root.findall(".//item"):
+        raw_title = re.sub(r"\s+", " ", node.findtext("title") or "").strip()
+        if not re.search(r"\(100%\s*discount\)", raw_title, re.I):
+            continue
+        title = re.sub(r"\s*\(100%\s*discount\)\s*$", "", raw_title, flags=re.I).strip()
+        link = (node.findtext("link") or "").strip()
+        guid = (node.findtext("guid") or "").strip()
+        desc = node.findtext("description") or ""
+        ymd = _pub_ymd((node.findtext("pubDate") or "").strip())
+        snippet = _strip_html(desc)[:110].strip()
+        note = (
+            f"SharewareOnSale 正版限免。{snippet}"
+            if snippet
+            else "SharewareOnSale 正版限免，點擊確認活動狀態後領取。"
+        )
+        items.append(
+            _item(
+                id=f"sos-{_slug_id(link, guid or title)}",
+                title=(title or "正版限免軟體")[:120],
+                category="app_free",
+                original_price=None,
+                deal_price="限免",
+                code=None,
+                url=link,
+                expire_text=(
+                    f"發佈：{ymd}，SharewareOnSale 限時 100% 免費"
+                    if ymd
+                    else "SharewareOnSale 限時 100% 免費，領完即止"
+                ),
+                source_note=note,
+                pinned=False,
+                image=_extract_img(desc),
+            )
+        )
+        if len(items) >= 5:
+            break
+    return items
+
+
 def _reddit_posts(subreddit: str, limit: int = 25) -> list[dict]:
     data = get_json(
         f"https://www.reddit.com/r/{subreddit}/new.json?limit={limit}&raw_json=1"
@@ -343,6 +481,8 @@ def main() -> int:
     sources = [
         ("GamerPower 遊戲限免", fetch_gamerpower, "gamerpower-"),
         ("CheapShark 史低特價", fetch_cheapshark, "cheapshark-"),
+        ("Giveaway of the Day 正版限免", fetch_giveawayoftheday, "gotd-"),
+        ("SharewareOnSale 免費限免", fetch_sharewareonsale, "sos-"),
         ("Reddit Udemy 免費課程", fetch_reddit_udemy, "reddit-udemy-"),
         ("Reddit AppHookup 限免", fetch_reddit_apphookup, "reddit-apphookup-"),
         ("GitHub 開發者撿漏", fetch_github, "github-"),
