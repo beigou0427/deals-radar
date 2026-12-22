@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T17:40:28+08:00",
+  "updated_at": "2026-12-22T22:46:21+08:00",
   "source": "Travelpayouts / Aviasales Data API (cached reference prices)",
   "currency": "TWD",
   "trip_type": "round_trip",
@@ -15,7 +15,7 @@
       "days_collected": 7,
       "stats_ready": false,
       "tracking_status": "追蹤中",
-      "latest_price_twd": 8379,
+      "latest_price_twd": 8382,
       "latest_departure_at": "2027-03-15T06:50:00+08:00",
       "latest_airline": "TR",
       "latest_transfers": 0
@@ -29,9 +29,9 @@
       "days_collected": 5,
       "stats_ready": false,
       "tracking_status": "追蹤中",
-      "latest_price_twd": 8641,
-      "latest_departure_at": "2027-03-04T18:50:00+08:00",
-      "latest_airline": "MM",
+      "latest_price_twd": 8156,
+      "latest_departure_at": "2027-02-10T18:15:00+08:00",
+      "latest_airline": "GK",
       "latest_transfers": 0
     },
     {
@@ -43,7 +43,7 @@
       "days_collected": 7,
       "stats_ready": false,
       "tracking_status": "追蹤中",
-      "latest_price_twd": 4637,
+      "latest_price_twd": 4539,
       "latest_departure_at": "2027-01-10T14:45:00+08:00",
       "latest_airline": "VZ",
       "latest_transfers": 0
@@ -85,9 +85,9 @@
       "days_collected": 8,
       "stats_ready": false,
       "tracking_status": "追蹤中",
-      "latest_price_twd": 6653,
-      "latest_departure_at": "2027-03-26T13:45:00+08:00",
-      "latest_airline": "SL",
+      "latest_price_twd": 6657,
+      "latest_departure_at": "2027-03-05T18:40:00+08:00",
+      "latest_airline": "FD",
       "latest_transfers": 0
     },
     {
@@ -113,8 +113,8 @@
       "days_collected": 7,
       "stats_ready": false,
       "tracking_status": "追蹤中",
-      "latest_price_twd": 4306,
-      "latest_departure_at": "2027-01-15T17:40:00+08:00",
+      "latest_price_twd": 4221,
+      "latest_departure_at": "2027-03-14T13:55:00+08:00",
       "latest_airline": "UO",
       "latest_transfers": 0
     },

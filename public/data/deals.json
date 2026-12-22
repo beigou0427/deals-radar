@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T22:37:25+08:00",
+  "updated_at": "2026-12-22T22:51:39+08:00",
   "items": [
     {
       "id": "ptt-life-m-1797784995-a-7f6",
@@ -1231,24 +1231,6 @@
       "published_at": "2026-12-22"
     },
     {
-      "id": "grant-official-taipei-siti",
-      "title": "臺北市產業發展獎勵補助：創業補助（每案最高 NT$100 萬）",
-      "category": "grant",
-      "original_price": null,
-      "deal_price": "最高 NT$100 萬",
-      "code": null,
-      "url": "https://www.industry-incentive.taipei/about/3",
-      "expire_text": "常年受理（隨到隨審，以官方公告為準）",
-      "source_note": "臺北市產業局官方創業補助計畫，免申請費；詳細審查與應備文件請見官方頁面。",
-      "pinned": false,
-      "image": null,
-      "baseline_note": "額度 最高 NT$100 萬｜門檻：新設立 1 年內之臺北市公司或商業（以總經費 50% 為上限）｜常年受理（隨到隨審，以官方公告為準）",
-      "filter_pass": "官方頁面實測 HTTP 200 確認金額「100萬元」· 常年受理",
-      "direct_claim": true,
-      "action_type": "direct_link",
-      "how_to_claim": "1. 確認公司／商業登記於臺北市且設立未滿 1 年。\n2. 前往北市府補助網下載創業補助申請須知與計畫書範本。\n3. 備妥文件線上或掛號送件（隨到隨審、免申請費）。"
-    },
-    {
       "id": "grant-official-gcp-free",
       "title": "Google Cloud 新戶免費試用額度（US$300＋永久免費層）",
       "category": "grant",
@@ -1687,14 +1669,14 @@
       "title": "#1 TPE→HKG 香港（港澳）｜未來14天均雨率 7% · 12–20°C",
       "category": "travel",
       "original_price": null,
-      "deal_price": "來回 NT$4,306",
+      "deal_price": "來回 NT$4,221",
       "code": null,
-      "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+HKG+on+2027-01-15",
-      "expire_text": "參考出發：2027-01-15｜查價日：2026-12-22",
+      "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+HKG+on+2027-03-14",
+      "expire_text": "參考出發：2027-03-14｜查價日：2026-12-22",
       "source_note": "反向旅遊第 1 名（便宜＋好天氣 94.3 分）：未來 14 天（2026-12-22～2027-01-04）有 14/14 天降雨率 ≤30%，均溫 12.3–19.8°C；直飛（UO）。追蹤狀態：追蹤中（累積第 7 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
-      "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-01-15）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 7%）",
+      "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-03-14）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 7%）",
       "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 94.3 分 · 追蹤中（無歷史統計極端值宣稱）",
       "direct_claim": true,
       "action_type": "direct_link"
@@ -1704,15 +1686,15 @@
       "title": "#2 TPE→OKA 沖繩那霸（日本）｜未來14天均雨率 26% · 15–19°C",
       "category": "travel",
       "original_price": null,
-      "deal_price": "來回 NT$4,637",
+      "deal_price": "來回 NT$4,539",
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+OKA+on+2027-01-10",
       "expire_text": "參考出發：2027-01-10｜查價日：2026-12-22",
-      "source_note": "反向旅遊第 2 名（便宜＋好天氣 86.2 分）：未來 14 天（2026-12-22～2027-01-04）有 10/14 天降雨率 ≤30%，均溫 15.0–19.3°C；直飛（VZ）。追蹤狀態：追蹤中（累積第 7 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 2 名（便宜＋好天氣 86.4 分）：未來 14 天（2026-12-22～2027-01-04）有 10/14 天降雨率 ≤30%，均溫 15.0–19.3°C；直飛（VZ）。追蹤狀態：追蹤中（累積第 7 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
       "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-01-10）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 26%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 86.2 分 · 追蹤中（無歷史統計極端值宣稱）",
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 86.4 分 · 追蹤中（無歷史統計極端值宣稱）",
       "direct_claim": true,
       "action_type": "direct_link"
     },
@@ -1725,11 +1707,11 @@
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+PUS+on+2027-01-05",
       "expire_text": "參考出發：2027-01-05｜查價日：2026-12-22",
-      "source_note": "反向旅遊第 3 名（便宜＋好天氣 76.5 分）：未來 14 天（2026-12-22～2027-01-04）有 13/14 天降雨率 ≤30%，均溫 -2.9–5.9°C；直飛（LJ）。追蹤狀態：追蹤中（累積第 8 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 3 名（便宜＋好天氣 75.9 分）：未來 14 天（2026-12-22～2027-01-04）有 13/14 天降雨率 ≤30%，均溫 -2.9–5.9°C；直飛（LJ）。追蹤狀態：追蹤中（累積第 8 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
       "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-01-05）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 7%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 76.5 分 · 追蹤中（無歷史統計極端值宣稱）",
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 75.9 分 · 追蹤中（無歷史統計極端值宣稱）",
       "direct_claim": true,
       "action_type": "direct_link"
     },
@@ -1738,15 +1720,15 @@
       "title": "#4 TPE→BKK 曼谷（泰國）｜未來14天均雨率 4% · 23–33°C",
       "category": "travel",
       "original_price": null,
-      "deal_price": "來回 NT$6,653",
+      "deal_price": "來回 NT$6,657",
       "code": null,
-      "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+BKK+on+2027-03-26",
-      "expire_text": "參考出發：2027-03-26｜查價日：2026-12-22",
-      "source_note": "反向旅遊第 4 名（便宜＋好天氣 75.5 分）：未來 14 天（2026-12-22～2027-01-04）有 13/14 天降雨率 ≤30%，均溫 22.9–32.5°C；直飛（SL）。追蹤狀態：追蹤中（累積第 8 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+BKK+on+2027-03-05",
+      "expire_text": "參考出發：2027-03-05｜查價日：2026-12-22",
+      "source_note": "反向旅遊第 4 名（便宜＋好天氣 75.0 分）：未來 14 天（2026-12-22～2027-01-04）有 13/14 天降雨率 ≤30%，均溫 22.9–32.5°C；直飛（FD）。追蹤狀態：追蹤中（累積第 8 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
-      "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-03-26）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 4%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 75.5 分 · 追蹤中（無歷史統計極端值宣稱）",
+      "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-03-05）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 4%）",
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 75.0 分 · 追蹤中（無歷史統計極端值宣稱）",
       "direct_claim": true,
       "action_type": "direct_link"
     },
@@ -1759,11 +1741,11 @@
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+SGN+on+2027-03-02",
       "expire_text": "參考出發：2027-03-02｜查價日：2026-12-22",
-      "source_note": "反向旅遊第 5 名（便宜＋好天氣 72.7 分）：未來 14 天（2026-12-22～2027-01-04）有 10/14 天降雨率 ≤30%，均溫 23.7–33.1°C；直飛（VJ）。追蹤狀態：追蹤中（累積第 7 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 5 名（便宜＋好天氣 72.2 分）：未來 14 天（2026-12-22～2027-01-04）有 10/14 天降雨率 ≤30%，均溫 23.7–33.1°C；直飛（VJ）。追蹤狀態：追蹤中（累積第 7 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
       "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-03-02）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 30%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 72.7 分 · 追蹤中（無歷史統計極端值宣稱）",
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 72.2 分 · 追蹤中（無歷史統計極端值宣稱）",
       "direct_claim": true,
       "action_type": "direct_link"
     },
@@ -1776,11 +1758,11 @@
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+MFM+on+2027-03-01",
       "expire_text": "參考出發：2027-03-01｜查價日：2026-12-22",
-      "source_note": "反向旅遊第 6 名（便宜＋好天氣 69.8 分）：未來 14 天（2026-12-22～2027-01-04）有 14/14 天降雨率 ≤30%，均溫 12.8–19.0°C；直飛（JX）。追蹤狀態：追蹤中（累積第 5 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 6 名（便宜＋好天氣 69.4 分）：未來 14 天（2026-12-22～2027-01-04）有 14/14 天降雨率 ≤30%，均溫 12.8–19.0°C；直飛（JX）。追蹤狀態：追蹤中（累積第 5 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
       "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-03-01）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 6%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 69.8 分 · 追蹤中（無歷史統計極端值宣稱）",
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 69.4 分 · 追蹤中（無歷史統計極端值宣稱）",
       "direct_claim": true,
       "action_type": "direct_link"
     },
@@ -1793,11 +1775,11 @@
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+ICN+on+2027-02-23",
       "expire_text": "參考出發：2027-02-23｜查價日：2026-12-22",
-      "source_note": "反向旅遊第 7 名（便宜＋好天氣 69.5 分）：未來 14 天（2026-12-22～2027-01-04）有 12/14 天降雨率 ≤30%，均溫 -6.6–2.5°C；直飛（IT）。追蹤狀態：追蹤中（累積第 8 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 7 名（便宜＋好天氣 69.0 分）：未來 14 天（2026-12-22～2027-01-04）有 12/14 天降雨率 ≤30%，均溫 -6.6–2.5°C；直飛（IT）。追蹤狀態：追蹤中（累積第 8 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
       "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-02-23）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 12%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 69.5 分 · 追蹤中（無歷史統計極端值宣稱）",
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 69.0 分 · 追蹤中（無歷史統計極端值宣稱）",
       "direct_claim": true,
       "action_type": "direct_link"
     },
@@ -1806,15 +1788,15 @@
       "title": "#8 TPE→NRT 東京成田（日本）｜未來14天均雨率 18% · 0–9°C",
       "category": "travel",
       "original_price": null,
-      "deal_price": "來回 NT$8,379",
+      "deal_price": "來回 NT$8,382",
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+NRT+on+2027-03-15",
       "expire_text": "參考出發：2027-03-15｜查價日：2026-12-22",
-      "source_note": "反向旅遊第 8 名（便宜＋好天氣 49.3 分）：未來 14 天（2026-12-22～2027-01-04）有 11/14 天降雨率 ≤30%，均溫 0.1–9.1°C；直飛（TR）。追蹤狀態：追蹤中（累積第 7 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 8 名（便宜＋好天氣 49.0 分）：未來 14 天（2026-12-22～2027-01-04）有 11/14 天降雨率 ≤30%，均溫 0.1–9.1°C；直飛（TR）。追蹤狀態：追蹤中（累積第 7 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
       "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-03-15）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 18%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 49.3 分 · 追蹤中（無歷史統計極端值宣稱）",
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 49.0 分 · 追蹤中（無歷史統計極端值宣稱）",
       "direct_claim": true,
       "action_type": "direct_link"
     },
@@ -1823,15 +1805,15 @@
       "title": "#9 TPE→KIX 大阪關西（日本）｜未來14天均雨率 30% · 2–9°C",
       "category": "travel",
       "original_price": null,
-      "deal_price": "來回 NT$8,641",
+      "deal_price": "來回 NT$8,156",
       "code": null,
-      "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+KIX+on+2027-03-04",
-      "expire_text": "參考出發：2027-03-04｜查價日：2026-12-22",
-      "source_note": "反向旅遊第 9 名（便宜＋好天氣 44.3 分）：未來 14 天（2026-12-22～2027-01-04）有 10/14 天降雨率 ≤30%，均溫 2.2–9.5°C；直飛（MM）。追蹤狀態：追蹤中（累積第 5 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+KIX+on+2027-02-10",
+      "expire_text": "參考出發：2027-02-10｜查價日：2026-12-22",
+      "source_note": "反向旅遊第 9 名（便宜＋好天氣 48.1 分）：未來 14 天（2026-12-22～2027-01-04）有 10/14 天降雨率 ≤30%，均溫 2.2–9.5°C；直飛（GK）。追蹤狀態：追蹤中（累積第 5 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
-      "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-03-04）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 30%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 44.3 分 · 追蹤中（無歷史統計極端值宣稱）",
+      "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-02-10）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 30%）",
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 48.1 分 · 追蹤中（無歷史統計極端值宣稱）",
       "direct_claim": true,
       "action_type": "direct_link"
     },
@@ -2735,206 +2717,6 @@
           "label": "免費拿",
           "tone": "free",
           "basis": "常駐免費公共資源"
-        }
-      ]
-    },
-    {
-      "id": "sticker-line-38436",
-      "title": "LINE 免費貼圖｜星巴克歡慶熊夥伴",
-      "category": "resource",
-      "original_price": null,
-      "deal_price": "免費貼圖",
-      "code": null,
-      "url": "https://store.line.me/officialaccount/event/sticker/38436/zh-Hant",
-      "expire_text": "截止：2027-01-14（使用效期 180 天）",
-      "expires_at": "2027-01-14",
-      "source_note": "加「星巴克 Starbucks」官方帳號好友即可免費下載；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
-      "pinned": false,
-      "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38436/LINEStorePC/main.png?v=1",
-      "baseline_note": "領取條件：加「星巴克 Starbucks」LINE 官方帳號好友免費下載｜使用效期 180 天｜截止 2027-01-14",
-      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
-      "direct_claim": true,
-      "action_type": "direct_link",
-      "deal_tags": [
-        {
-          "label": "免費拿",
-          "tone": "free",
-          "basis": "LINE 官方加好友免費領取"
-        }
-      ]
-    },
-    {
-      "id": "sticker-line-38365",
-      "title": "LINE 免費貼圖｜胖鯊魚鯊西米×合庫 超鯊可愛!",
-      "category": "resource",
-      "original_price": null,
-      "deal_price": "免費貼圖",
-      "code": null,
-      "url": "https://store.line.me/officialaccount/event/sticker/38365/zh-Hant",
-      "expire_text": "截止：2027-01-14（使用效期 180 天）",
-      "expires_at": "2027-01-14",
-      "source_note": "加「合作金庫銀行」官方帳號好友即可免費下載；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
-      "pinned": false,
-      "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38365/LINEStorePC/main.png?v=1",
-      "baseline_note": "領取條件：加「合作金庫銀行」LINE 官方帳號好友免費下載｜使用效期 180 天｜截止 2027-01-14",
-      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
-      "direct_claim": true,
-      "action_type": "direct_link",
-      "deal_tags": [
-        {
-          "label": "免費拿",
-          "tone": "free",
-          "basis": "LINE 官方加好友免費領取"
-        }
-      ]
-    },
-    {
-      "id": "sticker-line-38429",
-      "title": "LINE 免費貼圖｜華南銀行與嗚比的朋友 羊年開運大禮包",
-      "category": "resource",
-      "original_price": null,
-      "deal_price": "免費貼圖",
-      "code": null,
-      "url": "https://store.line.me/officialaccount/event/sticker/38429/zh-Hant",
-      "expire_text": "截止：2027-01-21（使用效期 180 天）",
-      "expires_at": "2027-01-21",
-      "source_note": "加「華南銀行」官方帳號好友即可免費下載；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
-      "pinned": false,
-      "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38429/LINEStorePC/main.png?v=1",
-      "baseline_note": "領取條件：加「華南銀行」LINE 官方帳號好友免費下載｜使用效期 180 天｜截止 2027-01-21",
-      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
-      "direct_claim": true,
-      "action_type": "direct_link",
-      "deal_tags": [
-        {
-          "label": "免費拿",
-          "tone": "free",
-          "basis": "LINE 官方加好友免費領取"
-        }
-      ]
-    },
-    {
-      "id": "sticker-line-38437",
-      "title": "LINE 免費貼圖｜信義房屋｜暖萌黃金獵犬TuTu陪你過好節",
-      "category": "resource",
-      "original_price": null,
-      "deal_price": "免費貼圖",
-      "code": null,
-      "url": "https://store.line.me/officialaccount/event/sticker/38437/zh-Hant",
-      "expire_text": "截止：2027-01-21（使用效期 180 天）",
-      "expires_at": "2027-01-21",
-      "source_note": "加「信義房屋」官方帳號好友即可免費下載；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
-      "pinned": false,
-      "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38437/LINEStorePC/main.png?v=1",
-      "baseline_note": "領取條件：加「信義房屋」LINE 官方帳號好友免費下載｜使用效期 180 天｜截止 2027-01-21",
-      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
-      "direct_claim": true,
-      "action_type": "direct_link",
-      "deal_tags": [
-        {
-          "label": "免費拿",
-          "tone": "free",
-          "basis": "LINE 官方加好友免費領取"
-        }
-      ]
-    },
-    {
-      "id": "sticker-line-38360",
-      "title": "LINE 免費貼圖｜保誠女神×周氏喵喵 日常神隊友隨你填",
-      "category": "resource",
-      "original_price": null,
-      "deal_price": "免費貼圖",
-      "code": null,
-      "url": "https://store.line.me/officialaccount/event/sticker/38360/zh-Hant",
-      "expire_text": "截止：2027-01-07（使用效期 180 天）",
-      "expires_at": "2027-01-07",
-      "source_note": "加「保誠人壽e顧問」官方帳號好友即可免費下載（可自填文字）；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
-      "pinned": false,
-      "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38360/LINEStorePC/main.png?v=1",
-      "baseline_note": "領取條件：加「保誠人壽e顧問」LINE 官方帳號好友免費下載（可自填文字）｜使用效期 180 天｜截止 2027-01-07",
-      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
-      "direct_claim": true,
-      "action_type": "direct_link",
-      "deal_tags": [
-        {
-          "label": "免費拿",
-          "tone": "free",
-          "basis": "LINE 官方加好友免費領取"
-        }
-      ]
-    },
-    {
-      "id": "sticker-line-38381",
-      "title": "LINE 免費貼圖｜JCB × 87小兔 歡樂應援篇",
-      "category": "resource",
-      "original_price": null,
-      "deal_price": "免費貼圖",
-      "code": null,
-      "url": "https://store.line.me/officialaccount/event/sticker/38381/zh-Hant",
-      "expire_text": "截止：2027-01-05（使用效期 90 天）",
-      "expires_at": "2027-01-05",
-      "source_note": "加「JCB Taiwan」官方帳號好友即可免費下載（限前 200,000 名）；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
-      "pinned": false,
-      "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38381/LINEStorePC/main.png?v=1",
-      "baseline_note": "領取條件：加「JCB Taiwan」LINE 官方帳號好友免費下載（限前 200,000 名）｜使用效期 90 天｜截止 2027-01-05",
-      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
-      "direct_claim": true,
-      "action_type": "direct_link",
-      "deal_tags": [
-        {
-          "label": "免費拿",
-          "tone": "free",
-          "basis": "LINE 官方加好友免費領取"
-        }
-      ]
-    },
-    {
-      "id": "sticker-line-38449",
-      "title": "LINE 免費貼圖｜小美洲豹非凡篇章限定貼圖",
-      "category": "resource",
-      "original_price": null,
-      "deal_price": "免費貼圖",
-      "code": null,
-      "url": "https://store.line.me/officialaccount/event/sticker/38449/zh-Hant",
-      "expire_text": "截止：2027-01-14（使用效期 180 天）",
-      "expires_at": "2027-01-14",
-      "source_note": "加「Cartier 卡地亞」官方帳號好友即可免費下載；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
-      "pinned": false,
-      "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38449/LINEStorePC/main.png?v=1",
-      "baseline_note": "領取條件：加「Cartier 卡地亞」LINE 官方帳號好友免費下載｜使用效期 180 天｜截止 2027-01-14",
-      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
-      "direct_claim": true,
-      "action_type": "direct_link",
-      "deal_tags": [
-        {
-          "label": "免費拿",
-          "tone": "free",
-          "basis": "LINE 官方加好友免費領取"
-        }
-      ]
-    },
-    {
-      "id": "sticker-line-38268",
-      "title": "LINE 免費貼圖｜LINE TV ｜ ㄅㄅㄐ",
-      "category": "resource",
-      "original_price": null,
-      "deal_price": "免費貼圖",
-      "code": null,
-      "url": "https://store.line.me/officialaccount/event/sticker/38268/zh-Hant",
-      "expire_text": "截止：2027-01-20（使用效期 90 天）",
-      "expires_at": "2027-01-20",
-      "source_note": "加「LINE TV」官方帳號好友即可免費下載；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
-      "pinned": false,
-      "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38268/LINEStorePC/main.png?v=1",
-      "baseline_note": "領取條件：加「LINE TV」LINE 官方帳號好友免費下載｜使用效期 90 天｜截止 2027-01-20",
-      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
-      "direct_claim": true,
-      "action_type": "direct_link",
-      "deal_tags": [
-        {
-          "label": "免費拿",
-          "tone": "free",
-          "basis": "LINE 官方加好友免費領取"
         }
       ]
     },
@@ -3986,10 +3768,10 @@
       "code": null,
       "url": "https://github.com/eriklindernoren/ML-From-Scratch",
       "expire_text": "最後更新 2023-10-15，MIT 授權可商用改造",
-      "source_note": "GitHub 高星 MIT 開源專案（★ 33,547・主要語言：Python），多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
+      "source_note": "GitHub 高星 MIT 開源專案（★ 33,546・主要語言：Python），多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
       "image": "https://avatars.githubusercontent.com/u/7977505?v=4",
-      "filter_pass": "★ 33,547 · MIT 授權 · 未封存 · 最後更新 2023-10-15",
+      "filter_pass": "★ 33,546 · MIT 授權 · 未封存 · 最後更新 2023-10-15",
       "direct_claim": true,
       "action_type": "direct_link"
     },
