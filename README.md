@@ -48,7 +48,7 @@ deals-radar/
 | 信用卡單卡回饋速查／哩程甜點位 | `credit_card` / `travel` | 4 張台灣熱門單卡直達頁（國泰 CUBE、玉山 Unicard、富邦 J 卡、永豐 DAWHO）＋5 筆人工實掃 TPE 60 天哩程甜點位（`seats.aero/i/...` 單班直達，**明顯標註來源且不進自動排程，附 `expires_at` 到期自動下架**）；原台新總覽頁與全聯首頁已下架 |
 | 壽星免費領（免低消） | `birthday`（顯示為「🎂 壽星免費」） | `scripts/fetch_evergreen.py` 逐家查證確定**免消費／免低消／壽星本人免門票**清單（15 家，`birthday-`），附 `applicable_months` 供前端月份篩選；未通過免低消查證或已停辦者一律不列入；歸🎁免費拿區 |
 | GitHub Search API | `dev_tool` | ★>500、MIT、2024-06 前未再更新的開源工具 8 個 |
-| 蝦皮神價比價＋官方優惠券專區 | `price_compare` / `coupon` | 8 項常駐監控品（AirPods Pro、Switch 2、PS5 手把、Apple Watch、Dyson 吹風機、MX Master 3S、MX Keys S、石頭掃拖機器人）透過 PChome v4.3 取新品最低對照價並產生蝦皮分潤比價連結（不爬蝦皮、不杜撰蝦皮實價），外加 3 張蝦皮官方免運／天天領券／商城券專區卡；分潤模板由環境變數／本機 `~/.config/deals-radar/shopee.env`（`chmod 600`）／GitHub Secret `SHOPEE_AFFILIATE_TEMPLATE` 注入，**不寫入公開原始碼** |
+| 蝦皮神價比價＋官方優惠券＋精選暢銷 | `price_compare` / `coupon` | 8 項常駐監控品（PChome v4.3 新品對照價＋蝦皮分潤連結，不造假蝦皮價）＋3 張蝦皮官方券專區卡＋`data/shopee_picks.json` 站長批量精選短鏈（用 `python3 scripts/add_shopee_picks.py --shop "Q哥" <短鏈...>` 自動解析上架，查無免登入公開品名／價格誠實標註）。分潤模板僅從環境變數／`~/.config/deals-radar/shopee.env`（`chmod 600`）／GitHub Secret 注入，**不寫入公開原始碼** |
 | `MANUAL_DEALS`（腳本內） | `coupon` / `app_free` | 站長手動補：蝦皮折扣碼、自己的 App/課程置頂（`pinned: true`） |
 
 任一 API 失敗不會 crash：該分類保留上次 `deals.json` 的舊資料，其他來源照常更新。

@@ -1024,6 +1024,62 @@ def fetch_shopee_vouchers() -> list[dict]:
     ]
 
 
+def fetch_shopee_picks() -> list[dict]:
+    """讀取 data/shopee_picks.json 之站長精選蝦皮分潤商品（例：Q哥暢銷短鏈，不爬蝦皮不造價）。"""
+    path = ROOT / "data" / "shopee_picks.json"
+    if not path.exists():
+        return []
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    rows = raw.get("items") if isinstance(raw, dict) else []
+    if not isinstance(rows, list):
+        return []
+    out: list[dict] = []
+    for r in rows:
+        if not isinstance(r, dict) or not r.get("short_url") or not r.get("id"):
+            continue
+        shop = str(r.get("shop") or "蝦皮").strip()
+        shop_id = str(r.get("shop_id") or "").strip()
+        item_id = str(r.get("item_id") or "").strip()
+        title = str(r.get("title") or "").strip() or (
+            f"{shop}蝦皮暢銷精選｜商品 #{item_id}（點入看品名與即時價）"
+            if item_id
+            else f"{shop}蝦皮暢銷精選（點入看品名與即時價）"
+        )
+        deal_price = str(r.get("deal_price") or "").strip() or "點入看即時價"
+        has_both = bool(r.get("title") and r.get("deal_price"))
+        source_note = (
+            f"{shop}蝦皮暢銷分潤精選；價格與庫存以蝦皮賣場為準。"
+            if has_both
+            else f"{shop}蝦皮暢銷分潤精選；蝦皮未公開免登入品名與即時價（不爬蟲、不造價），點擊直達商品頁查看。"
+        )
+        baseline_note = (
+            f"賣場編號 {shop_id} · 商品編號 {item_id}"
+            + ("" if has_both else "（查無免登入公開價，以蝦皮頁面為準）")
+            if shop_id and item_id
+            else "點擊直達蝦皮商品頁確認規格與價格"
+        )
+        out.append(
+            _item(
+                id=str(r["id"]),
+                title=title,
+                category="price_compare",
+                original_price=r.get("original_price"),
+                deal_price=deal_price,
+                code=None,
+                url=str(r["short_url"]).strip(),
+                expire_text="常駐精選暢銷，價格與庫存以蝦皮賣場為準",
+                source_note=source_note,
+                pinned=False,
+                image=r.get("image"),
+                baseline_note=baseline_note,
+                filter_pass="站長精選分潤短鏈 · HTTP 301 實測直達蝦皮商品頁",
+                direct_claim=True,
+                action_type="direct_link",
+            )
+        )
+    return out
+
+
 def fetch_price_compare() -> list[dict]:
     """對用戶核准之 8 項常駐比價清單執行 PChome v4.3 自動查價，
     完整結果寫入 public/data/price_compare_watchlist.json。
@@ -1580,6 +1636,7 @@ def main() -> int:
         ("foodomo 公開優惠碼 (kb56)", fetch_foodomo_coupons, "coupon-fmd-"),
         ("蝦皮神價比價 (PChome 查價)", fetch_price_compare, "price-compare-"),
         ("蝦皮官方優惠券專區", fetch_shopee_vouchers, "shopee-voucher-"),
+        ("蝦皮精選暢銷商品 (Q哥等)", fetch_shopee_picks, "shopee-pick-"),
         ("官方補助與雲端免費額度", fetch_official_grants, "grant-official-"),
         ("Devpost 線上競賽獎金", fetch_devpost_grants, "grant-devpost-"),
         ("free-for.dev 免費額度", fetch_free_for_dev_grants, "grant-ffd-"),

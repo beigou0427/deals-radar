@@ -1,0 +1,66 @@
+{
+  "note": "站長精選蝦皮分潤暢銷商品清單（不含原始 affiliate_id，短鏈已含官方分潤跳轉；查無免登入公開品名／價格者誠實留空，可隨時補填 title 與 deal_price）。",
+  "items": [
+    {
+      "id": "shopee-pick-25850234168",
+      "shop": "Q哥",
+      "shop_id": "109728068",
+      "item_id": "25850234168",
+      "short_url": "https://s.shopee.tw/qm2TcCq1M",
+      "title": null,
+      "deal_price": null,
+      "original_price": null,
+      "image": null,
+      "aff_tracked": true,
+      "http_code": 301,
+      "meta_status": "蝦皮未公開免登入品名與即時價",
+      "updated_at": "2026-12-22T20:37:09+08:00"
+    },
+    {
+      "id": "shopee-pick-54268552349",
+      "shop": "Q哥",
+      "shop_id": "109728068",
+      "item_id": "54268552349",
+      "short_url": "https://s.shopee.tw/8Ks3Pa19bN",
+      "title": null,
+      "deal_price": null,
+      "original_price": null,
+      "image": null,
+      "aff_tracked": true,
+      "http_code": 301,
+      "meta_status": "蝦皮未公開免登入品名與即時價",
+      "updated_at": "2026-12-22T20:37:09+08:00"
+    },
+    {
+      "id": "shopee-pick-10635547325",
+      "shop": "Q哥",
+      "shop_id": "109728068",
+      "item_id": "10635547325",
+      "short_url": "https://s.shopee.tw/40j4Gj7NRA",
+      "title": null,
+      "deal_price": null,
+      "original_price": null,
+      "image": null,
+      "aff_tracked": true,
+      "http_code": 301,
+      "meta_status": "蝦皮未公開免登入品名與即時價",
+      "updated_at": "2026-12-22T20:37:09+08:00"
+    },
+    {
+      "id": "shopee-pick-28824679496",
+      "shop": "Q哥",
+      "shop_id": "109728068",
+      "item_id": "28824679496",
+      "short_url": "https://s.shopee.tw/30qX4u9gE4",
+      "title": null,
+      "deal_price": null,
+      "original_price": null,
+      "image": null,
+      "aff_tracked": true,
+      "http_code": 301,
+      "meta_status": "蝦皮未公開免登入品名與即時價",
+      "updated_at": "2026-12-22T20:37:09+08:00"
+    }
+  ],
+  "updated_at": "2026-12-22T20:37:09+08:00"
+}
