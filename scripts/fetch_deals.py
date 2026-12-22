@@ -1583,6 +1583,14 @@ def main() -> int:
     for it in deduped:
         counts[it["category"]] = counts.get(it["category"], 0) + 1
     print(f"[done] 已寫入 {OUTPUT}，共 {len(deduped)} 筆 {counts}")
+    # 每日自動重繪急迫＋痛點 OG 預覽圖並更新 index.html OG meta（無 Chrome 時僅警告不中斷）
+    try:
+        from generate_og import generate_og_assets
+
+        og_res = generate_og_assets()
+        print(f"[ok] OG 預覽卡已自動更新: {og_res['size']} ({og_res['bytes']} bytes) | {og_res['meta']['title']}")
+    except Exception as exc:  # noqa: BLE001
+        print(f"[warn] OG 預覽卡更新略過（{exc}），保留舊圖", file=sys.stderr)
     return 0
 
 
