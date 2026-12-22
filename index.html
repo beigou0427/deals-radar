@@ -1814,7 +1814,7 @@ document.querySelectorAll("[data-bnav]").forEach((btn) =>
       _skipAutoLoad = true;
       _toolsLockUntil = Date.now() + 600;
       syncBottomNavHighlight();
-      $("tools-section").scrollIntoView({ behavior: "auto", block: "start" });
+      $("tools-section").scrollIntoView({ behavior: "instant", block: "start" });
       setTimeout(() => { _skipAutoLoad = false; }, 400);
       return;
     }
