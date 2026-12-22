@@ -75,6 +75,29 @@
     .ticker-track { animation: none !important; }
     .ticker-dup { display: none !important; }
     .skel { animation: none !important; }
+    .scratch-canvas { transition: none !important; }
+  }
+  .scratch-box {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.625rem;
+    min-height: 62px;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .scratch-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: pan-y;
+    transition: opacity .28s ease;
+  }
+  .scratch-canvas.is-scratching { cursor: grabbing; }
+  .scratch-canvas.is-revealed {
+    opacity: 0;
+    pointer-events: none;
   }
 </style>
 </head>
@@ -474,6 +497,8 @@ const TAG_STYLES = {
   rose:  "border-zinc-900 bg-rose-600 text-white",
 };
 const VOTE_KEY = "deals-radar-votes-v1";
+const SCRATCH_KEY = "deals-radar-scratched-v1";
+const SCRATCH_THRESHOLD = 0.35;
 
 const PAGE_SIZE = 24;
 let allItems = [];
@@ -493,6 +518,55 @@ let currentFilteredItems = [];
 let loadMoreObserver = null;
 let votes = {};
 try { votes = JSON.parse(localStorage.getItem(VOTE_KEY) || "{}"); } catch (e) { votes = {}; }
+let scratchedIds = new Set();
+try {
+  const savedScratch = JSON.parse(sessionStorage.getItem(SCRATCH_KEY) || "[]");
+  if (Array.isArray(savedScratch)) scratchedIds = new Set(savedScratch);
+} catch (e) {}
+function markScratched(id) {
+  if (!id) return;
+  scratchedIds.add(id);
+  try { sessionStorage.setItem(SCRATCH_KEY, JSON.stringify([...scratchedIds])); } catch (e) {}
+}
+
+function computeScratchReveal(it) {
+  const shopeePrice = parseNTPrice(it && it.deal_price);
+  const comps = Array.isArray(it && it.competitors)
+    ? it.competitors.filter((c) => c && Number(c.price) > 0).sort((a, b) => Number(a.price) - Number(b.price))
+    : [];
+  const compMin = comps.length ? Number(comps[0].price) : 0;
+  const origPrice = parseNTPrice(it && it.original_price);
+  const refPrice = compMin > 0 ? compMin : origPrice;
+  const refStore = compMin > 0 ? String(comps[0].store || "他站") : "原價";
+
+  // 僅在有真實數值蝦皮價且低於對照價時才顯示真實折數，絕不造假折數
+  if (shopeePrice > 0 && refPrice > shopeePrice) {
+    const saved = Math.round(refPrice - shopeePrice);
+    const discPct = Math.round((saved / refPrice) * 100);
+    const foldVal = ((shopeePrice / refPrice) * 10).toFixed(1).replace(/\.0$/, "");
+    return {
+      hasRealDiscount: true,
+      hasCompetitor: compMin > 0,
+      headline: `🔥 約 ${foldVal} 折 · 現省 NT$${saved.toLocaleString("zh-TW")}（-${discPct}%）`,
+      subline: `蝦皮 NT$${shopeePrice.toLocaleString("zh-TW")} vs ${refStore} NT$${refPrice.toLocaleString("zh-TW")}`,
+    };
+  }
+  if (compMin > 0) {
+    return {
+      hasRealDiscount: false,
+      hasCompetitor: true,
+      headline: `📊 ${refStore} 參考價 NT$${compMin.toLocaleString("zh-TW")}`,
+      subline: "蝦皮即時價以賣場為準（不造假折數，點下方進蝦皮比價）",
+    };
+  }
+  return {
+    hasRealDiscount: false,
+    hasCompetitor: false,
+    headline: "🏷️ 點入看即時價",
+    subline: "蝦皮未公開免登入價（不造假折數，點擊直達商品頁）",
+  };
+}
+window.__scratchCardTest = { computeScratchReveal };
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
@@ -1506,6 +1580,57 @@ function cardHtml(it) {
     : (isNonDirect || (it.action_type === "guide_modal" && String(it.how_to_claim || "").trim())
       ? "guide_modal"
       : "direct_link");
+
+  if (isCompare) {
+    const isScratched = scratchedIds.has(it.id);
+    const reveal = computeScratchReveal(it);
+    const boxTone = isScratched
+      ? "border-orange-300 bg-orange-50/70"
+      : "border-zinc-200 bg-amber-50/40";
+    const headTone = reveal.hasRealDiscount ? "text-rose-600" : "text-zinc-900";
+    const scratchCanvasHtml = isScratched
+      ? ""
+      : `<canvas data-scratch-canvas="${esc(it.id)}" class="scratch-canvas" aria-hidden="true"></canvas>`;
+    const compareCtaHtml = isScratched
+      ? `<a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer" data-scratch-cta="true"
+           class="inline-flex min-h-[38px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-orange-600 px-3.5 py-2 text-center text-[12.5px] font-bold text-white transition hover:bg-orange-700 active:scale-[0.98]">${ctaLabel}</a>`
+      : `<button type="button" data-scratch-reveal="${esc(it.id)}"
+           aria-expanded="false" aria-controls="scratch-reveal-${esc(it.id)}"
+           aria-label="直接展開 ${esc(it.title)} 的價格與蝦皮分潤連結"
+           class="inline-flex min-h-[38px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-amber-400 bg-amber-50 px-3 py-2 text-[12px] font-bold text-amber-900 transition hover:bg-amber-100 active:scale-[0.98]">✨ 刮不動？點一下開</button>`;
+    return `
+  <article class="deal-card flex h-full flex-col overflow-hidden rounded-xl border border-zinc-200/90 bg-white transition hover:border-zinc-300 ${it.pinned ? "ring-1 ring-orange-400" : ""} ${dead ? "card-dead" : ""}">
+    <div class="flex flex-1 gap-2.5 p-2.5 sm:gap-3 sm:p-3">
+      ${thumbHtml}
+      <div class="flex min-w-0 flex-1 flex-col">
+        <div class="flex items-center justify-between gap-1.5 text-[11px]">
+          <span class="truncate font-medium text-zinc-500">${esc(metaLine || "官方來源")}</span>
+          <span data-badge class="shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-bold leading-none ${badge.cls}">${esc(badge.label)}</span>
+        </div>
+        <h2 class="line-clamp-2 mt-0.5 text-[14px] font-bold leading-[1.35] text-zinc-900">${highlightTitle(it.title)}</h2>
+        <div data-scratch-box="${esc(it.id)}" data-scratched="${isScratched ? "true" : "false"}"
+             class="scratch-box mt-1.5 border ${boxTone} px-2.5 py-2 transition-colors">
+          <div id="scratch-reveal-${esc(it.id)}" aria-live="polite" class="flex min-h-[44px] flex-col justify-center">
+            <span class="text-[13px] font-extrabold leading-snug ${headTone}">${esc(reveal.headline)}</span>
+            <span class="mt-0.5 text-[10.5px] font-medium leading-snug text-zinc-600">${esc(reveal.subline)}</span>
+          </div>
+          ${scratchCanvasHtml}
+        </div>
+      </div>
+    </div>
+    <div class="mt-auto flex items-center justify-between gap-2 border-t border-zinc-100 bg-zinc-50/70 px-2.5 py-1.5 sm:px-3">
+      <div class="inline-flex shrink-0 items-center overflow-hidden rounded-lg border border-zinc-200 bg-white">
+        <button type="button" data-vote="useful" data-id="${esc(it.id)}" aria-label="還能領"
+          class="inline-flex min-h-[38px] items-center px-3 py-1.5 text-[12px] font-semibold transition ${vote === "useful" ? "bg-emerald-50 text-emerald-700" : "text-zinc-500 hover:bg-zinc-50"}">${vote === "useful" ? "🔥 已推" : "👍 有效"}</button>
+        <span class="h-4 w-px bg-zinc-200" aria-hidden="true"></span>
+        <button type="button" data-vote="dead" data-id="${esc(it.id)}" aria-label="已失效"
+          class="inline-flex min-h-[38px] items-center px-3 py-1.5 text-[12px] font-semibold transition ${dead ? "bg-rose-50 text-rose-700" : "text-zinc-400 hover:bg-zinc-50"}">${dead ? "已失效" : "🪦"}</button>
+      </div>
+      <div data-scratch-cta-slot="${esc(it.id)}" class="flex shrink-0 items-center">${compareCtaHtml}</div>
+    </div>
+  </article>`;
+  }
+
   let primaryActionHtml = "";
   if (actionType === "copy_and_open") {
     primaryActionHtml = `<button type="button" data-copy-open="${esc(codeStr)}" data-url="${esc(it.url)}"
@@ -1608,6 +1733,223 @@ function updateLoadMoreUI() {
   }
 }
 
+function revealScratchCard(id, opts = {}) {
+  if (!id) return;
+  markScratched(id);
+  const escId = (typeof CSS !== "undefined" && CSS.escape) ? CSS.escape(id) : id.replace(/["\\]/g, "\\$&");
+  const box = $("list").querySelector(`[data-scratch-box="${escId}"]`);
+  if (box) {
+    box.dataset.scratched = "true";
+    box.classList.remove("border-zinc-200", "bg-amber-50/40");
+    box.classList.add("border-orange-300", "bg-orange-50/70");
+    const cv = box.querySelector("canvas[data-scratch-canvas]");
+    if (cv) {
+      cv.classList.add("is-revealed");
+      setTimeout(() => cv.remove(), 300);
+    }
+  }
+  const slot = $("list").querySelector(`[data-scratch-cta-slot="${escId}"]`);
+  const item = allItems.find((x) => x.id === id);
+  if (slot && item) {
+    slot.innerHTML = `<a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" data-scratch-cta="true"
+      class="inline-flex min-h-[38px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-orange-600 px-3.5 py-2 text-center text-[12.5px] font-bold text-white transition hover:bg-orange-700 active:scale-[0.98]">${friendlyCta(item, true)}</a>`;
+    if (opts.focusCta) {
+      const a = slot.querySelector("a[data-scratch-cta]");
+      if (a) a.focus();
+    }
+  }
+}
+
+function drawScratchFoil(canvas) {
+  const parent = canvas.parentElement;
+  const rect = parent ? parent.getBoundingClientRect() : { width: 240, height: 62 };
+  const w = Math.max(120, Math.round(rect.width || 240));
+  const h = Math.max(58, Math.round(rect.height || 62));
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  if (!ctx) return null;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  // 金屬銀灰刮刮層漸層
+  const grad = ctx.createLinearGradient(0, 0, w, h);
+  grad.addColorStop(0, "#CBD5E1");
+  grad.addColorStop(0.32, "#F1F5F9");
+  grad.addColorStop(0.62, "#CBD5E1");
+  grad.addColorStop(1, "#94A3B8");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, h);
+
+  // 細斜紋反光
+  ctx.save();
+  ctx.strokeStyle = "rgba(255,255,255,0.4)";
+  ctx.lineWidth = 6;
+  for (let x = -h; x < w + h; x += 22) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x + h * 0.7, h);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // 中央提示文字
+  ctx.fillStyle = "#1E293B";
+  ctx.font = "800 13.5px -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("🪙 刮開看折多少", w / 2, h / 2 - 7);
+
+  ctx.fillStyle = "#475569";
+  ctx.font = "600 10.5px -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', sans-serif";
+  ctx.fillText("左右滑動刮除・或點右下直接看", w / 2, h / 2 + 11);
+
+  return { ctx, dpr, w, h };
+}
+
+function calcErasedRatio(canvas, ctx) {
+  const cw = canvas.width;
+  const ch = canvas.height;
+  if (!cw || !ch) return 0;
+  try {
+    const data = ctx.getImageData(0, 0, cw, ch).data;
+    const step = 16; // 每 16 個像素採樣一次，低開銷不掉幀
+    let cleared = 0;
+    let total = 0;
+    for (let i = 3; i < data.length; i += 4 * step) {
+      total++;
+      if (data[i] < 128) cleared++;
+    }
+    return total > 0 ? cleared / total : 0;
+  } catch (e) {
+    return 0;
+  }
+}
+
+function bindScratchCanvas(canvas) {
+  if (!canvas || canvas.dataset.inited === "1") return;
+  const id = canvas.dataset.scratchCanvas;
+  if (!id || scratchedIds.has(id)) return;
+  const setup = drawScratchFoil(canvas);
+  if (!setup) return;
+  const { ctx } = setup;
+  canvas.dataset.inited = "1";
+
+  let drawing = false;
+  let lastPt = null;
+  let lastCheckTs = 0;
+  let revealed = false;
+
+  // 手機觸控意圖判別：垂直捲動完全不呼叫 preventDefault()，避免卡死瀏覽
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchMode = "undecided"; // "undecided" | "scroll" | "scratch"
+  let didScratchTouch = false;
+
+  const getPt = (clientX, clientY) => {
+    const r = canvas.getBoundingClientRect();
+    return { x: clientX - r.left, y: clientY - r.top };
+  };
+  const strokeTo = (pt) => {
+    if (revealed) return;
+    ctx.save();
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.lineWidth = 22;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    if (lastPt) {
+      ctx.moveTo(lastPt.x, lastPt.y);
+      ctx.lineTo(pt.x, pt.y);
+      ctx.stroke();
+    } else {
+      ctx.arc(pt.x, pt.y, 11, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+    lastPt = pt;
+  };
+  const maybeReveal = (force = false) => {
+    if (revealed) return;
+    const now = Date.now();
+    if (!force && now - lastCheckTs < 90) return;
+    lastCheckTs = now;
+    if (calcErasedRatio(canvas, ctx) >= SCRATCH_THRESHOLD) {
+      revealed = true;
+      revealScratchCard(id);
+    }
+  };
+
+  // 桌機 Mouse
+  canvas.addEventListener("mousedown", (e) => {
+    if (revealed || e.button !== 0) return;
+    drawing = true;
+    lastPt = null;
+    canvas.classList.add("is-scratching");
+    strokeTo(getPt(e.clientX, e.clientY));
+    maybeReveal(false);
+  });
+  canvas.addEventListener("mousemove", (e) => {
+    if (!drawing || revealed) return;
+    strokeTo(getPt(e.clientX, e.clientY));
+    maybeReveal(false);
+  });
+  const endMouse = () => {
+    if (!drawing) return;
+    drawing = false;
+    lastPt = null;
+    canvas.classList.remove("is-scratching");
+    maybeReveal(true);
+  };
+  canvas.addEventListener("mouseup", endMouse);
+  canvas.addEventListener("mouseleave", endMouse);
+
+  // 手機 Touch（不擋垂直捲動）
+  canvas.addEventListener("touchstart", (e) => {
+    if (revealed || !e.touches.length) return;
+    const t = e.touches[0];
+    touchStartX = t.clientX;
+    touchStartY = t.clientY;
+    touchMode = "undecided";
+    didScratchTouch = false;
+    lastPt = null;
+  }, { passive: true });
+  canvas.addEventListener("touchmove", (e) => {
+    if (revealed || !e.touches.length || touchMode === "scroll") return;
+    const t = e.touches[0];
+    if (touchMode === "undecided") {
+      const dx = Math.abs(t.clientX - touchStartX);
+      const dy = Math.abs(t.clientY - touchStartY);
+      if (dx < 5 && dy < 5) return;
+      if (dy > dx * 1.35) {
+        touchMode = "scroll";
+        return;
+      }
+      touchMode = "scratch";
+    }
+    if (touchMode === "scratch") {
+      e.preventDefault();
+      didScratchTouch = true;
+      strokeTo(getPt(t.clientX, t.clientY));
+      maybeReveal(false);
+    }
+  }, { passive: false });
+  const endTouch = () => {
+    if (didScratchTouch) maybeReveal(true);
+    touchMode = "undecided";
+    didScratchTouch = false;
+    lastPt = null;
+  };
+  canvas.addEventListener("touchend", endTouch, { passive: true });
+  canvas.addEventListener("touchcancel", endTouch, { passive: true });
+}
+
+function initScratchCanvases() {
+  const listEl = $("list");
+  if (!listEl) return;
+  listEl.querySelectorAll("canvas[data-scratch-canvas]:not([data-inited])").forEach(bindScratchCanvas);
+}
+
 function appendNextBatch(count = PAGE_SIZE) {
   if (renderedCount >= currentFilteredItems.length) {
     updateLoadMoreUI();
@@ -1617,6 +1959,8 @@ function appendNextBatch(count = PAGE_SIZE) {
   $("list").insertAdjacentHTML("beforeend", slice.map(cardHtml).join(""));
   renderedCount += slice.length;
   updateLoadMoreUI();
+  // 只針對已渲染出來的卡片懶初始化刮刮樂 canvas
+  requestAnimationFrame(initScratchCanvases);
 }
 
 function ensureLoadMoreObserver() {
@@ -1649,6 +1993,13 @@ function renderList(opts = {}) {
 
 // 單一事件委派處理卡片互動（避免分段載入重複綁定 listener）
 $("list").addEventListener("click", async (e) => {
+  const scratchRevealBtn = e.target.closest("[data-scratch-reveal]");
+  if (scratchRevealBtn) {
+    revealScratchCard(scratchRevealBtn.dataset.scratchReveal, { focusCta: e.detail === 0 });
+    showToast("已展開比價資訊與蝦皮連結！");
+    return;
+  }
+
   const copyOpenBtn = e.target.closest("[data-copy-open]");
   if (copyOpenBtn) {
     const code = copyOpenBtn.dataset.copyOpen;
