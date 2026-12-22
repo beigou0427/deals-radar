@@ -73,6 +73,15 @@
     </div>
   </section>
 
+  <!-- 首屏跨類置頂：今日必拿熱門榜 Top 4 -->
+  <section id="must-grab" aria-label="今日必拿熱門榜" class="pop-shadow-sm mb-1.5 hidden rounded-2xl border-2 border-zinc-900 bg-rose-50 px-2.5 py-1.5">
+    <div class="flex items-center justify-between gap-2">
+      <h2 class="text-xs font-black text-zinc-900">🔥 今日必拿</h2>
+      <span class="text-[10px] font-bold text-rose-700">跨類熱門 Top 4 · 左滑 →</span>
+    </div>
+    <div id="must-grab-track" class="no-scrollbar mt-1 flex snap-x gap-2 overflow-x-auto pb-0.5"></div>
+  </section>
+
   <!-- 第一層主分類（固定 3 格滿版，零橫滑） -->
   <nav id="primary-tabs" class="mb-1.5 grid grid-cols-3 gap-1.5" aria-label="主分類"></nav>
 
@@ -195,10 +204,10 @@
 <nav id="bottom-nav" aria-label="快捷導航"
   class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 gap-1 border-t-2 border-zinc-900 bg-[#FFFBF2]/95 px-2 pt-1.5 backdrop-blur sm:hidden"
   style="padding-bottom: max(0.4rem, env(safe-area-inset-bottom));">
-  <button type="button" data-bnav="free" class="rounded-xl border-2 py-1.5 text-[11px] font-black transition">🎁 免費拿</button>
-  <button type="button" data-bnav="bargain" class="rounded-xl border-2 py-1.5 text-[11px] font-black transition">💰 撿便宜</button>
-  <button type="button" data-bnav="anomaly" class="rounded-xl border-2 py-1.5 text-[11px] font-black transition">🚨 異常</button>
-  <button type="button" data-bnav="calc" class="rounded-xl border-2 border-zinc-300 bg-white py-1.5 text-[11px] font-black text-zinc-800 transition active:bg-amber-100">🧮 換算器</button>
+  <button type="button" data-bnav="free" class="whitespace-nowrap rounded-xl border-2 py-1.5 text-[10.5px] font-black transition">🎁 免費拿</button>
+  <button type="button" data-bnav="bargain" class="whitespace-nowrap rounded-xl border-2 py-1.5 text-[10.5px] font-black transition">💰 撿便宜</button>
+  <button type="button" data-bnav="anomaly" class="whitespace-nowrap rounded-xl border-2 py-1.5 text-[10.5px] font-black transition">🚨 異常神價</button>
+  <button type="button" data-bnav="calc" class="whitespace-nowrap rounded-xl border-2 border-zinc-300 bg-white py-1.5 text-[10.5px] font-black text-zinc-800 transition active:bg-amber-100">🧮 換算器</button>
 </nav>
 
 <!-- Toast（避開手機底欄） -->
@@ -207,33 +216,43 @@
 <script>
 "use strict";
 const PRIMARY_TABS = [
-  { key: "free",    label: "🎁 免費拿", activeCls: "pop-shadow-sm bg-emerald-300 text-zinc-900", idleCls: "bg-white text-zinc-900 hover:bg-emerald-50" },
-  { key: "bargain", label: "💰 撿便宜", activeCls: "pop-shadow-sm bg-amber-300 text-zinc-900",   idleCls: "bg-white text-zinc-900 hover:bg-amber-50" },
-  { key: "anomaly", label: "🚨 異常",   activeCls: "pop-shadow-sm bg-rose-500 text-white",       idleCls: "bg-white text-zinc-900 hover:bg-rose-50" },
+  { key: "free",    label: "🎁免費拿",   activeCls: "pop-shadow-sm bg-emerald-300 text-zinc-900", idleCls: "bg-white text-zinc-900 hover:bg-emerald-50" },
+  { key: "bargain", label: "💰撿便宜",   activeCls: "pop-shadow-sm bg-amber-300 text-zinc-900",   idleCls: "bg-white text-zinc-900 hover:bg-amber-50" },
+  { key: "anomaly", label: "🚨異常神價", activeCls: "pop-shadow-sm bg-rose-500 text-white",       idleCls: "bg-white text-zinc-900 hover:bg-rose-50" },
 ];
 const SUB_ORDER_FREE = ["game_code", "app_free", "grant", "resource", "birthday", "eat_drink", "coupon"];
-const SUB_ORDER_BARGAIN = ["eat_drink", "price_compare", "auction", "travel", "game_code", "coupon", "app_free", "dev_tool"];
-const SUB_LABELS = {
-  eat_drink:     "💰 情報",
-  price_compare: "🔥 比價",
-  grant:         "🎓 補助",
-  auction:       "🏛️ 拍賣",
-  travel:        "✈️ 旅遊",
-  game_code:     "🎮 遊戲",
-  app_free:      "📱 軟體",
-  coupon:        "🎟️ 折扣碼",
-  resource:      "📚 常駐免費",
-  birthday:      "🎂 壽星",
+const SUB_ORDER_BARGAIN = ["eat_drink", "travel", "auction", "game_code", "price_compare", "coupon", "app_free", "dev_tool"];
+const SUB_LABELS_FREE = {
+  game_code: "🎮 遊戲限免",
+  app_free:  "📱 限免軟體",
+  grant:     "🎓 補助額度",
+  resource:  "📚 常駐免費",
+  birthday:  "🎂 壽星免費",
+  eat_drink: "💰 免費情報",
+  coupon:    "🎟️ 免費券",
+};
+const SUB_LABELS_BARGAIN = {
+  eat_drink:     "💰 省錢情報",
+  travel:        "✈️ 反向旅遊(機票)",
+  auction:       "🏛️ 政府拍賣",
+  game_code:     "🎮 高折扣遊戲",
+  price_compare: "🔥 神價比價",
+  coupon:        "🎟️ 優惠券",
+  app_free:      "📱 特價軟體",
   dev_tool:      "🛠️ 開發者",
 };
+function subTabLabel(primary, cat) {
+  if (primary === "free") return SUB_LABELS_FREE[cat] || SUB_LABELS_BARGAIN[cat] || cat;
+  return SUB_LABELS_BARGAIN[cat] || SUB_LABELS_FREE[cat] || cat;
+}
 const CATEGORY_ORDER = {
   eat_drink: 0,
-  price_compare: 1,
-  grant: 2,
+  travel: 1,
   auction: 2,
-  travel: 2,
-  app_free: 3,
-  game_code: 4,
+  grant: 2,
+  game_code: 3,
+  price_compare: 3,
+  app_free: 4,
   coupon: 5,
   resource: 6,
   birthday: 7,
@@ -606,6 +625,78 @@ function itemsInPrimary(tab) {
   return allItems;
 }
 
+function pickMustGrab() {
+  const eligible = allItems
+    .filter((it) => votes[it.id] !== "dead" && it.category !== "dev_tool")
+    .map((it) => {
+      let score = extractHotScore(it);
+      // 讓反向旅遊 #1 也有機會進入跨類熱門榜（有實測分數且為當期機票+天氣榜首）
+      if (it.id === "travel-tpe-hkg") score = Math.max(score, 95);
+      return { it, score };
+    })
+    .sort((a, b) => b.score - a.score);
+
+  const picked = [];
+  const usedBuckets = new Set();
+  for (const { it } of eligible) {
+    const bucket = `${it.category}:${isFreeDeal(it) ? "free" : "bargain"}`;
+    if (usedBuckets.has(bucket)) continue;
+    usedBuckets.add(bucket);
+    picked.push(it);
+    if (picked.length >= 4) break;
+  }
+  if (picked.length < 4) {
+    const seen = new Set(picked.map((x) => x.id));
+    for (const { it } of eligible) {
+      if (seen.has(it.id)) continue;
+      picked.push(it);
+      if (picked.length >= 4) break;
+    }
+  }
+  return picked;
+}
+
+function renderMustGrab() {
+  const sec = $("must-grab");
+  const track = $("must-grab-track");
+  if (!sec || !track) return;
+  if (keyword.trim() || allItems.length === 0) {
+    sec.classList.add("hidden");
+    return;
+  }
+  const picks = pickMustGrab();
+  if (picks.length === 0) {
+    sec.classList.add("hidden");
+    return;
+  }
+  sec.classList.remove("hidden");
+  track.innerHTML = picks.map((it, idx) => {
+    const src = sourceTag(it);
+    const disc = extractDiscountPct(it);
+    const pill = disc === 100
+      ? `<span class="rounded bg-emerald-300 px-1 py-0.5 text-[9px] font-black text-zinc-900">-100%</span>`
+      : (disc >= 10
+        ? `<span class="rounded bg-rose-500 px-1 py-0.5 text-[9px] font-black text-white">-${disc}%</span>`
+        : (it.anomaly_badge
+          ? `<span class="truncate rounded bg-rose-500 px-1 py-0.5 text-[9px] font-black text-white">${esc(String(it.anomaly_badge).split("·")[0].trim())}</span>`
+          : `<span class="rounded bg-amber-200 px-1 py-0.5 text-[9px] font-black text-zinc-900">${esc((BADGES[it.category] || ["好康"])[0])}</span>`));
+    return `
+      <a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer"
+         class="pop-btn flex w-[212px] shrink-0 snap-start flex-col justify-between rounded-xl border-2 border-zinc-900 bg-white px-2.5 py-1.5 transition hover:bg-amber-50">
+        <div class="flex min-w-0 items-center gap-1">
+          <span class="shrink-0 rounded bg-zinc-900 px-1.5 py-0.5 text-[9px] font-black text-amber-300">#${idx + 1}</span>
+          ${src ? `<span class="shrink-0 text-[10px] font-extrabold text-zinc-500">${esc(src)}</span>` : ""}
+          ${pill}
+        </div>
+        <p class="mt-1 truncate text-xs font-black text-zinc-900">${esc(it.title)}</p>
+        <div class="mt-1 flex items-center justify-between gap-2">
+          <span class="truncate text-xs font-black text-emerald-700">${esc(it.deal_price || "免費")}</span>
+          <span class="shrink-0 rounded-md border border-zinc-900 bg-orange-500 px-1.5 py-0.5 text-[10px] font-black text-white">開搶 →</span>
+        </div>
+      </a>`;
+  }).join("");
+}
+
 function renderNav() {
   const freeN = allItems.filter(isFreeDeal).length;
   const bargainN = allItems.length - freeN;
@@ -615,7 +706,7 @@ function renderNav() {
   $("primary-tabs").innerHTML = PRIMARY_TABS.map((t) => {
     const active = primaryTab === t.key;
     const cnt = allItems.length ? ` <span class="opacity-75">${counts[t.key]}</span>` : "";
-    return `<button type="button" data-ptab="${t.key}" class="pop-btn rounded-xl border-2 border-zinc-900 px-2 py-1.5 text-xs font-black transition sm:text-sm ${active ? t.activeCls : t.idleCls}">${t.label}${cnt}</button>`;
+    return `<button type="button" data-ptab="${t.key}" class="pop-btn whitespace-nowrap rounded-xl border-2 border-zinc-900 px-1 py-1.5 text-[11px] font-black transition sm:px-2 sm:text-sm ${active ? t.activeCls : t.idleCls}">${t.label}${cnt}</button>`;
   }).join("");
   $("primary-tabs").querySelectorAll("[data-ptab]").forEach((btn) =>
     btn.addEventListener("click", () => {
@@ -636,7 +727,7 @@ function renderNav() {
       bargain: "border-zinc-900 bg-amber-300 text-zinc-900 pop-shadow-sm",
       anomaly: "border-zinc-900 bg-rose-500 text-white pop-shadow-sm",
     };
-    btn.className = `rounded-xl border-2 py-1.5 text-[11px] font-black transition ${
+    btn.className = `whitespace-nowrap rounded-xl border-2 py-1.5 text-[10.5px] font-black transition ${
       active ? activeMap[k] : "border-zinc-300 bg-white text-zinc-700"
     }`;
   });
@@ -653,7 +744,7 @@ function renderNav() {
   if (subTab !== "all" && !subKeys.includes(subTab)) subTab = "all";
 
   const subArr = [{ key: "all", label: `全部 ${pool.length}` }].concat(
-    subKeys.map((k) => ({ key: k, label: `${SUB_LABELS[k] || k} ${catCounts[k]}` }))
+    subKeys.map((k) => ({ key: k, label: `${subTabLabel(primaryTab, k)} ${catCounts[k]}` }))
   );
   $("sub-tabs").innerHTML = subArr.map((s) => {
     const active = subTab === s.key;
@@ -874,6 +965,7 @@ function renderList() {
       const { vote, id } = btn.dataset;
       if (votes[id] === vote) delete votes[id]; else votes[id] = vote;
       localStorage.setItem(VOTE_KEY, JSON.stringify(votes));
+      renderMustGrab();
       renderList();
       if (vote === "dead" && votes[id] === "dead") showToast("已沉底 🪦");
     }));
@@ -891,6 +983,7 @@ async function loadData() {
       $("updated-at").textContent = isNaN(d)
         ? (data.updated_at || "—")
         : `${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+      renderMustGrab();
       renderNav();
       renderList();
       return;
@@ -911,12 +1004,14 @@ $("cvs-toggle").addEventListener("click", () => {
 // 搜尋與清除
 $("search").addEventListener("input", (e) => {
   keyword = e.target.value;
+  renderMustGrab();
   renderMonthFilter();
   renderList();
 });
 $("search-clear").addEventListener("click", () => {
   keyword = "";
   $("search").value = "";
+  renderMustGrab();
   renderMonthFilter();
   renderList();
   $("search").focus();
