@@ -6,6 +6,7 @@ Reads strictly real Tier-1 general-purpose deals from public/data/deals.json.
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import os
@@ -248,58 +249,135 @@ def pick_og_top3(items: list[dict], today: date) -> tuple[list[dict], int]:
     return picked[:3], len(featured)
 
 
+def _short_circle_deadline(r: dict) -> str:
+    dl = r.get("deadline")
+    days_left = r.get("days_left", 999)
+    if days_left == 0:
+        return "今天截止!"
+    if days_left == 1:
+        return "明天截止!"
+    if dl is not None:
+        return f"{dl.strftime('%m/%d')} 止"
+    return "快點去領"
+
+
+def _handwritten_line(r: dict) -> tuple[str, str]:
+    """Format a real deal into natural Taiwanese spoken (main_line, sub_note)."""
+    raw = str(r.get("raw_title") or r.get("title") or "").strip()
+    raw_clean = re.sub(r"^\[[^\]]+\]\s*", "", raw).strip()
+    kind = r.get("kind")
+    val = str(r.get("value") or "").strip()
+    code = str(r.get("code") or "").strip()
+
+    if kind == "sticker":
+        name = re.sub(r"^LINE\s*免費貼圖\s*[｜|]\s*", "", raw_clean).strip()
+        # Keep concise on clean word boundaries so we never leave a dangling character
+        if len(name) > 12:
+            if " " in name:
+                acc = ""
+                for part in name.split():
+                    cand = f"{acc} {part}".strip() if acc else part
+                    if len(cand) <= 12:
+                        acc = cand
+                    else:
+                        break
+                name = acc or name[:12]
+            else:
+                name = name[:12]
+        return f"{name} 貼圖 免費領", "LINE 官方加好友"
+
+    if kind == "code":
+        left = raw_clean.split("｜", 1)[0].strip()
+        m_plat = re.match(r"^(foodpanda|Uber\s*Eats)\s*[×xX]\s*(.+)$", left, re.I)
+        if m_plat:
+            plat = m_plat.group(1).strip()
+            brand = re.sub(r"首訂$", "", m_plat.group(2).strip()).strip()
+            main = f"{brand} {val}"
+            sub = f"{plat} 輸碼：{code}" if code else plat
+            return main, sub
+        main = f"{left[:12]} {val}".strip()
+        sub = f"輸碼：{code}" if code else "結帳輸入優惠碼"
+        return main, sub
+
+    # Food / saving info
+    m_date = re.search(r"(\d{1,2}/\d{1,2})", raw_clean)
+    no_date = re.sub(r"\s*\d{1,2}/\d{1,2}\s*", " ", raw_clean)
+    no_date = re.sub(r"\s+", " ", no_date).strip()
+    if val and val in no_date:
+        main = no_date
+    elif val:
+        main = f"{no_date[:10]} {val}"
+    else:
+        main = no_date[:16]
+    if m_date:
+        sub = f"{m_date.group(1)} 限定"
+    elif r.get("push_score", 0) > 0:
+        sub = f"PTT 省錢板 {r['push_score']} 推"
+    else:
+        sub = "趁有貨先領"
+    return main, sub
+
+
 def build_og_html(rows: list[dict], featured_count: int, today: date) -> str:
     mmdd_today = today.strftime("%m/%d")
-    has_today_deadline = any(r["days_left"] == 0 for r in rows)
-    top_urg = "最快今天截止" if has_today_deadline else (
-        f"最快剩 {rows[0]['days_left']} 天" if rows and rows[0]["days_left"] < 999 else "限時領完為止"
-    )
+    remaining = max(0, featured_count - len(rows))
 
-    kind_styles = {
-        "food": "background:#7C2D12;color:#FDBA74;border:1px solid #EA580C;",
-        "code": "background:#78350F;color:#FDE68A;border:1px solid #F59E0B;",
-        "sticker": "background:#064E3B;color:#6EE7B7;border:1px solid #10B981;",
-    }
+    # Slightly varied organic hand-drawn SVG checkmarks and red-pen ovals
+    oval_paths = [
+        "M 18 44 C 14 14, 152 6, 204 34 C 228 48, 210 82, 118 82 C 36 82, 6 66, 24 34 C 34 18, 92 12, 146 18",
+        "M 22 40 C 18 10, 168 8, 206 38 C 224 54, 198 84, 108 82 C 28 80, 8 62, 20 32 C 30 14, 110 10, 162 20",
+        "M 16 46 C 12 16, 158 6, 202 36 C 226 52, 202 82, 112 84 C 30 84, 6 64, 22 36 C 32 16, 98 12, 154 18",
+    ]
+    check_paths = [
+        "M 9 20 L 17 29 L 35 7",
+        "M 8 22 L 18 30 L 34 8",
+        "M 9 19 L 16 28 L 35 6",
+    ]
+    rotations = ["-2.6deg", "2.1deg", "-1.9deg"]
+    item_tilts = ["-0.4deg", "0.35deg", "-0.3deg"]
 
-    cards_html = []
+    items_html = []
     for idx, r in enumerate(rows):
-        border_col = "#EF4444" if r["urgency_tone"] == "urgent" else "#26334D"
-        bg_col = "#1D1726" if r["urgency_tone"] == "urgent" else "#131C30"
-        val_col = "#34D399" if r["is_free"] else "#FBBF24"
-        if r["urgency_tone"] == "urgent":
-            urg_style = "background:#DC2626;color:#FFFFFF;"
-        elif r["urgency_tone"] == "soon":
-            urg_style = "background:#EA580C;color:#FFFFFF;"
-        else:
-            urg_style = "background:#334155;color:#E2E8F0;"
+        main_line, sub_note = _handwritten_line(r)
+        circle_txt = _short_circle_deadline(r)
+        rot = rotations[idx % len(rotations)]
+        tilt = item_tilts[idx % len(item_tilts)]
+        oval = oval_paths[idx % len(oval_paths)]
+        chk = check_paths[idx % len(check_paths)]
+        is_urgent = r["days_left"] <= 1
+        sub_color = "#C92A2A" if r["code"] else "#6B6257"
 
-        code_html = (
-            f'<span style="display:inline-flex;align-items:center;padding:3px 10px;border-radius:6px;'
-            f'background:rgba(251,191,36,0.16);border:1px dashed #FBBF24;color:#FDE68A;'
-            f'font-size:18px;font-weight:700;margin-left:10px;white-space:nowrap;">碼：{html.escape(r["code"])}</span>'
-            if r["code"] else ""
-        )
-
-        cards_html.append(f"""
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;
-                    padding:17px 24px;border-radius:18px;background:{bg_col};
-                    border:2px solid {border_col};box-shadow:0 8px 24px rgba(0,0,0,0.28);">
-          <div style="display:flex;align-items:center;gap:14px;min-width:0;flex:1;">
-            <span style="flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;
-                         width:34px;height:34px;border-radius:10px;background:#0B1120;color:#94A3B8;
-                         font-size:19px;font-weight:900;border:1px solid #334155;">{idx + 1}</span>
-            <span style="flex-shrink:0;padding:4px 12px;border-radius:8px;font-size:18px;font-weight:800;
-                         {kind_styles.get(r['kind'], kind_styles['food'])}">{html.escape(r['kind_label'])}</span>
-            <div style="display:flex;align-items:center;min-width:0;flex:1;overflow:hidden;">
-              <span style="color:#F8FAFC;font-size:29px;font-weight:800;letter-spacing:-0.02em;
-                           white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{html.escape(r['title'])}</span>
-              {code_html}
+        items_html.append(f"""
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:22px;
+                    transform:rotate({tilt});padding:6px 0;">
+          <div style="display:flex;align-items:flex-start;gap:20px;min-width:0;flex:1;">
+            <!-- Hand-drawn square checkbox + red pen check -->
+            <svg width="42" height="42" viewBox="0 0 42 42" style="flex-shrink:0;margin-top:4px;overflow:visible;">
+              <path d="M 5 8 C 12 6, 26 7, 33 8 C 35 16, 34 27, 32 34 C 24 36, 13 35, 6 34 C 4 25, 5 16, 5 8 Z"
+                    fill="none" stroke="#221F1C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="{chk}" fill="none" stroke="#C92A2A" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:38px;line-height:1.18;font-weight:800;color:#221F1C;
+                          letter-spacing:-0.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                {html.escape(main_line)}
+              </div>
+              <div style="margin-top:5px;font-size:23px;line-height:1.2;font-weight:600;color:{sub_color};
+                          letter-spacing:0.01em;">
+                {html.escape(sub_note)}
+              </div>
             </div>
           </div>
-          <div style="display:flex;align-items:center;gap:14px;flex-shrink:0;">
-            <span style="color:{val_col};font-size:32px;font-weight:900;letter-spacing:-0.02em;white-space:nowrap;">{html.escape(r['value'])}</span>
-            <span style="padding:7px 14px;border-radius:10px;font-size:19px;font-weight:900;
-                         white-space:nowrap;{urg_style}">{html.escape(r['urgency_text'])}</span>
+
+          <!-- Hand-drawn imperfect red marker oval circling the deadline -->
+          <div style="position:relative;flex-shrink:0;width:222px;height:90px;display:flex;
+                      align-items:center;justify-content:center;transform:rotate({rot});">
+            <svg viewBox="0 0 226 92" width="222" height="90" style="position:absolute;inset:0;overflow:visible;">
+              <path d="{oval}" fill="none" stroke="#C92A2A" stroke-width="{ '4.2' if is_urgent else '3.4' }"
+                    stroke-linecap="round" stroke-linejoin="round" opacity="{ '0.96' if is_urgent else '0.88' }"/>
+            </svg>
+            <span style="position:relative;font-size:28px;font-weight:900;color:#C92A2A;
+                         letter-spacing:0.01em;white-space:nowrap;">{html.escape(circle_txt)}</span>
           </div>
         </div>""")
 
@@ -313,73 +391,114 @@ def build_og_html(rows: list[dict], featured_count: int, today: date) -> str:
     width: {OG_WIDTH}px;
     height: {OG_HEIGHT}px;
     overflow: hidden;
-    background: #0B1120;
-    font-family: "PingFang TC", "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+    background: #FAF6EC;
+    font-family: "Hiragino Maru Gothic ProN", "Yuanti TC", "PingFang TC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
   }}
-  .canvas {{
+  .paper {{
     position: relative;
     width: {OG_WIDTH}px;
     height: {OG_HEIGHT}px;
-    padding: 36px 44px 30px;
+    padding: 36px 68px 34px 108px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    background:
-      radial-gradient(circle at 92% 8%, rgba(239, 68, 68, 0.28), transparent 44%),
-      radial-gradient(circle at 6% 96%, rgba(249, 115, 22, 0.16), transparent 42%),
-      #0B1120;
+    background-color: #FAF6EC;
+    background-image:
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 55px,
+        #E4DBC6 55px,
+        #E4DBC6 56px
+      );
   }}
-  .topbar {{
+  .margin-line {{
     position: absolute;
     top: 0;
-    left: 0;
-    right: 0;
-    height: 10px;
-    background: linear-gradient(90deg, #EF4444 0%, #F97316 55%, #FBBF24 100%);
+    bottom: 0;
+    left: 78px;
+    width: 2px;
+    background: rgba(201, 42, 42, 0.24);
+  }}
+  .holes {{
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    padding: 46px 0;
+  }}
+  .hole {{
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #EDE6D6;
+    border: 1.5px solid #D7CEB8;
+  }}
+  .hl {{
+    position: relative;
+    display: inline-block;
+    z-index: 1;
+    padding: 0 6px;
+  }}
+  .hl::before {{
+    content: "";
+    position: absolute;
+    left: -2px;
+    right: -2px;
+    bottom: 4px;
+    height: 26px;
+    background: rgba(253, 224, 71, 0.62);
+    transform: rotate(-0.8deg);
+    z-index: -1;
+    border-radius: 4px;
   }}
 </style>
 </head>
 <body>
-  <div class="canvas">
-    <div class="topbar"></div>
+  <div class="paper">
+    <div class="holes">
+      <div class="hole"></div>
+      <div class="hole"></div>
+      <div class="hole"></div>
+    </div>
+    <div class="margin-line"></div>
 
-    <!-- Urgency status row -->
-    <div style="display:flex;align-items:center;justify-content:space-between;">
-      <div style="display:inline-flex;align-items:center;gap:10px;padding:7px 18px;border-radius:999px;
-                  background:#DC2626;color:#FFFFFF;font-size:22px;font-weight:900;letter-spacing:0.01em;
-                  box-shadow:0 4px 16px rgba(220,38,38,0.45);">
-        <span>⏰ {html.escape(mmdd_today)} 今日必領</span>
-        <span style="opacity:0.75;">·</span>
-        <span>{html.escape(top_urg)}</span>
+    <!-- Top handwritten note header (plain ink, zero pills) -->
+    <div style="display:flex;align-items:baseline;justify-content:space-between;">
+      <div style="font-size:25px;font-weight:800;color:#C92A2A;letter-spacing:0.04em;transform:rotate(-0.6deg);">
+        {html.escape(mmdd_today)} 省錢小抄
       </div>
-      <div style="padding:6px 16px;border-radius:999px;background:rgba(255,255,255,0.06);
-                  border:1px solid rgba(148,163,184,0.28);color:#CBD5E1;font-size:19px;font-weight:700;">
+      <div style="font-size:20px;font-weight:600;color:#847A6C;">
         deals.mintung.com
       </div>
     </div>
 
-    <!-- Pain-point headline -->
-    <div style="margin-top:8px;">
-      <h1 style="font-size:56px;line-height:1.12;font-weight:900;color:#FFFFFF;letter-spacing:-0.025em;">
-        還在原價買貴？<span style="color:#FBBF24;">今天這 3 筆不領就虧</span>
+    <!-- Spoken pain-point headline -->
+    <div style="margin-top:-2px;">
+      <h1 style="font-size:54px;line-height:1.18;font-weight:900;color:#221F1C;letter-spacing:-0.015em;">
+        今天<span class="hl">別傻傻買原價</span>！這 3 個先領
       </h1>
     </div>
 
-    <!-- Top 3 real daily deals -->
-    <div style="display:flex;flex-direction:column;gap:13px;margin:6px 0;">
-      {"".join(cards_html)}
+    <!-- Handwritten checklist (3 real deals, zero cards/boxes/numbers) -->
+    <div style="display:flex;flex-direction:column;gap:20px;margin:4px 0;">
+      {"".join(items_html)}
     </div>
 
-    <!-- Footer CTA bar -->
-    <div style="display:flex;align-items:center;justify-content:space-between;padding-top:10px;
-                border-top:1px solid rgba(148,163,184,0.2);">
-      <div style="font-size:21px;font-weight:700;color:#CBD5E1;">
-        今日共 <span style="color:#FFFFFF;font-weight:900;">{featured_count} 筆</span> 泛用易領（貼圖・真碼・吃喝）· 點開直接領
+    <!-- Quiet handwritten PS footnote + hand-drawn red arrow -->
+    <div style="display:flex;align-items:center;justify-content:space-between;padding-top:6px;">
+      <div style="font-size:22px;font-weight:600;color:#575047;">
+        （還有 {remaining} 筆貼圖・優惠碼・吃喝，點開就能直接領）
       </div>
-      <div style="padding:10px 24px;border-radius:12px;background:#EA580C;color:#FFFFFF;
-                  font-size:22px;font-weight:900;letter-spacing:0.01em;
-                  box-shadow:0 4px 14px rgba(234,88,12,0.45);">
-        錯過就沒 · 立即領取 →
+      <div style="display:flex;align-items:center;gap:8px;transform:rotate(-1deg);">
+        <span style="font-size:25px;font-weight:900;color:#C92A2A;letter-spacing:0.02em;">點進去看</span>
+        <svg width="46" height="22" viewBox="0 0 46 22" style="overflow:visible;">
+          <path d="M 2 13 C 14 10, 28 11, 41 11" fill="none" stroke="#C92A2A" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M 32 4 L 42 11 L 32 18" fill="none" stroke="#C92A2A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
       </div>
     </div>
   </div>
@@ -531,37 +650,37 @@ def render_png_via_chrome(html_str: str, out_path: Path) -> tuple[int, int]:
         return w, h
 
 
-def build_meta_copy(rows: list[dict], featured_count: int, today: date) -> dict[str, str]:
+def build_meta_copy(rows: list[dict], featured_count: int, today: date, img_hash: str = "") -> dict[str, str]:
     mmdd = today.strftime("%m/%d")
     ymd = today.strftime("%Y%m%d")
 
     short_parts = []
     for r in rows:
-        t = re.sub(r"^LINE 貼圖｜", "免費貼圖 ", r["title"])
-        t = re.sub(r"\s*\d{1,2}/\d{1,2}\s*", "", t).strip()
+        main_line, _ = _handwritten_line(r)
         if r["kind"] == "food":
-            short_parts.append(f"{t[:8]}{r['value']}" if r["value"] not in t else t[:10])
+            compact = re.sub(r"\s+", "", main_line)
+            dl_tag = "(今天止)" if r["days_left"] == 0 else ("(明天止)" if r["days_left"] == 1 else "")
+            short_parts.append(f"{compact}{dl_tag}")
         elif r["kind"] == "code":
-            brand = re.sub(r"^(?:foodpanda|Uber\s*Eats)\s+", "", t).strip().split()[0]
-            val_compact = r["value"].replace("最高 ", "").replace(" ", "")
-            short_parts.append(f"{brand}{val_compact}")
+            short_parts.append(re.sub(r"\s+|最高\s*", "", main_line))
         else:
             short_parts.append("免費LINE貼圖")
 
-    has_today = any(r["days_left"] == 0 for r in rows)
-    urgency_lead = "錯過就沒" if has_today else "限時倒數"
-    og_title = f"⏰ {mmdd} 還在原價買貴？{'・'.join(short_parts[:3])}，{urgency_lead}"
+    og_title = f"{mmdd} 別買原價！{'、'.join(short_parts[:3])}先領"
     if len(og_title) > 58:
         og_title = og_title[:57] + "…"
 
     desc_items = []
-    nums = ["①", "②", "③"]
-    for i, r in enumerate(rows):
-        code_part = f"（碼：{r['code']}，{r['urgency_text']}）" if r["code"] else f"（{r['urgency_text']}）"
-        val_part = "" if r["value"] in r["title"] else r["value"]
-        desc_items.append(f"{nums[i]}{r['title']}{val_part}{code_part}")
-    og_desc = f"還在原價買貴？{mmdd} 今日必拿：{' '.join(desc_items)}。共 {featured_count} 筆泛用易領，點開直接拿！"
-    img_url = f"{OG_BASE_URL}?v={ymd}"
+    for r in rows:
+        main_line, sub_note = _handwritten_line(r)
+        dl_txt = _short_circle_deadline(r).replace("!", "")
+        if r["code"]:
+            desc_items.append(f"{main_line}（{sub_note}，{dl_txt}）")
+        else:
+            desc_items.append(f"{main_line}（{dl_txt}）")
+    og_desc = f"今天先領這 3 個免得買貴：{'、'.join(desc_items)}。共 {featured_count} 筆泛用好康點開直接拿。"
+    ver = f"{ymd}-{img_hash}" if img_hash else ymd
+    img_url = f"{OG_BASE_URL}?v={ver}"
 
     return {
         "title": og_title,
@@ -607,9 +726,10 @@ def generate_og_assets(
     if not rows:
         raise RuntimeError("No eligible Tier-1 deals found for OG generation")
 
-    meta = build_meta_copy(rows, featured_count, today)
     og_html = build_og_html(rows, featured_count, today)
     w, h = render_png_via_chrome(og_html, og_image_path)
+    img_hash = hashlib.sha256(og_image_path.read_bytes()).hexdigest()[:8]
+    meta = build_meta_copy(rows, featured_count, today, img_hash=img_hash)
     update_index_meta(index_path, meta)
 
     return {
