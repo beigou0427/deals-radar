@@ -1,7 +1,7 @@
 # 🎯 撿漏吧 Deals Radar
 
 MacBook 當自動化抓取機產出靜態 JSON，Cloudflare Pages / GitHub Pages 免費託管公開網頁，
-未來綁 `deals.mingtung.com`；同一份 `deals.json` 未來 Flutter App 直接共用，不用改資料層。
+未來綁 `deals.mintung.com`；同一份 `deals.json` 未來 Flutter App 直接共用，不用改資料層。
 
 ```
 deals-radar/
@@ -53,7 +53,7 @@ deals-radar/
 - `SHOPEE_AFFILIATE_TEMPLATE`（位於 `scripts/fetch_deals.py`）預設為空字串 `""`，直接輸出原蝦皮網址；日後有正式分潤模板再填入（支援 `{url}` / `{encoded_url}`），不杜撰 `affiliate_id`。
 - `INCLUDE_EXAMPLE_DEALS` 預設為 `False`：公開產出的 `deals.json` 自動隱藏所有標記 `"_is_example": True` 的範例佔位資料（換成真品／真碼後移除 `_is_example` 即會顯示）。
 
-Flutter 端直接 `http.get('https://deals.mingtung.com/public/data/deals.json')` 後
+Flutter 端直接 `http.get('https://deals.mintung.com/public/data/deals.json')` 後
 `jsonDecode` 對欄位建 model 即可；投票/已失效是前端 localStorage，不進資料層。
 
 ## 供貨策略
@@ -88,7 +88,7 @@ chmod +x scripts/run_and_push.sh
 
 ### 定時排程（二選一）
 
-**launchd（推薦，Mac 睡醒會補跑）** — 存成 `~/Library/LaunchAgents/com.mingtung.deals-radar.plist`，
+**launchd（推薦，Mac 睡醒會補跑）** — 存成 `~/Library/LaunchAgents/com.mingtung.deals-radar.plist`（本機既有 launchd label 沿用 `com.mingtung.deals-radar`，不影響公開網域 `deals.mintung.com`），
 把路徑換成你的專案路徑，每天早上 9:00 與下午 15:00 各跑一次：
 
 ```xml
@@ -131,12 +131,12 @@ Git push 需要 Mac 已設定好 GitHub SSH key 或 credential helper，排程�
 1. 把專案 push 到 GitHub repo。
 2. Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git，選該 repo。
 3. Build 設定：Framework preset = `None`，Build command 留空，**Build output directory = `/`（專案根目錄）**。
-4. Deploy 後到 Custom domains 加 `deals.mingtung.com`（網域在 Cloudflare 就一鍵完成 DNS）。
+4. Deploy 後到 Custom domains 加 `deals.mintung.com`（網域在 Cloudflare 就一鍵完成 DNS）。
 5. 之後 Mac 每次 push 新 `deals.json`，Pages 自動重新部署，約 1 分鐘生效。
 
 ### GitHub Pages（備選）
 Repo → Settings → Pages → Source 選 `main` 分支、目錄 `/ (root)`。
-自訂網域在同一頁填 `deals.mingtung.com`，並在 DNS 加 CNAME 指向 `<帳號>.github.io`。
+自訂網域在同一頁填 `deals.mintung.com`，並在 DNS 加 CNAME 指向 `<帳號>.github.io`。
 
 ## 配合貝伊果屋（Threads @beigou0427）怎麼寫
 
@@ -148,7 +148,7 @@ Repo → Settings → Pages → Source 選 `main` 分支、目錄 `/ (root)`。
 1. **主文照舊**：沒路用的冷知識，無連結，拿搜尋流量。
 2. **自回覆廣告位**：主文發出後立刻自回覆放撿漏吧連結（取代單一 App 連結，
    一個連結承接全部，站內置頂卡再導 App/課程）。
-3. **個人檔案連結**：放 `deals.mingtung.com`，搜尋流量點進主頁的人直接進站。
+3. **個人檔案連結**：放 `deals.mintung.com`，搜尋流量點進主頁的人直接進站。
 4. **置頂文**：一則「限免/序號每天整理在這」說明文 + 連結，長期掛著。
 
 自回覆文案範本（短行、補刀、不用說明書式，每天換當天最強一則當鉤子）：
@@ -158,7 +158,7 @@ Repo → Settings → Pages → Source 選 `main` 分支、目錄 `/ (root)`。
 
 今天有遊戲限免，原價 US$XX 現在免費領。
 還有其他序號跟優惠券，我每天整理在撿漏吧：
-deals.mingtung.com
+deals.mintung.com
 
 領完記得回來按「還有用」，失效的我會沉底。
 ```

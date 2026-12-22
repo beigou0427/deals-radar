@@ -101,7 +101,7 @@ CHEAPSHARK_STORES = {
 }
 HEADERS = {
     # CheapShark / Reddit 都要求可識別的 User-Agent，通用 UA 會被擋
-    "User-Agent": "DealsRadar/1.0 (deals.mingtung.com; contact via Threads @beigou0427)",
+    "User-Agent": "DealsRadar/1.0 (deals.mintung.com; contact via Threads @beigou0427)",
     "Accept": "application/json",
 }
 TIMEOUT = 25
