@@ -304,6 +304,24 @@ def _item(**kw) -> dict:
     return base
 
 
+_CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+
+
+def _ensure_zh_title(raw_title: str, zh_suffix: str) -> str:
+    """保留遊戲／軟體／專案英文原名，清理多餘符號與 Giveaway 字樣；
+    若完全無中文字，補上簡短繁體中文說明避免整張卡只有英文。
+    """
+    t = re.sub(r"\s+", " ", raw_title or "").strip()
+    t = re.sub(r"^[-–—]\s*", "", t).strip()
+    t = re.sub(r"\s*\bGiveaway\b\s*$", "", t, flags=re.I).strip()
+    if not t:
+        return zh_suffix
+    if _CJK_RE.search(t):
+        return t[:120]
+    suffix = f"（{zh_suffix}）"
+    return (t[: max(1, 120 - len(suffix))] + suffix)
+
+
 def fetch_gamerpower() -> list[dict]:
     data = get_json(GAMERPOWER_URL)
     if not isinstance(data, list):
@@ -314,11 +332,11 @@ def fetch_gamerpower() -> list[dict]:
         worth = (g.get("worth") or "").strip()
         end = (g.get("end_date") or "").strip()
         expire = "限時領取，領完／到期為止" if end in ("", "N/A") else f"截止：{end}"
-        platforms = (g.get("platforms") or "PC").strip()
+        platforms = (g.get("platforms") or "PC").strip().replace("DRM-Free", "免 DRM 版")
         items.append(
             _item(
                 id=f"gamerpower-{g.get('id')}",
-                title=(g.get("title") or "限免遊戲").strip(),
+                title=_ensure_zh_title(g.get("title") or "限免遊戲", "限時免費遊戲"),
                 category="game_code",
                 original_price=worth if worth and worth != "N/A" else None,
                 deal_price="免費",
@@ -349,11 +367,10 @@ def fetch_github() -> list[dict]:
         stars = r.get("stargazers_count") or 0
         pushed = (r.get("pushed_at") or "")[:10]
         lang = r.get("language") or "多語言"
-        desc = (r.get("description") or "").strip()
         items.append(
             _item(
                 id=f"github-{r.get('id')}",
-                title=r.get("full_name") or r.get("name") or "開源工具",
+                title=_ensure_zh_title(r.get("full_name") or r.get("name") or "開源工具", "MIT 開源專案"),
                 category="dev_tool",
                 original_price=None,
                 deal_price="免費開源",
@@ -361,9 +378,9 @@ def fetch_github() -> list[dict]:
                 url=r.get("html_url") or "",
                 expire_text=f"最後更新 {pushed}，MIT 授權可商用改造",
                 source_note=(
-                    f"★ {stars:,} · {lang}。{desc} "
+                    f"GitHub 高星 MIT 開源專案（★ {stars:,}・主要語言：{lang}），"
                     "多年未更新但授權乾淨，適合撿來改版上架或當產品底座。"
-                ).strip(),
+                ),
                 pinned=False,
                 image=(r.get("owner") or {}).get("avatar_url") or None,
                 filter_pass=f"★ {stars:,} · MIT 授權 · 未封存 · 最後更新 {pushed}",
@@ -487,7 +504,10 @@ def fetch_cheapshark() -> list[dict]:
         items.append(
             _item(
                 id=f"cheapshark-{d.get('gameID')}",
-                title=(d.get("title") or "特價遊戲").strip(),
+                title=_ensure_zh_title(
+                    d.get("title") or "特價遊戲",
+                    "限時免費遊戲" if sale == 0 else "PC 遊戲史低特價" if (ever_low >= 0 and sale <= ever_low + 1e-6) else "PC 遊戲特價",
+                ),
                 category="game_code",
                 original_price=f"US${normal:.2f}" if normal else None,
                 deal_price="免費" if sale == 0 else f"US${sale:.2f}",
@@ -517,16 +537,11 @@ def fetch_giveawayoftheday() -> list[dict]:
         guid = (node.findtext("guid") or "").strip()
         desc = node.findtext("description") or ""
         ymd = _pub_ymd((node.findtext("pubDate") or "").strip())
-        snippet = _strip_html(desc)[:110].strip()
-        note = (
-            f"Giveaway of the Day 每日正版限免。{snippet}"
-            if snippet
-            else "Giveaway of the Day 每日正版限免，點擊確認安裝與領取期限。"
-        )
+        note = "Giveaway of the Day 每日正版限免軟體，通常僅限 24 小時免費下載啟用，點入依頁內步驟領取。"
         items.append(
             _item(
                 id=f"gotd-{_slug_id(link, guid or title)}",
-                title=(title or "每日限免軟體")[:120],
+                title=_ensure_zh_title(title or "每日限免軟體", "每日正版限免軟體"),
                 category="app_free",
                 original_price=None,
                 deal_price="限免",
@@ -540,7 +555,7 @@ def fetch_giveawayoftheday() -> list[dict]:
                 source_note=note,
                 pinned=False,
                 image=_extract_img(desc),
-                filter_pass="Giveaway of the Day 每日正版限免最新前 5 筆",
+                filter_pass="每日正版限免精選最新前 5 筆",
             )
         )
     return items
@@ -559,30 +574,25 @@ def fetch_sharewareonsale() -> list[dict]:
         guid = (node.findtext("guid") or "").strip()
         desc = node.findtext("description") or ""
         ymd = _pub_ymd((node.findtext("pubDate") or "").strip())
-        snippet = _strip_html(desc)[:110].strip()
-        note = (
-            f"SharewareOnSale 正版限免。{snippet}"
-            if snippet
-            else "SharewareOnSale 正版限免，點擊確認活動狀態後領取。"
-        )
+        note = "SharewareOnSale 限時 100% 免費正版軟體／素材，領取前請確認支援系統與授權條件。"
         items.append(
             _item(
                 id=f"sos-{_slug_id(link, guid or title)}",
-                title=(title or "正版限免軟體")[:120],
+                title=_ensure_zh_title(title or "正版限免軟體", "正版限時免費軟體"),
                 category="app_free",
                 original_price=None,
                 deal_price="限免",
                 code=None,
                 url=link,
                 expire_text=(
-                    f"發佈：{ymd}，SharewareOnSale 限時 100% 免費"
+                    f"發佈：{ymd}，限時 100% 免費"
                     if ymd
-                    else "SharewareOnSale 限時 100% 免費，領完即止"
+                    else "限時 100% 免費，領完即止"
                 ),
                 source_note=note,
                 pinned=False,
                 image=_extract_img(desc),
-                filter_pass="SharewareOnSale 進行中活動僅篩 100% 免費（排除付費折扣）",
+                filter_pass="進行中活動僅篩 100% 免費（排除付費折扣）",
             )
         )
         if len(items) >= 5:
@@ -653,7 +663,7 @@ def fetch_reddit_udemy() -> list[dict]:
         items.append(
             _item(
                 id=f"reddit-udemy-{post.get('id')}",
-                title=title[:120],
+                title=_ensure_zh_title(title, "免費線上課程"),
                 category="coupon",
                 original_price=None,
                 deal_price="免費課程",
@@ -685,7 +695,7 @@ def fetch_reddit_apphookup() -> list[dict]:
         items.append(
             _item(
                 id=f"reddit-apphookup-{post.get('id')}",
-                title=title[:120],
+                title=_ensure_zh_title(title, "App 限時免費"),
                 category="app_free",
                 original_price=None,
                 deal_price="限免",

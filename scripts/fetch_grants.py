@@ -60,7 +60,7 @@ def fetch_official_grants(limit: int = 3) -> list[dict]:
         },
         {
             "id": "grant-official-gcp-free",
-            "title": "Google Cloud 新戶免費試用額度（US$300＋Always Free）",
+            "title": "Google Cloud 新戶免費試用額度（US$300＋永久免費層）",
             "url": "https://cloud.google.com/free",
             "verify_re": r"\$300",
             "deal_price": "免費 US$300",
@@ -68,7 +68,7 @@ def fetch_official_grants(limit: int = 3) -> list[dict]:
             "threshold": "新註冊 Google Cloud 帳號免公司登記（含永久免費層方案）",
             "source_note": "適合個人開發者、學生與側專案試跑雲端服務與 AI API；需綁卡驗證但試用期不自動扣款。",
             "filter_pass": "Google Cloud 官方頁實測 HTTP 200 確認「$300」· 免公司登記低門檻",
-            "how_to_claim": "1. 使用尚未開通過 GCP 的 Google 帳號前往官網註冊。\n2. 完成信用卡身分驗證（試用期 US$300 內不自動扣款）。\n3. 90 天內抵用雲端主機與 API，結束後仍可續用 Always Free。",
+            "how_to_claim": "1. 使用尚未開通過 GCP 的 Google 帳號前往官網註冊。\n2. 完成信用卡身分驗證（試用期 US$300 內不自動扣款）。\n3. 90 天內抵用雲端主機與 API，結束後仍可續用永久免費層。",
         },
         {
             "id": "grant-official-aws-free",
@@ -117,6 +117,31 @@ def fetch_official_grants(limit: int = 3) -> list[dict]:
     return items
 
 
+_MONTH_ZH = {
+    "Jan": "1月", "Feb": "2月", "Mar": "3月", "Apr": "4月",
+    "May": "5月", "Jun": "6月", "Jul": "7月", "Aug": "8月",
+    "Sep": "9月", "Oct": "10月", "Nov": "11月", "Dec": "12月",
+}
+
+
+def _zh_time_left(raw: str) -> str:
+    s = (raw or "").strip().lower()
+    is_about = s.startswith("about ")
+    m = re.search(r"(\d+)\s*(minute|hour|day|week|month)", s)
+    if not m:
+        return raw.strip()
+    n = m.group(1)
+    unit = {"minute": "分鐘", "hour": "小時", "day": "天", "week": "週", "month": "個月"}[m.group(2)]
+    return f"{'約' if is_about else ''}剩 {n} {unit}"
+
+
+def _zh_dates(raw: str) -> str:
+    s = (raw or "").strip()
+    for eng, zh in _MONTH_ZH.items():
+        s = re.sub(rf"\b{eng}\s+(\d{{1,2}})\b", rf"{zh}\1日", s)
+    return s
+
+
 def _urgency_rank(time_left: str) -> tuple[int, int]:
     """將 'about 14 hours left' / '5 days left' / 'about 1 month left' 轉為可排序截止急迫度。"""
     s = (time_left or "").lower()
@@ -155,24 +180,27 @@ def fetch_devpost_grants(limit: int = 3) -> list[dict]:
             continue
 
         prize_text = f"US${prize_num:,}"
+        time_left_zh = _zh_time_left(time_left)
+        dates_zh = _zh_dates(dates)
+        title_zh = title if re.search(r"[\u4e00-\u9fff]", title) else f"{title}（線上黑客松競賽）"
         candidates.append(
             (
                 _urgency_rank(time_left),
                 -prize_num,
                 {
                     "id": f"grant-devpost-{hid}",
-                    "title": f"{title}"[:120],
+                    "title": title_zh[:120],
                     "category": "grant",
                     "original_price": None,
                     "deal_price": f"總獎金 {prize_text}",
                     "code": None,
                     "url": url,
-                    "expire_text": f"截止：{dates}（{time_left}）" if dates else f"剩餘 {time_left}",
+                    "expire_text": f"截止：{dates_zh}（{time_left_zh}）" if dates_zh else time_left_zh,
                     "source_note": "Devpost 公開線上競賽獎金池，全球皆可免費報名組隊（無保證獲獎，請確認賽制資格）。",
                     "pinned": False,
                     "image": None,
-                    "baseline_note": f"總獎金 {prize_text}｜門檻：公開線上免費報名（免公司登記）｜剩餘 {time_left}",
-                    "filter_pass": "Devpost 公開 API · 線上開放報名 · 總獎金 ≥ US$25,000 · 依截止日優先",
+                    "baseline_note": f"總獎金 {prize_text}｜門檻：公開線上免費報名（免公司登記）｜{time_left_zh}",
+                    "filter_pass": "Devpost 公開介面 · 線上開放報名 · 總獎金 ≥ US$25,000 · 依截止日優先",
                     "action_type": "direct_link",
                 },
             )
@@ -207,13 +235,13 @@ def fetch_free_for_dev_grants(limit: int = 7) -> list[dict]:
         },
         {
             "id": "grant-ffd-oracle-free",
-            "title": "Oracle Cloud 永久免費主機（Arm 最高 4 核 24GB RAM）",
+            "title": "Oracle Cloud 永久免費主機（Arm 最高 4 核 24GB 記憶體）",
             "url": "https://www.oracle.com/cloud/free/",
             "deal_price": "永久免費",
-            "expire_text": "常態 Always Free（需綁卡驗證）",
-            "cond": "2 台 AMD 微型機＋Arm Ampere 最高 4 OCPU / 24GB RAM＋200GB 儲存（綁卡僅驗證身分，手動升級才計費）",
-            "note": "雲端界最慷慨永久免費 VM，跑自動化機器人或側專案超省錢（熱門區偶爾缺貨）。",
-            "filter_pass": "free-for.dev 查證 · 官網 HTTP 200 · Always Free 方案",
+            "expire_text": "常態永久免費（需綁卡驗證）",
+            "cond": "2 台 AMD 微型機＋Arm Ampere 最高 4 核 / 24GB 記憶體＋200GB 儲存（綁卡僅驗證身分，手動升級才計費）",
+            "note": "雲端界最慷慨永久免費主機，跑自動化機器人或側專案超省錢（熱門區偶爾缺貨）。",
+            "filter_pass": "free-for.dev 查證 · 官網 HTTP 200 · 永久免費方案",
         },
         {
             "id": "grant-ffd-supabase",
@@ -222,7 +250,7 @@ def fetch_free_for_dev_grants(limit: int = 7) -> list[dict]:
             "deal_price": "永久免費",
             "expire_text": "常態免費層（免信用卡）",
             "cond": "2 個活躍專案、500MB Postgres、50,000 MAU 驗證、1GB 檔案空間（7 天閒置暫停可重啟）",
-            "note": "開源 Firebase 替代方案，MVP 與個人小工具免自架資料庫。",
+            "note": "開源資料庫替代方案，原型開發與個人小工具免自架資料庫。",
             "filter_pass": "free-for.dev 查證 · 官網 HTTP 200 · 免信用卡免費層",
         },
         {
@@ -247,7 +275,7 @@ def fetch_free_for_dev_grants(limit: int = 7) -> list[dict]:
         },
         {
             "id": "grant-ffd-figma",
-            "title": "Figma Starter 免費設計與 FigJam 白板協作",
+            "title": "Figma 免費入門版設計與 FigJam 白板協作",
             "url": "https://www.figma.com/pricing/",
             "deal_price": "永久免費",
             "expire_text": "常態免費層（免信用卡）",
@@ -272,7 +300,7 @@ def fetch_free_for_dev_grants(limit: int = 7) -> list[dict]:
             "baseline_note": f"免費層條件：{s['cond']}｜來源：free-for.dev",
             "filter_pass": s["filter_pass"],
             "action_type": "guide_modal",
-            "how_to_claim": f"1. 前往官網免費註冊帳號（{s['expire_text']}）。\n2. 選擇 Free / Starter 方案開通。\n3. 免費額度上限：{s['cond']}。",
+            "how_to_claim": f"1. 前往官網免費註冊帳號（{s['expire_text']}）。\n2. 選擇免費方案開通。\n3. 免費額度上限：{s['cond']}。",
         }
         for s in specs[:limit]
     ]

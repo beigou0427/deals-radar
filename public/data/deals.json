@@ -1,20 +1,20 @@
 {
-  "updated_at": "2026-12-22T15:25:39+08:00",
+  "updated_at": "2026-12-22T16:07:24+08:00",
   "items": [
     {
       "id": "ptt-life-m-1797784995-a-7f6",
       "title": "[情報] 蝦皮今天簽到加送5蝦幣",
       "category": "eat_drink",
       "original_price": null,
-      "deal_price": "🔥 57 推",
+      "deal_price": "🔥 58 推",
       "code": null,
       "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1797784995.A.7F6.html",
       "expire_text": "PTT 情報日期：12/21",
-      "source_note": "PTT Lifeismoney 省錢板（57 推 · 12/21），點下方看 PTT 原文與推文回報。",
+      "source_note": "PTT Lifeismoney 省錢板（58 推 · 12/21），點下方看 PTT 原文與推文回報。",
       "pinned": false,
       "image": null,
-      "baseline_note": "社群熱度：PTT Lifeismoney 57 推（12/21，未附市價基準）",
-      "filter_pass": "PTT [情報] 非回文 · 57 推（門檻 ≥10 推）· 近 3 天內",
+      "baseline_note": "社群熱度：PTT Lifeismoney 58 推（12/21，未附市價基準）",
+      "filter_pass": "PTT [情報] 非回文 · 58 推（門檻 ≥10 推）· 近 3 天內",
       "action_type": "direct_link"
     },
     {
@@ -22,15 +22,15 @@
       "title": "[情報] 星巴克 12/22買一送一",
       "category": "eat_drink",
       "original_price": null,
-      "deal_price": "🔥 55 推",
+      "deal_price": "🔥 56 推",
       "code": null,
       "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1797852472.A.1C5.html",
       "expire_text": "PTT 情報日期：12/21",
-      "source_note": "PTT Lifeismoney 省錢板（55 推 · 12/21），點下方看 PTT 原文與推文回報。",
+      "source_note": "PTT Lifeismoney 省錢板（56 推 · 12/21），點下方看 PTT 原文與推文回報。",
       "pinned": false,
       "image": null,
-      "baseline_note": "社群熱度：PTT Lifeismoney 55 推（12/21，未附市價基準）",
-      "filter_pass": "PTT [情報] 非回文 · 55 推（門檻 ≥10 推）· 近 3 天內",
+      "baseline_note": "社群熱度：PTT Lifeismoney 56 推（12/21，未附市價基準）",
+      "filter_pass": "PTT [情報] 非回文 · 56 推（門檻 ≥10 推）· 近 3 天內",
       "action_type": "direct_link"
     },
     {
@@ -178,6 +178,22 @@
       "action_type": "direct_link"
     },
     {
+      "id": "ptt-life-m-1797817377-a-794",
+      "title": "[情報] 12月第三輪JCB悠遊聯名卡自動加值10%回饋",
+      "category": "eat_drink",
+      "original_price": null,
+      "deal_price": "🔥 11 推",
+      "code": null,
+      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1797817377.A.794.html",
+      "expire_text": "PTT 情報日期：12/21",
+      "source_note": "PTT Lifeismoney 省錢板（11 推 · 12/21），點下方看 PTT 原文與推文回報。",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "社群熱度：PTT Lifeismoney 11 推（12/21，未附市價基準）",
+      "filter_pass": "PTT [情報] 非回文 · 11 推（門檻 ≥10 推）· 近 3 天內",
+      "action_type": "direct_link"
+    },
+    {
       "id": "ptt-life-m-1797821437-a-f07",
       "title": "[情報] 黑松聖誕老人實習生/line社群集章",
       "category": "eat_drink",
@@ -185,22 +201,6 @@
       "deal_price": "🔥 10 推",
       "code": null,
       "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1797821437.A.F07.html",
-      "expire_text": "PTT 情報日期：12/21",
-      "source_note": "PTT Lifeismoney 省錢板（10 推 · 12/21），點下方看 PTT 原文與推文回報。",
-      "pinned": false,
-      "image": null,
-      "baseline_note": "社群熱度：PTT Lifeismoney 10 推（12/21，未附市價基準）",
-      "filter_pass": "PTT [情報] 非回文 · 10 推（門檻 ≥10 推）· 近 3 天內",
-      "action_type": "direct_link"
-    },
-    {
-      "id": "ptt-life-m-1797817377-a-794",
-      "title": "[情報] 12月第三輪JCB悠遊聯名卡自動加值10%回饋",
-      "category": "eat_drink",
-      "original_price": null,
-      "deal_price": "🔥 10 推",
-      "code": null,
-      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1797817377.A.794.html",
       "expire_text": "PTT 情報日期：12/21",
       "source_note": "PTT Lifeismoney 省錢板（10 推 · 12/21），點下方看 PTT 原文與推文回報。",
       "pinned": false,
@@ -244,7 +244,7 @@
     },
     {
       "id": "grant-official-gcp-free",
-      "title": "Google Cloud 新戶免費試用額度（US$300＋Always Free）",
+      "title": "Google Cloud 新戶免費試用額度（US$300＋永久免費層）",
       "category": "grant",
       "original_price": null,
       "deal_price": "免費 US$300",
@@ -257,7 +257,7 @@
       "baseline_note": "額度 免費 US$300｜門檻：新註冊 Google Cloud 帳號免公司登記（含永久免費層方案）｜常態開放（註冊後 90 天內使用）",
       "filter_pass": "Google Cloud 官方頁實測 HTTP 200 確認「$300」· 免公司登記低門檻",
       "action_type": "guide_modal",
-      "how_to_claim": "1. 使用尚未開通過 GCP 的 Google 帳號前往官網註冊。\n2. 完成信用卡身分驗證（試用期 US$300 內不自動扣款）。\n3. 90 天內抵用雲端主機與 API，結束後仍可續用 Always Free。"
+      "how_to_claim": "1. 使用尚未開通過 GCP 的 Google 帳號前往官網註冊。\n2. 完成信用卡身分驗證（試用期 US$300 內不自動扣款）。\n3. 90 天內抵用雲端主機與 API，結束後仍可續用永久免費層。"
     },
     {
       "id": "grant-official-aws-free",
@@ -278,50 +278,50 @@
     },
     {
       "id": "grant-devpost-31572",
-      "title": "Codegeist 2026: Build with context. Ship with confidence.",
+      "title": "Codegeist 2026: Build with context. Ship with confidence.（線上黑客松競賽）",
       "category": "grant",
       "original_price": null,
       "deal_price": "總獎金 US$120,000",
       "code": null,
       "url": "https://codegeist2026.devpost.com/",
-      "expire_text": "截止：Oct 27 - Dec 22, 2026（about 13 hours left）",
+      "expire_text": "截止：10月27日 - 12月22日, 2026（約剩 12 小時）",
       "source_note": "Devpost 公開線上競賽獎金池，全球皆可免費報名組隊（無保證獲獎，請確認賽制資格）。",
       "pinned": false,
       "image": null,
-      "baseline_note": "總獎金 US$120,000｜門檻：公開線上免費報名（免公司登記）｜剩餘 about 13 hours left",
-      "filter_pass": "Devpost 公開 API · 線上開放報名 · 總獎金 ≥ US$25,000 · 依截止日優先",
+      "baseline_note": "總獎金 US$120,000｜門檻：公開線上免費報名（免公司登記）｜約剩 12 小時",
+      "filter_pass": "Devpost 公開介面 · 線上開放報名 · 總獎金 ≥ US$25,000 · 依截止日優先",
       "action_type": "direct_link"
     },
     {
       "id": "grant-devpost-32319",
-      "title": "ForgeHacks December 2026",
+      "title": "ForgeHacks December 2026（線上黑客松競賽）",
       "category": "grant",
       "original_price": null,
       "deal_price": "總獎金 US$33,001",
       "code": null,
       "url": "https://forgehacks-december-2026.devpost.com/",
-      "expire_text": "截止：Dec 20 - 27, 2026（5 days left）",
+      "expire_text": "截止：12月20日 - 27, 2026（剩 5 天）",
       "source_note": "Devpost 公開線上競賽獎金池，全球皆可免費報名組隊（無保證獲獎，請確認賽制資格）。",
       "pinned": false,
       "image": null,
-      "baseline_note": "總獎金 US$33,001｜門檻：公開線上免費報名（免公司登記）｜剩餘 5 days left",
-      "filter_pass": "Devpost 公開 API · 線上開放報名 · 總獎金 ≥ US$25,000 · 依截止日優先",
+      "baseline_note": "總獎金 US$33,001｜門檻：公開線上免費報名（免公司登記）｜剩 5 天",
+      "filter_pass": "Devpost 公開介面 · 線上開放報名 · 總獎金 ≥ US$25,000 · 依截止日優先",
       "action_type": "direct_link"
     },
     {
       "id": "grant-devpost-32395",
-      "title": "checkpoint x lineage — unfinished business",
+      "title": "checkpoint x lineage — unfinished business（線上黑客松競賽）",
       "category": "grant",
       "original_price": null,
       "deal_price": "總獎金 US$25,563",
       "code": null,
       "url": "https://checkpoint-x-lineage.devpost.com/",
-      "expire_text": "截止：Dec 21 - 27, 2026（5 days left）",
+      "expire_text": "截止：12月21日 - 27, 2026（剩 5 天）",
       "source_note": "Devpost 公開線上競賽獎金池，全球皆可免費報名組隊（無保證獲獎，請確認賽制資格）。",
       "pinned": false,
       "image": null,
-      "baseline_note": "總獎金 US$25,563｜門檻：公開線上免費報名（免公司登記）｜剩餘 5 days left",
-      "filter_pass": "Devpost 公開 API · 線上開放報名 · 總獎金 ≥ US$25,000 · 依截止日優先",
+      "baseline_note": "總獎金 US$25,563｜門檻：公開線上免費報名（免公司登記）｜剩 5 天",
+      "filter_pass": "Devpost 公開介面 · 線上開放報名 · 總獎金 ≥ US$25,000 · 依截止日優先",
       "action_type": "direct_link"
     },
     {
@@ -339,7 +339,7 @@
       "baseline_note": "免費層條件：個人方案最多 3 位使用者、100 台裝置（支援 Mac/iOS/Windows/Android/Linux）｜來源：free-for.dev",
       "filter_pass": "free-for.dev 查證 · 官網 HTTP 200 · 免信用卡永久免費層",
       "action_type": "guide_modal",
-      "how_to_claim": "1. 前往官網免費註冊帳號（常態免費層（免信用卡））。\n2. 選擇 Free / Starter 方案開通。\n3. 免費額度上限：個人方案最多 3 位使用者、100 台裝置（支援 Mac/iOS/Windows/Android/Linux）。",
+      "how_to_claim": "1. 前往官網免費註冊帳號（常態免費層（免信用卡））。\n2. 選擇免費方案開通。\n3. 免費額度上限：個人方案最多 3 位使用者、100 台裝置（支援 Mac/iOS/Windows/Android/Linux）。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -363,7 +363,7 @@
       "baseline_note": "免費層條件：不限頻寬與請求數、自動 HTTPS、每月 500 次免費建置（含 Workers 每日 10 萬次請求）｜來源：free-for.dev",
       "filter_pass": "free-for.dev 查證 · 官網 HTTP 200 · 免信用卡永久免費層",
       "action_type": "guide_modal",
-      "how_to_claim": "1. 前往官網免費註冊帳號（常態免費層（免信用卡））。\n2. 選擇 Free / Starter 方案開通。\n3. 免費額度上限：不限頻寬與請求數、自動 HTTPS、每月 500 次免費建置（含 Workers 每日 10 萬次請求）。",
+      "how_to_claim": "1. 前往官網免費註冊帳號（常態免費層（免信用卡））。\n2. 選擇免費方案開通。\n3. 免費額度上限：不限頻寬與請求數、自動 HTTPS、每月 500 次免費建置（含 Workers 每日 10 萬次請求）。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -374,20 +374,20 @@
     },
     {
       "id": "grant-ffd-oracle-free",
-      "title": "Oracle Cloud 永久免費主機（Arm 最高 4 核 24GB RAM）",
+      "title": "Oracle Cloud 永久免費主機（Arm 最高 4 核 24GB 記憶體）",
       "category": "grant",
       "original_price": null,
       "deal_price": "永久免費",
       "code": null,
       "url": "https://www.oracle.com/cloud/free/",
-      "expire_text": "常態 Always Free（需綁卡驗證）",
-      "source_note": "雲端界最慷慨永久免費 VM，跑自動化機器人或側專案超省錢（熱門區偶爾缺貨）。",
+      "expire_text": "常態永久免費（需綁卡驗證）",
+      "source_note": "雲端界最慷慨永久免費主機，跑自動化機器人或側專案超省錢（熱門區偶爾缺貨）。",
       "pinned": false,
       "image": null,
-      "baseline_note": "免費層條件：2 台 AMD 微型機＋Arm Ampere 最高 4 OCPU / 24GB RAM＋200GB 儲存（綁卡僅驗證身分，手動升級才計費）｜來源：free-for.dev",
-      "filter_pass": "free-for.dev 查證 · 官網 HTTP 200 · Always Free 方案",
+      "baseline_note": "免費層條件：2 台 AMD 微型機＋Arm Ampere 最高 4 核 / 24GB 記憶體＋200GB 儲存（綁卡僅驗證身分，手動升級才計費）｜來源：free-for.dev",
+      "filter_pass": "free-for.dev 查證 · 官網 HTTP 200 · 永久免費方案",
       "action_type": "guide_modal",
-      "how_to_claim": "1. 前往官網免費註冊帳號（常態 Always Free（需綁卡驗證））。\n2. 選擇 Free / Starter 方案開通。\n3. 免費額度上限：2 台 AMD 微型機＋Arm Ampere 最高 4 OCPU / 24GB RAM＋200GB 儲存（綁卡僅驗證身分，手動升級才計費）。",
+      "how_to_claim": "1. 前往官網免費註冊帳號（常態永久免費（需綁卡驗證））。\n2. 選擇免費方案開通。\n3. 免費額度上限：2 台 AMD 微型機＋Arm Ampere 最高 4 核 / 24GB 記憶體＋200GB 儲存（綁卡僅驗證身分，手動升級才計費）。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -405,13 +405,13 @@
       "code": null,
       "url": "https://supabase.com/pricing",
       "expire_text": "常態免費層（免信用卡）",
-      "source_note": "開源 Firebase 替代方案，MVP 與個人小工具免自架資料庫。",
+      "source_note": "開源資料庫替代方案，原型開發與個人小工具免自架資料庫。",
       "pinned": false,
       "image": null,
       "baseline_note": "免費層條件：2 個活躍專案、500MB Postgres、50,000 MAU 驗證、1GB 檔案空間（7 天閒置暫停可重啟）｜來源：free-for.dev",
       "filter_pass": "free-for.dev 查證 · 官網 HTTP 200 · 免信用卡免費層",
       "action_type": "guide_modal",
-      "how_to_claim": "1. 前往官網免費註冊帳號（常態免費層（免信用卡））。\n2. 選擇 Free / Starter 方案開通。\n3. 免費額度上限：2 個活躍專案、500MB Postgres、50,000 MAU 驗證、1GB 檔案空間（7 天閒置暫停可重啟）。",
+      "how_to_claim": "1. 前往官網免費註冊帳號（常態免費層（免信用卡））。\n2. 選擇免費方案開通。\n3. 免費額度上限：2 個活躍專案、500MB Postgres、50,000 MAU 驗證、1GB 檔案空間（7 天閒置暫停可重啟）。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -435,7 +435,7 @@
       "baseline_note": "免費層條件：每月 3,000 封交易／通知信（每日上限 100 封），支援自訂網域寄信｜來源：free-for.dev",
       "filter_pass": "free-for.dev 查證 · 官網 HTTP 200 · 免信用卡免費層",
       "action_type": "guide_modal",
-      "how_to_claim": "1. 前往官網免費註冊帳號（常態免費層（免信用卡））。\n2. 選擇 Free / Starter 方案開通。\n3. 免費額度上限：每月 3,000 封交易／通知信（每日上限 100 封），支援自訂網域寄信。",
+      "how_to_claim": "1. 前往官網免費註冊帳號（常態免費層（免信用卡））。\n2. 選擇免費方案開通。\n3. 免費額度上限：每月 3,000 封交易／通知信（每日上限 100 封），支援自訂網域寄信。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -459,7 +459,7 @@
       "baseline_note": "免費層條件：50 個監控點、每 5 分鐘自動巡檢 HTTP／Ping／關鍵字並發斷線通知｜來源：free-for.dev",
       "filter_pass": "free-for.dev 查證 · 官網 HTTP 200 · 免信用卡免費層",
       "action_type": "guide_modal",
-      "how_to_claim": "1. 前往官網免費註冊帳號（常態免費層（免信用卡））。\n2. 選擇 Free / Starter 方案開通。\n3. 免費額度上限：50 個監控點、每 5 分鐘自動巡檢 HTTP／Ping／關鍵字並發斷線通知。",
+      "how_to_claim": "1. 前往官網免費註冊帳號（常態免費層（免信用卡））。\n2. 選擇免費方案開通。\n3. 免費額度上限：50 個監控點、每 5 分鐘自動巡檢 HTTP／Ping／關鍵字並發斷線通知。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -470,7 +470,7 @@
     },
     {
       "id": "grant-ffd-figma",
-      "title": "Figma Starter 免費設計與 FigJam 白板協作",
+      "title": "Figma 免費入門版設計與 FigJam 白板協作",
       "category": "grant",
       "original_price": null,
       "deal_price": "永久免費",
@@ -483,7 +483,7 @@
       "baseline_note": "免費層條件：個人無限草稿檔、線上介面設計與 FigJam 協作白板，免裝軟體瀏覽器直開｜來源：free-for.dev",
       "filter_pass": "free-for.dev 查證 · 官網 HTTP 200 · 免信用卡免費層",
       "action_type": "guide_modal",
-      "how_to_claim": "1. 前往官網免費註冊帳號（常態免費層（免信用卡））。\n2. 選擇 Free / Starter 方案開通。\n3. 免費額度上限：個人無限草稿檔、線上介面設計與 FigJam 協作白板，免裝軟體瀏覽器直開。",
+      "how_to_claim": "1. 前往官網免費註冊帳號（常態免費層（免信用卡））。\n2. 選擇免費方案開通。\n3. 免費額度上限：個人無限草稿檔、線上介面設計與 FigJam 協作白板，免裝軟體瀏覽器直開。",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -814,18 +814,18 @@
     },
     {
       "id": "gamerpower-3328",
-      "title": "Best Plumber (IndieGala) Giveaway",
+      "title": "Best Plumber (IndieGala)（限時免費遊戲）",
       "category": "game_code",
       "original_price": "$29.99",
       "deal_price": "免費",
       "code": null,
       "url": "https://www.gamerpower.com/open/best-plumber-pc-giveaway",
       "expire_text": "限時領取，領完／到期為止",
-      "source_note": "PC, DRM-Free 限免，點進去照步驟領取入庫，領了就是你的。",
+      "source_note": "PC, 免 DRM 版 限免，點進去照步驟領取入庫，領了就是你的。",
       "pinned": false,
       "image": "https://www.gamerpower.com/offers/1b/68f40b259de93.jpg",
       "baseline_note": "基準對照：原價 $29.99，目前限時免費",
-      "filter_pass": "PC, DRM-Free 正版限免 · 依熱門度排序",
+      "filter_pass": "PC, 免 DRM 版 正版限免 · 依熱門度排序",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -837,18 +837,18 @@
     },
     {
       "id": "gamerpower-3331",
-      "title": "Last Room (IndieGala) Giveaway",
+      "title": "Last Room (IndieGala)（限時免費遊戲）",
       "category": "game_code",
       "original_price": "$29.99",
       "deal_price": "免費",
       "code": null,
       "url": "https://www.gamerpower.com/open/last-room-pc-giveaway",
       "expire_text": "限時領取，領完／到期為止",
-      "source_note": "PC, DRM-Free 限免，點進去照步驟領取入庫，領了就是你的。",
+      "source_note": "PC, 免 DRM 版 限免，點進去照步驟領取入庫，領了就是你的。",
       "pinned": false,
       "image": "https://www.gamerpower.com/offers/1b/68f91bd81c328.jpg",
       "baseline_note": "基準對照：原價 $29.99，目前限時免費",
-      "filter_pass": "PC, DRM-Free 正版限免 · 依熱門度排序",
+      "filter_pass": "PC, 免 DRM 版 正版限免 · 依熱門度排序",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -860,18 +860,18 @@
     },
     {
       "id": "gamerpower-3334",
-      "title": "Mysterious House (IndieGala) Giveaway",
+      "title": "Mysterious House (IndieGala)（限時免費遊戲）",
       "category": "game_code",
       "original_price": "$0.99",
       "deal_price": "免費",
       "code": null,
       "url": "https://www.gamerpower.com/open/mysterious-house-pc-giveaway",
       "expire_text": "限時領取，領完／到期為止",
-      "source_note": "PC, DRM-Free 限免，點進去照步驟領取入庫，領了就是你的。",
+      "source_note": "PC, 免 DRM 版 限免，點進去照步驟領取入庫，領了就是你的。",
       "pinned": false,
       "image": "https://www.gamerpower.com/offers/1b/68fcca241e9d0.jpg",
       "baseline_note": "基準對照：原價 $0.99，目前限時免費",
-      "filter_pass": "PC, DRM-Free 正版限免 · 依熱門度排序",
+      "filter_pass": "PC, 免 DRM 版 正版限免 · 依熱門度排序",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -883,18 +883,18 @@
     },
     {
       "id": "gamerpower-3340",
-      "title": "ANCIENT EVIL (IndieGala) Giveaway",
+      "title": "ANCIENT EVIL (IndieGala)（限時免費遊戲）",
       "category": "game_code",
       "original_price": "$4.99",
       "deal_price": "免費",
       "code": null,
       "url": "https://www.gamerpower.com/open/ancient-evil-pc-giveaway",
       "expire_text": "限時領取，領完／到期為止",
-      "source_note": "PC, DRM-Free 限免，點進去照步驟領取入庫，領了就是你的。",
+      "source_note": "PC, 免 DRM 版 限免，點進去照步驟領取入庫，領了就是你的。",
       "pinned": false,
       "image": "https://www.gamerpower.com/offers/1b/69024dade7c16.jpg",
       "baseline_note": "基準對照：原價 $4.99，目前限時免費",
-      "filter_pass": "PC, DRM-Free 正版限免 · 依熱門度排序",
+      "filter_pass": "PC, 免 DRM 版 正版限免 · 依熱門度排序",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -906,18 +906,18 @@
     },
     {
       "id": "gamerpower-3346",
-      "title": "My Darkest Witch (IndieGala) Giveaway",
+      "title": "My Darkest Witch (IndieGala)（限時免費遊戲）",
       "category": "game_code",
       "original_price": "$4.99",
       "deal_price": "免費",
       "code": null,
       "url": "https://www.gamerpower.com/open/my-darkest-witch-pc-giveaway",
       "expire_text": "限時領取，領完／到期為止",
-      "source_note": "PC, DRM-Free 限免，點進去照步驟領取入庫，領了就是你的。",
+      "source_note": "PC, 免 DRM 版 限免，點進去照步驟領取入庫，領了就是你的。",
       "pinned": false,
       "image": "https://www.gamerpower.com/offers/1b/69061997da81d.jpg",
       "baseline_note": "基準對照：原價 $4.99，目前限時免費",
-      "filter_pass": "PC, DRM-Free 正版限免 · 依熱門度排序",
+      "filter_pass": "PC, 免 DRM 版 正版限免 · 依熱門度排序",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -929,7 +929,7 @@
     },
     {
       "id": "gamerpower-3861",
-      "title": "Rulebound (itch.io) Giveaway",
+      "title": "Rulebound (itch.io)（限時免費遊戲）",
       "category": "game_code",
       "original_price": "$6.99",
       "deal_price": "免費",
@@ -952,7 +952,7 @@
     },
     {
       "id": "gamerpower-3876",
-      "title": "Wondering Heart (Epic Games) Giveaway",
+      "title": "Wondering Heart (Epic Games)（限時免費遊戲）",
       "category": "game_code",
       "original_price": "$4.99",
       "deal_price": "免費",
@@ -975,7 +975,7 @@
     },
     {
       "id": "gamerpower-3877",
-      "title": "PInlody Midnight Gold (Epic Games) Giveaway",
+      "title": "PInlody Midnight Gold (Epic Games)（限時免費遊戲）",
       "category": "game_code",
       "original_price": "$4.99",
       "deal_price": "免費",
@@ -998,7 +998,7 @@
     },
     {
       "id": "gamerpower-3878",
-      "title": "TTPK (Stove) Giveaway",
+      "title": "TTPK (Stove)（限時免費遊戲）",
       "category": "game_code",
       "original_price": "$2.99",
       "deal_price": "免費",
@@ -1021,7 +1021,7 @@
     },
     {
       "id": "gamerpower-3886",
-      "title": "Bunnyhop (Epic Games) Giveaway",
+      "title": "Bunnyhop (Epic Games)（限時免費遊戲）",
       "category": "game_code",
       "original_price": "$4.99",
       "deal_price": "免費",
@@ -1044,7 +1044,7 @@
     },
     {
       "id": "cheapshark-305785",
-      "title": "- Demonic Mahjong",
+      "title": "Demonic Mahjong（限時免費遊戲）",
       "category": "game_code",
       "original_price": "US$16.99",
       "deal_price": "免費",
@@ -1068,7 +1068,7 @@
     },
     {
       "id": "cheapshark-165849",
-      "title": "The Incredible Adventures of Van Helsing Anthology",
+      "title": "The Incredible Adventures of Van Helsing Anthology（PC 遊戲特價）",
       "category": "game_code",
       "original_price": "US$74.99",
       "deal_price": "US$5.95",
@@ -1092,7 +1092,7 @@
     },
     {
       "id": "cheapshark-252842",
-      "title": "LEGO Star Wars: The Skywalker Saga Galactic Edition",
+      "title": "LEGO Star Wars: The Skywalker Saga Galactic Edition（PC 遊戲史低特價）",
       "category": "game_code",
       "original_price": "US$69.99",
       "deal_price": "US$5.77",
@@ -1109,7 +1109,7 @@
     },
     {
       "id": "cheapshark-237067",
-      "title": "Middle-earth: The Shadow Bundle",
+      "title": "Middle-earth: The Shadow Bundle（PC 遊戲特價）",
       "category": "game_code",
       "original_price": "US$69.99",
       "deal_price": "US$5.90",
@@ -1133,7 +1133,7 @@
     },
     {
       "id": "cheapshark-291975",
-      "title": "Dying Light 2: Stay Human Digital Extras Edition",
+      "title": "Dying Light 2: Stay Human Digital Extras Edition（PC 遊戲特價）",
       "category": "game_code",
       "original_price": "US$69.99",
       "deal_price": "US$6.99",
@@ -1150,7 +1150,7 @@
     },
     {
       "id": "cheapshark-256277",
-      "title": "EA SPORTS PGA TOUR",
+      "title": "EA SPORTS PGA TOUR（PC 遊戲史低特價）",
       "category": "game_code",
       "original_price": "US$69.99",
       "deal_price": "US$6.99",
@@ -1166,18 +1166,62 @@
       "action_type": "direct_link"
     },
     {
+      "id": "gotd-unhackme-19-0",
+      "title": "UnHackMe 19.0（每日正版限免軟體）",
+      "category": "app_free",
+      "original_price": null,
+      "deal_price": "限免",
+      "code": null,
+      "url": "https://www.giveawayoftheday.com/unhackme-19-0/",
+      "expire_text": "發佈：2026-12-22，通常 24 小時內限免（點擊確認是否有效）",
+      "source_note": "Giveaway of the Day 每日正版限免軟體，通常僅限 24 小時免費下載啟用，點入依頁內步驟領取。",
+      "pinned": false,
+      "image": "https://giveawayoftheday.com/wp-content/uploads/2023/04/10c10085fc8fe158b9b43c425d05dd4e.png",
+      "filter_pass": "每日正版限免精選最新前 5 筆",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "100% 免費領取（免付費）"
+        }
+      ],
+      "action_type": "direct_link"
+    },
+    {
+      "id": "gotd-christmas-2026-giveaway-party",
+      "title": "Christmas 2026 Giveaway Party（每日正版限免軟體）",
+      "category": "app_free",
+      "original_price": null,
+      "deal_price": "限免",
+      "code": null,
+      "url": "https://www.giveawayoftheday.com/christmas-2026-giveaway-party/",
+      "expire_text": "發佈：2026-12-22，通常 24 小時內限免（點擊確認是否有效）",
+      "source_note": "Giveaway of the Day 每日正版限免軟體，通常僅限 24 小時免費下載啟用，點入依頁內步驟領取。",
+      "pinned": false,
+      "image": "https://giveawayoftheday.com/wp-content/uploads/2026/12/a9fc6335300e76abed7dfcb67a732bcf.png",
+      "filter_pass": "每日正版限免精選最新前 5 筆",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "100% 免費領取（免付費）"
+        }
+      ],
+      "action_type": "direct_link"
+    },
+    {
       "id": "gotd-mobikin-assistant-for-android-5-4-67",
-      "title": "MobiKin Assistant for Android 5.4.67",
+      "title": "MobiKin Assistant for Android 5.4.67（每日正版限免軟體）",
       "category": "app_free",
       "original_price": null,
       "deal_price": "限免",
       "code": null,
       "url": "https://www.giveawayoftheday.com/mobikin-assistant-for-android-5-4-67/",
       "expire_text": "發佈：2026-12-21，通常 24 小時內限免（點擊確認是否有效）",
-      "source_note": "Giveaway of the Day 每日正版限免。Looking for a simple way to manage your Android device? Then this MobiKin Assistant for Android could be the i",
+      "source_note": "Giveaway of the Day 每日正版限免軟體，通常僅限 24 小時免費下載啟用，點入依頁內步驟領取。",
       "pinned": false,
       "image": "https://giveawayoftheday.com/wp-content/uploads/2022/05/170b3ee2dc23246d29789dc6b73cc11c.png",
-      "filter_pass": "Giveaway of the Day 每日正版限免最新前 5 筆",
+      "filter_pass": "每日正版限免精選最新前 5 筆",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -1189,17 +1233,17 @@
     },
     {
       "id": "gotd-display-fonts-collection",
-      "title": "Display Fonts Collection",
+      "title": "Display Fonts Collection（每日正版限免軟體）",
       "category": "app_free",
       "original_price": null,
       "deal_price": "限免",
       "code": null,
       "url": "https://www.giveawayoftheday.com/display-fonts-collection/",
       "expire_text": "發佈：2026-12-20，通常 24 小時內限免（點擊確認是否有效）",
-      "source_note": "Giveaway of the Day 每日正版限免。This pack includes 19 wonderful fonts with a unique, detailed and handmade look. These fonts look amazing in a",
+      "source_note": "Giveaway of the Day 每日正版限免軟體，通常僅限 24 小時免費下載啟用，點入依頁內步驟領取。",
       "pinned": false,
       "image": "https://giveawayoftheday.com/wp-content/uploads/2026/11/2adfb7c53f39040adceac05f520873a9.jpg",
-      "filter_pass": "Giveaway of the Day 每日正版限免最新前 5 筆",
+      "filter_pass": "每日正版限免精選最新前 5 筆",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -1211,61 +1255,17 @@
     },
     {
       "id": "gotd-leawo-dvd-ripper-13-0-2-0",
-      "title": "Leawo DVD Ripper 13.0.2.0",
+      "title": "Leawo DVD Ripper 13.0.2.0（每日正版限免軟體）",
       "category": "app_free",
       "original_price": null,
       "deal_price": "限免",
       "code": null,
       "url": "https://www.giveawayoftheday.com/leawo-dvd-ripper-13-0-2-0/",
       "expire_text": "發佈：2026-12-19，通常 24 小時內限免（點擊確認是否有效）",
-      "source_note": "Giveaway of the Day 每日正版限免。Please note: Leawo DVD Ripper works as a module of Leawo Prof. Media suite! Leawo DVD Ripper allows you to dec",
+      "source_note": "Giveaway of the Day 每日正版限免軟體，通常僅限 24 小時免費下載啟用，點入依頁內步驟領取。",
       "pinned": false,
       "image": "https://giveawayoftheday.com/wp-content/uploads/2018/06/f5db8b0e79df4b7362266543eb458696.png",
-      "filter_pass": "Giveaway of the Day 每日正版限免最新前 5 筆",
-      "deal_tags": [
-        {
-          "label": "免費拿",
-          "tone": "free",
-          "basis": "100% 免費領取（免付費）"
-        }
-      ],
-      "action_type": "direct_link"
-    },
-    {
-      "id": "gotd-coolmuster-pdf-creator-pro-2-7-3-2",
-      "title": "Coolmuster PDF Creator Pro 2.7.3",
-      "category": "app_free",
-      "original_price": null,
-      "deal_price": "限免",
-      "code": null,
-      "url": "https://www.giveawayoftheday.com/coolmuster-pdf-creator-pro-2-7-3-2/",
-      "expire_text": "發佈：2026-12-18，通常 24 小時內限免（點擊確認是否有效）",
-      "source_note": "Giveaway of the Day 每日正版限免。Manage various files on computer is a panic thing. So why don't you convert all similar or related files into",
-      "pinned": false,
-      "image": "https://giveawayoftheday.com/wp-content/uploads/2024/01/d8b24e5631d3bfc2f0f5b3f57a7c3dfd.png",
-      "filter_pass": "Giveaway of the Day 每日正版限免最新前 5 筆",
-      "deal_tags": [
-        {
-          "label": "免費拿",
-          "tone": "free",
-          "basis": "100% 免費領取（免付費）"
-        }
-      ],
-      "action_type": "direct_link"
-    },
-    {
-      "id": "gotd-softorbits-photo-retoucher-pro-14-10",
-      "title": "SoftOrbits Photo Retoucher Pro 14.10",
-      "category": "app_free",
-      "original_price": null,
-      "deal_price": "限免",
-      "code": null,
-      "url": "https://www.giveawayoftheday.com/softorbits-photo-retoucher-pro-14-10/",
-      "expire_text": "發佈：2026-12-17，通常 24 小時內限免（點擊確認是否有效）",
-      "source_note": "Giveaway of the Day 每日正版限免。Enhance your photography experience with SoftOrbits Photo Retoucher PRO, a versatile software designed to brin",
-      "pinned": false,
-      "image": "https://giveawayoftheday.com/wp-content/uploads/2019/09/536ca017f3cd396989f9052acac8a5b3.png",
-      "filter_pass": "Giveaway of the Day 每日正版限免最新前 5 筆",
+      "filter_pass": "每日正版限免精選最新前 5 筆",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -1277,17 +1277,17 @@
     },
     {
       "id": "sos-free-ai-automator-100-discount",
-      "title": "AI Automator",
+      "title": "AI Automator（正版限時免費軟體）",
       "category": "app_free",
       "original_price": null,
       "deal_price": "限免",
       "code": null,
       "url": "https://sharewareonsale.com/s/free-ai-automator-100-discount",
-      "expire_text": "發佈：2026-12-21，SharewareOnSale 限時 100% 免費",
-      "source_note": "SharewareOnSale 正版限免。Run scheduled prompts AI Automator is a lightweight Windows desktop utility that lets you schedule, manage, an",
+      "expire_text": "發佈：2026-12-21，限時 100% 免費",
+      "source_note": "SharewareOnSale 限時 100% 免費正版軟體／素材，領取前請確認支援系統與授權條件。",
       "pinned": false,
       "image": null,
-      "filter_pass": "SharewareOnSale 進行中活動僅篩 100% 免費（排除付費折扣）",
+      "filter_pass": "進行中活動僅篩 100% 免費（排除付費折扣）",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -1299,39 +1299,17 @@
     },
     {
       "id": "sos-free-25-christmas-fonts-100-discount",
-      "title": "25 Christmas Fonts",
+      "title": "25 Christmas Fonts（正版限時免費軟體）",
       "category": "app_free",
       "original_price": null,
       "deal_price": "限免",
       "code": null,
       "url": "https://sharewareonsale.com/s/free-25-christmas-fonts-100-discount",
-      "expire_text": "發佈：2026-12-20，SharewareOnSale 限時 100% 免費",
-      "source_note": "SharewareOnSale 正版限免。These fonts are suitable for Christmas cards, wedding invitations, branding, stationery, blog design, custom a",
+      "expire_text": "發佈：2026-12-20，限時 100% 免費",
+      "source_note": "SharewareOnSale 限時 100% 免費正版軟體／素材，領取前請確認支援系統與授權條件。",
       "pinned": false,
       "image": null,
-      "filter_pass": "SharewareOnSale 進行中活動僅篩 100% 免費（排除付費折扣）",
-      "deal_tags": [
-        {
-          "label": "免費拿",
-          "tone": "free",
-          "basis": "100% 免費領取（免付費）"
-        }
-      ],
-      "action_type": "direct_link"
-    },
-    {
-      "id": "sos-free-aomei-backupper-home-100-discount",
-      "title": "AOMEI Backupper Home",
-      "category": "app_free",
-      "original_price": null,
-      "deal_price": "限免",
-      "code": null,
-      "url": "https://sharewareonsale.com/s/free-aomei-backupper-home-100-discount",
-      "expire_text": "發佈：2026-12-19，SharewareOnSale 限時 100% 免費",
-      "source_note": "SharewareOnSale 正版限免。AOMEI Backupper is reliable Windows backup software for PCs and Servers. Protect your OS, files, and apps with",
-      "pinned": false,
-      "image": null,
-      "filter_pass": "SharewareOnSale 進行中活動僅篩 100% 免費（排除付費折扣）",
+      "filter_pass": "進行中活動僅篩 100% 免費（排除付費折扣）",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -2301,7 +2279,7 @@
       "baseline_note": "資格：具認可大專校院 Email 之學生與教職員",
       "filter_pass": "Notion Education 官網實測 HTTP 200",
       "action_type": "guide_modal",
-      "how_to_claim": "1. 以學校教育信箱（如 .edu.tw）註冊或更換 Notion 帳號信箱。\n2. 至 Settings → Upgrade 選擇免費 Education Plus 方案。\n3. 每年自動重新驗證在學信箱即可續用。"
+      "how_to_claim": "1. 以學校教育信箱（如 .edu.tw）註冊或更換 Notion 帳號信箱。\n2. 至「設定 → 升級方案」選擇教育免費 Plus 方案。\n3. 每年自動重新驗證在學信箱即可續用。"
     },
     {
       "id": "student-jetbrains-edu",
@@ -2318,7 +2296,7 @@
       "baseline_note": "資格：正式學位在學學生（學校信箱／ISIC 國際學生證／官方證明）",
       "filter_pass": "JetBrains 官網實測 HTTP 200",
       "action_type": "guide_modal",
-      "how_to_claim": "1. 前往 JetBrains Student Pack 頁面點選 Apply now。\n2. 使用學校信箱或上傳 ISIC／在學證明驗證。\n3. 領取免費個人教育授權並於 IDE 登入啟用（每年可免費續約）。"
+      "how_to_claim": "1. 前往 JetBrains Student Pack 頁面點選「立即申請」。\n2. 使用學校信箱或上傳 ISIC／在學證明驗證。\n3. 領取免費個人教育授權並於 IDE 登入啟用（每年可免費續約）。"
     },
     {
       "id": "student-canva-edu",
@@ -2690,7 +2668,7 @@
       "pinned": false,
       "image": null,
       "expires_at": "2026-12-26",
-      "baseline_note": "兌換計畫：Alaska Mileage Plan 15,000 哩＋稅金 US$42.70｜機型 A350-1000（獨立包廂＋免費 Wi-Fi）",
+      "baseline_note": "兌換計畫：Alaska Mileage Plan 15,000 哩＋稅金 US$42.70｜機型 A350-1000（獨立包廂座椅＋免費無線網路）",
       "filter_pass": "資料來源：seats.aero 官方 MCP 人工實掃（非自動排程）",
       "action_type": "guide_modal",
       "how_to_claim": "1. 點下方連結開啟 seats.aero 該筆航班詳情頁確認快取新鮮度。\n2. 登入 Alaska Airlines 哩程帳號搜尋 2026-12-26 TPE→NRT 星宇 JX804。\n3. 確認最終哩程與稅金金額後開票（餘位隨時變動）。"
@@ -2769,14 +2747,14 @@
     },
     {
       "id": "github-18708860",
-      "title": "tiimgreen/github-cheat-sheet",
+      "title": "tiimgreen/github-cheat-sheet（MIT 開源專案）",
       "category": "dev_tool",
       "original_price": null,
       "deal_price": "免費開源",
       "code": null,
       "url": "https://github.com/tiimgreen/github-cheat-sheet",
       "expire_text": "最後更新 2024-04-15，MIT 授權可商用改造",
-      "source_note": "★ 61,127 · 多語言。A list of cool features of Git and GitHub. 多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
+      "source_note": "GitHub 高星 MIT 開源專案（★ 61,127・主要語言：多語言），多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
       "image": "https://avatars.githubusercontent.com/u/4130574?v=4",
       "filter_pass": "★ 61,127 · MIT 授權 · 未封存 · 最後更新 2024-04-15",
@@ -2784,14 +2762,14 @@
     },
     {
       "id": "github-139824423",
-      "title": "Avik-Jain/100-Days-Of-ML-Code",
+      "title": "Avik-Jain/100-Days-Of-ML-Code（MIT 開源專案）",
       "category": "dev_tool",
       "original_price": null,
       "deal_price": "免費開源",
       "code": null,
       "url": "https://github.com/Avik-Jain/100-Days-Of-ML-Code",
       "expire_text": "最後更新 2023-12-29，MIT 授權可商用改造",
-      "source_note": "★ 52,090 · 多語言。100 Days of ML Coding 多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
+      "source_note": "GitHub 高星 MIT 開源專案（★ 52,090・主要語言：多語言），多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
       "image": "https://avatars.githubusercontent.com/u/30073708?v=4",
       "filter_pass": "★ 52,090 · MIT 授權 · 未封存 · 最後更新 2023-12-29",
@@ -2799,14 +2777,14 @@
     },
     {
       "id": "github-40416236",
-      "title": "minimaxir/big-list-of-naughty-strings",
+      "title": "minimaxir/big-list-of-naughty-strings（MIT 開源專案）",
       "category": "dev_tool",
       "original_price": null,
       "deal_price": "免費開源",
       "code": null,
       "url": "https://github.com/minimaxir/big-list-of-naughty-strings",
       "expire_text": "最後更新 2024-04-18，MIT 授權可商用改造",
-      "source_note": "★ 47,714 · Python。The Big List of Naughty Strings is a list of strings which have a high probability of causing issues when used as user-input data. 多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
+      "source_note": "GitHub 高星 MIT 開源專案（★ 47,714・主要語言：Python），多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
       "image": "https://avatars.githubusercontent.com/u/2179708?v=4",
       "filter_pass": "★ 47,714 · MIT 授權 · 未封存 · 最後更新 2024-04-18",
@@ -2814,14 +2792,14 @@
     },
     {
       "id": "github-80990461",
-      "title": "eriklindernoren/ML-From-Scratch",
+      "title": "eriklindernoren/ML-From-Scratch（MIT 開源專案）",
       "category": "dev_tool",
       "original_price": null,
       "deal_price": "免費開源",
       "code": null,
       "url": "https://github.com/eriklindernoren/ML-From-Scratch",
       "expire_text": "最後更新 2023-10-15，MIT 授權可商用改造",
-      "source_note": "★ 33,548 · Python。Machine Learning From Scratch. Bare bones NumPy implementations of machine learning models and algorithms with a focus on accessibility. Aims to cover everything from linear regression to deep learning. 多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
+      "source_note": "GitHub 高星 MIT 開源專案（★ 33,548・主要語言：Python），多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
       "image": "https://avatars.githubusercontent.com/u/7977505?v=4",
       "filter_pass": "★ 33,548 · MIT 授權 · 未封存 · 最後更新 2023-10-15",
@@ -2829,14 +2807,14 @@
     },
     {
       "id": "github-84533158",
-      "title": "yunjey/pytorch-tutorial",
+      "title": "yunjey/pytorch-tutorial（MIT 開源專案）",
       "category": "dev_tool",
       "original_price": null,
       "deal_price": "免費開源",
       "code": null,
       "url": "https://github.com/yunjey/pytorch-tutorial",
       "expire_text": "最後更新 2023-08-15，MIT 授權可商用改造",
-      "source_note": "★ 32,534 · Python。PyTorch Tutorial for Deep Learning Researchers 多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
+      "source_note": "GitHub 高星 MIT 開源專案（★ 32,534・主要語言：Python），多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
       "image": "https://avatars.githubusercontent.com/u/15663219?v=4",
       "filter_pass": "★ 32,534 · MIT 授權 · 未封存 · 最後更新 2023-08-15",
@@ -2844,14 +2822,14 @@
     },
     {
       "id": "github-23736449",
-      "title": "VincentGarreau/particles.js",
+      "title": "VincentGarreau/particles.js（MIT 開源專案）",
       "category": "dev_tool",
       "original_price": null,
       "deal_price": "免費開源",
       "code": null,
       "url": "https://github.com/VincentGarreau/particles.js",
       "expire_text": "最後更新 2024-03-28，MIT 授權可商用改造",
-      "source_note": "★ 30,163 · JavaScript。A lightweight JavaScript library for creating particles 多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
+      "source_note": "GitHub 高星 MIT 開源專案（★ 30,163・主要語言：JavaScript），多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
       "image": "https://avatars.githubusercontent.com/u/961898?v=4",
       "filter_pass": "★ 30,163 · MIT 授權 · 未封存 · 最後更新 2024-03-28",
@@ -2859,14 +2837,14 @@
     },
     {
       "id": "github-30969188",
-      "title": "react-boilerplate/react-boilerplate",
+      "title": "react-boilerplate/react-boilerplate（MIT 開源專案）",
       "category": "dev_tool",
       "original_price": null,
       "deal_price": "免費開源",
       "code": null,
       "url": "https://github.com/react-boilerplate/react-boilerplate",
       "expire_text": "最後更新 2023-03-23，MIT 授權可商用改造",
-      "source_note": "★ 29,424 · JavaScript。🔥 A highly scalable, offline-first foundation with the best developer experience and a focus on performance and best practices. 多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
+      "source_note": "GitHub 高星 MIT 開源專案（★ 29,424・主要語言：JavaScript），多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
       "image": "https://avatars.githubusercontent.com/u/25323389?v=4",
       "filter_pass": "★ 29,424 · MIT 授權 · 未封存 · 最後更新 2023-03-23",
@@ -2874,14 +2852,14 @@
     },
     {
       "id": "github-17375436",
-      "title": "lukehoban/es6features",
+      "title": "lukehoban/es6features（MIT 開源專案）",
       "category": "dev_tool",
       "original_price": null,
       "deal_price": "免費開源",
       "code": null,
       "url": "https://github.com/lukehoban/es6features",
       "expire_text": "最後更新 2023-01-27，MIT 授權可商用改造",
-      "source_note": "★ 28,966 · 多語言。Overview of ECMAScript 6 features 多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
+      "source_note": "GitHub 高星 MIT 開源專案（★ 28,966・主要語言：多語言），多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
       "image": "https://avatars.githubusercontent.com/u/223467?v=4",
       "filter_pass": "★ 28,966 · MIT 授權 · 未封存 · 最後更新 2023-01-27",

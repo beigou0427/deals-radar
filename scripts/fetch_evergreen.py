@@ -429,7 +429,7 @@ def fetch_student_deals() -> list[dict]:
             baseline_note="資格：具認可大專校院 Email 之學生與教職員",
             filter_pass="Notion Education 官網實測 HTTP 200",
             action_type="guide_modal",
-            how_to_claim="1. 以學校教育信箱（如 .edu.tw）註冊或更換 Notion 帳號信箱。\n2. 至 Settings → Upgrade 選擇免費 Education Plus 方案。\n3. 每年自動重新驗證在學信箱即可續用。",
+            how_to_claim="1. 以學校教育信箱（如 .edu.tw）註冊或更換 Notion 帳號信箱。\n2. 至「設定 → 升級方案」選擇教育免費 Plus 方案。\n3. 每年自動重新驗證在學信箱即可續用。",
         ),
         _base_item(
             id="student-jetbrains-edu",
@@ -442,7 +442,7 @@ def fetch_student_deals() -> list[dict]:
             baseline_note="資格：正式學位在學學生（學校信箱／ISIC 國際學生證／官方證明）",
             filter_pass="JetBrains 官網實測 HTTP 200",
             action_type="guide_modal",
-            how_to_claim="1. 前往 JetBrains Student Pack 頁面點選 Apply now。\n2. 使用學校信箱或上傳 ISIC／在學證明驗證。\n3. 領取免費個人教育授權並於 IDE 登入啟用（每年可免費續約）。",
+            how_to_claim="1. 前往 JetBrains Student Pack 頁面點選「立即申請」。\n2. 使用學校信箱或上傳 ISIC／在學證明驗證。\n3. 領取免費個人教育授權並於 IDE 登入啟用（每年可免費續約）。",
         ),
         _base_item(
             id="student-canva-edu",
@@ -816,7 +816,7 @@ def fetch_phase4_curated() -> list[dict]:
             expire_text="出發：2026-12-26 15:00（剩 4 席）",
             expires_at="2026-12-26",
             source_note="人工查驗之 60 天哩程甜點位（資料來源：seats.aero，2026-12-22 快取；實際開票餘位與稅金以 Alaska 官網為準）。",
-            baseline_note="兌換計畫：Alaska Mileage Plan 15,000 哩＋稅金 US$42.70｜機型 A350-1000（獨立包廂＋免費 Wi-Fi）",
+            baseline_note="兌換計畫：Alaska Mileage Plan 15,000 哩＋稅金 US$42.70｜機型 A350-1000（獨立包廂座椅＋免費無線網路）",
             filter_pass="資料來源：seats.aero 官方 MCP 人工實掃（非自動排程）",
             action_type="guide_modal",
             how_to_claim="1. 點下方連結開啟 seats.aero 該筆航班詳情頁確認快取新鮮度。\n2. 登入 Alaska Airlines 哩程帳號搜尋 2026-12-26 TPE→NRT 星宇 JX804。\n3. 確認最終哩程與稅金金額後開票（餘位隨時變動）。",

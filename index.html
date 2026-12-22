@@ -89,7 +89,7 @@
   <!-- 首屏焦點：今日必拿 5 張大卡（左滑瀏覽，每卡單徽章＋標題・價格・CTA） -->
   <section id="must-grab" aria-label="今日必拿" class="mb-3 hidden">
     <div class="mb-1.5 flex items-center justify-between gap-2 px-0.5">
-      <h2 class="text-sm font-black text-zinc-900">🔥 今日必拿 Top 5</h2>
+      <h2 class="text-sm font-black text-zinc-900">🔥 今日必拿精選</h2>
       <span class="text-[11px] font-bold text-rose-700">左滑看全部 →</span>
     </div>
     <div id="must-grab-track" class="no-scrollbar flex snap-x snap-mandatory gap-2.5 overflow-x-auto pb-1 pr-2"></div>
@@ -180,7 +180,7 @@
       <h2 class="text-base font-black text-zinc-900 sm:text-lg">🧮 省錢照妖鏡：單價換算器</h2>
       <span class="shrink-0 rounded-full border border-zinc-900 bg-white px-2 py-0.5 text-[10px] font-black text-orange-600">純本機</span>
     </div>
-    <p class="mt-1 text-xs font-semibold text-zinc-700">大包裝不一定便宜！兩組 PK 抓出誰在收智商稅。</p>
+    <p class="mt-1 text-xs font-semibold text-zinc-700">大包裝不一定便宜！兩組比拚抓出誰在收智商稅。</p>
 
     <div class="mt-2.5 flex flex-wrap gap-1.5">
       <button type="button" data-calc-mode="weight" class="pop-btn rounded-full border-2 border-zinc-900 bg-zinc-900 px-3 py-1 text-xs font-black text-amber-300">⚖️ 重量</button>
@@ -212,7 +212,7 @@
 
       <div class="rounded-xl border-2 border-zinc-900 bg-white p-3">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-black text-zinc-900">🅱️ 商品 B（PK）</span>
+          <span class="text-xs font-black text-zinc-900">🅱️ 商品 B（比對）</span>
           <span id="calc-res-b" class="text-xs font-black text-emerald-700">—</span>
         </div>
         <label class="mt-1.5 block text-[11px] font-bold text-zinc-600">價格（NT$）
@@ -425,9 +425,9 @@ function fmtMins(mins) {
   const m = Math.max(0, Math.round(mins));
   const h = Math.floor(m / 60);
   const r = m % 60;
-  if (h > 0 && r > 0) return `${h}h${r}m`;
-  if (h > 0) return `${h}h`;
-  return `${r}m`;
+  if (h > 0 && r > 0) return `${h}小時${r}分`;
+  if (h > 0) return `${h}小時`;
+  return `${r}分鐘`;
 }
 
 function fmtHM(totalMins) {
@@ -531,8 +531,8 @@ function sourceTag(it) {
     const m = exp.match(/^([A-Za-z0-9 ]+?)\s+特價中/);
     return m ? m[1].replace(" Store", "").replace(" Games", "").trim() : "CheapShark";
   }
-  if (id.startsWith("gotd-")) return "GOTD";
-  if (id.startsWith("sos-")) return "SOS";
+  if (id.startsWith("gotd-")) return "每日限免";
+  if (id.startsWith("sos-")) return "軟體限免";
   if (id.startsWith("auction-shwoo-")) return "惜物網";
   if (id.startsWith("auction-customs-")) return "關務署";
   if (id.startsWith("auction-moj-")) return "法務部";
@@ -540,7 +540,7 @@ function sourceTag(it) {
   if (id.startsWith("auction-fnp-")) return "國產署";
   if (id.startsWith("grant-devpost-")) return "Devpost";
   if (id.startsWith("grant-official-")) return "官方";
-  if (id.startsWith("travel-")) return "Open-Meteo";
+  if (id.startsWith("travel-")) return "氣象預報";
   if (id.startsWith("resource-")) return "官方免費";
   if (id.startsWith("birthday-")) return "壽星官方";
   if (id.startsWith("student-")) return "官方教育";
@@ -597,7 +597,7 @@ function extractDeadlineInfo(it) {
   if (exp.includes("24 小時") || exp.includes("24h")) return { urgency: 1, ts: 0 };
   const mDate = exp.match(/(?:截止|截標|開標|拍賣|下場 123[^：]*)[：:]\s*(\d{4})-(\d{2})-(\d{2})/);
   if (mDate) return { urgency: 2, ts: Date.UTC(+mDate[1], +mDate[2] - 1, +mDate[3]) };
-  if (exp.includes("限時領取") || exp.includes("限時 100% 免費") || exp.includes("特價中")) return { urgency: 3, ts: 0 };
+  if (exp.includes("限時領取") || exp.includes("限時 100% 免費") || exp.includes("特價中") || exp.includes("每週二")) return { urgency: 3, ts: 0 };
   if (exp.startsWith("PTT 情報日期：")) return { urgency: 4, ts: 0 };
   return { urgency: 9, ts: Number.MAX_SAFE_INTEGER };
 }
@@ -605,7 +605,7 @@ function extractDeadlineInfo(it) {
 function shortExpire(it) {
   const raw = String(it.expire_text || "").trim();
   if (!raw) return "";
-  if (raw.includes("24 小時")) return "⏳ 24h 限免";
+  if (raw.includes("24 小時")) return "⏳ 24小時限免";
   if (raw.includes("100% 免費")) return "⏳ 限時免費";
   if (raw.includes("限時領取") || raw.includes("領完")) return "⏳ 領完為止";
   if (raw.includes("特價中")) return "⏳ 隨時結束";
@@ -618,7 +618,7 @@ function shortExpire(it) {
   if (raw.startsWith("截止：") && mDate) return `⏳ ${mDate[2]}/${mDate[3]} 止`;
   if (raw.startsWith("常態開放") || raw.startsWith("常年受理")) return "🎓 常態開放";
   if (raw.startsWith("常態免費層")) return "🎓 常態免費";
-  if (raw.startsWith("常態 Always Free")) return "🎓 Always Free";
+  if (raw.startsWith("常態 Always Free") || raw.startsWith("常態永久免費")) return "🎓 永久免費";
   if (raw.startsWith("每週六")) return "📚 週六免票";
   if (raw.startsWith("每年 ")) return "📚 特定免費日";
   if (raw.startsWith("常駐")) return "📚 常駐免費";
@@ -651,20 +651,20 @@ function friendlyCta(it, isCompare) {
   if (id.startsWith("gamerpower-")) {
     return ["Steam", "Epic", "GOG", "IndieGala", "Itch.io"].includes(src)
       ? `去 ${src} 免費領 →`
-      : "去 GamerPower 領 →";
+      : "去遊戲限免頁領 →";
   }
   if (id.startsWith("cheapshark-")) {
     const store = src && src !== "CheapShark" ? src : "商店";
     return `去 ${store} ${isFreeDeal(it) ? "免費領" : "搶特價"} →`;
   }
-  if (id.startsWith("gotd-")) return "去 GOTD 免費領 →";
-  if (id.startsWith("sos-")) return "去 SharewareOnSale 領 →";
+  if (id.startsWith("gotd-")) return "去限免官網領 →";
+  if (id.startsWith("sos-")) return "去軟體限免站領 →";
   if (id.startsWith("auction-shwoo-")) return "去臺北惜物網看標 →";
   if (id.startsWith("auction-customs-")) return "去關務署看公告 →";
   if (id.startsWith("auction-moj-")) return "去法務部看公告 →";
   if (id.startsWith("auction-tpk-")) return "去行政執行署查詢 →";
   if (id.startsWith("auction-fnp-")) return "去國產署看公告 →";
-  if (id.startsWith("grant-devpost-")) return "去 Devpost 看競賽 →";
+  if (id.startsWith("grant-devpost-")) return "去競賽官網看 →";
   if (id.startsWith("grant-ffd-")) {
     const ffdMap = {
       "grant-ffd-tailscale": "去 Tailscale 官網 →",
@@ -729,39 +729,127 @@ function isFreeDeal(it) {
   return false;
 }
 
+const GENERAL_FREE_CATS = new Set(["fastfood", "birthday", "grant", "resource", "coupon", "student", "eat_drink"]);
+const GENERAL_SUB_PRIORITY = {
+  fastfood: 1,
+  sticker: 2,
+  eat_drink: 3,
+  coupon: 4,
+  birthday: 5,
+  grant: 6,
+  student: 7,
+  resource: 8,
+};
+
+function freeBucketKey(it) {
+  if (String(it.id || "").startsWith("sticker-")) return "sticker";
+  return it.category;
+}
+
+function isGeneralFree(it) {
+  if (!isFreeDeal(it)) return false;
+  return GENERAL_FREE_CATS.has(it.category) || String(it.id || "").startsWith("sticker-");
+}
+
+function isAnomalyOrViral(it) {
+  return Boolean(it.anomaly_badge) || String(it.deal_price || "").includes("爆");
+}
+
+function freePriorityTier(it) {
+  // 1: 異常／爆紅的泛用免費 → 2: 泛用免費（速食/LINE貼圖/吃喝/優惠券/壽星/補助/學生/常駐）→ 3: 其他免費（如軟體限免）→ 4: 遊戲限免 → 5: 開發者
+  if (it.category === "dev_tool") return 5;
+  if (it.category === "game_code") return 4;
+  if (isGeneralFree(it) && isAnomalyOrViral(it)) return 1;
+  if (isGeneralFree(it)) return 2;
+  if (isFreeDeal(it)) return 3;
+  return 4;
+}
+
 function sortDeals(items) {
-  return items
-    .map((item, idx) => ({ item, idx }))
-    .sort((a, b) => {
-      const deadA = votes[a.item.id] === "dead" ? 1 : 0;
-      const deadB = votes[b.item.id] === "dead" ? 1 : 0;
-      if (deadA !== deadB) return deadA - deadB;
-      const pinDiff = (b.item.pinned ? 1 : 0) - (a.item.pinned ? 1 : 0);
-      if (pinDiff !== 0) return pinDiff;
-      const devA = a.item.category === "dev_tool" ? 1 : 0;
-      const devB = b.item.category === "dev_tool" ? 1 : 0;
-      if (devA !== devB) return devA - devB;
+  const mapped = items.map((item, idx) => ({ item, idx }));
+  const cmpBase = (a, b) => {
+    if (sortMode === "latest") {
+      const tsA = extractRecencyTs(a.item);
+      const tsB = extractRecencyTs(b.item);
+      if (tsA !== tsB) return tsB - tsA;
+    } else if (sortMode === "expiring") {
+      const dA = extractDeadlineInfo(a.item);
+      const dB = extractDeadlineInfo(b.item);
+      if (dA.urgency !== dB.urgency) return dA.urgency - dB.urgency;
+      if (dA.ts !== dB.ts) return dA.ts - dB.ts;
+    } else {
+      const hotDiff = extractHotScore(b.item) - extractHotScore(a.item);
+      if (hotDiff !== 0) return hotDiff;
+      const dA = extractDeadlineInfo(a.item);
+      const dB = extractDeadlineInfo(b.item);
+      if (dA.urgency !== dB.urgency) return dA.urgency - dB.urgency;
+      if (dA.ts !== dB.ts) return dA.ts - dB.ts;
+    }
+    return 0;
+  };
 
-      if (sortMode === "latest") {
-        const tsA = extractRecencyTs(a.item);
-        const tsB = extractRecencyTs(b.item);
-        if (tsA !== tsB) return tsB - tsA;
-      } else if (sortMode === "expiring") {
-        const dA = extractDeadlineInfo(a.item);
-        const dB = extractDeadlineInfo(b.item);
-        if (dA.urgency !== dB.urgency) return dA.urgency - dB.urgency;
-        if (dA.ts !== dB.ts) return dA.ts - dB.ts;
+  mapped.sort((a, b) => {
+    const deadA = votes[a.item.id] === "dead" ? 1 : 0;
+    const deadB = votes[b.item.id] === "dead" ? 1 : 0;
+    if (deadA !== deadB) return deadA - deadB;
+    const pinDiff = (b.item.pinned ? 1 : 0) - (a.item.pinned ? 1 : 0);
+    if (pinDiff !== 0) return pinDiff;
+    const devA = a.item.category === "dev_tool" ? 1 : 0;
+    const devB = b.item.category === "dev_tool" ? 1 : 0;
+    if (devA !== devB) return devA - devB;
+
+    // 免費拿層級優先排序（保留所有項目，僅調順序）
+    if (isFreeDeal(a.item) && isFreeDeal(b.item)) {
+      const tDiff = freePriorityTier(a.item) - freePriorityTier(b.item);
+      if (tDiff !== 0) return tDiff;
+    }
+
+    const baseDiff = cmpBase(a, b);
+    if (baseDiff !== 0) return baseDiff;
+
+    const pA = GENERAL_SUB_PRIORITY[freeBucketKey(a.item)] ?? (CATEGORY_ORDER[a.item.category] ?? 9) + 10;
+    const pB = GENERAL_SUB_PRIORITY[freeBucketKey(b.item)] ?? (CATEGORY_ORDER[b.item.category] ?? 9) + 10;
+    if (pA !== pB) return pA - pB;
+    return a.idx - b.idx;
+  });
+
+  // 在「熱門」模式下，對第 2 層泛用免費（無異常）做輕度多樣性穿插，避免前 10 筆全被單一類別佔滿
+  if (sortMode === "hot" && primaryTab === "free" && subTab === "all" && !keyword.trim()) {
+    const out = [];
+    const tier2 = [];
+    let t2Start = -1;
+    for (const x of mapped) {
+      if (votes[x.item.id] !== "dead" && !x.item.pinned && freePriorityTier(x.item) === 2) {
+        if (t2Start === -1) t2Start = out.length;
+        tier2.push(x);
       } else {
-        const hotDiff = extractHotScore(b.item) - extractHotScore(a.item);
-        if (hotDiff !== 0) return hotDiff;
+        out.push(x);
       }
-
-      const rankA = CATEGORY_ORDER[a.item.category] ?? 5;
-      const rankB = CATEGORY_ORDER[b.item.category] ?? 5;
-      if (rankA !== rankB) return rankA - rankB;
-      return a.idx - b.idx;
-    })
-    .map((x) => x.item);
+    }
+    if (tier2.length && t2Start !== -1) {
+      const buckets = new Map();
+      for (const x of tier2) {
+        const bk = freeBucketKey(x.item);
+        if (!buckets.has(bk)) buckets.set(bk, []);
+        buckets.get(bk).push(x);
+      }
+      const orderKeys = [...buckets.keys()].sort(
+        (k1, k2) => (GENERAL_SUB_PRIORITY[k1] ?? 99) - (GENERAL_SUB_PRIORITY[k2] ?? 99)
+      );
+      const interleaved = [];
+      let round = 0;
+      while (interleaved.length < tier2.length) {
+        for (const k of orderKeys) {
+          const arr = buckets.get(k);
+          if (round < arr.length) interleaved.push(arr[round]);
+        }
+        round++;
+      }
+      out.splice(t2Start, 0, ...interleaved);
+      return out.map((x) => x.item);
+    }
+  }
+  return mapped.map((x) => x.item);
 }
 
 function renderSortBar() {
@@ -793,21 +881,36 @@ function itemsInPrimary(tab) {
   return allItems;
 }
 
+function mustGrabTier(it) {
+  // 1: 異常／爆紅的泛用免費 → 2: 泛用免費 → 3: 其他免費（如軟體限免）→ 4: 泛用高熱度省錢 → 5: 遊戲限免
+  if (isGeneralFree(it) && isAnomalyOrViral(it)) return 1;
+  if (isGeneralFree(it)) return 2;
+  if (isFreeDeal(it) && it.category !== "game_code") return 3;
+  if (it.category === "game_code") return 5;
+  return 4;
+}
+
 function pickMustGrab() {
   const eligible = allItems
     .filter((it) => votes[it.id] !== "dead" && it.category !== "dev_tool")
-    .map((it) => {
-      let score = extractHotScore(it);
-      // 讓反向旅遊 #1 也有機會進入跨類熱門榜（有實測分數且為當期機票+天氣榜首）
-      if (it.id === "travel-tpe-hkg") score = Math.max(score, 95);
-      return { it, score };
-    })
-    .sort((a, b) => b.score - a.score);
+    .map((it) => ({
+      it,
+      tier: mustGrabTier(it),
+      score: extractHotScore(it),
+      urg: extractDeadlineInfo(it).urgency,
+      subPri: GENERAL_SUB_PRIORITY[freeBucketKey(it)] ?? 20,
+    }))
+    .sort((a, b) => {
+      if (a.tier !== b.tier) return a.tier - b.tier;
+      if (a.score !== b.score) return b.score - a.score;
+      if (a.urg !== b.urg) return a.urg - b.urg;
+      return a.subPri - b.subPri;
+    });
 
   const picked = [];
   const usedBuckets = new Set();
   for (const { it } of eligible) {
-    const bucket = `${it.category}:${isFreeDeal(it) ? "free" : "bargain"}`;
+    const bucket = `${freeBucketKey(it)}:${isFreeDeal(it) ? "free" : "bargain"}`;
     if (usedBuckets.has(bucket)) continue;
     usedBuckets.add(bucket);
     picked.push(it);
@@ -923,8 +1026,8 @@ function singleBadge(it, dead, saved) {
   }
   if (saved > 0) return { label: `省 $${saved.toLocaleString("zh-TW")}`, cls: "border-zinc-900 bg-rose-500 text-white" };
   const discPct = extractDiscountPct(it);
-  if (discPct === 100) return { label: "-100%", cls: "border-emerald-800 bg-emerald-300 text-zinc-900" };
-  if (discPct >= 10) return { label: `-${discPct}%`, cls: "border-rose-800 bg-rose-500 text-white" };
+  if (discPct === 100) return { label: "免費領", cls: "border-emerald-800 bg-emerald-300 text-zinc-900" };
+  if (discPct >= 10) return { label: `現省 ${discPct}%`, cls: "border-rose-800 bg-rose-500 text-white" };
   const [badgeLabel, badgeCls] = BADGES[it.category] || ["好康", "bg-zinc-100 text-zinc-800 border-zinc-800"];
   return { label: badgeLabel, cls: badgeCls };
 }
@@ -1514,7 +1617,7 @@ function updateUnitCalc() {
     const label = a !== null ? "A" : "B";
     const val = a !== null ? a : b;
     v.className = "mt-2.5 rounded-xl border-2 border-zinc-900 bg-amber-100 px-3 py-2 text-xs font-bold text-zinc-900";
-    v.textContent = `商品 ${label}：${cfg.unitLabel} NT$${val.toFixed(cfg.digits)}，填另一組即可 PK。`;
+    v.textContent = `商品 ${label}：${cfg.unitLabel} NT$${val.toFixed(cfg.digits)}，填另一組即可比對。`;
   } else {
     v.className = "mt-2.5 rounded-xl border-2 border-dashed border-zinc-400 bg-white/80 px-3 py-2 text-xs font-bold text-zinc-700";
     v.textContent = "輸入商品 A（與選填的 B），馬上抓出真正便宜的那包。";
