@@ -1979,11 +1979,17 @@ function renderFlightTrend() {
       </button>`;
   }).join("");
 
+  const allDatesGlobal = [...new Set(series.flatMap((s) => s.points.map((p) => p.date)))].sort();
+  const minDate = allDatesGlobal[0] || "";
+  const maxDate = allDatesGlobal[allDatesGlobal.length - 1] || "";
+  const rangeTxt = minDate && maxDate ? (minDate === maxDate ? minDate : `${minDate} ～ ${maxDate}`) : "—";
+  const hasCacheBackfill = flightHistoryRecords.some((r) => r && r.source === "travelpayouts_v2_latest_cache");
+
   const honestCaption = maxDays < 2
-    ? `目前為追蹤中第 ${maxDays} / 14 天：僅顯示今日真實查價點位，不畫假趨勢折線；累積滿 2 天自動連線、滿 14 天自動顯示 Mean-2SD 異常低價帶。`
+    ? `目前為追蹤中第 ${maxDays} / 14 天（${rangeTxt}）：僅顯示真實查價點位，不畫假趨勢折線；累積滿 2 天自動連線、滿 14 天自動顯示 Mean-2SD 異常低價帶。`
     : (maxDays < FLIGHT_MIN_DAYS
-      ? `目前為追蹤中第 ${maxDays} / 14 天：折線反映真實歷史查價，未滿 14 天前不顯示 Mean-2SD 基準帶。`
-      : `已累積 ${maxDays} 天有效紀錄：圖表綠色區間為 Mean-2SD 異常低價帶，跌破門檻時將自動標示紅圈。`);
+      ? `追蹤中第 ${maxDays} / 14 天（區間 ${rangeTxt}）：折線為真實來回查價${hasCacheBackfill ? "與 Travelpayouts 快取回填" : ""}，未滿 14 天前不顯示 Mean-2SD 帶。`
+      : `已累積 ${maxDays} 天有效紀錄（區間 ${rangeTxt}）：圖表綠色區間為 Mean-2SD 異常低價帶，跌破門檻時將自動標示紅圈。`);
 
   panel.innerHTML = `
     <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1994,7 +2000,7 @@ function renderFlightTrend() {
     <div class="no-scrollbar mt-2.5 flex gap-1.5 overflow-x-auto pb-0.5">${routePills}</div>
     <div class="mt-2 overflow-hidden rounded-xl">${renderFlightTrendSvg(series, selectedFlightRoute)}</div>
     <div class="mt-2.5 grid grid-cols-1 gap-1.5 sm:grid-cols-2">${cardsHtml}</div>
-    <p class="mt-2 text-[10px] font-semibold text-zinc-500">資料來源：Travelpayouts / Aviasales 每日 09:00 與 15:00 匿名快取紀錄（data/flight_history.jsonl，純 SVG 繪製無外部套件）。點選任一航線可單獨放大檢視。</p>
+    <p class="mt-2 text-[10px] font-semibold text-zinc-500">資料來源：Travelpayouts / Aviasales 搜尋快取回填（上限約 7–8 天）＋每日 09:00 / 15:00 定時追蹤｜日期範圍：${esc(rangeTxt)}（data/flight_history.jsonl，純 SVG 無外部套件）。點選任一航線可單獨放大檢視。</p>
   `;
 
   panel.querySelectorAll("[data-froute]").forEach((btn) =>
