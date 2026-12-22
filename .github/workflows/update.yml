@@ -48,6 +48,8 @@ jobs:
           python3 scripts/fetch_flights.py || echo "::warning::fetch_flights.py 執行失敗，保留既有歷史"
 
       - name: Fetch deals (all sources with per-source fallback)
+        env:
+          SHOPEE_AFFILIATE_TEMPLATE: ${{ secrets.SHOPEE_AFFILIATE_TEMPLATE }}
         run: python3 scripts/fetch_deals.py
 
       - name: Commit and push updated data (rebase-safe)

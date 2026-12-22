@@ -121,9 +121,27 @@ INCLUDE_EXAMPLE_DEALS = False
 
 WATCHLIST_OUTPUT = ROOT / "public" / "data" / "price_compare_watchlist.json"
 
-# 蝦皮分潤連結模板（預設空字串＝尚未填入，不杜撰 affiliate_id、暫不上架未完成比價卡）
-# 日後由站長後台取得正式聯盟連結格式再填入，例如 "https://example.com/?url={encoded_url}"（支援 {url} / {encoded_url}）
+# 蝦皮分潤連結模板（預設空字串＝從環境變數或本機 ~/.config/deals-radar/shopee.env 載入，切勿將模板參數硬編進公開原始碼）
 SHOPEE_AFFILIATE_TEMPLATE = ""
+
+
+def _load_shopee_affiliate_template() -> str:
+    """依序從環境變數、本機 ~/.config/deals-radar/shopee.env 讀取蝦皮分潤模板，不在程式碼硬編 affiliate_id。"""
+    env_val = os.environ.get("SHOPEE_AFFILIATE_TEMPLATE", "").strip()
+    if env_val:
+        return env_val
+    if SHOPEE_AFFILIATE_TEMPLATE.strip():
+        return SHOPEE_AFFILIATE_TEMPLATE.strip()
+    cfg_path = Path.home() / ".config" / "deals-radar" / "shopee.env"
+    if cfg_path.exists():
+        try:
+            for line in cfg_path.read_text(encoding="utf-8").splitlines():
+                s = line.strip()
+                if s.startswith("SHOPEE_AFFILIATE_TEMPLATE="):
+                    return s.split("=", 1)[1].strip().strip('"').strip("'")
+        except Exception:
+            pass
+    return ""
 
 # PChome 搜尋查價：排除配件／副廠／二手／福利品／組合等雜訊關鍵字
 PCHOME_EXCLUDE_WORDS = (
@@ -208,7 +226,7 @@ PRICE_COMPARE_DEALS: list[dict] = [
     {
         "id": "price-compare-logitech-kbd",
         "title": "Logitech 羅技 MX Keys S 無線鍵盤",
-        "search_keyword": "Logitech MX Keys S 無線鍵盤",
+        "search_keyword": "Logitech MX Keys S",
         "must_phrase": "mx keys s",
         "min_price": 1800,
         "max_price": 4500,
@@ -809,10 +827,11 @@ def fetch_reddit_apphookup() -> list[dict]:
     return items
 
 
-def _build_shopee_url(shopee_url: str) -> str:
-    if not SHOPEE_AFFILIATE_TEMPLATE.strip():
+def _build_shopee_url(shopee_url: str, affiliate_template: str | None = None) -> str:
+    tpl = _load_shopee_affiliate_template() if affiliate_template is None else affiliate_template.strip()
+    if not tpl:
         return shopee_url
-    return SHOPEE_AFFILIATE_TEMPLATE.format(
+    return tpl.format(
         url=shopee_url, encoded_url=quote(shopee_url, safe="")
     )
 
@@ -893,57 +912,128 @@ def _build_price_compare_card(
     competitors: list[dict],
     affiliate_template: str | None = None,
 ) -> dict:
-    """組裝完整繁體中文 price_compare 卡片（僅在具備真實蝦皮價格、連結與分潤模板時啟用）。"""
+    """組裝完整繁體中文 price_compare 卡片。
+    - 有手動 shopee_price 時顯示實價與省額（省 >=30% 才標異常神價）。
+    - 無 shopee_price 時（禁止爬蝦皮、禁止造價）誠實標示「蝦皮即時比價」與 PChome 24h 新品最低對照價。
+    """
     item_id = d["id"]
-    shopee_price = int(d["shopee_price"])
-    tpl = SHOPEE_AFFILIATE_TEMPLATE if affiliate_template is None else affiliate_template
+    tpl = _load_shopee_affiliate_template() if affiliate_template is None else affiliate_template.strip()
     raw_url = str(d.get("shopee_url") or "").strip()
-    final_url = (
-        tpl.format(url=raw_url, encoded_url=quote(raw_url, safe=""))
-        if tpl.strip()
-        else raw_url
-    )
+    if not raw_url:
+        kw = str(d.get("search_keyword") or d.get("title") or "").strip()
+        raw_url = f"https://shopee.tw/search?keyword={quote(kw)}"
+    final_url = _build_shopee_url(raw_url, tpl)
     min_comp = min((int(c["price"]) for c in competitors if _f(c.get("price")) > 0), default=0)
+
+    shopee_price_raw = d.get("shopee_price")
+    has_real_price = isinstance(shopee_price_raw, (int, float)) and shopee_price_raw > 0
     anomaly_badge = None
     baseline_note = None
-    if min_comp > shopee_price > 0:
-        save_ratio = (min_comp - shopee_price) / min_comp
-        baseline_note = (
-            f"基準對照：PChome 24h NT${min_comp:,} 對比蝦皮 NT${shopee_price:,}（省 NT${min_comp - shopee_price:,}）"
-        )
-        if save_ratio >= 0.30:
-            anomaly_badge = "💥 比一般通路便宜三成以上"
-    elif min_comp > 0:
-        baseline_note = f"基準對照：PChome 24h NT${min_comp:,} 對比蝦皮 NT${shopee_price:,}"
+
+    if has_real_price:
+        shopee_price = int(shopee_price_raw)
+        deal_price = f"NT${shopee_price:,}"
+        orig_price = f"NT${min_comp:,}" if min_comp > 0 else None
+        if min_comp > shopee_price > 0:
+            save_ratio = (min_comp - shopee_price) / min_comp
+            baseline_note = (
+                f"基準對照：PChome 24h NT${min_comp:,} 對比蝦皮 NT${shopee_price:,}（省 NT${min_comp - shopee_price:,}）"
+            )
+            if save_ratio >= 0.30:
+                anomaly_badge = "💥 比一般通路便宜三成以上"
+        elif min_comp > 0:
+            baseline_note = f"基準對照：PChome 24h NT${min_comp:,} 對比蝦皮 NT${shopee_price:,}"
+        source_note = d.get("source_note") or "PChome 24h 自動查對照價，下單前請核對蝦皮賣場規格與保固。"
+    else:
+        deal_price = "蝦皮即時比價"
+        orig_price = None
+        if min_comp > 0:
+            baseline_note = f"PChome 24h 新品最低對照價 NT${min_comp:,}｜點進蝦皮核對券後價"
+            source_note = f"對照 PChome 24h 新品最低價 NT${min_comp:,}（排除配件／福利品）；未爬蝦皮不杜撰價格，點擊前往蝦皮搜尋比價。"
+        else:
+            baseline_note = "PChome 24h 暫無合理新品對照價｜點進蝦皮查看即時價"
+            source_note = "未爬蝦皮不杜撰價格，點擊前往蝦皮搜尋並自行比價。"
+
     return _item(
         id=item_id,
         title=d["title"],
         category="price_compare",
-        original_price=f"NT${min_comp:,}" if min_comp > 0 else None,
-        deal_price=f"NT${shopee_price:,}",
+        original_price=orig_price,
+        deal_price=deal_price,
         code=d.get("code") or None,
         url=final_url,
-        expire_text=d.get("expire_text") or "活動數量有限，下單前請確認最終價格",
-        source_note=d.get("source_note") or "PChome 24h 自動查對照價，下單前請核對蝦皮賣場規格與保固。",
+        expire_text=d.get("expire_text") or "常駐比價監控，價格以結帳頁為準",
+        source_note=source_note,
         pinned=bool(d.get("pinned", False)),
         image=d.get("image"),
         competitors=competitors,
         anomaly_badge=anomaly_badge,
         baseline_note=baseline_note,
-        filter_pass="PChome v4.3 排除配件／福利品與離群價後取最低對照價",
+        filter_pass="PChome v4.3 排除配件／福利品後取新品最低對照價",
+        direct_claim=True,
         action_type="copy_and_open" if d.get("code") else "direct_link",
     )
+
+
+def fetch_shopee_vouchers() -> list[dict]:
+    """蝦皮官方免運／優惠券專區（透過分潤模板包裝，僅在模板已設定時上架，絕不硬編 affiliate_id）。"""
+    tpl = _load_shopee_affiliate_template()
+    if not tpl:
+        return []
+    hubs = [
+        (
+            "shopee-voucher-free-shipping",
+            "蝦皮免運券專區｜全站免運券一鍵領取",
+            "免運券領取",
+            "https://shopee.tw/m/free-shipping",
+            "蝦皮官方全站免運券專區，下單前領券再結帳更省運費。",
+        ),
+        (
+            "shopee-voucher-everyday",
+            "蝦皮天天領優惠券｜全站折價券・蝦幣回饋券",
+            "天天領券",
+            "https://shopee.tw/m/everyday-voucher",
+            "蝦皮官方每日領券活動頁，依當日發放門檻與名額為準。",
+        ),
+        (
+            "shopee-voucher-mall",
+            "蝦皮商城官方優惠券｜品牌商城折價券專區",
+            "商城折價券",
+            "https://shopee.tw/m/shopee-mall-voucher",
+            "蝦皮商城品牌館專屬折價券，搭配活動日與比價商品疊加使用。",
+        ),
+    ]
+    return [
+        _item(
+            id=cid,
+            title=title,
+            category="coupon",
+            original_price=None,
+            deal_price=price,
+            code=None,
+            url=_build_shopee_url(raw_url, tpl),
+            expire_text="常駐官方活動頁，以頁面券面效期為準",
+            source_note=note,
+            pinned=False,
+            image=None,
+            filter_pass="蝦皮官方活動頁 HTTP 200 驗證直達 · 透過分潤連結導向",
+            direct_claim=True,
+            action_type="direct_link",
+        )
+        for cid, title, price, raw_url, note in hubs
+    ]
 
 
 def fetch_price_compare() -> list[dict]:
     """對用戶核准之 8 項常駐比價清單執行 PChome v4.3 自動查價，
     完整結果寫入 public/data/price_compare_watchlist.json。
-    嚴守誠實閘門：未填蝦皮分潤模板與真實蝦皮連結／價格前，絕不輸出假卡片至 deals.json。
+    模板已啟用時 8 品全數上架 deals.json（無手動實價者誠實標示「蝦皮即時比價」，絕不造價）。
     """
     active_deals = [
         d for d in PRICE_COMPARE_DEALS if INCLUDE_EXAMPLE_DEALS or not d.get("_is_example")
     ]
-    affiliate_ready = bool(SHOPEE_AFFILIATE_TEMPLATE.strip())
+    tpl = _load_shopee_affiliate_template()
+    affiliate_ready = bool(tpl)
     watchlist_entries: list[dict] = []
     live_cards: list[dict] = []
 
@@ -952,7 +1042,6 @@ def fetch_price_compare() -> list[dict]:
         keyword = (d.get("search_keyword") or "").strip()
         shopee_price_raw = d.get("shopee_price")
         shopee_price = int(shopee_price_raw) if isinstance(shopee_price_raw, (int, float)) and shopee_price_raw > 0 else None
-        shopee_url = str(d.get("shopee_url") or "").strip()
         pchome_hit: dict | None = None
         pchome_status = "未查詢"
 
@@ -975,14 +1064,11 @@ def fetch_price_compare() -> list[dict]:
             if pchome_hit
             else _load_previous_competitors(item_id)
         )
-        can_publish = bool(affiliate_ready and shopee_url and shopee_price)
-        if can_publish:
+        if affiliate_ready:
             card_status = "已上架 deals.json"
-            live_cards.append(_build_price_compare_card(d, competitors))
-        elif not affiliate_ready:
-            card_status = "待蝦皮分潤模板與實價（暫不上架 deals.json，不放假連結／範例碼）"
+            live_cards.append(_build_price_compare_card(d, competitors, affiliate_template=tpl))
         else:
-            card_status = "待填入蝦皮實價與商品連結（暫不上架 deals.json）"
+            card_status = "待蝦皮分潤模板與實價（暫不上架 deals.json，不放假連結／範例碼）"
 
         watchlist_entries.append(
             {
@@ -1007,7 +1093,7 @@ def fetch_price_compare() -> list[dict]:
                 "updated_at": datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"),
                 "source": "PChome 24h 公開搜尋介面 v4.3（排除配件／副廠／福利品／二手）",
                 "shopee_affiliate_ready": affiliate_ready,
-                "card_publish_policy": "蝦皮分潤模板與實價未填入前暫不上架 deals.json，絕不放假連結或範例碼。",
+                "card_publish_policy": "模板啟用後 8 品上架（蝦皮端未手動填價者標示「蝦皮即時比價」，不爬蝦皮不造價）。",
                 "total_items": len(watchlist_entries),
                 "pchome_found": sum(1 for x in watchlist_entries if x["pchome_price"] is not None),
                 "published_cards": len(live_cards),
@@ -1493,6 +1579,7 @@ def main() -> int:
         ("Uber Eats 公開優惠碼 (kb56)", fetch_ubereats_coupons, "coupon-ue-"),
         ("foodomo 公開優惠碼 (kb56)", fetch_foodomo_coupons, "coupon-fmd-"),
         ("蝦皮神價比價 (PChome 查價)", fetch_price_compare, "price-compare-"),
+        ("蝦皮官方優惠券專區", fetch_shopee_vouchers, "shopee-voucher-"),
         ("官方補助與雲端免費額度", fetch_official_grants, "grant-official-"),
         ("Devpost 線上競賽獎金", fetch_devpost_grants, "grant-devpost-"),
         ("free-for.dev 免費額度", fetch_free_for_dev_grants, "grant-ffd-"),

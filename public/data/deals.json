@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T19:31:07+08:00",
+  "updated_at": "2026-12-22T20:21:00+08:00",
   "items": [
     {
       "id": "ptt-life-m-1797784995-a-7f6",
@@ -57,15 +57,15 @@
       "title": "[情報] LG 27G411A 27吋螢幕 2608元",
       "category": "eat_drink",
       "original_price": null,
-      "deal_price": "🔥 26 推",
+      "deal_price": "🔥 27 推",
       "code": null,
       "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1797925551.A.426.html",
       "expire_text": "PTT 情報日期：12/22",
-      "source_note": "PTT Lifeismoney 省錢板（26 推 · 12/22），點下方看 PTT 原文與推文回報。",
+      "source_note": "PTT Lifeismoney 省錢板（27 推 · 12/22），點下方看 PTT 原文與推文回報。",
       "pinned": false,
       "image": null,
-      "baseline_note": "社群熱度：PTT Lifeismoney 26 推（12/22，未附市價基準）",
-      "filter_pass": "PTT [情報] 非回文 · 26 推（門檻 ≥10 推）· 近 3 天內",
+      "baseline_note": "社群熱度：PTT Lifeismoney 27 推（12/22，未附市價基準）",
+      "filter_pass": "PTT [情報] 非回文 · 27 推（門檻 ≥10 推）· 近 3 天內",
       "action_type": "direct_link",
       "direct_claim": true
     },
@@ -193,15 +193,15 @@
       "title": "[情報] 黑松聖誕老人實習生/line社群集章",
       "category": "eat_drink",
       "original_price": null,
-      "deal_price": "🔥 11 推",
+      "deal_price": "🔥 12 推",
       "code": null,
       "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1797821437.A.F07.html",
       "expire_text": "PTT 情報日期：12/21",
-      "source_note": "PTT Lifeismoney 省錢板（11 推 · 12/21），點下方看 PTT 原文與推文回報。",
+      "source_note": "PTT Lifeismoney 省錢板（12 推 · 12/21），點下方看 PTT 原文與推文回報。",
       "pinned": false,
       "image": null,
-      "baseline_note": "社群熱度：PTT Lifeismoney 11 推（12/21，未附市價基準）",
-      "filter_pass": "PTT [情報] 非回文 · 11 推（門檻 ≥10 推）· 近 3 天內",
+      "baseline_note": "社群熱度：PTT Lifeismoney 12 推（12/21，未附市價基準）",
+      "filter_pass": "PTT [情報] 非回文 · 12 推（門檻 ≥10 推）· 近 3 天內",
       "action_type": "direct_link",
       "direct_claim": true
     },
@@ -873,6 +873,238 @@
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「暖冬79折」。\n2. 開啟 foodomo App 結帳頁輸入代碼（截止 2026-12-31）。\n3. 來源核對：https://kb56.tw/foodomo-coupon/"
     },
     {
+      "id": "price-compare-airpods-pro",
+      "title": "Apple AirPods Pro 降噪無線耳機",
+      "category": "price_compare",
+      "original_price": null,
+      "deal_price": "蝦皮即時比價",
+      "code": null,
+      "url": "https://s.shopee.tw/an_redir?origin_link=https%3A%2F%2Fshopee.tw%2Fsearch%3Fkeyword%3DApple%2520AirPods%2520Pro&affiliate_id=16351380010&sub_id=dealsradar",
+      "expire_text": "常駐比價監控，價格以結帳頁為準",
+      "source_note": "對照 PChome 24h 新品最低價 NT$6,599（排除配件／福利品）；未爬蝦皮不杜撰價格，點擊前往蝦皮搜尋比價。",
+      "pinned": false,
+      "image": null,
+      "competitors": [
+        {
+          "store": "PChome 24h",
+          "price": 6599
+        }
+      ],
+      "baseline_note": "PChome 24h 新品最低對照價 NT$6,599｜點進蝦皮核對券後價",
+      "filter_pass": "PChome v4.3 排除配件／福利品後取新品最低對照價",
+      "action_type": "direct_link",
+      "direct_claim": true
+    },
+    {
+      "id": "price-compare-switch-2",
+      "title": "Nintendo Switch 2 遊戲主機",
+      "category": "price_compare",
+      "original_price": null,
+      "deal_price": "蝦皮即時比價",
+      "code": null,
+      "url": "https://s.shopee.tw/an_redir?origin_link=https%3A%2F%2Fshopee.tw%2Fsearch%3Fkeyword%3DNintendo%2520Switch%25202%2520%25E4%25B8%25BB%25E6%25A9%259F&affiliate_id=16351380010&sub_id=dealsradar",
+      "expire_text": "常駐比價監控，價格以結帳頁為準",
+      "source_note": "對照 PChome 24h 新品最低價 NT$15,580（排除配件／福利品）；未爬蝦皮不杜撰價格，點擊前往蝦皮搜尋比價。",
+      "pinned": false,
+      "image": null,
+      "competitors": [
+        {
+          "store": "PChome 24h",
+          "price": 15580
+        }
+      ],
+      "baseline_note": "PChome 24h 新品最低對照價 NT$15,580｜點進蝦皮核對券後價",
+      "filter_pass": "PChome v4.3 排除配件／福利品後取新品最低對照價",
+      "action_type": "direct_link",
+      "direct_claim": true
+    },
+    {
+      "id": "price-compare-ps5-controller",
+      "title": "PS5 DualSense 無線控制器手把",
+      "category": "price_compare",
+      "original_price": null,
+      "deal_price": "蝦皮即時比價",
+      "code": null,
+      "url": "https://s.shopee.tw/an_redir?origin_link=https%3A%2F%2Fshopee.tw%2Fsearch%3Fkeyword%3DPS5%2520DualSense%2520%25E7%2584%25A1%25E7%25B7%259A%25E6%258E%25A7%25E5%2588%25B6%25E5%2599%25A8&affiliate_id=16351380010&sub_id=dealsradar",
+      "expire_text": "常駐比價監控，價格以結帳頁為準",
+      "source_note": "對照 PChome 24h 新品最低價 NT$2,380（排除配件／福利品）；未爬蝦皮不杜撰價格，點擊前往蝦皮搜尋比價。",
+      "pinned": false,
+      "image": null,
+      "competitors": [
+        {
+          "store": "PChome 24h",
+          "price": 2380
+        }
+      ],
+      "baseline_note": "PChome 24h 新品最低對照價 NT$2,380｜點進蝦皮核對券後價",
+      "filter_pass": "PChome v4.3 排除配件／福利品後取新品最低對照價",
+      "action_type": "direct_link",
+      "direct_claim": true
+    },
+    {
+      "id": "price-compare-apple-watch",
+      "title": "Apple Watch 智慧手錶（GPS 新品）",
+      "category": "price_compare",
+      "original_price": null,
+      "deal_price": "蝦皮即時比價",
+      "code": null,
+      "url": "https://s.shopee.tw/an_redir?origin_link=https%3A%2F%2Fshopee.tw%2Fsearch%3Fkeyword%3DApple%2520Watch%2520GPS&affiliate_id=16351380010&sub_id=dealsradar",
+      "expire_text": "常駐比價監控，價格以結帳頁為準",
+      "source_note": "對照 PChome 24h 新品最低價 NT$8,277（排除配件／福利品）；未爬蝦皮不杜撰價格，點擊前往蝦皮搜尋比價。",
+      "pinned": false,
+      "image": null,
+      "competitors": [
+        {
+          "store": "PChome 24h",
+          "price": 8277
+        }
+      ],
+      "baseline_note": "PChome 24h 新品最低對照價 NT$8,277｜點進蝦皮核對券後價",
+      "filter_pass": "PChome v4.3 排除配件／福利品後取新品最低對照價",
+      "action_type": "direct_link",
+      "direct_claim": true
+    },
+    {
+      "id": "price-compare-dyson-dryer",
+      "title": "Dyson Supersonic 吹風機",
+      "category": "price_compare",
+      "original_price": null,
+      "deal_price": "蝦皮即時比價",
+      "code": null,
+      "url": "https://s.shopee.tw/an_redir?origin_link=https%3A%2F%2Fshopee.tw%2Fsearch%3Fkeyword%3DDyson%2520Supersonic%2520%25E5%2590%25B9%25E9%25A2%25A8%25E6%25A9%259F&affiliate_id=16351380010&sub_id=dealsradar",
+      "expire_text": "常駐比價監控，價格以結帳頁為準",
+      "source_note": "對照 PChome 24h 新品最低價 NT$8,999（排除配件／福利品）；未爬蝦皮不杜撰價格，點擊前往蝦皮搜尋比價。",
+      "pinned": false,
+      "image": null,
+      "competitors": [
+        {
+          "store": "PChome 24h",
+          "price": 8999
+        }
+      ],
+      "baseline_note": "PChome 24h 新品最低對照價 NT$8,999｜點進蝦皮核對券後價",
+      "filter_pass": "PChome v4.3 排除配件／福利品後取新品最低對照價",
+      "action_type": "direct_link",
+      "direct_claim": true
+    },
+    {
+      "id": "price-compare-mx-master",
+      "title": "Logitech 羅技 MX Master 3S 無線滑鼠",
+      "category": "price_compare",
+      "original_price": null,
+      "deal_price": "蝦皮即時比價",
+      "code": null,
+      "url": "https://s.shopee.tw/an_redir?origin_link=https%3A%2F%2Fshopee.tw%2Fsearch%3Fkeyword%3DLogitech%2520MX%2520Master%25203S&affiliate_id=16351380010&sub_id=dealsradar",
+      "expire_text": "常駐比價監控，價格以結帳頁為準",
+      "source_note": "對照 PChome 24h 新品最低價 NT$2,990（排除配件／福利品）；未爬蝦皮不杜撰價格，點擊前往蝦皮搜尋比價。",
+      "pinned": false,
+      "image": null,
+      "competitors": [
+        {
+          "store": "PChome 24h",
+          "price": 2990
+        }
+      ],
+      "baseline_note": "PChome 24h 新品最低對照價 NT$2,990｜點進蝦皮核對券後價",
+      "filter_pass": "PChome v4.3 排除配件／福利品後取新品最低對照價",
+      "action_type": "direct_link",
+      "direct_claim": true
+    },
+    {
+      "id": "price-compare-logitech-kbd",
+      "title": "Logitech 羅技 MX Keys S 無線鍵盤",
+      "category": "price_compare",
+      "original_price": null,
+      "deal_price": "蝦皮即時比價",
+      "code": null,
+      "url": "https://s.shopee.tw/an_redir?origin_link=https%3A%2F%2Fshopee.tw%2Fsearch%3Fkeyword%3DLogitech%2520MX%2520Keys%2520S&affiliate_id=16351380010&sub_id=dealsradar",
+      "expire_text": "常駐比價監控，價格以結帳頁為準",
+      "source_note": "對照 PChome 24h 新品最低價 NT$2,990（排除配件／福利品）；未爬蝦皮不杜撰價格，點擊前往蝦皮搜尋比價。",
+      "pinned": false,
+      "image": null,
+      "competitors": [
+        {
+          "store": "PChome 24h",
+          "price": 2990
+        }
+      ],
+      "baseline_note": "PChome 24h 新品最低對照價 NT$2,990｜點進蝦皮核對券後價",
+      "filter_pass": "PChome v4.3 排除配件／福利品後取新品最低對照價",
+      "action_type": "direct_link",
+      "direct_claim": true
+    },
+    {
+      "id": "price-compare-robot-vacuum",
+      "title": "Roborock 石頭科技 掃拖機器人",
+      "category": "price_compare",
+      "original_price": null,
+      "deal_price": "蝦皮即時比價",
+      "code": null,
+      "url": "https://s.shopee.tw/an_redir?origin_link=https%3A%2F%2Fshopee.tw%2Fsearch%3Fkeyword%3DRoborock%2520%25E6%258E%2583%25E6%258B%2596%25E6%25A9%259F%25E5%2599%25A8%25E4%25BA%25BA&affiliate_id=16351380010&sub_id=dealsradar",
+      "expire_text": "常駐比價監控，價格以結帳頁為準",
+      "source_note": "對照 PChome 24h 新品最低價 NT$18,999（排除配件／福利品）；未爬蝦皮不杜撰價格，點擊前往蝦皮搜尋比價。",
+      "pinned": false,
+      "image": null,
+      "competitors": [
+        {
+          "store": "PChome 24h",
+          "price": 18999
+        }
+      ],
+      "baseline_note": "PChome 24h 新品最低對照價 NT$18,999｜點進蝦皮核對券後價",
+      "filter_pass": "PChome v4.3 排除配件／福利品後取新品最低對照價",
+      "action_type": "direct_link",
+      "direct_claim": true
+    },
+    {
+      "id": "shopee-voucher-free-shipping",
+      "title": "蝦皮免運券專區｜全站免運券一鍵領取",
+      "category": "coupon",
+      "original_price": null,
+      "deal_price": "免運券領取",
+      "code": null,
+      "url": "https://s.shopee.tw/an_redir?origin_link=https%3A%2F%2Fshopee.tw%2Fm%2Ffree-shipping&affiliate_id=16351380010&sub_id=dealsradar",
+      "expire_text": "常駐官方活動頁，以頁面券面效期為準",
+      "source_note": "蝦皮官方全站免運券專區，下單前領券再結帳更省運費。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "蝦皮官方活動頁 HTTP 200 驗證直達 · 透過分潤連結導向",
+      "action_type": "direct_link",
+      "direct_claim": true
+    },
+    {
+      "id": "shopee-voucher-everyday",
+      "title": "蝦皮天天領優惠券｜全站折價券・蝦幣回饋券",
+      "category": "coupon",
+      "original_price": null,
+      "deal_price": "天天領券",
+      "code": null,
+      "url": "https://s.shopee.tw/an_redir?origin_link=https%3A%2F%2Fshopee.tw%2Fm%2Feveryday-voucher&affiliate_id=16351380010&sub_id=dealsradar",
+      "expire_text": "常駐官方活動頁，以頁面券面效期為準",
+      "source_note": "蝦皮官方每日領券活動頁，依當日發放門檻與名額為準。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "蝦皮官方活動頁 HTTP 200 驗證直達 · 透過分潤連結導向",
+      "action_type": "direct_link",
+      "direct_claim": true
+    },
+    {
+      "id": "shopee-voucher-mall",
+      "title": "蝦皮商城官方優惠券｜品牌商城折價券專區",
+      "category": "coupon",
+      "original_price": null,
+      "deal_price": "商城折價券",
+      "code": null,
+      "url": "https://s.shopee.tw/an_redir?origin_link=https%3A%2F%2Fshopee.tw%2Fm%2Fshopee-mall-voucher&affiliate_id=16351380010&sub_id=dealsradar",
+      "expire_text": "常駐官方活動頁，以頁面券面效期為準",
+      "source_note": "蝦皮商城品牌館專屬折價券，搭配活動日與比價商品疊加使用。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "蝦皮官方活動頁 HTTP 200 驗證直達 · 透過分潤連結導向",
+      "action_type": "direct_link",
+      "direct_claim": true
+    },
+    {
       "id": "grant-official-taipei-siti",
       "title": "臺北市產業發展獎勵補助：創業補助（每案最高 NT$100 萬）",
       "category": "grant",
@@ -934,11 +1166,11 @@
       "deal_price": "總獎金 US$120,000",
       "code": null,
       "url": "https://codegeist2026.devpost.com/",
-      "expire_text": "截止：10月27日 - 12月22日, 2026（約剩 9 小時）",
+      "expire_text": "截止：10月27日 - 12月22日, 2026（約剩 8 小時）",
       "source_note": "Devpost 公開線上競賽獎金池，全球皆可免費報名組隊（無保證獲獎，請確認賽制資格）。",
       "pinned": false,
       "image": null,
-      "baseline_note": "總獎金 US$120,000｜門檻：公開線上免費報名（免公司登記）｜約剩 9 小時",
+      "baseline_note": "總獎金 US$120,000｜門檻：公開線上免費報名（免公司登記）｜約剩 8 小時",
       "filter_pass": "Devpost 公開介面 · 線上開放報名 · 總獎金 ≥ US$25,000 · 依截止日優先",
       "direct_claim": true,
       "action_type": "direct_link"
@@ -3580,10 +3812,10 @@
       "code": null,
       "url": "https://github.com/tiimgreen/github-cheat-sheet",
       "expire_text": "最後更新 2024-04-15，MIT 授權可商用改造",
-      "source_note": "GitHub 高星 MIT 開源專案（★ 61,128・主要語言：多語言），多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
+      "source_note": "GitHub 高星 MIT 開源專案（★ 61,129・主要語言：多語言），多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
       "image": "https://avatars.githubusercontent.com/u/4130574?v=4",
-      "filter_pass": "★ 61,128 · MIT 授權 · 未封存 · 最後更新 2024-04-15",
+      "filter_pass": "★ 61,129 · MIT 授權 · 未封存 · 最後更新 2024-04-15",
       "direct_claim": true,
       "action_type": "direct_link"
     },
