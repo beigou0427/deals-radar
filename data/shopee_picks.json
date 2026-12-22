@@ -60,7 +60,52 @@
       "http_code": 301,
       "meta_status": "蝦皮未公開免登入品名與即時價",
       "updated_at": "2026-12-22T20:37:09+08:00"
+    },
+    {
+      "id": "shopee-pick-46610979749",
+      "shop": "蝦皮精選",
+      "shop_id": "3143855",
+      "item_id": "46610979749",
+      "short_url": "https://s.shopee.tw/5VXsB4RXET",
+      "title": null,
+      "deal_price": null,
+      "original_price": null,
+      "image": null,
+      "aff_tracked": true,
+      "http_code": 301,
+      "meta_status": "蝦皮未公開免登入品名與即時價",
+      "updated_at": "2026-12-22T22:36:00+08:00"
+    },
+    {
+      "id": "shopee-pick-29588478831",
+      "shop": "蝦皮精選",
+      "shop_id": "50662979",
+      "item_id": "29588478831",
+      "short_url": "https://s.shopee.tw/BWLpLALWS",
+      "title": null,
+      "deal_price": null,
+      "original_price": null,
+      "image": null,
+      "aff_tracked": true,
+      "http_code": 301,
+      "meta_status": "蝦皮未公開免登入品名與即時價",
+      "updated_at": "2026-12-22T22:36:00+08:00"
+    },
+    {
+      "id": "shopee-pick-2478169989",
+      "shop": "蝦皮精選",
+      "shop_id": "12480951",
+      "item_id": "2478169989",
+      "short_url": "https://s.shopee.tw/3g6DzxjVqN",
+      "title": null,
+      "deal_price": null,
+      "original_price": null,
+      "image": null,
+      "aff_tracked": true,
+      "http_code": 301,
+      "meta_status": "蝦皮未公開免登入品名與即時價",
+      "updated_at": "2026-12-22T22:36:00+08:00"
     }
   ],
-  "updated_at": "2026-12-22T20:37:09+08:00"
+  "updated_at": "2026-12-22T22:36:00+08:00"
 }

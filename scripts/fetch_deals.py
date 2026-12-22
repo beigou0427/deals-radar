@@ -378,6 +378,7 @@ def _item(**kw) -> dict:
     expires_at = kw.pop("expires_at", None)
     direct_claim = kw.pop("direct_claim", None)
     manual_reason = kw.pop("manual_reason", None)
+    published_at = kw.pop("published_at", None)
     base = {
         "id": "",
         "title": "",
@@ -416,6 +417,8 @@ def _item(**kw) -> dict:
         base["direct_claim"] = bool(direct_claim)
     if manual_reason is not None and str(manual_reason).strip() != "":
         base["manual_reason"] = str(manual_reason).strip()
+    if published_at is not None and str(published_at).strip() != "":
+        base["published_at"] = str(published_at).strip()
     return base
 
 
@@ -1038,19 +1041,21 @@ def fetch_shopee_picks() -> list[dict]:
         if not isinstance(r, dict) or not r.get("short_url") or not r.get("id"):
             continue
         shop = str(r.get("shop") or "蝦皮").strip()
+        prefix = shop if "蝦皮" in shop else f"{shop}蝦皮"
+        display_prefix = prefix if "精選" in prefix else f"{prefix}暢銷精選"
         shop_id = str(r.get("shop_id") or "").strip()
         item_id = str(r.get("item_id") or "").strip()
         title = str(r.get("title") or "").strip() or (
-            f"{shop}蝦皮暢銷精選｜商品 #{item_id}（點入看品名與即時價）"
+            f"{display_prefix}｜商品 #{item_id}（點入看品名與即時價）"
             if item_id
-            else f"{shop}蝦皮暢銷精選（點入看品名與即時價）"
+            else f"{display_prefix}（點入看品名與即時價）"
         )
         deal_price = str(r.get("deal_price") or "").strip() or "點入看即時價"
         has_both = bool(r.get("title") and r.get("deal_price"))
         source_note = (
-            f"{shop}蝦皮暢銷分潤精選；價格與庫存以蝦皮賣場為準。"
+            f"{display_prefix}（分潤連結）；價格與庫存以蝦皮賣場為準。"
             if has_both
-            else f"{shop}蝦皮暢銷分潤精選；蝦皮未公開免登入品名與即時價（不爬蟲、不造價），點擊直達商品頁查看。"
+            else f"{display_prefix}（分潤連結）；蝦皮未公開免登入品名與即時價（不爬蟲、不造價），點擊直達商品頁查看。"
         )
         baseline_note = (
             f"賣場編號 {shop_id} · 商品編號 {item_id}"
@@ -1058,6 +1063,7 @@ def fetch_shopee_picks() -> list[dict]:
             if shop_id and item_id
             else "點擊直達蝦皮商品頁確認規格與價格"
         )
+        pub_date = str(r.get("updated_at") or "").strip()[:10] or None
         out.append(
             _item(
                 id=str(r["id"]),
@@ -1075,6 +1081,7 @@ def fetch_shopee_picks() -> list[dict]:
                 filter_pass="站長精選分潤短鏈 · HTTP 301 實測直達蝦皮商品頁",
                 direct_claim=True,
                 action_type="direct_link",
+                published_at=pub_date,
             )
         )
     return out

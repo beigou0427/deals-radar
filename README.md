@@ -269,3 +269,17 @@ deals.mintung.com
 節奏建議：每天主文照發冷知識；只有當天有「原價夠高/名字夠大」的限免時，
 才另外發一則撿漏主文（圖先行：遊戲封面 + 原價劃掉），沒有強貨就只放自回覆，
 不要為了發而發，把帳號洗成導購號。
+
+## 訪客統計（Cloudflare Web Analytics 免費版）
+
+本站**不放假 token、不使用 Cookie 追蹤廣告**，直接採用免費版 **Cloudflare Web Analytics** 檢視訪客數、訪客來源（Referrer）、熱門路徑（Paths）、裝置與國家分佈及 Core Web Vitals。
+
+- **方式 A（推薦・一鍵自動注入，免改程式碼）**：
+  1. 登入 [Cloudflare Dashboard](https://dash.cloudflare.com/)。
+  2. 左側進入 **Workers & Pages** → 點選專案 **`deals-radar`**。
+  3. 切到 **Metrics** 分頁 → 找到 **Web Analytics** → 點擊 **Enable**。
+  4. Cloudflare 會在邊緣自動注入官方 beacon 腳本（`static.cloudflareinsights.com/beacon.min.js`），免重新部署即生效，約 5–15 分鐘後開始出現數據。
+- **方式 B（備援・手動埋碼）**：
+  1. 若 Metrics 內無自動注入按鈕，改從左側 **Analytics & Logs** → **Web Analytics** → **Add a site**，輸入網域 `deals.mintung.com`。
+  2. 複製頁面顯示的 `<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "..."}'></script>`。
+  3. 貼入 `index.html` 的 `<!-- cloudflare-web-analytics: ... -->` 預留位後 commit + push（**切勿與方式 A 重複開啟，否則瀏覽次數會計算兩次**）。
