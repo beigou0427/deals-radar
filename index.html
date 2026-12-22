@@ -746,41 +746,55 @@ function isFreeDeal(it) {
   return false;
 }
 
-const GENERAL_FREE_CATS = new Set(["fastfood", "birthday", "grant", "resource", "coupon", "student", "eat_drink"]);
-const GENERAL_SUB_PRIORITY = {
-  fastfood: 1,
-  sticker: 2,
-  eat_drink: 3,
-  coupon: 4,
-  birthday: 5,
-  grant: 6,
-  student: 7,
-  resource: 8,
+const EASE_SUB_PRIORITY = {
+  sticker: 1,
+  code: 2,
+  app_free: 3,
+  game_code: 4,
+  fastfood: 5,
+  eat_drink: 6,
+  resource: 7,
+  travel: 8,
+  credit_card: 9,
+  birthday: 10,
+  grant: 20,
+  student: 21,
+  auction: 22,
+  dev_tool: 99,
 };
 
-function freeBucketKey(it) {
-  if (String(it.id || "").startsWith("sticker-")) return "sticker";
+function easeBucketKey(it) {
+  if (String(it.id || "").startsWith("sticker-line-")) return "sticker";
+  if (String(it.code || "").trim()) return "code";
   return it.category;
 }
 
-function isGeneralFree(it) {
-  if (!isFreeDeal(it)) return false;
-  return GENERAL_FREE_CATS.has(it.category) || String(it.id || "").startsWith("sticker-");
+function claimEaseTier(it) {
+  // 拿到手容易度排序（用戶定：補助／拍賣／學生驗證等需填表審核項沉底）：
+  // 1: 一鍵直達秒拿（LINE 貼圖／真碼複製／限免軟體／限免遊戲）
+  // 2: 直達領取／免審核（速食券、省錢情報、免登入資源、旅遊、信用卡等直達連結）
+  // 3: 需註冊／辦證／App 或現場手動領取（如國資圖辦證、壽星禮、實體免票）
+  // 4: 需填表審核／競標／學生驗證（補助、政府拍賣、學生禮包 — 沉底）
+  // 5: 開發者工具（永遠墊底）
+  if (it.category === "dev_tool") return 5;
+  if (it.category === "grant" || it.category === "auction" || it.category === "student") return 4;
+  if (it.id === "resource-nlpi-digital") return 3;
+  const hasCode = Boolean(String(it.code || "").trim());
+  const isDirect = it.direct_claim !== false;
+  if (
+    String(it.id || "").startsWith("sticker-line-") ||
+    hasCode ||
+    (it.category === "app_free" && isDirect) ||
+    (it.category === "game_code" && isFreeDeal(it) && isDirect)
+  ) {
+    return 1;
+  }
+  if (isDirect) return 2;
+  return 3;
 }
 
 function isAnomalyOrViral(it) {
   return Boolean(it.anomaly_badge) || String(it.deal_price || "").includes("爆");
-}
-
-function freePriorityTier(it) {
-  // 1: 異常／爆紅的泛用免費 → 2: 限時直領泛用免費（LINE 貼圖／PTT 吃喝速食免費）→ 3: 常駐泛用免費（補助/學生/常駐/壽星）→ 4: 其他免費（如軟體限免）→ 5: 遊戲限免 → 6: 開發者
-  if (it.category === "dev_tool") return 6;
-  if (it.category === "game_code") return 5;
-  if (isGeneralFree(it) && isAnomalyOrViral(it)) return 1;
-  if (isGeneralFree(it) && (String(it.id || "").startsWith("sticker-line-") || it.category === "eat_drink" || it.category === "fastfood")) return 2;
-  if (isGeneralFree(it)) return 3;
-  if (isFreeDeal(it)) return 4;
-  return 5;
 }
 
 function sortDeals(items) {
@@ -812,64 +826,27 @@ function sortDeals(items) {
     if (deadA !== deadB) return deadA - deadB;
     const pinDiff = (b.item.pinned ? 1 : 0) - (a.item.pinned ? 1 : 0);
     if (pinDiff !== 0) return pinDiff;
-    const devA = a.item.category === "dev_tool" ? 1 : 0;
-    const devB = b.item.category === "dev_tool" ? 1 : 0;
-    if (devA !== devB) return devA - devB;
-    const nonDirectA = a.item.direct_claim === false ? 1 : 0;
-    const nonDirectB = b.item.direct_claim === false ? 1 : 0;
-    if (nonDirectA !== nonDirectB) return nonDirectA - nonDirectB;
 
-    // 免費拿層級優先排序（保留所有項目，僅調順序）
-    if (isFreeDeal(a.item) && isFreeDeal(b.item)) {
-      const tDiff = freePriorityTier(a.item) - freePriorityTier(b.item);
-      if (tDiff !== 0) return tDiff;
+    const easeA = claimEaseTier(a.item);
+    const easeB = claimEaseTier(b.item);
+    if (easeA !== easeB) return easeA - easeB;
+
+    // Tier 1 內部先依易領類型排（貼圖 → 真碼複製 → 限免軟體 → 限免遊戲）
+    if (easeA === 1) {
+      const bA = EASE_SUB_PRIORITY[easeBucketKey(a.item)] ?? 20;
+      const bB = EASE_SUB_PRIORITY[easeBucketKey(b.item)] ?? 20;
+      if (bA !== bB) return bA - bB;
     }
 
     const baseDiff = cmpBase(a, b);
     if (baseDiff !== 0) return baseDiff;
 
-    const pA = GENERAL_SUB_PRIORITY[freeBucketKey(a.item)] ?? (CATEGORY_ORDER[a.item.category] ?? 9) + 10;
-    const pB = GENERAL_SUB_PRIORITY[freeBucketKey(b.item)] ?? (CATEGORY_ORDER[b.item.category] ?? 9) + 10;
+    const pA = EASE_SUB_PRIORITY[easeBucketKey(a.item)] ?? (CATEGORY_ORDER[a.item.category] ?? 9) + 10;
+    const pB = EASE_SUB_PRIORITY[easeBucketKey(b.item)] ?? (CATEGORY_ORDER[b.item.category] ?? 9) + 10;
     if (pA !== pB) return pA - pB;
     return a.idx - b.idx;
   });
 
-  // 在「熱門」模式下，對第 3 層常駐泛用免費（無異常）做輕度多樣性穿插，保留限時直領（LINE 貼圖／PTT 免費）穩居最前段
-  if (sortMode === "hot" && primaryTab === "free" && subTab === "all" && !keyword.trim()) {
-    const out = [];
-    const tier3 = [];
-    let t3Start = -1;
-    for (const x of mapped) {
-      if (votes[x.item.id] !== "dead" && !x.item.pinned && x.item.direct_claim !== false && freePriorityTier(x.item) === 3) {
-        if (t3Start === -1) t3Start = out.length;
-        tier3.push(x);
-      } else {
-        out.push(x);
-      }
-    }
-    if (tier3.length && t3Start !== -1) {
-      const buckets = new Map();
-      for (const x of tier3) {
-        const bk = freeBucketKey(x.item);
-        if (!buckets.has(bk)) buckets.set(bk, []);
-        buckets.get(bk).push(x);
-      }
-      const orderKeys = [...buckets.keys()].sort(
-        (k1, k2) => (GENERAL_SUB_PRIORITY[k1] ?? 99) - (GENERAL_SUB_PRIORITY[k2] ?? 99)
-      );
-      const interleaved = [];
-      let round = 0;
-      while (interleaved.length < tier3.length) {
-        for (const k of orderKeys) {
-          const arr = buckets.get(k);
-          if (round < arr.length) interleaved.push(arr[round]);
-        }
-        round++;
-      }
-      out.splice(t3Start, 0, ...interleaved);
-      return out.map((x) => x.item);
-    }
-  }
   return mapped.map((x) => x.item);
 }
 
@@ -902,36 +879,35 @@ function itemsInPrimary(tab) {
   return allItems;
 }
 
-function mustGrabTier(it) {
-  // 1: 異常／爆紅的泛用免費 → 2: 泛用免費 → 3: 其他免費（如軟體限免）→ 4: 泛用高熱度省錢 → 5: 遊戲限免
-  if (isGeneralFree(it) && isAnomalyOrViral(it)) return 1;
-  if (isGeneralFree(it)) return 2;
-  if (isFreeDeal(it) && it.category !== "game_code") return 3;
-  if (it.category === "game_code") return 5;
-  return 4;
-}
-
 function pickMustGrab() {
+  // 今日必拿嚴格排除：已失效、非直達、補助／拍賣／學生驗證／開發者工具
   const eligible = allItems
-    .filter((it) => votes[it.id] !== "dead" && it.category !== "dev_tool" && it.direct_claim !== false)
+    .filter((it) =>
+      votes[it.id] !== "dead" &&
+      it.direct_claim !== false &&
+      it.category !== "grant" &&
+      it.category !== "auction" &&
+      it.category !== "student" &&
+      it.category !== "dev_tool"
+    )
     .map((it) => ({
       it,
-      tier: mustGrabTier(it),
+      ease: claimEaseTier(it),
+      subPri: EASE_SUB_PRIORITY[easeBucketKey(it)] ?? 20,
       score: extractHotScore(it),
       urg: extractDeadlineInfo(it).urgency,
-      subPri: GENERAL_SUB_PRIORITY[freeBucketKey(it)] ?? 20,
     }))
     .sort((a, b) => {
-      if (a.tier !== b.tier) return a.tier - b.tier;
+      if (a.ease !== b.ease) return a.ease - b.ease;
+      if (a.subPri !== b.subPri) return a.subPri - b.subPri;
       if (a.score !== b.score) return b.score - a.score;
-      if (a.urg !== b.urg) return a.urg - b.urg;
-      return a.subPri - b.subPri;
+      return a.urg - b.urg;
     });
 
   const picked = [];
   const usedBuckets = new Set();
   for (const { it } of eligible) {
-    const bucket = `${freeBucketKey(it)}:${isFreeDeal(it) ? "free" : "bargain"}`;
+    const bucket = `${easeBucketKey(it)}:${isFreeDeal(it) ? "free" : "bargain"}`;
     if (usedBuckets.has(bucket)) continue;
     usedBuckets.add(bucket);
     picked.push(it);
@@ -1072,11 +1048,14 @@ function renderMustGrab() {
     const original = it.original_price
       ? `<span class="text-xs font-bold text-zinc-400 line-through">${esc(it.original_price)}</span>`
       : "";
+    const codeStr = String(it.code || "").trim();
     const isNonDirect = it.direct_claim === false;
-    const isGuide = !String(it.code || "").trim() && (isNonDirect || (it.action_type === "guide_modal" && String(it.how_to_claim || "").trim()));
-    const ctaHtml = isGuide
-      ? `<button type="button" data-guide-id="${esc(it.id)}" class="pop-shadow-sm pop-btn mt-3 w-full rounded-xl border-2 border-zinc-900 bg-amber-300 py-2 text-center text-sm font-black text-zinc-900 transition hover:bg-amber-400">需手動領取 · 看步驟</button>`
-      : `<a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer" class="pop-shadow-sm pop-btn mt-3 block w-full rounded-xl border-2 border-zinc-900 bg-orange-500 py-2 text-center text-sm font-black text-white transition hover:bg-orange-600">${friendlyCta(it, it.category === "price_compare")}</a>`;
+    const isGuide = !codeStr && (isNonDirect || (it.action_type === "guide_modal" && String(it.how_to_claim || "").trim()));
+    const ctaHtml = codeStr
+      ? `<button type="button" data-copy-open="${esc(codeStr)}" data-url="${esc(it.url)}" class="pop-shadow-sm pop-btn mt-3 w-full truncate rounded-xl border-2 border-zinc-900 bg-orange-500 px-2 py-2 text-center text-sm font-black text-white transition hover:bg-orange-600">📋 複製代碼＋直達（${esc(codeStr)}）</button>`
+      : isGuide
+        ? `<button type="button" data-guide-id="${esc(it.id)}" class="pop-shadow-sm pop-btn mt-3 w-full rounded-xl border-2 border-zinc-900 bg-amber-300 py-2 text-center text-sm font-black text-zinc-900 transition hover:bg-amber-400">需手動領取 · 看步驟</button>`
+        : `<a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer" class="pop-shadow-sm pop-btn mt-3 block w-full rounded-xl border-2 border-zinc-900 bg-orange-500 py-2 text-center text-sm font-black text-white transition hover:bg-orange-600">${friendlyCta(it, it.category === "price_compare")}</a>`;
     return `
       <article class="pop-shadow flex w-[82%] max-w-[290px] shrink-0 snap-start flex-col rounded-2xl border-2 border-zinc-900 bg-white p-3.5">
         <div class="flex items-center justify-between gap-2">
@@ -1091,6 +1070,25 @@ function renderMustGrab() {
         ${ctaHtml}
       </article>`;
   }).join("");
+  track.querySelectorAll("[data-copy-open]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const code = btn.dataset.copyOpen;
+      const url = btn.dataset.url;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(() => copyTextFallback(code));
+      } else {
+        copyTextFallback(code);
+      }
+      if (url) window.open(url, "_blank", "noopener,noreferrer");
+      const orig = btn.textContent;
+      btn.textContent = `✅ 已複製 ${code}！`;
+      btn.classList.add("!bg-emerald-300", "!text-zinc-900");
+      showToast(`已複製代碼 ${code}，已開啟領取頁！`);
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.classList.remove("!bg-emerald-300", "!text-zinc-900");
+      }, 2200);
+    }));
   track.querySelectorAll("[data-guide-id]").forEach((btn) =>
     btn.addEventListener("click", () => {
       const target = allItems.find((x) => x.id === btn.dataset.guideId);
