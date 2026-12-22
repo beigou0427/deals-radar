@@ -45,12 +45,25 @@ deals-radar/
     "code": "序號或 null", "url": "https://…",
     "expire_text": "截止：…", "source_note": "一句話亮點",
     "pinned": false, "image": "https://… 或 null",
-    "competitors": [{ "store": "PChome 24h", "price": 2990 }]
+    "competitors": [{ "store": "PChome 24h", "price": 2990 }],
+    "deal_tags": [{ "label": "🏆 史低價", "tone": "gold", "basis": "CheapShark 實測：現價 US$5.77 ≤ 歷史低價 US$5.77" }]
   }]
 }
 ```
 
-- `competitors` 為**可選欄位**（向後相容）：僅 `price_compare` 分類會輸出 `competitors: [{ "store", "price" }]`，其餘分類維持原有 11 個基礎欄位不變，既有前端與未來 Flutter App 解析不中斷。
+- `competitors` 與 `deal_tags` 皆為**可選欄位**（向後相容）：僅在有真實數據時附加，既有前端與未來 Flutter App 解析不中斷。
+
+### 神價統計標籤規則（只用真數據，不造假）
+
+**原則**：沒有真實歷史價格序列，**絕對禁止**寫標準差（SD）、Mean-2SD 或歷史百分位宣稱。目前每顆標籤皆有 `basis` 依據（前端滑鼠懸停 tooltip 顯示，部分同步寫入 `source_note`）：
+
+| 標籤 | 適用來源 | 判定條件與數據來源 |
+|---|---|---|
+| `🏆 史低價` | CheapShark 遊戲 | 透過 `https://www.cheapshark.com/api/1.0/games?ids=...` 批次查得 `cheapestPriceEver.price`，**現價 ≤ 歷史低價**才標。 |
+| `接近史低` | CheapShark 遊戲 | **歷史低價 < 現價 ≤ 歷史低價 × 1.1**；查不到或高於 1.1 倍就不標。 |
+| `免費拿` | 全站 | `deal_price` 為 `免費` 或 `限免`（100% off，免付費）。 |
+| `🔥 今日池前10%折扣` | 全站有標價折扣項目 | 在當日所有 `0 < 特價 < 原價` 的項目池（≥ 3 筆）中，折扣率 `(原價-特價)/原價` 達前 10% 門檻（`ceil(N * 0.10)`）才標，並於 `source_note` 與 `basis` 註明池子筆數與門檻。 |
+| `比一般通路便宜三成以上` | `price_compare` 比價卡 | `(通路最低價 - 蝦皮價) / 通路最低價 ≥ 30%` 才標。 |
 - `SHOPEE_AFFILIATE_TEMPLATE`（位於 `scripts/fetch_deals.py`）預設為空字串 `""`，直接輸出原蝦皮網址；日後有正式分潤模板再填入（支援 `{url}` / `{encoded_url}`），不杜撰 `affiliate_id`。
 - `INCLUDE_EXAMPLE_DEALS` 預設為 `False`：公開產出的 `deals.json` 自動隱藏所有標記 `"_is_example": True` 的範例佔位資料（換成真品／真碼後移除 `_is_example` 即會顯示）。
 

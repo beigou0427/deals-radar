@@ -111,6 +111,13 @@ const BADGES = {
   coupon:        ["🎟️ 優惠券",   "bg-amber-100 text-amber-900 border-amber-900"],
   dev_tool:      ["🛠️ 開發者撿漏", "bg-sky-100 text-sky-900 border-sky-900"],
 };
+const TAG_STYLES = {
+  gold:  "border-zinc-900 bg-yellow-300 text-zinc-900",
+  amber: "border-zinc-900 bg-amber-100 text-amber-950",
+  fire:  "border-zinc-900 bg-rose-500 text-white",
+  free:  "border-zinc-900 bg-emerald-300 text-zinc-900",
+  rose:  "border-zinc-900 bg-rose-600 text-white",
+};
 const VOTE_KEY = "deals-radar-votes-v1";
 const BANNER_KEY = "deals-radar-banner-dismissed-v1";
 
@@ -210,6 +217,16 @@ function cardHtml(it) {
   const saved = shopeePrice > 0 && refPrice > shopeePrice ? Math.round(refPrice - shopeePrice) : 0;
   const foldRaw = shopeePrice > 0 && refPrice > shopeePrice ? Math.round((shopeePrice / refPrice) * 100) / 10 : 0;
   const foldText = foldRaw > 0 ? `${Number.isInteger(foldRaw) ? foldRaw : foldRaw.toFixed(1)} 折` : "";
+  const dealTags = Array.isArray(it.deal_tags) ? it.deal_tags.filter((t) => t && t.label) : [];
+  const hasThirtyPctTag = dealTags.some((t) => String(t.label).includes("便宜三成以上"));
+  const extraThirtyPct = isCompare && refPrice > shopeePrice && shopeePrice > 0
+    && ((refPrice - shopeePrice) / refPrice) >= 0.30 && !hasThirtyPctTag
+    ? `<span title="${esc(`蝦皮價 NT$${shopeePrice.toLocaleString("zh-TW")} vs 通路最低價 NT$${refPrice.toLocaleString("zh-TW")}`)}" class="rounded-full border-2 border-zinc-900 bg-rose-600 px-2.5 py-0.5 text-xs font-black text-white">比一般通路便宜三成以上</span>`
+    : "";
+  const dealTagHtml = dealTags.map((t) => {
+    const cls = TAG_STYLES[t.tone] || "border-zinc-900 bg-zinc-100 text-zinc-900";
+    return `<span title="${esc(t.basis || "")}" class="rounded-full border-2 px-2.5 py-0.5 text-xs font-black ${cls}">${esc(t.label)}</span>`;
+  }).join("") + extraThirtyPct;
   const savingsBadge = saved > 0
     ? `<span class="rounded-full border-2 border-zinc-900 bg-rose-500 px-2.5 py-0.5 text-xs font-black text-white">🔥 現省 NT$${saved.toLocaleString("zh-TW")} · ${foldText}</span>`
     : "";
@@ -257,6 +274,7 @@ function cardHtml(it) {
         <h2 class="text-lg font-black leading-snug text-zinc-900">${esc(it.title)}</h2>
         <div class="mt-2 flex flex-wrap items-center gap-1.5">
           <span class="rounded-full border px-2.5 py-0.5 text-xs font-extrabold ${badgeCls}">${badgeLabel}</span>
+          ${dealTagHtml}
           ${savingsBadge}
         </div>
         <div class="mt-2 flex flex-wrap items-baseline gap-1.5">${original}${price}</div>

@@ -21,6 +21,7 @@
   expire_text, source_note, pinned, image
 可選欄位（向後相容）：
   competitors: [ { "store": "PChome 24h", "price": 2990 }, ... ]（僅 price_compare 使用）
+  deal_tags: [ { "label": "🏆 史低價", "tone": "gold", "basis": "實測依據" }, ... ]（僅用真數據，禁止無數據的標準差/歷史百分位）
 category ∈ eat_drink | game_code | dev_tool | coupon | app_free | price_compare
 
 錯誤處理：任一來源失敗不 crash；該來源改用上次 deals.json 裡的舊資料，
@@ -31,6 +32,7 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import math
 import re
 import sys
 import time
@@ -58,6 +60,7 @@ CHEAPSHARK_URL = (
     "https://www.cheapshark.com/api/1.0/deals"
     "?upperPrice=10&onSale=1&sortBy=Deal%20Rating&pageSize=60"
 )
+CHEAPSHARK_GAMES_URL = "https://www.cheapshark.com/api/1.0/games"
 GOTD_RSS_URL = "https://www.giveawayoftheday.com/feed/"
 SOS_RSS_URL = "https://sharewareonsale.com/feed"
 PTT_BASE_URL = "https://www.ptt.cc"
@@ -211,9 +214,10 @@ MANUAL_DEALS: list[dict] = [
 
 def _item(**kw) -> dict:
     """統一 schema，缺的欄位補預設值，避免前端／App 要判 undefined。
-    competitors 為可選欄位，僅在明確傳入且不為 None 時附加（維持其餘分類 11 欄相容）。
+    competitors / deal_tags 為可選欄位，僅在明確傳入且不為 None/空陣列時附加（維持既有 11 欄相容）。
     """
     competitors = kw.pop("competitors", None)
+    deal_tags = kw.pop("deal_tags", None)
     base = {
         "id": "",
         "title": "",
@@ -230,6 +234,8 @@ def _item(**kw) -> dict:
     base.update(kw)
     if competitors is not None:
         base["competitors"] = competitors
+    if deal_tags:
+        base["deal_tags"] = deal_tags
     return base
 
 
@@ -329,8 +335,24 @@ def fetch_cheapshark() -> list[dict]:
         reverse=True,
     )[:8]
 
+    # 批次查詢 CheapShark 歷史低價（cheapestPriceEver）；失敗時不標歷史標籤，不造假
+    ever_low_map: dict[str, float] = {}
+    game_ids = [str(d.get("gameID") or "") for d in ranked if d.get("gameID")]
+    if game_ids:
+        try:
+            lookup = get_json(f"{CHEAPSHARK_GAMES_URL}?ids={','.join(game_ids)}")
+            if isinstance(lookup, dict):
+                for gid in game_ids:
+                    info = lookup.get(gid) or {}
+                    cpe = info.get("cheapestPriceEver") or {}
+                    if cpe.get("price") is not None:
+                        ever_low_map[gid] = _f(cpe.get("price"), -1.0)
+        except Exception as exc:  # noqa: BLE001 — 查不到歷史低價就不標
+            print(f"[warn] CheapShark 歷史低價查詢失敗（{exc}），略過史低標籤", file=sys.stderr)
+
     items = []
     for d in ranked:
+        gid = str(d.get("gameID") or "")
         sale = _f(d.get("salePrice"))
         normal = _f(d.get("normalPrice"))
         savings = _f(d.get("savings"))
@@ -338,6 +360,30 @@ def fetch_cheapshark() -> list[dict]:
         rating = ""
         if _f(d.get("steamRatingCount")) >= 300:
             rating = f"，Steam 好評 {int(_f(d.get('steamRatingPercent')))}%"
+
+        tags: list[dict] = []
+        ever_note = ""
+        ever_low = ever_low_map.get(gid, -1.0)
+        if ever_low >= 0 and sale <= ever_low + 1e-6:
+            price_disp = "免費" if sale == 0 else f"US${sale:.2f}"
+            tags.append(
+                {
+                    "label": "🏆 史低價",
+                    "tone": "gold",
+                    "basis": f"CheapShark 實測：現價 {price_disp} ≤ 歷史低價 US${ever_low:.2f}",
+                }
+            )
+            ever_note = f"（歷史低價 US${ever_low:.2f}）"
+        elif ever_low > 0 and sale <= ever_low * 1.1 + 1e-6:
+            tags.append(
+                {
+                    "label": "接近史低",
+                    "tone": "amber",
+                    "basis": f"CheapShark 實測：現價 US${sale:.2f} ≤ 歷史低價 US${ever_low:.2f} × 1.1",
+                }
+            )
+            ever_note = f"（歷史低價 US${ever_low:.2f}）"
+
         items.append(
             _item(
                 id=f"cheapshark-{d.get('gameID')}",
@@ -349,9 +395,10 @@ def fetch_cheapshark() -> list[dict]:
                 url="https://www.cheapshark.com/redirect?dealID="
                 + quote(str(d.get("dealID") or ""), safe=""),
                 expire_text=f"{store} 特價中，折扣隨時結束",
-                source_note=f"史低級折扣 -{savings:.0f}%{rating}，{store} 領取。",
+                source_note=f"折扣 -{savings:.0f}%{rating}{ever_note}，{store} 領取。",
                 pinned=False,
                 image=d.get("thumb") or None,
+                deal_tags=tags or None,
             )
         )
     return items
@@ -599,6 +646,20 @@ def fetch_price_compare() -> list[dict]:
                 competitors = old_comp
 
         min_comp = min((int(c["price"]) for c in competitors if _f(c.get("price")) > 0), default=0)
+        tags: list[dict] = []
+        if min_comp > shopee_price > 0:
+            save_ratio = (min_comp - shopee_price) / min_comp
+            if save_ratio >= 0.30:
+                tags.append(
+                    {
+                        "label": "比一般通路便宜三成以上",
+                        "tone": "rose",
+                        "basis": (
+                            f"蝦皮價 NT${shopee_price:,} vs 通路最低價 NT${min_comp:,}，"
+                            f"實省 NT${min_comp - shopee_price:,}（{save_ratio * 100:.0f}%）"
+                        ),
+                    }
+                )
         items.append(
             _item(
                 id=item_id,
@@ -613,6 +674,7 @@ def fetch_price_compare() -> list[dict]:
                 pinned=bool(d.get("pinned", False)),
                 image=d.get("image"),
                 competitors=competitors,
+                deal_tags=tags or None,
             )
         )
     return items
@@ -751,6 +813,54 @@ def fetch_ptt_lifeismoney() -> list[dict]:
     return [c[2] for c in candidates[:8]]
 
 
+def _parse_price_num(raw: str | None) -> float | None:
+    if not raw:
+        return None
+    m = re.search(r"\d+(?:\.\d+)?", str(raw).replace(",", ""))
+    return float(m.group(0)) if m else None
+
+
+def _add_tag(it: dict, label: str, tone: str, basis: str) -> None:
+    tags = it.setdefault("deal_tags", [])
+    if not any(t.get("label") == label for t in tags):
+        tags.append({"label": label, "tone": tone, "basis": basis})
+
+
+def apply_pool_tags(items: list[dict]) -> None:
+    """全站誠實標籤（只用當日真實數據，絕不杜撰標準差／歷史百分位）：
+    1) 100% 免費領取（deal_price 為「免費」或「限免」）→「免費拿」
+    2) 有真實原價與特價的折扣項目（0 < 特價 < 原價）計算當日池前 10% →「🔥 今日池前10%折扣」
+    """
+    priced_pool: list[tuple[dict, float]] = []
+    for it in items:
+        dp = str(it.get("deal_price") or "").strip()
+        if dp in ("免費", "限免"):
+            _add_tag(it, "免費拿", "free", "100% 免費領取（免付費）")
+            continue
+
+        orig_num = _parse_price_num(it.get("original_price"))
+        deal_num = _parse_price_num(it.get("deal_price"))
+        if orig_num is not None and deal_num is not None and 0 < deal_num < orig_num:
+            discount_pct = (orig_num - deal_num) / orig_num * 100.0
+            priced_pool.append((it, discount_pct))
+
+    if len(priced_pool) >= 3:
+        rates = sorted((r for _, r in priced_pool), reverse=True)
+        k = max(1, math.ceil(len(rates) * 0.10))
+        threshold = rates[k - 1]
+        for it, discount_pct in priced_pool:
+            if discount_pct >= threshold - 1e-6:
+                basis = (
+                    f"今日有標價折扣池共 {len(priced_pool)} 筆，"
+                    f"本則折扣 {discount_pct:.1f}% 達前 10% 門檻（≥ {threshold:.1f}%）"
+                )
+                _add_tag(it, "🔥 今日池前10%折扣", "fire", basis)
+                note = str(it.get("source_note") or "").strip()
+                tag_note = f"（今日有標價折扣池共 {len(priced_pool)} 筆，折扣 {discount_pct:.1f}% 達前 10% 門檻）"
+                if tag_note not in note:
+                    it["source_note"] = f"{note}{tag_note}"
+
+
 def load_previous(id_prefix: str) -> list[dict]:
     """來源失敗時，從上次 deals.json 撈同來源（id 前綴）舊資料頂著，不開天窗。"""
     try:
@@ -798,6 +908,7 @@ def main() -> int:
         seen.add(it["id"])
         deduped.append(it)
     deduped.sort(key=lambda i: not i.get("pinned"))
+    apply_pool_tags(deduped)
 
     payload = {
         "updated_at": datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"),
