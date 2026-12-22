@@ -144,6 +144,15 @@ chmod 600 ~/.config/deals-radar/travelpayouts.env
 
 `.gitignore` 已排除 `.env`、`*.env`、`*.log`（保護本機金鑰絕不進 repo）。
 
+### Ignav 備援現金價與 Mean-2SD 模組（尚未啟用金鑰，預設不呼叫）
+
+- 模組：[scripts/fetch_ignav.py](scripts/fetch_ignav.py)（對接 Ignav 官方 OpenAPI 3.1.0 `POST /api/fares/cheapest-dates`）。
+- 金鑰存放：本機 `~/.config/deals-radar/ignav.env`（`chmod 600`），寫入 `IGNAV_API_KEY=<你的金鑰>`；**無金鑰時自動跳過且不寫入任何假價格**。
+- 配額保護：Ignav 免費 1,000 次為**一次性**（不每月重置），內建 `QuotaGuard`（`~/.config/deals-radar/ignav_quota.json`）硬限制每日最多 **10 次請求**。
+- Mean-2SD 規則：`compute_route_mean_2sd()` 與 `fetch_flights.py` 共用 `data/flight_history.jsonl`，**唯一有效天數 < 14 天時僅回傳「追蹤中」**，滿 14 天才計算 `Mean - 2×SD`。
+- 離線測試：`python3 -m unittest -v scripts/test_ignav.py`；檢視統計：`python3 scripts/fetch_ignav.py --stats`。
+- 明確排除：Skiplagged（違反航司條款）與 Kiwi／Apify 非官方爬蟲皆不接入。
+
 ## MacBook 部署
 
 公開 GitHub repo：`https://github.com/beigou0427/deals-radar`
