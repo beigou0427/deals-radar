@@ -41,8 +41,8 @@
 <body class="min-h-screen text-zinc-900 antialiased">
 <div class="mx-auto w-full max-w-2xl px-3 pb-24 pt-3 sm:max-w-3xl sm:px-4 sm:pb-14 sm:pt-5">
 
-  <!-- 精簡頂部招牌（~56px） -->
-  <header class="pop-shadow mb-2 flex items-center justify-between gap-2 rounded-2xl border-2 border-zinc-900 bg-amber-300 px-3.5 py-2.5 sm:px-4 sm:py-3">
+  <!-- 精簡頂部招牌（~54px） -->
+  <header class="pop-shadow mb-1.5 flex items-center justify-between gap-2 rounded-2xl border-2 border-zinc-900 bg-amber-300 px-3.5 py-2 sm:px-4 sm:py-2.5">
     <div class="min-w-0">
       <div class="flex items-baseline gap-2">
         <h1 class="text-xl font-black leading-none tracking-tight text-zinc-900 sm:text-2xl">🎯 撿漏吧</h1>
@@ -58,9 +58,9 @@
   </header>
 
   <!-- 單行可展開：超商即期打折即時倒數條 -->
-  <section id="cvs-bar" aria-label="超商即期打折即時倒數" class="pop-shadow-sm mb-2 overflow-hidden rounded-2xl border-2 border-zinc-900 bg-white">
+  <section id="cvs-bar" aria-label="超商即期打折即時倒數" class="pop-shadow-sm mb-1.5 overflow-hidden rounded-2xl border-2 border-zinc-900 bg-white">
     <button id="cvs-toggle" type="button" aria-expanded="false" aria-controls="cvs-drawer"
-      class="flex w-full items-center justify-between gap-2 px-3 py-2 text-left transition hover:bg-amber-50">
+      class="flex w-full items-center justify-between gap-2 px-3 py-1.5 text-left transition hover:bg-amber-50">
       <div class="flex min-w-0 items-center gap-1.5 text-xs">
         <span class="shrink-0 font-black text-zinc-900">🍱 <span id="cvs-clock">--:--</span></span>
         <span id="cvs-summary-line" class="truncate font-bold text-emerald-800">計算中…</span>
@@ -82,15 +82,25 @@
   <!-- 壽星免費月份篩選（僅切到「🎂 壽星免費」時顯示） -->
   <div id="month-filter" class="no-scrollbar mb-1.5 hidden w-full gap-1.5 overflow-x-auto pb-1" aria-label="適用月份篩選"></div>
 
-  <!-- 單行搜尋（有輸入時自動全站搜尋 90 顆） -->
-  <div class="relative mb-2.5">
+  <!-- 單行搜尋（有輸入時自動全站搜尋） -->
+  <div class="relative mb-1.5">
     <input id="search" type="search" inputmode="search" autocomplete="off"
-      placeholder="🔍 搜全站 90 顆（遊戲、軟體、壽星、航線…）"
-      class="pop-shadow-sm w-full rounded-xl border-2 border-zinc-900 bg-white py-2 pl-3.5 pr-9 text-sm font-semibold text-zinc-900 placeholder:font-medium placeholder:text-zinc-400 focus:border-orange-500 focus:outline-none">
+      placeholder="🔍 搜全站（遊戲、軟體、壽星、航線…）"
+      class="pop-shadow-sm w-full rounded-xl border-2 border-zinc-900 bg-white py-1.5 pl-3.5 pr-9 text-sm font-semibold text-zinc-900 placeholder:font-medium placeholder:text-zinc-400 focus:border-orange-500 focus:outline-none">
     <button id="search-clear" type="button" aria-label="清除搜尋"
       class="absolute right-2 top-1/2 hidden -translate-y-1/2 rounded-full bg-zinc-200 px-1.5 py-0.5 text-[11px] font-black text-zinc-700 hover:bg-zinc-300">✕</button>
   </div>
-  <p id="search-hint" class="mb-2 hidden text-xs font-extrabold text-orange-700"></p>
+  <p id="search-hint" class="mb-1.5 hidden text-xs font-extrabold text-orange-700"></p>
+
+  <!-- 同類聚合站排序列：熱門 / 最新 / 快到期 + 隱藏失效 -->
+  <div id="sort-bar" class="mb-2 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-1" role="group" aria-label="排序方式">
+      <button type="button" data-sort="hot" class="rounded-full border-2 border-zinc-900 bg-zinc-900 px-2.5 py-0.5 text-[11px] font-black text-amber-300 transition">🔥 熱門</button>
+      <button type="button" data-sort="latest" class="rounded-full border-2 border-zinc-300 bg-white px-2.5 py-0.5 text-[11px] font-extrabold text-zinc-700 transition hover:border-zinc-900">🕒 最新</button>
+      <button type="button" data-sort="expiring" class="rounded-full border-2 border-zinc-300 bg-white px-2.5 py-0.5 text-[11px] font-extrabold text-zinc-700 transition hover:border-zinc-900">⏳ 快到期</button>
+    </div>
+    <button type="button" id="toggle-hide-dead" class="hidden shrink-0 rounded-full border-2 border-zinc-300 bg-white px-2.5 py-0.5 text-[11px] font-extrabold text-zinc-600 transition hover:border-zinc-900"></button>
+  </div>
 
   <!-- 卡片列表（手機單欄精實、電腦雙欄齊高） -->
   <main id="list" class="grid grid-cols-1 items-stretch gap-3 sm:grid-cols-2"></main>
@@ -288,6 +298,8 @@ const VOTE_KEY = "deals-radar-votes-v1";
 let allItems = [];
 let primaryTab = "free";
 let subTab = "all";
+let sortMode = "hot";
+let hideDead = false;
 let activeMonth = 0;
 let keyword = "";
 let cvsExpanded = false;
@@ -379,6 +391,94 @@ function parseNTPrice(str) {
   return m ? Number(m[0]) : 0;
 }
 
+function extractDiscountPct(it) {
+  if (it.category === "price_compare") {
+    const shopeePrice = parseNTPrice(it.deal_price);
+    const comps = Array.isArray(it.competitors) ? it.competitors.filter((c) => c && Number(c.price) > 0) : [];
+    const ref = comps.length ? Math.min(...comps.map((c) => Number(c.price))) : 0;
+    if (shopeePrice > 0 && ref > shopeePrice) return Math.round(((ref - shopeePrice) / ref) * 100);
+  }
+  const orig = parseNTPrice(it.original_price);
+  if (isFreeDeal(it) && orig > 0) return 100;
+  const deal = parseNTPrice(it.deal_price);
+  if (orig > 0 && deal > 0 && deal < orig) {
+    return Math.round(((orig - deal) / orig) * 100);
+  }
+  return 0;
+}
+
+function sourceTag(it) {
+  const id = String(it.id || "");
+  const note = String(it.source_note || "");
+  const exp = String(it.expire_text || "");
+  if (id.startsWith("ptt-life-")) return "PTT";
+  if (id.startsWith("gamerpower-")) {
+    const m = note.match(/^(Steam|Epic Games|GOG|IndieGala|PC|Itch\.io)/i);
+    return m ? m[1].replace("Epic Games", "Epic") : "GamerPower";
+  }
+  if (id.startsWith("cheapshark-")) {
+    const m = exp.match(/^([A-Za-z0-9 ]+?)\s+特價中/);
+    return m ? m[1].replace(" Store", "").replace(" Games", "").trim() : "CheapShark";
+  }
+  if (id.startsWith("gotd-")) return "GOTD";
+  if (id.startsWith("sos-")) return "SOS";
+  if (id.startsWith("auction-shwoo-")) return "惜物網";
+  if (id.startsWith("auction-customs-")) return "關務署";
+  if (id.startsWith("auction-moj-")) return "法務部";
+  if (id.startsWith("auction-tpk-")) return "執行署";
+  if (id.startsWith("auction-fnp-")) return "國產署";
+  if (id.startsWith("grant-devpost-")) return "Devpost";
+  if (id.startsWith("grant-official-")) return "官方";
+  if (id.startsWith("travel-")) return "Open-Meteo";
+  if (id.startsWith("resource-")) return "官方免費";
+  if (id.startsWith("birthday-")) return "壽星官方";
+  if (id.startsWith("github-")) return "GitHub";
+  if (id.startsWith("price-compare-")) return "蝦皮比價";
+  return "";
+}
+
+function extractHotScore(it) {
+  let score = 0;
+  if (it.pinned) score += 1000;
+  if (it.anomaly_badge) score += 200;
+  const dp = String(it.deal_price || "");
+  if (dp.includes("爆")) score += 180;
+  else {
+    const mPush = dp.match(/(\d+)\s*推/);
+    if (mPush) score += Number(mPush[1]);
+  }
+  if (votes[it.id] === "useful") score += 50;
+  score += extractDiscountPct(it);
+  return score;
+}
+
+function extractRecencyTs(it) {
+  const exp = String(it.expire_text || "");
+  const mIso = exp.match(/(?:發佈|查價日|最後更新)\s*[：:]?\s*(\d{4})-(\d{2})-(\d{2})/);
+  if (mIso) return Date.UTC(+mIso[1], +mIso[2] - 1, +mIso[3]);
+  const mPtt = exp.match(/PTT 情報日期[：:]\s*(\d{1,2})\/(\d{1,2})/);
+  if (mPtt) {
+    const now = new Date();
+    let y = now.getFullYear();
+    const mo = +mPtt[1] - 1;
+    const d = +mPtt[2];
+    let ts = Date.UTC(y, mo, d);
+    if (ts > now.getTime() + 2 * 86400000) ts = Date.UTC(y - 1, mo, d);
+    return ts;
+  }
+  return 0;
+}
+
+function extractDeadlineInfo(it) {
+  const exp = String(it.expire_text || "");
+  if (exp.includes("24 小時") || exp.includes("24h")) return { urgency: 1, ts: 0 };
+  const mDate = exp.match(/(?:截止|截標|開標|拍賣|下場 123[^：]*)[：:]\s*(\d{4})-(\d{2})-(\d{2})/);
+  if (mDate) return { urgency: 2, ts: Date.UTC(+mDate[1], +mDate[2] - 1, +mDate[3]) };
+  if (exp.includes("限時領取") || exp.includes("限時 100% 免費") || exp.includes("特價中")) return { urgency: 3, ts: 0 };
+  if (exp.startsWith("PTT 情報日期：")) return { urgency: 4, ts: 0 };
+  return { urgency: 9, ts: Number.MAX_SAFE_INTEGER };
+}
+
 function shortExpire(it) {
   const raw = String(it.expire_text || "").trim();
   if (!raw) return "";
@@ -451,12 +551,52 @@ function sortDeals(items) {
       if (deadA !== deadB) return deadA - deadB;
       const pinDiff = (b.item.pinned ? 1 : 0) - (a.item.pinned ? 1 : 0);
       if (pinDiff !== 0) return pinDiff;
+      const devA = a.item.category === "dev_tool" ? 1 : 0;
+      const devB = b.item.category === "dev_tool" ? 1 : 0;
+      if (devA !== devB) return devA - devB;
+
+      if (sortMode === "latest") {
+        const tsA = extractRecencyTs(a.item);
+        const tsB = extractRecencyTs(b.item);
+        if (tsA !== tsB) return tsB - tsA;
+      } else if (sortMode === "expiring") {
+        const dA = extractDeadlineInfo(a.item);
+        const dB = extractDeadlineInfo(b.item);
+        if (dA.urgency !== dB.urgency) return dA.urgency - dB.urgency;
+        if (dA.ts !== dB.ts) return dA.ts - dB.ts;
+      } else {
+        const hotDiff = extractHotScore(b.item) - extractHotScore(a.item);
+        if (hotDiff !== 0) return hotDiff;
+      }
+
       const rankA = CATEGORY_ORDER[a.item.category] ?? 5;
       const rankB = CATEGORY_ORDER[b.item.category] ?? 5;
       if (rankA !== rankB) return rankA - rankB;
       return a.idx - b.idx;
     })
     .map((x) => x.item);
+}
+
+function renderSortBar() {
+  document.querySelectorAll("[data-sort]").forEach((btn) => {
+    const active = btn.dataset.sort === sortMode;
+    btn.className = active
+      ? "rounded-full border-2 border-zinc-900 bg-zinc-900 px-2.5 py-0.5 text-[11px] font-black text-amber-300 transition"
+      : "rounded-full border-2 border-zinc-300 bg-white px-2.5 py-0.5 text-[11px] font-extrabold text-zinc-700 transition hover:border-zinc-900";
+  });
+  const deadCount = allItems.filter((it) => votes[it.id] === "dead").length;
+  const hdBtn = $("toggle-hide-dead");
+  if (hdBtn) {
+    if (deadCount > 0) {
+      hdBtn.classList.remove("hidden");
+      hdBtn.textContent = hideDead ? `顯示失效 (${deadCount})` : `隱藏失效 (${deadCount})`;
+      hdBtn.className = hideDead
+        ? "shrink-0 rounded-full border-2 border-zinc-900 bg-rose-200 px-2.5 py-0.5 text-[11px] font-black text-rose-950 transition"
+        : "shrink-0 rounded-full border-2 border-zinc-300 bg-white px-2.5 py-0.5 text-[11px] font-extrabold text-zinc-600 transition hover:border-zinc-900";
+    } else {
+      hdBtn.classList.add("hidden");
+    }
+  }
 }
 
 function itemsInPrimary(tab) {
@@ -475,7 +615,7 @@ function renderNav() {
   $("primary-tabs").innerHTML = PRIMARY_TABS.map((t) => {
     const active = primaryTab === t.key;
     const cnt = allItems.length ? ` <span class="opacity-75">${counts[t.key]}</span>` : "";
-    return `<button type="button" data-ptab="${t.key}" class="pop-btn rounded-xl border-2 border-zinc-900 px-2 py-2 text-xs font-black transition sm:text-sm ${active ? t.activeCls : t.idleCls}">${t.label}${cnt}</button>`;
+    return `<button type="button" data-ptab="${t.key}" class="pop-btn rounded-xl border-2 border-zinc-900 px-2 py-1.5 text-xs font-black transition sm:text-sm ${active ? t.activeCls : t.idleCls}">${t.label}${cnt}</button>`;
   }).join("");
   $("primary-tabs").querySelectorAll("[data-ptab]").forEach((btn) =>
     btn.addEventListener("click", () => {
@@ -568,13 +708,13 @@ function visibleItems() {
   clearBtn.classList.toggle("hidden", !kw);
 
   if (kw) {
-    // 有搜尋字就搜全站 90 顆，避免漏掉另一分區的好康
-    const matched = sortDeals(allItems.filter((it) =>
+    // 有搜尋字就搜全站，避免漏掉另一分區的好康
+    const matched = allItems.filter((it) =>
       `${it.title} ${it.source_note} ${it.anomaly_badge || ""} ${it.baseline_note || ""} ${it.filter_pass || ""}`.toLowerCase().includes(kw)
-    ));
+    ).filter((it) => !(hideDead && votes[it.id] === "dead"));
     hintEl.textContent = `🔍 全站搜尋「${keyword.trim()}」找到 ${matched.length} 顆`;
     hintEl.classList.remove("hidden");
-    return matched;
+    return sortDeals(matched);
   }
   hintEl.classList.add("hidden");
 
@@ -583,6 +723,7 @@ function visibleItems() {
   if (subTab === "birthday" && activeMonth > 0) {
     pool = pool.filter((it) => !Array.isArray(it.applicable_months) || it.applicable_months.includes(activeMonth));
   }
+  if (hideDead) pool = pool.filter((it) => votes[it.id] !== "dead");
   return sortDeals(pool);
 }
 
@@ -600,11 +741,15 @@ function cardHtml(it) {
   const foldRaw = shopeePrice > 0 && refPrice > shopeePrice ? Math.round((shopeePrice / refPrice) * 100) / 10 : 0;
   const foldText = foldRaw > 0 ? `${Number.isInteger(foldRaw) ? foldRaw : foldRaw.toFixed(1)}折` : "";
 
-  // 左上最多 1 個分類徽章 + 1 個高優先亮點徽章（避免標籤牆）
+  // 左上最多 1 個分類徽章 + 1 個高優先亮點徽章（失效優先警示） + 極簡來源標籤
+  const srcLabel = sourceTag(it);
+  const srcHtml = srcLabel ? `<span class="shrink-0 text-[10px] font-extrabold text-zinc-500">${esc(srcLabel)}</span>` : "";
   const anomalyText = String(it.anomaly_badge || "").trim();
   const dealTags = Array.isArray(it.deal_tags) ? it.deal_tags : [];
   let highlightHtml = "";
-  if (anomalyText) {
+  if (dead) {
+    highlightHtml = `<span class="shrink-0 rounded-full border border-zinc-900 bg-zinc-800 px-2 py-0.5 text-[10px] font-black text-white">已失效</span>`;
+  } else if (anomalyText) {
     const shortAnom = anomalyText.length > 14 ? anomalyText.split("·")[0].trim() : anomalyText;
     highlightHtml = `<span class="truncate rounded-full border border-zinc-900 bg-rose-500 px-2 py-0.5 text-[10px] font-black text-white">${esc(shortAnom)}</span>`;
   } else if (saved > 0) {
@@ -618,6 +763,12 @@ function cardHtml(it) {
   }
 
   const deadlineChip = shortExpire(it);
+  const discPct = extractDiscountPct(it);
+  const discPill = discPct === 100
+    ? `<span class="rounded-md border border-emerald-800 bg-emerald-300 px-1.5 py-0.5 text-[10px] font-black text-zinc-900">-100%</span>`
+    : (discPct >= 10
+      ? `<span class="rounded-md border border-rose-800 bg-rose-500 px-1.5 py-0.5 text-[10px] font-black text-white">-${discPct}%</span>`
+      : "");
   const priceText = it.deal_price ? esc(it.deal_price) : "";
   const original = it.original_price
     ? `<span class="text-xs font-bold text-zinc-400 line-through">${esc(it.original_price)}</span><span class="text-xs font-black text-zinc-400">→</span>`
@@ -625,7 +776,7 @@ function cardHtml(it) {
   const price = priceText
     ? `<span class="text-lg font-black tracking-tight text-emerald-700">${priceText}</span>`
     : "";
-  const extraFold = foldText ? `<span class="rounded-md bg-rose-100 px-1.5 py-0.5 text-[10px] font-black text-rose-700">${foldText}</span>` : "";
+  const extraFold = foldText && !discPill ? `<span class="rounded-md bg-rose-100 px-1.5 py-0.5 text-[10px] font-black text-rose-700">${foldText}</span>` : "";
 
   const image = it.image
     ? `<img src="${esc(it.image)}" alt="" loading="lazy" onerror="this.remove()"
@@ -660,41 +811,43 @@ function cardHtml(it) {
   const ctaLabel = friendlyCta(it, isCompare);
 
   return `
-  <article class="pop-shadow flex h-full flex-col rounded-2xl border-2 border-zinc-900 bg-white p-3.5 ${it.pinned ? "ring-2 ring-amber-400" : ""} ${dead ? "card-dead" : ""}">
-    <!-- Zone 1: 分類 + 亮點徽章 + 截止 -->
+  <article class="pop-shadow flex h-full flex-col rounded-2xl border-2 border-zinc-900 bg-white p-3 ${it.pinned ? "ring-2 ring-amber-400" : ""} ${dead ? "card-dead" : ""}">
+    <!-- Zone 1: 分類 + 來源 + 亮點/失效徽章 + 截止 -->
     <div class="flex items-center justify-between gap-2">
       <div class="flex min-w-0 items-center gap-1.5">
         <span class="shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-black ${badgeCls}">${badgeLabel}</span>
+        ${srcHtml}
         ${highlightHtml}
       </div>
       ${deadlineChip ? `<span class="shrink-0 text-[11px] font-extrabold text-rose-600">${esc(deadlineChip)}</span>` : ""}
     </div>
 
-    <!-- Zone 2: 圖 + 2 行標題 + 大字價格 -->
-    <div class="mb-2 mt-2 flex flex-1 gap-2.5">
+    <!-- Zone 2: 圖 + 2 行標題 + 大字價格 + 折扣% -->
+    <div class="mb-2 mt-1.5 flex flex-1 gap-2.5">
       ${image}
       <div class="flex min-w-0 flex-1 flex-col">
         <h2 class="line-clamp-2 min-h-[2.45rem] text-[15px] font-black leading-snug text-zinc-900">${esc(it.title)}</h2>
-        <div class="mt-1 flex flex-wrap items-baseline gap-1.5">${original}${price}${extraFold}</div>
+        <div class="mt-1 flex flex-wrap items-center gap-1.5">${original}${price}${discPill}${extraFold}</div>
       </div>
     </div>
 
     ${detailsHtml}
 
-    <!-- Zone 3: 複製碼 + 主 CTA + 極簡投票 -->
-    <div class="mt-auto flex items-center gap-1.5 border-t border-dashed border-zinc-200 pt-2.5">
+    <!-- Zone 3: 複製碼 + 主 CTA + 熱度/失效投票 -->
+    <div class="mt-auto flex items-center gap-1.5 border-t border-dashed border-zinc-200 pt-2">
       ${copyBtn}
       <a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer"
-         class="pop-shadow-sm pop-btn flex-1 truncate rounded-xl border-2 border-zinc-900 bg-orange-500 px-3 py-2 text-center text-sm font-black text-white transition hover:bg-orange-600">${ctaLabel}</a>
+         class="pop-shadow-sm pop-btn flex-1 truncate rounded-xl border-2 border-zinc-900 bg-orange-500 px-3 py-1.5 text-center text-sm font-black text-white transition hover:bg-orange-600">${ctaLabel}</a>
       <button type="button" data-vote="useful" data-id="${esc(it.id)}" aria-label="還能領"
-        class="shrink-0 rounded-xl border-2 px-2 py-1.5 text-xs transition ${vote === "useful" ? "border-zinc-900 bg-emerald-300" : "border-zinc-200 bg-zinc-50 hover:border-zinc-900"}">👍</button>
+        class="shrink-0 rounded-xl border-2 px-2 py-1 text-xs font-black transition ${vote === "useful" ? "border-zinc-900 bg-emerald-300 text-zinc-900" : "border-zinc-200 bg-zinc-50 hover:border-zinc-900"}">${vote === "useful" ? "🔥 +1" : "👍"}</button>
       <button type="button" data-vote="dead" data-id="${esc(it.id)}" aria-label="涼了失效"
-        class="shrink-0 rounded-xl border-2 px-2 py-1.5 text-xs transition ${dead ? "border-zinc-900 bg-rose-300" : "border-zinc-200 bg-zinc-50 hover:border-zinc-900"}">🪦</button>
+        class="shrink-0 rounded-xl border-2 px-2 py-1 text-xs font-black transition ${dead ? "border-zinc-900 bg-rose-300 text-rose-950" : "border-zinc-200 bg-zinc-50 hover:border-zinc-900"}">${dead ? "🥶 失效" : "🪦"}</button>
     </div>
   </article>`;
 }
 
 function renderList() {
+  renderSortBar();
   const items = visibleItems();
   $("list").innerHTML = items.map(cardHtml).join("");
   $("empty").classList.toggle("hidden", items.length > 0);
@@ -767,6 +920,17 @@ $("search-clear").addEventListener("click", () => {
   renderMonthFilter();
   renderList();
   $("search").focus();
+});
+
+// 排序列與隱藏失效切換
+document.querySelectorAll("[data-sort]").forEach((btn) =>
+  btn.addEventListener("click", () => {
+    sortMode = btn.dataset.sort;
+    renderList();
+  }));
+$("toggle-hide-dead").addEventListener("click", () => {
+  hideDead = !hideDead;
+  renderList();
 });
 
 // 手機底部拇指導航
