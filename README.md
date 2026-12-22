@@ -50,6 +50,20 @@ deals-radar/
 Flutter 端直接 `http.get('https://deals.mingtung.com/public/data/deals.json')` 後
 `jsonDecode` 對欄位建 model 即可；投票/已失效是前端 localStorage，不進資料層。
 
+## 供貨策略
+
+內容比例以 **70 / 20 / 10** 維持「每天都有新貨＋在地有感＋可承接變現」：
+
+| 比例 | 軌道 | 內容與做法 |
+|---|---|---|
+| **70%** | 自動 API／RSS | GamerPower、CheapShark、Giveaway of the Day、SharewareOnSale、GitHub Search API 等免金鑰公開來源，由 Mac 定時抓取維持底盤更新。 |
+| **20%** | 人工台灣在地 | PTT Lifeismoney、Threads 社群爆料、蝦皮／外送／遊戲直播碼等高共鳴台灣好康，整理進 `scripts/fetch_deals.py` 的 `MANUAL_DEALS`。現階段透過頁尾按鈕導向 Threads 私訊／留言收爆料（不建表單、不收個資）。 |
+| **10%** | 自家產品／分潤置頂 | 站長自有 App、課程、工具與精選合作（`pinned: true` 置頂顯示）。 |
+
+### 階段路線（零成本起步）
+- **現階段**：不註冊任何聯盟帳號、不花錢，先把自動抓取穩定度與 Threads 導流節奏跑順。
+- **後續放大**：等流量與回訪穩定後，再視情況接入聯盟 Feed（台灣聯盟網、iChannels 通路王、蝦皮分潤）與商家投稿合作。
+
 ## MacBook 部署
 
 ```bash
