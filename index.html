@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>12/22 別買原價！星巴克買一送一(今天止)、必勝客5.5折、免費LINE貼圖先領</title>
-<meta name="description" content="今天先領這 3 個免得買貴：星巴克 買一送一（今天截止）、必勝客 最高 5.5 折（foodpanda 輸碼：年末叫必勝客，12/30 止）、JCB × 87小兔 貼圖 免費領（01/05 止）。共 30 筆泛用好康點開直接拿。">
-<meta property="og:title" content="12/22 別買原價！星巴克買一送一(今天止)、必勝客5.5折、免費LINE貼圖先領">
-<meta property="og:description" content="今天先領這 3 個免得買貴：星巴克 買一送一（今天截止）、必勝客 最高 5.5 折（foodpanda 輸碼：年末叫必勝客，12/30 止）、JCB × 87小兔 貼圖 免費領（01/05 止）。共 30 筆泛用好康點開直接拿。">
+<title>12/22 別買原價！星巴克買一送一(今天止)、NUPASTA免費自取、免費LINE貼圖先領</title>
+<meta name="description" content="今天先領這 3 個免得買貴：星巴克 買一送一（今天截止）、NU PASTA 免費自取（foodpanda 輸碼：義起請你吃，今天截止）、JCB × 87小兔 貼圖 免費領（01/05 止）。共 59 筆泛用好康點開直接拿。">
+<meta property="og:title" content="12/22 別買原價！星巴克買一送一(今天止)、NUPASTA免費自取、免費LINE貼圖先領">
+<meta property="og:description" content="今天先領這 3 個免得買貴：星巴克 買一送一（今天截止）、NU PASTA 免費自取（foodpanda 輸碼：義起請你吃，今天截止）、JCB × 87小兔 貼圖 免費領（01/05 止）。共 59 筆泛用好康點開直接拿。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://deals.mintung.com/">
-<meta property="og:image" content="https://deals.mintung.com/public/og-image.png?v=20261222-12545f4a">
+<meta property="og:image" content="https://deals.mintung.com/public/og-image.png?v=20261222-d1a23c90">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="12/22 別買原價！星巴克買一送一(今天止)、必勝客5.5折、免費LINE貼圖先領">
+<meta property="og:image:alt" content="12/22 別買原價！星巴克買一送一(今天止)、NUPASTA免費自取、免費LINE貼圖先領">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="12/22 別買原價！星巴克買一送一(今天止)、必勝客5.5折、免費LINE貼圖先領">
-<meta name="twitter:description" content="今天先領這 3 個免得買貴：星巴克 買一送一（今天截止）、必勝客 最高 5.5 折（foodpanda 輸碼：年末叫必勝客，12/30 止）、JCB × 87小兔 貼圖 免費領（01/05 止）。共 30 筆泛用好康點開直接拿。">
-<meta name="twitter:image" content="https://deals.mintung.com/public/og-image.png?v=20261222-12545f4a">
+<meta name="twitter:title" content="12/22 別買原價！星巴克買一送一(今天止)、NUPASTA免費自取、免費LINE貼圖先領">
+<meta name="twitter:description" content="今天先領這 3 個免得買貴：星巴克 買一送一（今天截止）、NU PASTA 免費自取（foodpanda 輸碼：義起請你吃，今天截止）、JCB × 87小兔 貼圖 免費領（01/05 止）。共 59 筆泛用好康點開直接拿。">
+<meta name="twitter:image" content="https://deals.mintung.com/public/og-image.png?v=20261222-d1a23c90">
 <!-- big-company-ui-v1 -->
 <meta name="theme-color" content="#FFFFFF">
 <link rel="manifest" href="public/manifest.json">
@@ -555,6 +555,11 @@ function sourceTag(it) {
   const exp = String(it.expire_text || "");
   if (id.startsWith("ptt-life-")) return "PTT";
   if (id.startsWith("ptt-ff-")) return "PTT 速食";
+  if (id.startsWith("coupon-kfc-")) return "肯德基";
+  if (id.startsWith("coupon-ph-")) return "必勝客";
+  if (id.startsWith("coupon-fp-")) return "foodpanda";
+  if (id.startsWith("coupon-ue-")) return "Uber Eats";
+  if (id.startsWith("coupon-fmd-")) return "foodomo";
   if (id.startsWith("manual-coupon-")) {
     const t = String(it.title || "");
     if (/foodpanda/i.test(t)) return "foodpanda";
@@ -689,6 +694,11 @@ function friendlyCta(it, isCompare) {
   if (id.startsWith("ptt-ff-")) {
     return String(it.url || "").includes("ptt.cc") ? "去 PTT 速食板 →" : "去官方券專區 →";
   }
+  if (id.startsWith("coupon-kfc-")) return "去肯德基輸碼 →";
+  if (id.startsWith("coupon-ph-")) return "去必勝客輸碼 →";
+  if (id.startsWith("coupon-fp-")) return "去 foodpanda →";
+  if (id.startsWith("coupon-ue-")) return "去 Uber Eats →";
+  if (id.startsWith("coupon-fmd-")) return "去 foodomo →";
   if (id.startsWith("gamerpower-")) {
     return ["Steam", "Epic", "GOG", "IndieGala", "Itch.io"].includes(src)
       ? `去 ${src} 免費領 →`

@@ -42,7 +42,7 @@ deals-radar/
 | 學生／教育免費禮包 | `student`（免費歸「🎒 學生免費」／折價歸「🎒 學生優惠」） | `scripts/fetch_evergreen.py` 查證 7 項官方教育方案（GitHub Student Pack、Figma、Notion、JetBrains、Canva K-12、Microsoft 365、Spotify 學生優惠） |
 | 台灣中油每週官方油價 | 首頁工具條（`public/data/oil_price.json`） | `scripts/fetch_oil.py` 讀取中油公開 XML API `getCPCMainProdListPrice_XML`（免 Key），每日更新，失敗保留舊檔 |
 | 電商常態大促免運日曆 | `coupon`（已暫停） | P0 直達原則下架：原 4 筆（蝦皮／PChome／momo／博客來）僅落官網首頁、無直接領券頁，待取得真實直達券頁再補 |
-| 速食優惠碼／官方券專區 | `fastfood`（顯示為「🍔 速食優惠」） | PTT Lifeismoney（5 頁／14 筆）＋**PTT fastfood 速食板（5 頁／6 筆，排除歇業漲價、`ptt-ff-`）**自動解析優惠碼並 `copy_and_open` 直開肯德基／必勝客／漢堡王官方券頁＋3 大品牌官方券專區；另有 `data/manual_coupons.json` 經來源實查之未過期外送碼（自動依 `(category, code)` 去重） |
+| 速食優惠碼／官方券專區 | `fastfood`（顯示為「🍔 速食優惠」） | PTT Lifeismoney（6 頁／16 筆）＋PTT fastfood 速食板（8 頁／8 筆／21 天，排除歇業漲價、`ptt-ff-`）＋**公開真碼自動擷取 `scripts/fetch_coupons.py`**（尊重 `robots.txt`，僅取「碼＋店家＋期限」事實並標來源，絕不搬運文章）：`callingtaiwan.com.tw`（肯德基 `coupon-kfc-` 6 筆、必勝客 `coupon-ph-` 6 筆）＋`kb56.tw`（foodpanda `coupon-fp-` 6 筆、Uber Eats `coupon-ue-` 6 筆、foodomo `coupon-fmd-` 4 筆），全部具明確 `expires_at` 過期自動下架並做**全域優惠碼去重**＋`data/manual_coupons.json` 人工實查補充 |
 | 咖啡買一送一活動公告 | `eat_drink` | 星巴克官方活動公告頁（誠實標註 `direct_claim: false` 需手動查找當日活動）；原外送／乘車首頁項已依 P0 直達原則下架。另支援 `data/manual_coupons.json` 人工補充（具 `expires_at` 自動下架） |
 | LINE 官方免費貼圖直領 | `resource`（`sticker-line-`） | `scripts/fetch_line_stickers.py` 逐組實測 `store.line.me/officialaccount/event/sticker/<id>/zh-Hant`（`HTTP 200`、加官方帳號好友即可直領，`direct_claim: true`），即時解析下載期限寫入 `expires_at` 到期自動下架；目前 **8 組**置於「🎁 免費拿」最前段 |
 | 信用卡單卡回饋速查／哩程甜點位 | `credit_card` / `travel` | 4 張台灣熱門單卡直達頁（國泰 CUBE、玉山 Unicard、富邦 J 卡、永豐 DAWHO）＋5 筆人工實掃 TPE 60 天哩程甜點位（`seats.aero/i/...` 單班直達，**明顯標註來源且不進自動排程，附 `expires_at` 到期自動下架**）；原台新總覽頁與全聯首頁已下架 |

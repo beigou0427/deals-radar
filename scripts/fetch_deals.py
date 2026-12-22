@@ -66,6 +66,13 @@ from fetch_auction import (  # noqa: E402
     fetch_shwoo,
     fetch_tpk_auction,
 )
+from fetch_coupons import (  # noqa: E402
+    fetch_foodomo_coupons,
+    fetch_foodpanda_coupons,
+    fetch_kfc_coupons,
+    fetch_pizzahut_coupons,
+    fetch_ubereats_coupons,
+)
 from fetch_evergreen import (  # noqa: E402
     fetch_birthday_freebies,
     fetch_ecommerce_calendar,
@@ -1100,7 +1107,7 @@ _PTT_FASTFOOD_CAT_RE = re.compile(
 
 
 def fetch_ptt_lifeismoney() -> list[dict]:
-    """PTT Lifeismoney 吃喝省錢：抓首頁＋前 4 頁（共 5 頁），只留 [情報]、推文 >=10 或爆、近 3 天，最多 14 筆。
+    """PTT Lifeismoney 吃喝省錢：抓首頁＋前 5 頁（共 6 頁），只留 [情報]、推文 >=10 或爆、近 3 天，最多 16 筆。
     符合速食品牌者自動歸入 fastfood 分類，有明顯優惠碼則自動填 code 與 copy_and_open。
     僅取標題、推文數、日期、原文連結（不抓／不複製內文）。
     """
@@ -1111,7 +1118,7 @@ def fetch_ptt_lifeismoney() -> list[dict]:
     seen_ids: set[str] = set()
     candidates: list[tuple[int, int, dict]] = []
 
-    for page_idx in range(5):
+    for page_idx in range(6):
         if not next_url:
             break
         if page_idx > 0:
@@ -1213,22 +1220,22 @@ def fetch_ptt_lifeismoney() -> list[dict]:
             )
 
     candidates.sort(key=lambda x: (x[0], x[1]), reverse=True)
-    return [c[2] for c in candidates[:14]]
+    return [c[2] for c in candidates[:16]]
 
 
 def fetch_ptt_fastfood() -> list[dict]:
-    """PTT fastfood 速食板：抓首頁＋前 4 頁（共 5 頁），只留 [情報]、非回文、排除歇業／漲價公告、
-    近 14 天、推文 ≥8 或爆，最多 6 筆。僅取標題、推文數、日期、原文連結（絕不複製內文）。
+    """PTT fastfood 速食板：抓首頁＋前 7 頁（共 8 頁），只留 [情報]、非回文、排除歇業／漲價公告、
+    近 21 天、推文 ≥8 或爆，最多 8 筆。僅取標題、推文數、日期、原文連結（絕不複製內文）。
     """
     exclude_words = ("結束營業", "停業", "歇業", "漲價", "停售", "下架", "公告", "心得", "食記")
     session = requests.Session()
     now_ts = time.time()
-    cutoff_ts = now_ts - 14 * 86400
+    cutoff_ts = now_ts - 21 * 86400
     next_url: str | None = PTT_FASTFOOD_INDEX_URL
     seen_ids: set[str] = set()
     candidates: list[tuple[int, int, dict]] = []
 
-    for page_idx in range(5):
+    for page_idx in range(8):
         if not next_url:
             break
         if page_idx > 0:
@@ -1329,7 +1336,7 @@ def fetch_ptt_fastfood() -> list[dict]:
             )
 
     candidates.sort(key=lambda x: (x[0], x[1]), reverse=True)
-    return [c[2] for c in candidates[:6]]
+    return [c[2] for c in candidates[:8]]
 
 
 def fetch_manual_coupons() -> list[dict]:
@@ -1480,6 +1487,11 @@ def main() -> int:
     sources = [
         ("PTT Lifeismoney 吃喝省錢", fetch_ptt_lifeismoney, "ptt-life-"),
         ("PTT Fastfood 速食優惠情報", fetch_ptt_fastfood, "ptt-ff-"),
+        ("肯德基公開優惠碼 (callingtaiwan)", fetch_kfc_coupons, "coupon-kfc-"),
+        ("必勝客公開優惠碼 (callingtaiwan)", fetch_pizzahut_coupons, "coupon-ph-"),
+        ("foodpanda 公開優惠碼 (kb56)", fetch_foodpanda_coupons, "coupon-fp-"),
+        ("Uber Eats 公開優惠碼 (kb56)", fetch_ubereats_coupons, "coupon-ue-"),
+        ("foodomo 公開優惠碼 (kb56)", fetch_foodomo_coupons, "coupon-fmd-"),
         ("蝦皮神價比價 (PChome 查價)", fetch_price_compare, "price-compare-"),
         ("官方補助與雲端免費額度", fetch_official_grants, "grant-official-"),
         ("Devpost 線上競賽獎金", fetch_devpost_grants, "grant-devpost-"),
@@ -1531,19 +1543,18 @@ def main() -> int:
                   file=sys.stderr)
             items.extend(old)
 
-    # 去重（同 id 只留第一筆，MANUAL 優先）＋ 代碼去重（同分類＋同優惠碼只留第一筆）＋ 置頂排最前
+    # 去重（同 id 只留第一筆，MANUAL 優先）＋ 全域優惠碼去重（不分分類，同碼只留第一筆）＋ 置頂排最前
     seen: set[str] = set()
-    seen_codes: set[tuple[str, str]] = set()
+    seen_codes: set[str] = set()
     deduped = []
     for it in items:
         if it["id"] in seen:
             continue
         code_norm = str(it.get("code") or "").strip().upper()
         if code_norm:
-            ckey = (str(it.get("category") or ""), code_norm)
-            if ckey in seen_codes:
+            if code_norm in seen_codes:
                 continue
-            seen_codes.add(ckey)
+            seen_codes.add(code_norm)
         seen.add(it["id"])
         deduped.append(it)
     deduped.sort(key=lambda i: not i.get("pinned"))
