@@ -66,7 +66,11 @@ from fetch_auction import (  # noqa: E402
     fetch_tpk_auction,
 )
 from fetch_evergreen import fetch_birthday_freebies, fetch_resources  # noqa: E402
-from fetch_grants import fetch_devpost_grants, fetch_official_grants  # noqa: E402
+from fetch_grants import (  # noqa: E402
+    fetch_devpost_grants,
+    fetch_free_for_dev_grants,
+    fetch_official_grants,
+)
 from fetch_travel import fetch_travel  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -925,6 +929,9 @@ def apply_pool_tags(items: list[dict]) -> None:
         if dp == "常駐免費":
             _add_tag(it, "免費拿", "free", "常駐免費公共資源")
             continue
+        if dp == "永久免費":
+            _add_tag(it, "免費拿", "free", "free-for.dev 查證永久免費層")
+            continue
         if dp == "壽星免費（免低消）":
             _add_tag(it, "免費拿", "free", "查證免低消壽星免費領取")
             continue
@@ -970,6 +977,7 @@ def main() -> int:
         ("蝦皮神價比價 (PChome 查價)", fetch_price_compare, "price-compare-"),
         ("官方補助與雲端免費額度", fetch_official_grants, "grant-official-"),
         ("Devpost 線上競賽獎金", fetch_devpost_grants, "grant-devpost-"),
+        ("free-for.dev 免費額度", fetch_free_for_dev_grants, "grant-ffd-"),
         ("臺北惜物網 政府拍賣", fetch_shwoo, "auction-shwoo-"),
         ("財政部關務署 標售公告", fetch_customs, "auction-customs-"),
         ("法務部 查扣變價專區", fetch_moj_auction, "auction-moj-"),

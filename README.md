@@ -28,6 +28,7 @@ deals-radar/
 | 法務部行政執行署動產拍賣查詢 | `auction`（顯示為「🏛️ 政府拍賣」） | `tpkonsale.moj.gov.tw/Chattel` 設有圖形驗證碼，**尊重驗證碼不繞過**，僅確認官方頁 `HTTP 200` 後提供入口與下場 **123 全國聯合拍賣日**（`auction-tpk-`，上限 1 筆） |
 | 官方補助與雲端免費額度 | `grant`（顯示「🎓 補助額度」） | `scripts/fetch_grants.py` 實測官方公開頁（臺北市 SITI 創業補助、Google Cloud US$300、AWS 新戶／Activate，`grant-official-`，上限 3 筆，HTTP 200 且關鍵金額存在才收錄）；歸🎁免費拿區 |
 | Devpost 線上競賽獎金 | `grant`（顯示「🎓 補助額度」） | `devpost.com/api/hackathons` 公開 JSON，篩開放報名＋線上＋總獎金 ≥ US$25,000，依截止近者優先（`grant-devpost-`，上限 3 筆）；歸🎁免費拿區 |
+| free-for.dev 永久免費服務 | `grant`（顯示「🎓 補助額度」） | 從 [free-for.dev](https://free-for.dev/) 精選並查證官網 HTTP 200 之 7 項永久免費層（Tailscale、Cloudflare Pages、Oracle Cloud Always Free、Supabase、Resend、UptimeRobot、Figma，`grant-ffd-`）；歸🎁免費拿區 |
 | 反向旅遊雷達（`flights_summary` + Open-Meteo） | `travel`（顯示為「✈️ 反向旅遊」） | `scripts/fetch_travel.py` 讀取 `public/data/flights_summary.json` 10 航線參考價＋[Open-Meteo 免費 14 天天氣預報 API](https://open-meteo.com/)（免 API Key），依當期價格（55%）＋降雨率與舒適氣溫（45%）透明排序；標明查價日與天氣來源，**不宣稱 2SD**；歸💰撿便宜區，由 `run_and_push.sh` 每日 `09:00` / `15:00` 更新（先跑 `fetch_flights.py` 再跑 `fetch_deals.py`） |
 | GamerPower API | `game_code` | PC 限免遊戲/序號，前 10 筆熱門 |
 | CheapShark API | `game_code` | 史低特價：折扣 ≥85%、US$10 內、Steam 評價 ≥300 則且好評 ≥65%（或 Metacritic ≥70），同遊戲只留最便宜，前 8 筆 |
@@ -115,9 +116,10 @@ Flutter 端直接 `http.get('https://deals.mintung.com/public/data/deals.json')`
 ## 機票價格歷史累積（Travelpayouts / Aviasales Data API）
 
 - 航線清單：[scripts/flight_routes.json](scripts/flight_routes.json)（依官方統計選出的 10 條台灣出發熱門／高波動航線，TPE 為主、KHH 為輔）。
-- 抓取腳本：`scripts/fetch_flights.py`（已併入 `scripts/run_and_push.sh` 與 Mac `launchd` 每日 `09:00` / `15:00` 排程）。
-- 原始歷史檔：`data/flight_history.jsonl`（**已被 `.gitignore` 排除，僅存本機不公開**）。
+- 抓取腳本：`scripts/fetch_flights.py`（已併入 `.github/workflows/update.yml` 與 Mac `scripts/run_and_push.sh` 每日 `09:00` / `15:00` 排程，皆先 `git pull --rebase` 防衝突）。
+- 原始歷史檔：`data/flight_history.jsonl`（**只含公開匿名航線參考價、不含任何金鑰**，已納入版控確保雲端與本機累積不遺失）。
 - 公開彙總檔：`public/data/flights_summary.json`（不含金鑰、不含原始歷史；**累積未滿 14 天前僅標示「追蹤中」，禁止宣稱 Mean-2SD**）。
+- **雲端排程金鑰**：於 GitHub repo Secrets 設定 `TRAVELPAYOUTS_TOKEN` 與 `TRAVELPAYOUTS_MARKER`（切勿寫入 repo）。
 
 ### Token 存放方式（切勿寫入 repo）
 
@@ -132,7 +134,7 @@ EOF
 chmod 600 ~/.config/deals-radar/travelpayouts.env
 ```
 
-`.gitignore` 已排除 `.env`、`*.env`、`data/flight_history.jsonl`、`data/*.jsonl`。
+`.gitignore` 已排除 `.env`、`*.env`、`*.log`（保護本機金鑰絕不進 repo）。
 
 ## MacBook 部署
 

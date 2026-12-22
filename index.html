@@ -535,6 +535,8 @@ function shortExpire(it) {
   if (raw.startsWith("下場 123") && mDate) return `🏛️ ${mDate[2]}/${mDate[3]} 聯拍`;
   if (raw.startsWith("截止：") && mDate) return `⏳ ${mDate[2]}/${mDate[3]} 止`;
   if (raw.startsWith("常態開放") || raw.startsWith("常年受理")) return "🎓 常態開放";
+  if (raw.startsWith("常態免費層")) return "🎓 常態免費";
+  if (raw.startsWith("常態 Always Free")) return "🎓 Always Free";
   if (raw.startsWith("每週六")) return "📚 週六免票";
   if (raw.startsWith("每年 ")) return "📚 特定免費日";
   if (raw.startsWith("常駐")) return "📚 常駐免費";
@@ -581,6 +583,18 @@ function friendlyCta(it, isCompare) {
   if (id.startsWith("auction-tpk-")) return "去行政執行署查詢 →";
   if (id.startsWith("auction-fnp-")) return "去國產署看公告 →";
   if (id.startsWith("grant-devpost-")) return "去 Devpost 看競賽 →";
+  if (id.startsWith("grant-ffd-")) {
+    const ffdMap = {
+      "grant-ffd-tailscale": "去 Tailscale 官網 →",
+      "grant-ffd-cloudflare-pages": "去 Cloudflare Pages →",
+      "grant-ffd-oracle-free": "去 Oracle Cloud →",
+      "grant-ffd-supabase": "去 Supabase 官網 →",
+      "grant-ffd-resend": "去 Resend 官網 →",
+      "grant-ffd-uptimerobot": "去 UptimeRobot →",
+      "grant-ffd-figma": "去 Figma 免費開用 →",
+    };
+    return ffdMap[id] || "去官網免費開用 →";
+  }
   if (id.startsWith("grant-official-")) {
     const t = String(it.title || "");
     if (t.includes("Google Cloud")) return "去 Google Cloud 申請 →";

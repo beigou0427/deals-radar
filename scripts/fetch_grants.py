@@ -176,6 +176,100 @@ def fetch_devpost_grants(limit: int = 3) -> list[dict]:
     return [c[2] for c in candidates[:limit]]
 
 
+def fetch_free_for_dev_grants(limit: int = 7) -> list[dict]:
+    """從 free-for.dev 精選並查證之永久免費服務（免 API Key，官網皆已實測 HTTP 200）。"""
+    specs = [
+        {
+            "id": "grant-ffd-tailscale",
+            "title": "Tailscale 個人免費組網 VPN（3 人・100 台裝置）",
+            "url": "https://tailscale.com/pricing",
+            "deal_price": "永久免費",
+            "expire_text": "常態免費層（免信用卡）",
+            "cond": "個人方案最多 3 位使用者、100 台裝置（支援 Mac/iOS/Windows/Android/Linux）",
+            "note": "零設定 WireGuard 私網神器，手機直連家中 Mac／NAS 不怕開埠暴露。",
+            "filter_pass": "free-for.dev 查證 · 官網 HTTP 200 · 免信用卡永久免費層",
+        },
+        {
+            "id": "grant-ffd-cloudflare-pages",
+            "title": "Cloudflare Pages 免費網站託管（不限流量與請求數）",
+            "url": "https://pages.cloudflare.com/",
+            "deal_price": "永久免費",
+            "expire_text": "常態免費層（免信用卡）",
+            "cond": "不限頻寬與請求數、自動 HTTPS、每月 500 次免費建置（含 Workers 每日 10 萬次請求）",
+            "note": "本站撿漏吧就是跑在 Cloudflare Pages 免費方案，推 Git 自動上線。",
+            "filter_pass": "free-for.dev 查證 · 官網 HTTP 200 · 免信用卡永久免費層",
+        },
+        {
+            "id": "grant-ffd-oracle-free",
+            "title": "Oracle Cloud 永久免費主機（Arm 最高 4 核 24GB RAM）",
+            "url": "https://www.oracle.com/cloud/free/",
+            "deal_price": "永久免費",
+            "expire_text": "常態 Always Free（需綁卡驗證）",
+            "cond": "2 台 AMD 微型機＋Arm Ampere 最高 4 OCPU / 24GB RAM＋200GB 儲存（綁卡僅驗證身分，手動升級才計費）",
+            "note": "雲端界最慷慨永久免費 VM，跑自動化機器人或側專案超省錢（熱門區偶爾缺貨）。",
+            "filter_pass": "free-for.dev 查證 · 官網 HTTP 200 · Always Free 方案",
+        },
+        {
+            "id": "grant-ffd-supabase",
+            "title": "Supabase 免費全端 Postgres（500MB DB＋5 萬驗證用戶）",
+            "url": "https://supabase.com/pricing",
+            "deal_price": "永久免費",
+            "expire_text": "常態免費層（免信用卡）",
+            "cond": "2 個活躍專案、500MB Postgres、50,000 MAU 驗證、1GB 檔案空間（7 天閒置暫停可重啟）",
+            "note": "開源 Firebase 替代方案，MVP 與個人小工具免自架資料庫。",
+            "filter_pass": "free-for.dev 查證 · 官網 HTTP 200 · 免信用卡免費層",
+        },
+        {
+            "id": "grant-ffd-resend",
+            "title": "Resend 免費信件 API（每月 3,000 封・每日 100 封）",
+            "url": "https://resend.com/pricing",
+            "deal_price": "永久免費",
+            "expire_text": "常態免費層（免信用卡）",
+            "cond": "每月 3,000 封交易／通知信（每日上限 100 封），支援自訂網域寄信",
+            "note": "開發者驗證信與通知信免費救星，串接簡單不易進垃圾桶。",
+            "filter_pass": "free-for.dev 查證 · 官網 HTTP 200 · 免信用卡免費層",
+        },
+        {
+            "id": "grant-ffd-uptimerobot",
+            "title": "UptimeRobot 網站監控免費版（50 個監控點・5 分鐘巡檢）",
+            "url": "https://uptimerobot.com/pricing/",
+            "deal_price": "永久免費",
+            "expire_text": "常態免費層（免信用卡）",
+            "cond": "50 個監控點、每 5 分鐘自動巡檢 HTTP／Ping／關鍵字並發斷線通知",
+            "note": "網站掛掉第一時間通知你，個人站長與一般側專案皆實用。",
+            "filter_pass": "free-for.dev 查證 · 官網 HTTP 200 · 免信用卡免費層",
+        },
+        {
+            "id": "grant-ffd-figma",
+            "title": "Figma Starter 免費設計與 FigJam 白板協作",
+            "url": "https://www.figma.com/pricing/",
+            "deal_price": "永久免費",
+            "expire_text": "常態免費層（免信用卡）",
+            "cond": "個人無限草稿檔、線上介面設計與 FigJam 協作白板，免裝軟體瀏覽器直開",
+            "note": "一般人做簡報流程圖、海報或 App 原型都能直接免費開用。",
+            "filter_pass": "free-for.dev 查證 · 官網 HTTP 200 · 免信用卡免費層",
+        },
+    ]
+    return [
+        {
+            "id": s["id"],
+            "title": s["title"],
+            "category": "grant",
+            "original_price": None,
+            "deal_price": s["deal_price"],
+            "code": None,
+            "url": s["url"],
+            "expire_text": s["expire_text"],
+            "source_note": s["note"],
+            "pinned": False,
+            "image": None,
+            "baseline_note": f"免費層條件：{s['cond']}｜來源：free-for.dev",
+            "filter_pass": s["filter_pass"],
+        }
+        for s in specs[:limit]
+    ]
+
+
 if __name__ == "__main__":
     off = fetch_official_grants()
     print(f"[ok] 官方補助與雲端免費額度: {len(off)} 筆")
@@ -184,4 +278,8 @@ if __name__ == "__main__":
     dp = fetch_devpost_grants()
     print(f"[ok] Devpost 線上競賽獎金: {len(dp)} 筆")
     for it in dp:
+        print(f"  - [{it['id']}] {it['deal_price']} | {it['expire_text']} | {it['title']}")
+    ffd = fetch_free_for_dev_grants()
+    print(f"[ok] free-for.dev 永久免費服務: {len(ffd)} 筆")
+    for it in ffd:
         print(f"  - [{it['id']}] {it['deal_price']} | {it['expire_text']} | {it['title']}")

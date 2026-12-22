@@ -1,0 +1,70 @@
+name: Scheduled Deals & Flights Update
+
+on:
+  schedule:
+    # 每日台北 09:00 / 15:00（UTC 01:00 / 07:00）
+    - cron: '0 1,7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deals-radar-update
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Taipei
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Fetch flight price history (Aviasales Data API)
+        env:
+          TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+          TRAVELPAYOUTS_MARKER: ${{ secrets.TRAVELPAYOUTS_MARKER }}
+        run: |
+          if [ -z "$TRAVELPAYOUTS_TOKEN" ]; then
+            echo "::warning::TRAVELPAYOUTS_TOKEN 未設定，略過機票歷史更新（保留既有歷史）"
+            exit 0
+          fi
+          python3 scripts/fetch_flights.py || echo "::warning::fetch_flights.py 執行失敗，保留既有歷史"
+
+      - name: Fetch deals (all sources with per-source fallback)
+        run: python3 scripts/fetch_deals.py
+
+      - name: Commit and push updated data (rebase-safe)
+        run: |
+          if git diff --quiet -- public/data/deals.json public/data/flights_summary.json data/flight_history.jsonl \
+            && [ -z "$(git status --porcelain -- public/data/deals.json public/data/flights_summary.json data/flight_history.jsonl)" ]; then
+            echo "No data changes to commit."
+            exit 0
+          fi
+          git config user.name "deals-radar-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/data/deals.json public/data/flights_summary.json data/flight_history.jsonl
+          git commit -m "chore: update deals and flight history [auto]"
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push origin main; then
+              echo "Pushed successfully on attempt $i."
+              exit 0
+            fi
+            echo "::warning::push attempt $i failed, retrying..."
+            sleep 3
+          done
+          echo "::error::Failed to push after 3 attempts."
+          exit 1
