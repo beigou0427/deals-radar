@@ -96,7 +96,7 @@
   </section>
 
   <!-- 單行精簡：台灣中油每週官方零售牌價（載入 public/data/oil_price.json，無檔自動隱藏） -->
-  <section id="oil-bar" aria-label="台灣中油油價" class="pop-shadow-sm mb-1 hidden rounded-xl border-2 border-zinc-900 bg-sky-50 px-2.5 py-1 text-[11px]">
+  <section id="oil-bar" aria-label="台灣中油油價" class="pop-shadow-sm mb-1 hidden rounded-xl border-2 border-zinc-900 bg-sky-50 px-2 py-1 text-[10.5px] sm:px-2.5 sm:text-[11px]">
     <a id="oil-link" href="https://www.cpc.com.tw/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2">
       <span id="oil-summary-line" class="truncate font-extrabold text-zinc-900">⛽ 載入中油牌價…</span>
       <span id="oil-eff-date" class="shrink-0 rounded-full border border-sky-800 bg-white px-2 py-0.5 text-[10px] font-black text-sky-900">中油</span>
@@ -1528,7 +1528,7 @@ async function loadOilPrice() {
       const d = await resp.json();
       const p = d && d.prices;
       if (!p || typeof p.g95 !== "number") continue;
-      line.textContent = `⛽ 中油 92 $${p.g92.toFixed(1)} · 95 $${p.g95.toFixed(1)} · 98 $${p.g98.toFixed(1)} · 柴 $${p.diesel.toFixed(1)}`;
+      line.textContent = `⛽ 92 ${p.g92.toFixed(1)} · 95 ${p.g95.toFixed(1)} · 98 ${p.g98.toFixed(1)} · 柴 ${p.diesel.toFixed(1)}`;
       eff.textContent = d.effective_date ? `${d.effective_date.slice(5).replace("-", "/")} 生效` : "中油";
       bar.classList.remove("hidden");
       return;
