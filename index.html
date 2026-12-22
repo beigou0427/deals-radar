@@ -36,36 +36,58 @@
   details.deal-more summary::-webkit-details-marker { display: none; }
   details.deal-more[open] .more-arrow { transform: rotate(180deg); }
   #toast { transition: opacity .22s ease, transform .22s ease; }
+  @keyframes ticker-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .ticker-track {
+    display: inline-flex;
+    width: max-content;
+    animation: ticker-scroll 48s linear infinite;
+    will-change: transform;
+  }
+  #ticker:hover .ticker-track,
+  #ticker:focus-within .ticker-track,
+  #ticker.is-paused .ticker-track {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #ticker { overflow-x: auto; }
+    .ticker-track { animation: none !important; }
+    .ticker-dup { display: none !important; }
+  }
 </style>
 </head>
 <body class="min-h-screen text-zinc-900 antialiased">
-<div class="mx-auto w-full max-w-2xl px-3 pb-24 pt-3 sm:max-w-3xl sm:px-4 sm:pb-14 sm:pt-5">
+<div class="mx-auto w-full max-w-2xl px-3 pb-24 pt-2 sm:max-w-3xl sm:px-4 sm:pb-14 sm:pt-4">
 
-  <!-- 精簡頂部招牌（~54px） -->
-  <header class="pop-shadow mb-1.5 flex items-center justify-between gap-2 rounded-2xl border-2 border-zinc-900 bg-amber-300 px-3.5 py-2 sm:px-4 sm:py-2.5">
-    <div class="min-w-0">
-      <div class="flex items-baseline gap-2">
-        <h1 class="text-xl font-black leading-none tracking-tight text-zinc-900 sm:text-2xl">🎯 撿漏吧</h1>
-        <span class="hidden text-[11px] font-black uppercase tracking-wider text-orange-700 sm:inline">Deals Radar</span>
-      </div>
-      <p class="mt-0.5 truncate text-xs font-extrabold text-zinc-800">免費先拿，貴的先比</p>
+  <!-- 精簡單行招牌（~40px） -->
+  <header class="pop-shadow mb-1 flex items-center justify-between gap-2 rounded-2xl border-2 border-zinc-900 bg-amber-300 px-3 py-1.5 sm:px-4 sm:py-2">
+    <div class="flex min-w-0 items-baseline gap-2">
+      <h1 class="shrink-0 text-lg font-black leading-none tracking-tight text-zinc-900 sm:text-2xl">🎯 撿漏吧</h1>
+      <p class="truncate text-[11px] font-extrabold text-zinc-800 sm:text-xs">免費先拿，貴的先比</p>
     </div>
     <div class="flex shrink-0 items-center gap-1.5 text-[11px] font-bold">
       <span id="updated-at" class="hidden rounded-full border border-zinc-900/20 bg-white/75 px-2 py-0.5 text-zinc-800 sm:inline">--/-- --:--</span>
-      <span id="total-count" class="rounded-full border border-zinc-900 bg-zinc-900 px-2.5 py-1 font-black text-amber-300">盤點中</span>
+      <span id="total-count" class="rounded-full border border-zinc-900 bg-zinc-900 px-2 py-0.5 text-[11px] font-black text-amber-300">盤點中</span>
       <a href="#unit-calc" class="hidden rounded-full border-2 border-zinc-900 bg-white px-2.5 py-0.5 font-black text-zinc-900 transition hover:bg-orange-100 sm:inline-flex">🧮 換算器</a>
     </div>
   </header>
 
+  <!-- 即時撿漏快訊跑馬燈（真資料驅動，hover/觸控按住暫停，支援 prefers-reduced-motion） -->
+  <div id="ticker" aria-label="即時撿漏快訊跑馬燈" class="no-scrollbar pop-shadow-sm mb-1 hidden overflow-hidden rounded-xl border-2 border-zinc-900 bg-zinc-900 text-amber-200">
+    <div id="ticker-track" class="ticker-track items-center whitespace-nowrap py-1 text-[11px] font-extrabold"></div>
+  </div>
+
   <!-- 單行可展開：超商即期打折即時倒數條 -->
-  <section id="cvs-bar" aria-label="超商即期打折即時倒數" class="pop-shadow-sm mb-1.5 overflow-hidden rounded-2xl border-2 border-zinc-900 bg-white">
+  <section id="cvs-bar" aria-label="超商即期打折即時倒數" class="pop-shadow-sm mb-1 overflow-hidden rounded-xl border-2 border-zinc-900 bg-white">
     <button id="cvs-toggle" type="button" aria-expanded="false" aria-controls="cvs-drawer"
-      class="flex w-full items-center justify-between gap-2 px-3 py-1.5 text-left transition hover:bg-amber-50">
-      <div class="flex min-w-0 items-center gap-1.5 text-xs">
+      class="flex w-full items-center justify-between gap-2 px-2.5 py-1 text-left transition hover:bg-amber-50">
+      <div class="flex min-w-0 items-center gap-1.5 text-[11px]">
         <span class="shrink-0 font-black text-zinc-900">🍱 <span id="cvs-clock">--:--</span></span>
         <span id="cvs-summary-line" class="truncate font-bold text-emerald-800">計算中…</span>
       </div>
-      <span id="cvs-chevron" class="shrink-0 rounded-full border border-zinc-900/20 bg-amber-100 px-2 py-0.5 text-[11px] font-black text-zinc-900">展開 ▾</span>
+      <span id="cvs-chevron" class="shrink-0 rounded-full border border-zinc-900/20 bg-amber-100 px-2 py-0.5 text-[10px] font-black text-zinc-900">展開 ▾</span>
     </button>
     <div id="cvs-drawer" class="hidden border-t-2 border-dashed border-zinc-200 px-3 pb-3 pt-2.5">
       <div id="cvs-grid" class="grid grid-cols-1 gap-2 sm:grid-cols-2"></div>
@@ -74,45 +96,45 @@
   </section>
 
   <!-- 首屏跨類置頂：今日必拿熱門榜 Top 4 -->
-  <section id="must-grab" aria-label="今日必拿熱門榜" class="pop-shadow-sm mb-1.5 hidden rounded-2xl border-2 border-zinc-900 bg-rose-50 px-2.5 py-1.5">
+  <section id="must-grab" aria-label="今日必拿熱門榜" class="pop-shadow-sm mb-1 hidden rounded-2xl border-2 border-zinc-900 bg-rose-50 px-2 py-1">
     <div class="flex items-center justify-between gap-2">
-      <h2 class="text-xs font-black text-zinc-900">🔥 今日必拿</h2>
-      <span class="text-[10px] font-bold text-rose-700">跨類熱門 Top 4 · 左滑 →</span>
+      <h2 class="text-[11px] font-black leading-none text-zinc-900">🔥 今日必拿</h2>
+      <span class="text-[10px] font-bold leading-none text-rose-700">跨類熱門 Top 4 · 左滑 →</span>
     </div>
-    <div id="must-grab-track" class="no-scrollbar mt-1 flex snap-x gap-2 overflow-x-auto pb-0.5"></div>
+    <div id="must-grab-track" class="no-scrollbar mt-1 flex snap-x gap-1.5 overflow-x-auto pb-0.5"></div>
   </section>
 
   <!-- 第一層主分類（固定 3 格滿版，零橫滑） -->
-  <nav id="primary-tabs" class="mb-1.5 grid grid-cols-3 gap-1.5" aria-label="主分類"></nav>
+  <nav id="primary-tabs" class="mb-1 grid grid-cols-3 gap-1.5" aria-label="主分類"></nav>
 
   <!-- 第二層次分類（橫滑，僅顯示有資料分類，開發者墊底） -->
-  <div id="sub-tabs" class="no-scrollbar mb-1.5 flex w-full gap-1.5 overflow-x-auto pb-1" aria-label="細分類"></div>
+  <div id="sub-tabs" class="no-scrollbar mb-1 flex w-full gap-1.5 overflow-x-auto pb-0.5" aria-label="細分類"></div>
 
   <!-- 壽星免費月份篩選（僅切到「🎂 壽星免費」時顯示） -->
-  <div id="month-filter" class="no-scrollbar mb-1.5 hidden w-full gap-1.5 overflow-x-auto pb-1" aria-label="適用月份篩選"></div>
+  <div id="month-filter" class="no-scrollbar mb-1 hidden w-full gap-1.5 overflow-x-auto pb-0.5" aria-label="適用月份篩選"></div>
 
   <!-- 單行搜尋（有輸入時自動全站搜尋） -->
-  <div class="relative mb-1.5">
+  <div class="relative mb-1">
     <input id="search" type="search" inputmode="search" autocomplete="off"
       placeholder="🔍 搜全站（遊戲、軟體、壽星、航線…）"
-      class="pop-shadow-sm w-full rounded-xl border-2 border-zinc-900 bg-white py-1.5 pl-3.5 pr-9 text-sm font-semibold text-zinc-900 placeholder:font-medium placeholder:text-zinc-400 focus:border-orange-500 focus:outline-none">
+      class="pop-shadow-sm w-full rounded-xl border-2 border-zinc-900 bg-white py-1 pl-3 pr-8 text-xs font-semibold text-zinc-900 placeholder:font-medium placeholder:text-zinc-400 focus:border-orange-500 focus:outline-none sm:text-sm">
     <button id="search-clear" type="button" aria-label="清除搜尋"
-      class="absolute right-2 top-1/2 hidden -translate-y-1/2 rounded-full bg-zinc-200 px-1.5 py-0.5 text-[11px] font-black text-zinc-700 hover:bg-zinc-300">✕</button>
+      class="absolute right-2 top-1/2 hidden -translate-y-1/2 rounded-full bg-zinc-200 px-1.5 py-0.5 text-[10px] font-black text-zinc-700 hover:bg-zinc-300">✕</button>
   </div>
-  <p id="search-hint" class="mb-1.5 hidden text-xs font-extrabold text-orange-700"></p>
+  <p id="search-hint" class="mb-1 hidden text-[11px] font-extrabold text-orange-700"></p>
 
   <!-- 同類聚合站排序列：熱門 / 最新 / 快到期 + 隱藏失效 -->
-  <div id="sort-bar" class="mb-2 flex items-center justify-between gap-2">
+  <div id="sort-bar" class="mb-1.5 flex items-center justify-between gap-2">
     <div class="flex items-center gap-1" role="group" aria-label="排序方式">
-      <button type="button" data-sort="hot" class="rounded-full border-2 border-zinc-900 bg-zinc-900 px-2.5 py-0.5 text-[11px] font-black text-amber-300 transition">🔥 熱門</button>
-      <button type="button" data-sort="latest" class="rounded-full border-2 border-zinc-300 bg-white px-2.5 py-0.5 text-[11px] font-extrabold text-zinc-700 transition hover:border-zinc-900">🕒 最新</button>
-      <button type="button" data-sort="expiring" class="rounded-full border-2 border-zinc-300 bg-white px-2.5 py-0.5 text-[11px] font-extrabold text-zinc-700 transition hover:border-zinc-900">⏳ 快到期</button>
+      <button type="button" data-sort="hot" class="rounded-full border-2 border-zinc-900 bg-zinc-900 px-2.5 py-0.5 text-[10.5px] font-black text-amber-300 transition">🔥 熱門</button>
+      <button type="button" data-sort="latest" class="rounded-full border-2 border-zinc-300 bg-white px-2.5 py-0.5 text-[10.5px] font-extrabold text-zinc-700 transition hover:border-zinc-900">🕒 最新</button>
+      <button type="button" data-sort="expiring" class="rounded-full border-2 border-zinc-300 bg-white px-2.5 py-0.5 text-[10.5px] font-extrabold text-zinc-700 transition hover:border-zinc-900">⏳ 快到期</button>
     </div>
-    <button type="button" id="toggle-hide-dead" class="hidden shrink-0 rounded-full border-2 border-zinc-300 bg-white px-2.5 py-0.5 text-[11px] font-extrabold text-zinc-600 transition hover:border-zinc-900"></button>
+    <button type="button" id="toggle-hide-dead" class="hidden shrink-0 rounded-full border-2 border-zinc-300 bg-white px-2.5 py-0.5 text-[10.5px] font-extrabold text-zinc-600 transition hover:border-zinc-900"></button>
   </div>
 
   <!-- 卡片列表（手機單欄精實、電腦雙欄齊高） -->
-  <main id="list" class="grid grid-cols-1 items-stretch gap-3 sm:grid-cols-2"></main>
+  <main id="list" class="grid grid-cols-1 items-stretch gap-2 sm:grid-cols-2 sm:gap-3"></main>
   <p id="empty" class="hidden rounded-2xl border-2 border-dashed border-zinc-400 bg-white/80 px-5 py-10 text-center text-sm font-bold text-zinc-600">這格空空的 🫠 換個關鍵字或切別的籤看看！</p>
   <p id="error" class="hidden rounded-2xl border-2 border-zinc-900 bg-rose-100 px-5 py-8 text-center text-sm font-bold text-rose-800">清單暫時搬不動 😵‍💫 晚點重新整理再來！</p>
 
@@ -526,18 +548,57 @@ function shortExpire(it) {
   return raw.slice(0, 12);
 }
 
+const RESOURCE_SITES = {
+  "resource-hyread-library": "HyRead",
+  "resource-ebookservice-tw": "台灣雲端書庫",
+  "resource-nlpi-digital": "國資圖",
+  "resource-ntmofa-free": "國美館",
+  "resource-tfam-free-slot": "北美館",
+  "resource-hpa-healthcheck": "國健署",
+  "resource-npm-free-days": "故宮官網",
+  "resource-nmth-free-days": "臺史博",
+  "resource-moenv-utmap": "環境部地圖",
+};
+
 function friendlyCta(it, isCompare) {
-  if (it.category === "auction") return "看拍賣原頁 →";
-  if (it.category === "travel") return "去查航線 →";
-  if (it.category === "grant") return "看申請頁 →";
-  if (it.category === "resource") return "前往使用 →";
-  if (it.category === "birthday") return "看領取規則 →";
-  if (it.category === "eat_drink") return "看 PTT 原文 →";
-  if (isCompare) return "去蝦皮搶 →";
-  if (it.category === "dev_tool") return "去 GitHub →";
-  if (String(it.deal_price || "").includes("免費") || String(it.deal_price || "").includes("限免")) {
-    return "免費領取 →";
+  const id = String(it.id || "");
+  const src = sourceTag(it);
+  if (id.startsWith("ptt-life-")) return "去 PTT 看原文 →";
+  if (id.startsWith("gamerpower-")) {
+    return ["Steam", "Epic", "GOG", "IndieGala", "Itch.io"].includes(src)
+      ? `去 ${src} 免費領 →`
+      : "去 GamerPower 領 →";
   }
+  if (id.startsWith("cheapshark-")) {
+    const store = src && src !== "CheapShark" ? src : "商店";
+    return `去 ${store} ${isFreeDeal(it) ? "免費領" : "搶特價"} →`;
+  }
+  if (id.startsWith("gotd-")) return "去 GOTD 免費領 →";
+  if (id.startsWith("sos-")) return "去 SharewareOnSale 領 →";
+  if (id.startsWith("auction-shwoo-")) return "去臺北惜物網看標 →";
+  if (id.startsWith("auction-customs-")) return "去關務署看公告 →";
+  if (id.startsWith("auction-moj-")) return "去法務部看公告 →";
+  if (id.startsWith("auction-tpk-")) return "去行政執行署查詢 →";
+  if (id.startsWith("auction-fnp-")) return "去國產署看公告 →";
+  if (id.startsWith("grant-devpost-")) return "去 Devpost 看競賽 →";
+  if (id.startsWith("grant-official-")) {
+    const t = String(it.title || "");
+    if (t.includes("Google Cloud")) return "去 Google Cloud 申請 →";
+    if (t.includes("AWS")) return "去 AWS 看額度 →";
+    return "去北市府補助網 →";
+  }
+  if (id.startsWith("travel-")) return "去 Google Flights 查 →";
+  if (id.startsWith("resource-")) {
+    const site = RESOURCE_SITES[id] || "官網";
+    return `去 ${site} 使用 →`;
+  }
+  if (id.startsWith("birthday-")) {
+    const brand = String(it.title || "").split("｜")[0].replace(/（[^）]*）/g, "").trim();
+    return brand ? `去 ${brand} 官網 →` : "去官網看規則 →";
+  }
+  if (isCompare) return "去蝦皮搶 →";
+  if (it.category === "dev_tool") return "去 GitHub 看專案 →";
+  if (isFreeDeal(it)) return "免費領取 →";
   return "去撿漏 →";
 }
 
@@ -656,6 +717,96 @@ function pickMustGrab() {
   return picked;
 }
 
+function shortTickerTitle(raw, maxLen = 28) {
+  const s = String(raw || "").replace(/^-\s*/, "").replace(/\s*Giveaway\s*$/i, "").trim();
+  if (s.length <= maxLen) return s;
+  const cut = s.slice(0, maxLen);
+  const sp = cut.lastIndexOf(" ");
+  return (sp > 10 ? cut.slice(0, sp) : cut).trim() + "…";
+}
+
+function buildTickerItems() {
+  const active = allItems.filter((it) => votes[it.id] !== "dead" && it.category !== "dev_tool");
+  if (!active.length) return [];
+  const chosen = [];
+  const seen = new Set();
+  const pushItem = (it, text) => {
+    if (!it || seen.has(it.id)) return;
+    seen.add(it.id);
+    chosen.push({ url: it.url, text });
+  };
+
+  // 1) 🚨 異常神價
+  const anom = active
+    .filter((it) => Boolean(it.anomaly_badge))
+    .sort((a, b) => extractHotScore(b) - extractHotScore(a))[0];
+  if (anom) {
+    pushItem(anom, `🚨 異常神價：${shortTickerTitle(anom.title, 26)}（${anom.deal_price || "免費"}）— 手慢拍大腿`);
+  }
+
+  // 2) 🏆 史低 / 今日必拿
+  const hist = active
+    .filter((it) => !seen.has(it.id) && (String(it.anomaly_badge || "").includes("史低") || extractDiscountPct(it) === 100))
+    .sort((a, b) => extractHotScore(b) - extractHotScore(a))[0];
+  if (hist) {
+    const disc = extractDiscountPct(hist);
+    pushItem(hist, `🏆 史低必拿：${shortTickerTitle(hist.title, 26)}${disc > 0 ? ` -${disc}%` : ""}，不拿對不起錢包`);
+  }
+
+  // 3) ⏰ 快到期
+  const exp = active
+    .filter((it) => !seen.has(it.id))
+    .sort((a, b) => {
+      const dA = extractDeadlineInfo(a);
+      const dB = extractDeadlineInfo(b);
+      if (dA.urgency !== dB.urgency) return dA.urgency - dB.urgency;
+      return dA.ts - dB.ts;
+    })[0];
+  if (exp) {
+    const chip = shortExpire(exp).replace(/^[⏳🏛️✈️📅🎂📚🎓]\s*/, "");
+    pushItem(exp, `⏰ 快到期：${shortTickerTitle(exp.title, 26)}（${chip}，再拖就沒了）`);
+  }
+
+  // 4) ✈️ 反向旅遊最低價
+  const cheapTravel = active
+    .filter((it) => it.category === "travel")
+    .sort((a, b) => parseNTPrice(a.deal_price) - parseNTPrice(b.deal_price))[0];
+  if (cheapTravel) {
+    const mRoute = String(cheapTravel.title || "").match(/([A-Z]{3}→[A-Z]{3}\s*[^（｜]+)/);
+    const mRain = String(cheapTravel.title || "").match(/均雨率\s*\d+%/);
+    const label = mRoute ? mRoute[1].trim() : "反向旅遊";
+    pushItem(cheapTravel, `✈️ 反向旅遊最低：${label} ${cheapTravel.deal_price}${mRain ? `（${mRain[0]}）` : ""}`);
+  }
+
+  // 5) 💥 付費高折扣神價（排除免費避免與史低重複）
+  const hiDisc = active
+    .filter((it) => !seen.has(it.id) && !isFreeDeal(it) && extractDiscountPct(it) >= 85)
+    .sort((a, b) => extractDiscountPct(b) - extractDiscountPct(a))[0];
+  if (hiDisc) {
+    pushItem(hiDisc, `💥 骨折特價：${shortTickerTitle(hiDisc.title, 26)} ${hiDisc.deal_price}（-${extractDiscountPct(hiDisc)}%）`);
+  }
+
+  return chosen;
+}
+
+function renderTicker() {
+  const box = $("ticker");
+  const track = $("ticker-track");
+  if (!box || !track) return;
+  const rows = buildTickerItems();
+  if (!rows.length) {
+    box.classList.add("hidden");
+    return;
+  }
+  box.classList.remove("hidden");
+  const chunk = rows.map((r) =>
+    `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-amber-200 underline-offset-2 transition hover:text-white hover:underline">${esc(r.text)}</a>`
+  ).join(`<span class="mx-4 text-orange-400">•</span>`);
+  track.innerHTML =
+    `<span class="ticker-main inline-flex items-center pr-6">${chunk}<span class="mx-4 text-orange-400">•</span></span>` +
+    `<span class="ticker-dup inline-flex items-center pr-6" aria-hidden="true">${chunk}<span class="mx-4 text-orange-400">•</span></span>`;
+}
+
 function renderMustGrab() {
   const sec = $("must-grab");
   const track = $("must-grab-track");
@@ -674,24 +825,24 @@ function renderMustGrab() {
     const src = sourceTag(it);
     const disc = extractDiscountPct(it);
     const pill = disc === 100
-      ? `<span class="rounded bg-emerald-300 px-1 py-0.5 text-[9px] font-black text-zinc-900">-100%</span>`
+      ? `<span class="rounded bg-emerald-300 px-1 text-[9px] font-black text-zinc-900">-100%</span>`
       : (disc >= 10
-        ? `<span class="rounded bg-rose-500 px-1 py-0.5 text-[9px] font-black text-white">-${disc}%</span>`
+        ? `<span class="rounded bg-rose-500 px-1 text-[9px] font-black text-white">-${disc}%</span>`
         : (it.anomaly_badge
-          ? `<span class="truncate rounded bg-rose-500 px-1 py-0.5 text-[9px] font-black text-white">${esc(String(it.anomaly_badge).split("·")[0].trim())}</span>`
-          : `<span class="rounded bg-amber-200 px-1 py-0.5 text-[9px] font-black text-zinc-900">${esc((BADGES[it.category] || ["好康"])[0])}</span>`));
+          ? `<span class="truncate rounded bg-rose-500 px-1 text-[9px] font-black text-white">${esc(String(it.anomaly_badge).split("·")[0].trim())}</span>`
+          : `<span class="rounded bg-amber-200 px-1 text-[9px] font-black text-zinc-900">${esc((BADGES[it.category] || ["好康"])[0])}</span>`));
     return `
       <a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer"
-         class="pop-btn flex w-[212px] shrink-0 snap-start flex-col justify-between rounded-xl border-2 border-zinc-900 bg-white px-2.5 py-1.5 transition hover:bg-amber-50">
-        <div class="flex min-w-0 items-center gap-1">
-          <span class="shrink-0 rounded bg-zinc-900 px-1.5 py-0.5 text-[9px] font-black text-amber-300">#${idx + 1}</span>
-          ${src ? `<span class="shrink-0 text-[10px] font-extrabold text-zinc-500">${esc(src)}</span>` : ""}
+         class="pop-btn flex w-[206px] shrink-0 snap-start flex-col justify-between rounded-xl border-2 border-zinc-900 bg-white px-2 py-1 transition hover:bg-amber-50">
+        <div class="flex min-w-0 items-center gap-1 leading-tight">
+          <span class="shrink-0 rounded bg-zinc-900 px-1 text-[9px] font-black text-amber-300">#${idx + 1}</span>
+          ${src ? `<span class="shrink-0 text-[9.5px] font-extrabold text-zinc-500">${esc(src)}</span>` : ""}
           ${pill}
         </div>
-        <p class="mt-1 truncate text-xs font-black text-zinc-900">${esc(it.title)}</p>
-        <div class="mt-1 flex items-center justify-between gap-2">
-          <span class="truncate text-xs font-black text-emerald-700">${esc(it.deal_price || "免費")}</span>
-          <span class="shrink-0 rounded-md border border-zinc-900 bg-orange-500 px-1.5 py-0.5 text-[10px] font-black text-white">開搶 →</span>
+        <p class="mt-0.5 truncate text-[11px] font-black leading-tight text-zinc-900">${esc(it.title)}</p>
+        <div class="mt-0.5 flex items-center justify-between gap-2 leading-tight">
+          <span class="truncate text-[11px] font-black text-emerald-700">${esc(it.deal_price || "免費")}</span>
+          <span class="shrink-0 rounded border border-zinc-900 bg-orange-500 px-1.5 text-[9.5px] font-black text-white">開搶 →</span>
         </div>
       </a>`;
   }).join("");
@@ -706,7 +857,7 @@ function renderNav() {
   $("primary-tabs").innerHTML = PRIMARY_TABS.map((t) => {
     const active = primaryTab === t.key;
     const cnt = allItems.length ? ` <span class="opacity-75">${counts[t.key]}</span>` : "";
-    return `<button type="button" data-ptab="${t.key}" class="pop-btn whitespace-nowrap rounded-xl border-2 border-zinc-900 px-1 py-1.5 text-[11px] font-black transition sm:px-2 sm:text-sm ${active ? t.activeCls : t.idleCls}">${t.label}${cnt}</button>`;
+    return `<button type="button" data-ptab="${t.key}" class="pop-btn whitespace-nowrap rounded-xl border-2 border-zinc-900 px-1 py-1 text-[11px] font-black transition sm:px-2 sm:py-1.5 sm:text-sm ${active ? t.activeCls : t.idleCls}">${t.label}${cnt}</button>`;
   }).join("");
   $("primary-tabs").querySelectorAll("[data-ptab]").forEach((btn) =>
     btn.addEventListener("click", () => {
@@ -748,7 +899,7 @@ function renderNav() {
   );
   $("sub-tabs").innerHTML = subArr.map((s) => {
     const active = subTab === s.key;
-    return `<button type="button" data-stab="${s.key}" class="shrink-0 rounded-full border-2 border-zinc-900 px-3 py-1 text-xs font-extrabold transition ${
+    return `<button type="button" data-stab="${s.key}" class="shrink-0 rounded-full border-2 border-zinc-900 px-2.5 py-0.5 text-[11px] font-extrabold transition ${
       active ? "bg-zinc-900 text-amber-300" : "bg-white text-zinc-800 hover:bg-amber-100"
     }">${s.label}</button>`;
   }).join("");
@@ -871,7 +1022,7 @@ function cardHtml(it) {
 
   const image = it.image
     ? `<img src="${esc(it.image)}" alt="" loading="lazy" onerror="this.remove()"
-         class="h-16 w-16 shrink-0 rounded-xl border-2 border-zinc-900 bg-zinc-100 object-cover">`
+         class="h-14 w-14 shrink-0 rounded-xl border-2 border-zinc-900 bg-zinc-100 object-cover sm:h-16 sm:w-16">`
     : "";
 
   const compareBox = isCompare && competitors.length
@@ -881,12 +1032,13 @@ function cardHtml(it) {
     : "";
   const hasDetails = Boolean(compareBox || it.baseline_note || it.filter_pass || it.source_note);
   const detailsHtml = hasDetails
-    ? `<details class="deal-more mb-2.5">
-         <summary class="flex cursor-pointer select-none items-center justify-between gap-2 rounded-lg bg-zinc-100/90 px-2.5 py-1.5 text-[11px] font-bold text-zinc-700 hover:bg-amber-100">
-           <span class="truncate">${esc(it.baseline_note || it.source_note || "查看條件與來源")}</span>
+    ? `<details class="deal-more mb-1.5">
+         <summary class="flex cursor-pointer select-none items-center justify-between gap-1.5 rounded-lg bg-zinc-100/90 px-2 py-0.5 text-[10.5px] font-bold text-zinc-700 hover:bg-amber-100">
+           <span class="shrink-0 font-black text-zinc-900">細節／條件</span>
+           <span class="min-w-0 flex-1 truncate text-zinc-500">· ${esc(it.baseline_note || it.source_note || "展開查看")}</span>
            <span class="more-arrow shrink-0 font-black transition-transform">▾</span>
          </summary>
-         <div class="mt-2 space-y-1.5 rounded-xl border border-zinc-200 bg-zinc-50 px-2.5 py-2 text-[11px] leading-relaxed text-zinc-700">
+         <div class="mt-1.5 space-y-1.5 rounded-xl border border-zinc-200 bg-zinc-50 px-2.5 py-2 text-[11px] leading-relaxed text-zinc-700">
            ${compareBox}
            ${it.baseline_note ? `<p class="font-bold text-zinc-800">📊 ${esc(it.baseline_note)}</p>` : ""}
            ${it.filter_pass ? `<p class="font-semibold text-emerald-800">🛡️ ${esc(it.filter_pass)}</p>` : ""}
@@ -897,42 +1049,42 @@ function cardHtml(it) {
 
   const copyBtn = it.code
     ? `<button type="button" data-copy="${esc(it.code)}"
-         class="pop-btn shrink-0 rounded-xl border-2 border-zinc-900 bg-amber-200 px-2.5 py-2 text-xs font-black text-zinc-900 hover:bg-amber-300">📋 ${esc(it.code)}</button>`
+         class="pop-btn shrink-0 rounded-xl border-2 border-zinc-900 bg-amber-200 px-2 py-1 text-[11px] font-black text-zinc-900 hover:bg-amber-300">📋 ${esc(it.code)}</button>`
     : "";
   const ctaLabel = friendlyCta(it, isCompare);
 
   return `
-  <article class="pop-shadow flex h-full flex-col rounded-2xl border-2 border-zinc-900 bg-white p-3 ${it.pinned ? "ring-2 ring-amber-400" : ""} ${dead ? "card-dead" : ""}">
+  <article class="pop-shadow flex h-full flex-col rounded-2xl border-2 border-zinc-900 bg-white p-2.5 sm:p-3 ${it.pinned ? "ring-2 ring-amber-400" : ""} ${dead ? "card-dead" : ""}">
     <!-- Zone 1: 分類 + 來源 + 亮點/失效徽章 + 截止 -->
-    <div class="flex items-center justify-between gap-2">
-      <div class="flex min-w-0 items-center gap-1.5">
-        <span class="shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-black ${badgeCls}">${badgeLabel}</span>
+    <div class="flex items-center justify-between gap-1.5">
+      <div class="flex min-w-0 items-center gap-1">
+        <span class="shrink-0 rounded-full border px-1.5 py-0.5 text-[10px] font-black leading-none ${badgeCls}">${badgeLabel}</span>
         ${srcHtml}
         ${highlightHtml}
       </div>
-      ${deadlineChip ? `<span class="shrink-0 text-[11px] font-extrabold text-rose-600">${esc(deadlineChip)}</span>` : ""}
+      ${deadlineChip ? `<span class="shrink-0 text-[10.5px] font-extrabold leading-none text-rose-600">${esc(deadlineChip)}</span>` : ""}
     </div>
 
     <!-- Zone 2: 圖 + 2 行標題 + 大字價格 + 折扣% -->
-    <div class="mb-2 mt-1.5 flex flex-1 gap-2.5">
+    <div class="mb-1.5 mt-1 flex flex-1 gap-2">
       ${image}
       <div class="flex min-w-0 flex-1 flex-col">
-        <h2 class="line-clamp-2 min-h-[2.45rem] text-[15px] font-black leading-snug text-zinc-900">${esc(it.title)}</h2>
-        <div class="mt-1 flex flex-wrap items-center gap-1.5">${original}${price}${discPill}${extraFold}</div>
+        <h2 class="line-clamp-2 min-h-[2.2rem] text-[14px] font-black leading-snug text-zinc-900 sm:text-[15px]">${esc(it.title)}</h2>
+        <div class="mt-0.5 flex flex-wrap items-center gap-1">${original}${price}${discPill}${extraFold}</div>
       </div>
     </div>
 
     ${detailsHtml}
 
-    <!-- Zone 3: 複製碼 + 主 CTA + 熱度/失效投票 -->
-    <div class="mt-auto flex items-center gap-1.5 border-t border-dashed border-zinc-200 pt-2">
+    <!-- Zone 3: 複製碼 + 去向明確 CTA + 熱度/失效投票 -->
+    <div class="mt-auto flex items-center gap-1.5 border-t border-dashed border-zinc-200 pt-1.5">
       ${copyBtn}
       <a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer"
-         class="pop-shadow-sm pop-btn flex-1 truncate rounded-xl border-2 border-zinc-900 bg-orange-500 px-3 py-1.5 text-center text-sm font-black text-white transition hover:bg-orange-600">${ctaLabel}</a>
+         class="pop-shadow-sm pop-btn flex-1 truncate rounded-xl border-2 border-zinc-900 bg-orange-500 px-2.5 py-1 text-center text-[13px] font-black text-white transition hover:bg-orange-600 sm:py-1.5 sm:text-sm">${ctaLabel}</a>
       <button type="button" data-vote="useful" data-id="${esc(it.id)}" aria-label="還能領"
-        class="shrink-0 rounded-xl border-2 px-2 py-1 text-xs font-black transition ${vote === "useful" ? "border-zinc-900 bg-emerald-300 text-zinc-900" : "border-zinc-200 bg-zinc-50 hover:border-zinc-900"}">${vote === "useful" ? "🔥 +1" : "👍"}</button>
+        class="shrink-0 rounded-xl border-2 px-2 py-0.5 text-xs font-black transition ${vote === "useful" ? "border-zinc-900 bg-emerald-300 text-zinc-900" : "border-zinc-200 bg-zinc-50 hover:border-zinc-900"}">${vote === "useful" ? "🔥 +1" : "👍"}</button>
       <button type="button" data-vote="dead" data-id="${esc(it.id)}" aria-label="涼了失效"
-        class="shrink-0 rounded-xl border-2 px-2 py-1 text-xs font-black transition ${dead ? "border-zinc-900 bg-rose-300 text-rose-950" : "border-zinc-200 bg-zinc-50 hover:border-zinc-900"}">${dead ? "🥶 失效" : "🪦"}</button>
+        class="shrink-0 rounded-xl border-2 px-2 py-0.5 text-xs font-black transition ${dead ? "border-zinc-900 bg-rose-300 text-rose-950" : "border-zinc-200 bg-zinc-50 hover:border-zinc-900"}">${dead ? "🥶 失效" : "🪦"}</button>
     </div>
   </article>`;
 }
@@ -965,6 +1117,7 @@ function renderList() {
       const { vote, id } = btn.dataset;
       if (votes[id] === vote) delete votes[id]; else votes[id] = vote;
       localStorage.setItem(VOTE_KEY, JSON.stringify(votes));
+      renderTicker();
       renderMustGrab();
       renderList();
       if (vote === "dead" && votes[id] === "dead") showToast("已沉底 🪦");
@@ -983,6 +1136,7 @@ async function loadData() {
       $("updated-at").textContent = isNaN(d)
         ? (data.updated_at || "—")
         : `${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+      renderTicker();
       renderMustGrab();
       renderNav();
       renderList();
@@ -992,6 +1146,13 @@ async function loadData() {
   $("total-count").textContent = "離線";
   $("error").classList.remove("hidden");
 }
+
+// 跑馬燈觸控按住暫停
+const tickerEl = $("ticker");
+["touchstart", "pointerdown"].forEach((ev) =>
+  tickerEl.addEventListener(ev, () => tickerEl.classList.add("is-paused"), { passive: true }));
+["touchend", "touchcancel", "pointerup", "pointerleave"].forEach((ev) =>
+  tickerEl.addEventListener(ev, () => tickerEl.classList.remove("is-paused"), { passive: true }));
 
 // 超商倒數展開/收合
 $("cvs-toggle").addEventListener("click", () => {
