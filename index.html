@@ -96,6 +96,8 @@
 <script>
 "use strict";
 const CATEGORIES = [
+  { key: "free",          label: "🎁 免費拿" },
+  { key: "bargain",       label: "💰 撿便宜" },
   { key: "anomaly",       label: "🚨 異常神價" },
   { key: "all",           label: "全部" },
   { key: "eat_drink",     label: "💰 省錢情報" },
@@ -177,35 +179,27 @@ function friendlyCta(it, isCompare) {
   return "去撿漏 →";
 }
 
-function renderTabs() {
-  const anomalyCount = allItems.filter((it) => Boolean(it.anomaly_badge)).length;
-  $("tabs").innerHTML = CATEGORIES.map((c) => {
-    const active = c.key === activeTab;
-    const text = c.key === "anomaly" && allItems.length > 0
-      ? `${c.label} (${anomalyCount})`
-      : c.label;
-    return `<button data-tab="${c.key}" class="pop-btn shrink-0 rounded-full border-2 border-zinc-900 px-4 py-2.5 text-sm font-extrabold transition ${
-      active
-        ? "pop-shadow-sm bg-zinc-900 text-amber-300"
-        : c.key === "anomaly"
-          ? "bg-rose-100 text-rose-900 hover:bg-rose-200"
-          : "bg-white text-zinc-900 hover:bg-amber-100"
-    }">${text}</button>`;
-  }).join("");
-  $("tabs").querySelectorAll("[data-tab]").forEach((btn) =>
-    btn.addEventListener("click", () => { activeTab = btn.dataset.tab; renderTabs(); renderList(); }));
+function isFreeDeal(it) {
+  const dp = String(it.deal_price || "").trim().toLowerCase();
+  if (
+    dp === "免費" ||
+    dp === "限免" ||
+    dp === "free" ||
+    dp === "100% off" ||
+    /^(?:nt\$|us\$|\$)?0(?:\.0+)?(?:元)?$/i.test(dp)
+  ) {
+    return true;
+  }
+  if (it.category === "eat_drink") {
+    const title = String(it.title || "");
+    if (/免費|限免|0元|\$0/.test(title)) return true;
+  }
+  return false;
 }
 
-function visibleItems() {
-  const kw = keyword.trim().toLowerCase();
-  const filtered = allItems.filter((it) => {
-    if (activeTab === "anomaly" && !it.anomaly_badge) return false;
-    if (activeTab !== "all" && activeTab !== "anomaly" && it.category !== activeTab) return false;
-    if (kw && !(`${it.title} ${it.source_note} ${it.anomaly_badge || ""} ${it.baseline_note || ""} ${it.filter_pass || ""}`.toLowerCase().includes(kw))) return false;
-    return true;
-  });
-  // 已標記失效踢到底部；置頂優先；一般人內容（比價/限免軟體/遊戲限免/優惠券）排在開發者工具前面
-  return filtered
+function sortDeals(items) {
+  // 已標記失效踢到底部；置頂優先；一般人內容排在開發者工具前面
+  return items
     .map((item, idx) => ({ item, idx }))
     .sort((a, b) => {
       const deadA = votes[a.item.id] === "dead" ? 1 : 0;
@@ -219,6 +213,46 @@ function visibleItems() {
       return a.idx - b.idx;
     })
     .map((x) => x.item);
+}
+
+function renderTabs() {
+  const freeCount = allItems.filter(isFreeDeal).length;
+  const bargainCount = allItems.length - freeCount;
+  const anomalyCount = allItems.filter((it) => Boolean(it.anomaly_badge)).length;
+  $("tabs").innerHTML = CATEGORIES.map((c) => {
+    const active = c.key === activeTab;
+    let text = c.label;
+    if (allItems.length > 0) {
+      if (c.key === "free") text = `${c.label} (${freeCount})`;
+      else if (c.key === "bargain") text = `${c.label} (${bargainCount})`;
+      else if (c.key === "anomaly") text = `${c.label} (${anomalyCount})`;
+    }
+    const idleCls =
+      c.key === "free" ? "bg-emerald-100 text-emerald-950 hover:bg-emerald-200" :
+      c.key === "bargain" ? "bg-amber-100 text-amber-950 hover:bg-amber-200" :
+      c.key === "anomaly" ? "bg-rose-100 text-rose-900 hover:bg-rose-200" :
+      "bg-white text-zinc-900 hover:bg-amber-100";
+    return `<button data-tab="${c.key}" class="pop-btn shrink-0 rounded-full border-2 border-zinc-900 px-4 py-2.5 text-sm font-extrabold transition ${
+      active
+        ? "pop-shadow-sm bg-zinc-900 text-amber-300"
+        : idleCls
+    }">${text}</button>`;
+  }).join("");
+  $("tabs").querySelectorAll("[data-tab]").forEach((btn) =>
+    btn.addEventListener("click", () => { activeTab = btn.dataset.tab; renderTabs(); renderList(); }));
+}
+
+function visibleItems() {
+  const kw = keyword.trim().toLowerCase();
+  const filtered = allItems.filter((it) => {
+    if (activeTab === "free" && !isFreeDeal(it)) return false;
+    if (activeTab === "bargain" && isFreeDeal(it)) return false;
+    if (activeTab === "anomaly" && !it.anomaly_badge) return false;
+    if (activeTab !== "all" && activeTab !== "free" && activeTab !== "bargain" && activeTab !== "anomaly" && it.category !== activeTab) return false;
+    if (kw && !(`${it.title} ${it.source_note} ${it.anomaly_badge || ""} ${it.baseline_note || ""} ${it.filter_pass || ""}`.toLowerCase().includes(kw))) return false;
+    return true;
+  });
+  return sortDeals(filtered);
 }
 
 function cardHtml(it) {
@@ -338,9 +372,36 @@ function cardHtml(it) {
   </article>`;
 }
 
+function sectionHeader(title, subtitle, count, cls) {
+  return `
+  <div class="pop-shadow-sm flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-zinc-900 px-4 py-3 ${cls}">
+    <div>
+      <h2 class="text-base font-black text-zinc-900 sm:text-lg">${title}</h2>
+      <p class="text-xs font-bold text-zinc-700">${subtitle}</p>
+    </div>
+    <span class="rounded-full border-2 border-zinc-900 bg-white px-3 py-0.5 text-xs font-black text-zinc-900">${count} 顆</span>
+  </div>`;
+}
+
 function renderList() {
   const items = visibleItems();
-  $("list").innerHTML = items.map(cardHtml).join("");
+  if (activeTab === "all" && items.length > 0) {
+    const freeItems = sortDeals(items.filter(isFreeDeal));
+    const bargainItems = sortDeals(items.filter((it) => !isFreeDeal(it)));
+    const blocks = [];
+    if (freeItems.length > 0) {
+      blocks.push(sectionHeader("🎁 先拿免費的，不拿白不拿", "0 元領取區：限免軟體、免費遊戲、明示免費情報", freeItems.length, "bg-emerald-200"));
+      blocks.push(freeItems.map(cardHtml).join(""));
+    }
+    if (bargainItems.length > 0) {
+      const spacer = freeItems.length > 0 ? "pt-4" : "";
+      blocks.push(`<div class="${spacer}">${sectionHeader("💰 再來撿便宜的", "特價折扣、神價比價、省錢情報（開發者工具墊底）", bargainItems.length, "bg-amber-200")}</div>`);
+      blocks.push(bargainItems.map(cardHtml).join(""));
+    }
+    $("list").innerHTML = blocks.join("");
+  } else {
+    $("list").innerHTML = items.map(cardHtml).join("");
+  }
   $("empty").classList.toggle("hidden", items.length > 0);
 
   $("list").querySelectorAll("[data-copy]").forEach((btn) =>

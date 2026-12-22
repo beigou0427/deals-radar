@@ -55,7 +55,8 @@ deals-radar/
 ```
 
 - `competitors`、`deal_tags`、`anomaly_badge`、`baseline_note`、`filter_pass` 皆為**可選欄位**（向後相容）：僅在有真實數據時附加，無數據即省略，既有前端與未來 Flutter App 解析不中斷。
-- `anomaly_badge` 與 `deal_tags` 自動合併去重（避免同一張卡片出現重複標籤），前端最左側 `🚨 異常神價` 篩選即跨分類顯示所有具備 `anomaly_badge` 的項目。
+- `anomaly_badge` 與 `deal_tags` 自動合併去重（避免同一張卡片出現重複標籤），前端最左側 `🎁 免費拿` → `💰 撿便宜` → `🚨 異常神價` 為三大主篩選。
+- **首頁「免費 vs 撿便宜」誠實分區**：`deal_price` 為 `0 / 免費 / 限免 / 100% off`（或 PTT `eat_drink` 標題明示免費）歸入「🎁 先拿免費的，不拿白不拿」；其餘特價、比價、非明示免費之 PTT 情報與 `dev_tool`（永久開源）歸入「💰 再來撿便宜的」（`dev_tool` 墊底）。
 
 ### 神價統計標籤規則（只用真數據，不造假）
 
