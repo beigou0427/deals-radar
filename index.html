@@ -167,7 +167,7 @@
   <p id="error" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-5 py-8 text-center text-sm font-semibold text-rose-700">暫時載入不到資料，請稍後重新整理。</p>
 
   <!-- 下收工具區：跑馬燈 / 超商即期倒數 / 中油油價 / 機票走勢入口 / 單價換算器 -->
-  <section id="tools-section" aria-label="省錢工具箱與即時快訊" class="mt-8 space-y-2.5 border-t border-zinc-200 pt-5">
+  <section id="tools-section" aria-label="省錢工具箱與即時快訊" class="mt-8 scroll-mt-28 space-y-2.5 border-t border-zinc-200 pt-5">
     <h2 class="text-sm font-bold text-zinc-800">🧰 省錢工具箱＆即時快訊</h2>
 
     <!-- 即時撿漏快訊跑馬燈 -->
@@ -487,6 +487,7 @@ let keyword = "";
 let cvsExpanded = false;
 let bottomToolsActive = false;
 let _toolsLockUntil = 0;
+let _skipAutoLoad = false;
 let renderedCount = 0;
 let currentFilteredItems = [];
 let loadMoreObserver = null;
@@ -1623,10 +1624,11 @@ function ensureLoadMoreObserver() {
   const wrap = $("load-more-wrap");
   if (!wrap) return;
   loadMoreObserver = new IntersectionObserver((entries) => {
+    if (_skipAutoLoad || bottomToolsActive) return;
     if (entries.some((e) => e.isIntersecting) && renderedCount < currentFilteredItems.length) {
       appendNextBatch(PAGE_SIZE);
     }
-  }, { rootMargin: "320px 0px" });
+  }, { rootMargin: "240px 0px" });
   loadMoreObserver.observe(wrap);
 }
 
@@ -1809,12 +1811,15 @@ document.querySelectorAll("[data-bnav]").forEach((btn) =>
     const k = btn.dataset.bnav;
     if (k === "tools") {
       bottomToolsActive = true;
-      _toolsLockUntil = Date.now() + 900;
+      _skipAutoLoad = true;
+      _toolsLockUntil = Date.now() + 600;
       syncBottomNavHighlight();
-      $("tools-section").scrollIntoView({ behavior: "smooth", block: "start" });
+      $("tools-section").scrollIntoView({ behavior: "auto", block: "start" });
+      setTimeout(() => { _skipAutoLoad = false; }, 400);
       return;
     }
     _toolsLockUntil = 0;
+    _skipAutoLoad = false;
     bottomToolsActive = false;
     primaryTab = k;
     subTab = "all";
