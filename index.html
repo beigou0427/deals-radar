@@ -95,6 +95,14 @@
     </div>
   </section>
 
+  <!-- 單行精簡：台灣中油每週官方零售牌價（載入 public/data/oil_price.json，無檔自動隱藏） -->
+  <section id="oil-bar" aria-label="台灣中油油價" class="pop-shadow-sm mb-1 hidden rounded-xl border-2 border-zinc-900 bg-sky-50 px-2.5 py-1 text-[11px]">
+    <a id="oil-link" href="https://www.cpc.com.tw/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2">
+      <span id="oil-summary-line" class="truncate font-extrabold text-zinc-900">⛽ 載入中油牌價…</span>
+      <span id="oil-eff-date" class="shrink-0 rounded-full border border-sky-800 bg-white px-2 py-0.5 text-[10px] font-black text-sky-900">中油</span>
+    </a>
+  </section>
+
   <!-- 首屏跨類置頂：今日必拿熱門榜 Top 4 -->
   <section id="must-grab" aria-label="今日必拿熱門榜" class="pop-shadow-sm mb-1 hidden rounded-2xl border-2 border-zinc-900 bg-rose-50 px-2 py-1">
     <div class="flex items-center justify-between gap-2">
@@ -267,12 +275,13 @@ const PRIMARY_TABS = [
   { key: "bargain", label: "💰撿便宜",   activeCls: "pop-shadow-sm bg-amber-300 text-zinc-900",   idleCls: "bg-white text-zinc-900 hover:bg-amber-50" },
   { key: "anomaly", label: "🚨異常神價", activeCls: "pop-shadow-sm bg-rose-500 text-white",       idleCls: "bg-white text-zinc-900 hover:bg-rose-50" },
 ];
-const SUB_ORDER_FREE = ["game_code", "app_free", "grant", "resource", "birthday", "eat_drink", "coupon"];
-const SUB_ORDER_BARGAIN = ["eat_drink", "travel", "auction", "game_code", "price_compare", "coupon", "app_free", "dev_tool"];
+const SUB_ORDER_FREE = ["game_code", "app_free", "grant", "student", "resource", "birthday", "eat_drink", "coupon"];
+const SUB_ORDER_BARGAIN = ["eat_drink", "travel", "auction", "game_code", "price_compare", "coupon", "student", "app_free", "dev_tool"];
 const SUB_LABELS_FREE = {
   game_code: "🎮 遊戲限免",
   app_free:  "📱 限免軟體",
   grant:     "🎓 補助額度",
+  student:   "🎒 學生免費",
   resource:  "📚 常駐免費",
   birthday:  "🎂 壽星免費",
   eat_drink: "💰 免費情報",
@@ -285,6 +294,7 @@ const SUB_LABELS_BARGAIN = {
   game_code:     "🎮 高折扣遊戲",
   price_compare: "🔥 神價比價",
   coupon:        "🎟️ 優惠券",
+  student:       "🎒 學生優惠",
   app_free:      "📱 特價軟體",
   dev_tool:      "🛠️ 開發者",
 };
@@ -315,6 +325,7 @@ const BADGES = {
   app_free:      ["📱 軟體", "bg-emerald-100 text-emerald-800 border-emerald-800"],
   coupon:        ["🎟️ 優惠", "bg-amber-100 text-amber-900 border-amber-900"],
   resource:      ["📚 常駐", "bg-cyan-100 text-cyan-900 border-cyan-900"],
+  student:       ["🎒 學生", "bg-lime-100 text-lime-900 border-lime-900"],
   birthday:      ["🎂 壽星", "bg-pink-100 text-pink-900 border-pink-900"],
   dev_tool:      ["🛠️ 開發者", "bg-slate-100 text-slate-800 border-slate-800"],
 };
@@ -498,6 +509,8 @@ function sourceTag(it) {
   if (id.startsWith("travel-")) return "Open-Meteo";
   if (id.startsWith("resource-")) return "官方免費";
   if (id.startsWith("birthday-")) return "壽星官方";
+  if (id.startsWith("student-")) return "官方教育";
+  if (id.startsWith("promo-cal-")) return "檔期日曆";
   if (id.startsWith("github-")) return "GitHub";
   if (id.startsWith("price-compare-")) return "蝦皮比價";
   return "";
@@ -635,6 +648,8 @@ function friendlyCta(it, isCompare) {
     const brand = String(it.title || "").split("｜")[0].replace(/（[^）]*）/g, "").trim();
     return brand ? `去 ${brand} 官網 →` : "去官網看規則 →";
   }
+  if (id.startsWith("student-")) return "去官方申請 →";
+  if (id.startsWith("promo-cal-")) return "去活動頁查看 →";
   if (isCompare) return "去蝦皮搶 →";
   if (it.category === "dev_tool") return "去 GitHub 看專案 →";
   if (isFreeDeal(it)) return "免費領取 →";
@@ -643,6 +658,7 @@ function friendlyCta(it, isCompare) {
 
 function isFreeDeal(it) {
   if (it.category === "grant" || it.category === "resource" || it.category === "birthday") return true;
+  if (it.category === "student") return String(it.deal_price || "").includes("免費");
   if (it.category === "auction" || it.category === "travel") return false;
   const dp = String(it.deal_price || "").trim().toLowerCase();
   if (
@@ -1476,9 +1492,30 @@ $("calc-reset").addEventListener("click", () => {
 });
 syncCalcModeUI();
 
+async function loadOilPrice() {
+  const bar = $("oil-bar");
+  const line = $("oil-summary-line");
+  const eff = $("oil-eff-date");
+  if (!bar || !line || !eff) return;
+  for (const path of ["public/data/oil_price.json", "data/oil_price.json"]) {
+    try {
+      const resp = await fetch(path, { cache: "no-cache" });
+      if (!resp.ok) continue;
+      const d = await resp.json();
+      const p = d && d.prices;
+      if (!p || typeof p.g95 !== "number") continue;
+      line.textContent = `⛽ 中油 92 $${p.g92.toFixed(1)} · 95 $${p.g95.toFixed(1)} · 98 $${p.g98.toFixed(1)} · 柴 $${p.diesel.toFixed(1)}`;
+      eff.textContent = d.effective_date ? `${d.effective_date.slice(5).replace("-", "/")} 生效` : "中油";
+      bar.classList.remove("hidden");
+      return;
+    } catch (e) { /* 試下一個路徑 */ }
+  }
+}
+
 renderCvsBar();
 setInterval(renderCvsBar, 30000);
 renderNav();
+loadOilPrice();
 loadData();
 </script>
 </body>

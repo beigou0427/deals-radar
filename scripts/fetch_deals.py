@@ -65,7 +65,13 @@ from fetch_auction import (  # noqa: E402
     fetch_shwoo,
     fetch_tpk_auction,
 )
-from fetch_evergreen import fetch_birthday_freebies, fetch_resources  # noqa: E402
+from fetch_evergreen import (  # noqa: E402
+    fetch_birthday_freebies,
+    fetch_ecommerce_calendar,
+    fetch_resources,
+    fetch_student_deals,
+)
+from fetch_oil import fetch_oil_price  # noqa: E402
 from fetch_grants import (  # noqa: E402
     fetch_devpost_grants,
     fetch_free_for_dev_grants,
@@ -255,6 +261,7 @@ def _item(**kw) -> dict:
     action_type = kw.pop("action_type", None)
     how_to_claim = kw.pop("how_to_claim", None)
     month = kw.pop("month", None)
+    expires_at = kw.pop("expires_at", None)
     base = {
         "id": "",
         "title": "",
@@ -287,6 +294,8 @@ def _item(**kw) -> dict:
         base["how_to_claim"] = how_to_claim
     if month is not None and str(month).strip() != "":
         base["month"] = str(month).strip()
+    if expires_at is not None and str(expires_at).strip() != "":
+        base["expires_at"] = str(expires_at).strip()
     return base
 
 
@@ -1060,8 +1069,16 @@ def main() -> int:
         ("Reddit AppHookup 限免", fetch_reddit_apphookup, "reddit-apphookup-"),
         ("常駐免費資源庫", fetch_resources, "resource-"),
         ("壽星免費領（免低消）", fetch_birthday_freebies, "birthday-"),
+        ("學生／教育免費禮包", fetch_student_deals, "student-"),
+        ("電商常態大促免運日曆", fetch_ecommerce_calendar, "promo-cal-"),
         ("GitHub 開發者撿漏", fetch_github, "github-"),
     ]
+    # 更新台灣中油官方零售牌價工具條（失敗保留既有 public/data/oil_price.json 不中斷）
+    try:
+        oil = fetch_oil_price()
+        print(f"[ok] 台灣中油油價: {oil['effective_date']} {oil['prices']}")
+    except Exception as exc:  # noqa: BLE001
+        print(f"[warn] 台灣中油油價更新失敗（{exc}），保留舊檔", file=sys.stderr)
     items: list[dict] = [
         _item(**{k: v for k, v in d.items() if k != "_is_example"})
         for d in MANUAL_DEALS
@@ -1099,6 +1116,15 @@ def main() -> int:
             auction_seen += 1
         capped.append(it)
     deduped = capped
+    # 自動下架已過期項目（若具 expires_at="YYYY-MM-DD" 且小於今日台北日期）
+    today_tpe = datetime.now(timezone.utc).astimezone().strftime("%Y-%m-%d")
+    before_exp = len(deduped)
+    deduped = [
+        it for it in deduped
+        if not it.get("expires_at") or str(it["expires_at"])[:10] >= today_tpe
+    ]
+    if len(deduped) < before_exp:
+        print(f"[info] 已自動下架 {before_exp - len(deduped)} 筆過期項目（< {today_tpe}）")
     apply_pool_tags(deduped)
     apply_action_defaults(deduped)
 
