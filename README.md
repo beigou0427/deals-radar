@@ -20,7 +20,7 @@ deals-radar/
 
 | 來源 | 分類 | 內容 |
 |---|---|---|
-| PTT Lifeismoney 省錢板 | `eat_drink` | 禮貌抓取首頁＋前 2 頁（間隔 1.2s、`over18` 僅在要求時帶），只留 `[情報]`、推文 `≥10` 或 `爆`、近 3 天，最多 8 筆（`ptt-life-`）；只存標題、推文數、日期、原文連結與明顯代碼，**不複製內文** |
+| PTT Lifeismoney 省錢板 | `eat_drink`（顯示為「💰 省錢情報」） | 禮貌抓取首頁＋前 2 頁（間隔 1.2s、`over18` 僅在要求時帶），只留 `[情報]`、推文 `≥10` 或 `爆`、近 3 天，最多 8 筆（`ptt-life-`）；只存標題、推文數、日期、原文連結與明顯代碼，**不複製內文**（PTT 情報含非吃喝，前端顯示「💰 省錢情報」，JSON 值保留 `eat_drink` 維持 schema 相容） |
 | GamerPower API | `game_code` | PC 限免遊戲/序號，前 10 筆熱門 |
 | CheapShark API | `game_code` | 史低特價：折扣 ≥85%、US$10 內、Steam 評價 ≥300 則且好評 ≥65%（或 Metacritic ≥70），同遊戲只留最便宜，前 8 筆 |
 | Giveaway of the Day RSS | `app_free` | 每日正版限免軟體（`gotd-`，最新前 5 筆，標準庫 `xml` 解析） |
