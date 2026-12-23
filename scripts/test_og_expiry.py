@@ -103,19 +103,22 @@ def run_tests() -> None:
     }
     kA, otherA = pick_og_killer([sbux_title, gp_free, viral_c, cs_92], today)
     assert kA["id"] == "cheapshark-a" and kA["tier"] == "A" and kA["discount_pct"] == 92 and otherA == 2
+    assert kA["twd_approx_str"] == "約 NT$185", kA["twd_approx_str"]
     assert len(kA["short_title"]) <= 16
     mA = build_meta_copy(kA, otherA, today, img_hash="1111aaaa")
-    assert mA["title"] == "[雷達警報] 剛掃到這檔便宜 92%！比基準價低一截（手慢可能沒了）", mA["title"]
+    assert mA["title"] == "[史低異常低價] LEGO Star Wars 便宜 92%！現價 US$5.77（約 NT$185，原價 US$69.99）", mA["title"]
+    assert mA["image"].startswith("https://deals.mintung.com/public/og.png?v="), mA["image"]
 
     kB, otherB = pick_og_killer([gp_free, viral_c], today)
     assert kB["id"] == "gamerpower-b" and kB["tier"] == "B" and otherB == 1
     mB = build_meta_copy(kB, otherB, today, img_hash="2222bbbb")
-    assert mB["title"] == "[限時 $0] 原價 $29.99 直接免費領！附一鍵領取連結", mB["title"]
+    assert mB["title"] == "[限時 $0] Free Game 突發免費領！原價 $29.99，附一鍵領取連結", mB["title"]
 
     kC, otherC = pick_og_killer([viral_c], today)
     assert kC["id"] == "ptt-c" and kC["tier"] == "C" and otherC == 0
-    print("[PASS] 3. Priority A > B > C、<=16 字標題與 og:title 警報鉤子全過")
+    print("[PASS] 3. Priority A > B > C、<=16 字標題、USD→TWD 與 og:title 同步全過")
     print("   A og:title =", mA["title"])
+    print("   A og:image =", mA["image"])
     print("   B og:title =", mB["title"])
     print("\nALL DARK RADAR OG TESTS PASSED")
 

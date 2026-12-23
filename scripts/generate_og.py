@@ -32,9 +32,10 @@ DEALS_PATH = ROOT / "public" / "data" / "deals.json"
 INDEX_PATH = ROOT / "index.html"
 OG_IMAGE_PATH = ROOT / "public" / "og-image.png"
 OG_ALIAS_PATH = ROOT / "public" / "og.png"
-OG_BASE_URL = "https://deals.mintung.com/public/og-image.png"
+OG_BASE_URL = "https://deals.mintung.com/public/og.png"
 OG_WIDTH = 1200
 OG_HEIGHT = 630
+USD_TO_TWD_RATE = float(os.environ.get("OG_USD_TO_TWD", "32") or "32")
 
 TPE_TZ = timezone(timedelta(hours=8))
 HERO_EXCLUDED_CATS = {"dev_tool", "auction", "grant", "student"}
@@ -340,18 +341,38 @@ def _analyze_deal(it: dict, today: date) -> dict:
         tier = "C"
 
     # USD-equivalent rough value for ranking Priority B freebies honestly
-    orig_usd_equiv = orig_num / 32.0 if orig_cur == "NT$" else orig_num
+    orig_usd_equiv = orig_num / USD_TO_TWD_RATE if orig_cur == "NT$" else orig_num
+    is_usd_deal = deal_cur == "US$" or (orig_cur == "US$" and deal_num > 0) or deal_str.startswith("US$")
+    is_usd_orig = orig_cur == "US$" or orig_str.startswith("US$")
+    twd_approx = int(round(deal_num * USD_TO_TWD_RATE)) if (is_usd_deal and deal_num > 0 and not is_free) else None
+    twd_approx_str = f"約 NT${twd_approx:,}" if twd_approx else ""
+    orig_twd_approx = int(round(orig_num * USD_TO_TWD_RATE)) if (is_usd_orig and orig_num > 0) else None
+    orig_twd_approx_str = f"約 NT${orig_twd_approx:,}" if orig_twd_approx else ""
+
+    if tier == "A":
+        tag_text = "史低異常低價" if is_hist_low else "疑似異常低價"
+    elif tier == "B":
+        tag_text = "限時 $0"
+    else:
+        tag_text = "雷達即時情報"
 
     return {
         "id": cid,
         "category": cat,
         "tier": tier,
+        "tag_text": tag_text,
         "raw_title": title,
         "short_title": _compact_radar_title(it, max_len=16),
         "orig_str": orig_str,
         "orig_num": orig_num,
+        "orig_cur": orig_cur,
         "orig_usd_equiv": orig_usd_equiv,
+        "orig_twd_approx_str": orig_twd_approx_str,
         "deal_str": deal_str or (format_cjk_spacing(dp) if dp else "限時優惠"),
+        "deal_num": deal_num,
+        "deal_cur": deal_cur,
+        "twd_approx": twd_approx,
+        "twd_approx_str": twd_approx_str,
         "discount_pct": discount_pct,
         "is_free": is_free,
         "is_hist_low": is_hist_low,
@@ -489,13 +510,14 @@ def build_og_html(killer: dict, other_count: int, now_dt: datetime, data_updated
     is_free = killer["is_free"]
 
     if tier == "A":
-        pill_text = "史低異常低價" if killer["is_hist_low"] else "疑似異常低價"
+        pill_text = killer.get("tag_text") or ("史低異常低價" if killer["is_hist_low"] else "疑似異常低價")
         pill_border = "#F97316"
         pill_bg = "rgba(249, 115, 22, 0.14)"
         pill_fg = "#FDBA74"
         accent_color = "#F97316"
         hero_metric = f"→ 便宜 {killer['discount_pct']}%"
         sub_price = f"現價 {killer['deal_str']}" if killer["deal_str"] else ""
+        twd_hint = killer.get("twd_approx_str") or ""
     elif tier == "B":
         pill_text = "限時 $0 警報"
         pill_border = "#22C55E"
@@ -504,24 +526,31 @@ def build_og_html(killer: dict, other_count: int, now_dt: datetime, data_updated
         accent_color = "#22C55E"
         hero_metric = "→ 免費 $0"
         sub_price = ""
+        twd_hint = ""
     else:
-        pill_text = "雷達即時情報"
+        pill_text = killer.get("tag_text") or "雷達即時情報"
         pill_border = "#F97316"
         pill_bg = "rgba(249, 115, 22, 0.14)"
         pill_fg = "#FDBA74"
         accent_color = "#F97316"
         hero_metric = f"→ {killer['deal_str']}"
         sub_price = ""
+        twd_hint = killer.get("twd_approx_str") or ""
 
     orig_html = (
-        f'<span style="font-size:34px;font-weight:700;color:#94A3B8;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#64748B;white-space:nowrap;">'
+        f'<span style="font-size:32px;font-weight:700;color:#94A3B8;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#64748B;white-space:nowrap;">'
         f'{html.escape(format_cjk_spacing("原價 " + killer["orig_str"]))}</span>'
         if killer["orig_str"]
         else ""
     )
+    twd_span = (
+        f'<span style="color:#FDBA74;font-weight:900;margin-left:10px;">· {html.escape(format_cjk_spacing(twd_hint))}</span>'
+        if twd_hint
+        else ""
+    )
     sub_price_html = (
-        f'<span style="font-size:26px;font-weight:800;color:#E2E8F0;background:rgba(30,41,59,0.92);border:1px solid rgba(148,163,184,0.28);border-radius:10px;padding:7px 15px;white-space:nowrap;">'
-        f'{html.escape(format_cjk_spacing(sub_price))}</span>'
+        f'<span style="font-size:24px;font-weight:800;color:#E2E8F0;background:rgba(30,41,59,0.92);border:1px solid rgba(148,163,184,0.32);border-radius:10px;padding:7px 14px;white-space:nowrap;">'
+        f'{html.escape(format_cjk_spacing(sub_price))}{twd_span}</span>'
         if sub_price
         else ""
     )
@@ -611,9 +640,9 @@ def build_og_html(killer: dict, other_count: int, now_dt: datetime, data_updated
         {html.escape(title_text)}
       </h1>
 
-      <div style="display:flex;flex-wrap:nowrap;align-items:center;gap:22px;margin-top:4px;">
+      <div style="display:flex;flex-wrap:nowrap;align-items:center;gap:18px;margin-top:4px;">
         {orig_html}
-        <span style="font-size:78px;line-height:1.0;font-weight:900;color:{accent_color};letter-spacing:-0.025em;white-space:nowrap;text-shadow:0 6px 30px rgba({'34,197,94' if is_free else '249,115,22'}, 0.25);">
+        <span style="font-size:66px;line-height:1.0;font-weight:900;color:{accent_color};letter-spacing:-0.025em;white-space:nowrap;text-shadow:0 6px 30px rgba({'34,197,94' if is_free else '249,115,22'}, 0.25);">
           {html.escape(format_cjk_spacing(hero_metric))}
         </span>
         {sub_price_html}
@@ -782,32 +811,46 @@ def render_png_via_chrome(html_str: str, out_path: Path) -> tuple[int, int]:
         return w, h
 
 
-def build_meta_copy(killer: dict, other_count: int, today: date, img_hash: str = "") -> dict[str, str]:
-    ymd = today.strftime("%Y%m%d")
+def build_meta_copy(killer: dict, other_count: int, now_dt: datetime | date, img_hash: str = "") -> dict[str, str]:
+    if isinstance(now_dt, datetime):
+        ts_ver = now_dt.strftime("%Y%m%d%H%M")
+    else:
+        ts_ver = now_dt.strftime("%Y%m%d")
     tier = killer["tier"]
+    tag_text = killer.get("tag_text") or ("史低異常低價" if killer.get("is_hist_low") else "疑似異常低價")
+    twd_str = killer.get("twd_approx_str") or ""
     if tier == "B":
         if killer["orig_str"]:
-            raw_title = f"[限時 $0] 原價 {killer['orig_str']} 直接免費領！附一鍵領取連結"
+            orig_part = f"原價 {killer['orig_str']}" + (f"（{killer['orig_twd_approx_str']}）" if killer.get("orig_twd_approx_str") else "")
+            raw_title = f"[限時 $0] {killer['short_title']} 突發免費領！{orig_part}，附一鍵領取連結"
         else:
-            raw_title = f"[限時 $0] {killer['short_title']} 直接免費領！附一鍵領取連結"
+            raw_title = f"[限時 $0] {killer['short_title']} 突發免費領！附一鍵領取連結"
         raw_desc = (
             f"撿漏雷達剛掃到限時 $0 免費領：{killer['short_title']}"
             f"{('（原價 ' + killer['orig_str'] + '）') if killer['orig_str'] else ''}。"
             f"已比對基準價過濾假特價，另有 {other_count} 筆有效情報點開直達。"
         )
     elif tier == "A":
-        raw_title = f"[雷達警報] 剛掃到這檔便宜 {killer['discount_pct']}%！比基準價低一截（手慢可能沒了）"
+        if killer["orig_str"]:
+            if twd_str:
+                paren = f"（{twd_str}，原價 {killer['orig_str']}）"
+            else:
+                paren = f"（原價 {killer['orig_str']}）"
+        else:
+            paren = f"（{twd_str}）" if twd_str else ""
+        raw_title = f"[{tag_text}] {killer['short_title']} 便宜 {killer['discount_pct']}%！現價 {killer['deal_str']}{paren}"
+        twd_desc = f"（{twd_str}）" if twd_str else ""
         anchor_desc = (
-            f"原價 {killer['orig_str']} → 現價 {killer['deal_str']}"
+            f"原價 {killer['orig_str']} → 現價 {killer['deal_str']}{twd_desc}"
             if killer["orig_str"] and killer["deal_str"]
-            else f"現價 {killer['deal_str']}"
+            else f"現價 {killer['deal_str']}{twd_desc}"
         )
         raw_desc = (
             f"撿漏雷達即時警報：{killer['short_title']}（{anchor_desc}，便宜 {killer['discount_pct']}%）。"
             f"已比對基準價過濾假特價，另有 {other_count} 筆有效情報。"
         )
     else:
-        raw_title = f"[雷達警報] 剛確認這檔 {killer['short_title']}！隨時可能結束"
+        raw_title = f"[{tag_text}] {killer['short_title']} 剛確認有效！現價 {killer['deal_str']}"
         raw_desc = (
             f"撿漏雷達即時確認：{killer['short_title']}（{killer['deal_str']}）。"
             f"已比對基準價過濾假特價，另有 {other_count} 筆有效情報。"
@@ -815,7 +858,7 @@ def build_meta_copy(killer: dict, other_count: int, today: date, img_hash: str =
 
     og_title = format_cjk_spacing(raw_title)
     og_desc = format_cjk_spacing(raw_desc)
-    ver = f"{ymd}-{img_hash}" if img_hash else ymd
+    ver = f"{ts_ver}-{img_hash}" if img_hash else ts_ver
     img_url = f"{OG_BASE_URL}?v={ver}"
 
     return {
@@ -872,7 +915,7 @@ def generate_og_assets(
         tmp_alias.write_bytes(png_bytes)
         os.replace(tmp_alias, og_alias_path)
     img_hash = hashlib.sha256(png_bytes).hexdigest()[:8]
-    meta = build_meta_copy(killer, other_count, today, img_hash=img_hash)
+    meta = build_meta_copy(killer, other_count, now_dt, img_hash=img_hash)
     update_index_meta(index_path, meta)
 
     return {
