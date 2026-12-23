@@ -15,6 +15,7 @@ import html as hlib
 import json
 import re
 import time
+import unicodedata
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -28,16 +29,37 @@ CALLING_PH_API = "https://www.callingtaiwan.com.tw/wp-json/wp/v2/posts/74766?_fi
 KB56_FP_API = "https://kb56.tw/wp-json/wp/v2/posts/130?_fields=modified,link,content"
 KB56_UE_API = "https://kb56.tw/wp-json/wp/v2/posts/109?_fields=modified,link,content"
 KB56_FMD_API = "https://kb56.tw/wp-json/wp/v2/posts/1655?_fields=modified,link,content"
+KB56_UBER_API = "https://kb56.tw/wp-json/wp/v2/posts/149?_fields=modified,link,content"
+KB56_LINEGO_API = "https://kb56.tw/wp-json/wp/v2/posts/2228?_fields=modified,link,content"
+KB56_YOXI_API = "https://kb56.tw/wp-json/wp/v2/posts/1002?_fields=modified,link,content"
+KB56_55688_API = "https://kb56.tw/wp-json/wp/v2/posts/11882?_fields=modified,link,content"
+KB56_KLOOK_API = "https://kb56.tw/wp-json/wp/v2/posts/12009?_fields=modified,link,content"
+KB56_KKDAY_API = "https://kb56.tw/wp-json/wp/v2/posts/8301?_fields=modified,link,content"
+KB56_TRIP_API = "https://kb56.tw/wp-json/wp/v2/posts/6873?_fields=modified,link,content"
 
 KFC_OFFICIAL_URL = "https://www.kfcclub.com.tw/coupon"
 PH_OFFICIAL_URL = "https://www.pizzahut.com.tw/promotions/"
 FP_URL = "https://www.foodpanda.com.tw/"
 UE_URL = "https://www.ubereats.com/tw"
 FMD_URL = "https://www.foodomo.com/"
+UBER_RIDE_URL = "https://www.uber.com/tw/zh-tw/ride/"
+LINEGO_URL = "https://www.linego.me/"
+YOXI_URL = "https://www.yoxi.app/"
+TAIWAN_TAXI_URL = "https://www.taiwantaxi.com.tw/"
+KLOOK_URL = "https://www.klook.com/zh-TW/"
+KKDAY_URL = "https://www.kkday.com/zh-tw"
+TRIP_URL = "https://tw.trip.com/"
 
 _BAD_CODE_RE = re.compile(
     r"(查看|前往|無需|免輸|免碼|領取|點擊|適用|訂閱|活動|優惠碼|折扣碼|推薦碼|序號|方案|^[-—–/]+$)"
 )
+_REFERRAL_CODE_RE = re.compile(
+    r"^(?:fdm-|eats-)|calling|kb56|afftw|aff_|creator|yun9315|c8i1jh1|h5u28pv|ct2026150|300calling",
+    re.I,
+)
+_REFERRAL_TEXT_RE = re.compile(r"推薦碼|邀請碼|好友碼|專屬推薦|網紅碼|站長碼|分潤碼")
+_NOISE_RE = re.compile(r"抽獎|填問卷|問卷調查|7\s*天試用|免費試用\s*7\s*天", re.I)
+_NEW_USER_RE = re.compile(r"新戶|首購|新客|首次註冊|首次叫車|首次訂")
 _COUNTY_ONLY_RE = re.compile(
     r"(苗栗|彰化|雲林|南投|嘉義|台南|臺南|宜蘭|花蓮|台東|臺東|屏東|澎湖|金門|連江|基隆)"
 )
@@ -46,6 +68,11 @@ _FASTFOOD_BRAND_RE = re.compile(
     re.I,
 )
 _NON_GENERAL_RE = re.compile(r"(卡友|信用卡|簽帳金融卡|首購|新戶|新客|中信|台新|第一銀行|國泰|玉山|富邦|永豐)")
+LAST_FETCH_STATS: dict[str, dict] = {}
+
+
+def _norm_code(code: str) -> str:
+    return unicodedata.normalize("NFKC", str(code or "")).strip().upper()
 
 
 def _today_tpe() -> date:
@@ -254,15 +281,19 @@ def _fetch_delivery_tables(
     id_prefix: str,
     official_url: str,
     limit: int,
+    force_category: str | None = None,
+    allow_county: bool = True,
     skip_tables: set[int] | None = None,
 ) -> list[dict]:
     today = _today_tpe()
+    checked_at = datetime.now(TPE_TZ).isoformat(timespec="seconds")
     post = _fetch_wp_post(api_url)
     mod_date = str(post.get("modified") or "")[:10]
     src_link = str(post.get("link") or "")
     content = (post.get("content") or {}).get("rendered") or ""
     tables = _parse_tables(content)
 
+    stats = {"valid": 0, "ref_skipped": 0, "exp_skipped": 0, "noise_skipped": 0, "county_skipped": 0}
     candidates: list[tuple[int, int, dict]] = []
     seen_codes: set[str] = set()
     for ti, rows in enumerate(tables):
@@ -271,7 +302,7 @@ def _fetch_delivery_tables(
         if len(rows) < 2:
             continue
         header = " ".join(_strip_tags(c) for c in rows[0])
-        if "優惠碼" not in header and "訂閱碼" not in header:
+        if not any(k in header for k in ("優惠碼", "折扣碼", "代碼", "訂閱碼")):
             continue
         for row in rows[1:]:
             if len(row) < 3:
@@ -279,47 +310,66 @@ def _fetch_delivery_tables(
             code = _clean_code(row[0])
             if not code:
                 continue
-            ckey = code.upper()
+            ckey = _norm_code(code)
             if ckey in seen_codes:
                 continue
             offer_raw = _strip_tags(row[1])
             exp_raw = _strip_tags(row[2])
             target_raw = _strip_tags(row[3]) if len(row) >= 4 else ""
-            # Skip county-restricted promos so nationwide users can actually use them
-            if _COUNTY_ONLY_RE.search(target_raw) or _COUNTY_ONLY_RE.search(offer_raw):
+            # 嚴禁複製競品推薦碼／邀請碼／聯盟碼
+            if _REFERRAL_CODE_RE.search(code) or _REFERRAL_TEXT_RE.search(offer_raw + " " + target_raw):
+                stats["ref_skipped"] += 1
+                continue
+            # 噪音黑名單：抽獎／填問卷／7 天試用
+            if _NOISE_RE.search(offer_raw + " " + target_raw):
+                stats["noise_skipped"] += 1
+                continue
+            # 若僅限偏遠縣市且不開放縣市碼則略過
+            if not allow_county and (_COUNTY_ONLY_RE.search(target_raw) or _COUNTY_ONLY_RE.search(offer_raw)):
+                stats["county_skipped"] += 1
                 continue
             dl = _parse_end_date(exp_raw, today)
             if dl is None or dl < today:
+                stats["exp_skipped"] += 1
                 continue
-            # Skip pure subscription/membership renewal ads with low everyday appeal
             if "訂閱" in offer_raw and "免費試用" not in offer_raw:
+                stats["noise_skipped"] += 1
                 continue
             seen_codes.add(ckey)
 
             exp_iso = dl.isoformat()
             price_label = _extract_short_price(offer_raw, "輸碼優惠")
-            fact = _short_offer_fact(offer_raw, 34)
+            fact = _short_offer_fact(offer_raw, 36)
             is_fastfood = bool(_FASTFOOD_BRAND_RE.search(offer_raw))
-            cat = "fastfood" if is_fastfood else "eat_drink"
+            cat = force_category or ("fastfood" if is_fastfood else "eat_drink")
             is_free_item = "免費" in offer_raw
+            is_new_user = bool(_NEW_USER_RE.search(target_raw) or _NEW_USER_RE.search(offer_raw))
             is_restricted = bool(_NON_GENERAL_RE.search(target_raw) or _NON_GENERAL_RE.search(offer_raw))
             days_left = (dl - today).days
 
-            # Priority: general nationwide free/discount > restricted > bank/new-user
-            pri = 0 if (is_free_item and not is_restricted) else (1 if not is_restricted else 2)
-            # Extract brand prefix if present (e.g. "必勝客" / "星巴克" / "胖老爹")
+            # Priority: 一般全用戶免費/折扣 > 銀行/限定 > 新戶碼（沉底）
+            if is_new_user:
+                pri = 3
+            elif is_free_item and not is_restricted:
+                pri = 0
+            elif not is_restricted:
+                pri = 1
+            else:
+                pri = 2
+
             title_head = platform_name
-            for brand in ("必勝客", "星巴克", "麥當勞", "肯德基", "胖老爹", "吉野家", "NU PASTA", "大苑子", "寵物公園", "好市多", "優市", "HOLA"):
-                if brand in offer_raw:
+            for brand in ("必勝客", "星巴克", "麥當勞", "肯德基", "漢堡王", "拿坡里", "摩斯", "達美樂", "胖老爹", "吉野家", "NU PASTA", "大苑子", "寵物公園", "好市多", "優市", "HOLA", "全家", "全聯"):
+                if brand in offer_raw and brand not in title_head:
                     title_head = f"{platform_name} × {brand}"
                     break
 
+            new_tag = "【限新戶】" if is_new_user else ""
             candidates.append((
                 pri,
                 days_left,
                 {
-                    "id": _make_id(id_prefix, code),
-                    "title": f"{title_head}｜{fact}",
+                    "id": _make_id(id_prefix, ckey),
+                    "title": f"{new_tag}{title_head}｜{fact}",
                     "category": cat,
                     "original_price": None,
                     "deal_price": price_label,
@@ -327,20 +377,25 @@ def _fetch_delivery_tables(
                     "url": official_url,
                     "expire_text": f"截止：{exp_iso}",
                     "expires_at": exp_iso,
-                    "source_note": f"事實整理自 kb56.tw 公開優惠碼表（更新 {mod_date}）；適用門市與名額以 {platform_name} App 結帳頁為準。",
+                    "source_note": f"事實整理自 kb56.tw 公開優惠碼表（核查 {today.isoformat()}，來源更新 {mod_date}）；適用門市與名額以 {platform_name} 官方結帳頁為準。",
                     "pinned": False,
                     "image": None,
                     "baseline_note": f"優惠碼：{code}" + (f"｜適用：{target_raw[:24]}" if target_raw else ""),
-                    "filter_pass": f"有效期限 {exp_iso}（未過期）· 來源更新 {mod_date} · 僅取碼/店家/期限事實",
-                    "direct_claim": False,
-                    "manual_reason": f"點按鈕先複製代碼，再於 {platform_name} App 結帳頁輸入",
+                    "filter_pass": f"有效期限 {exp_iso}（未過期）· 來源更新 {mod_date} · 非競品推薦碼",
+                    "direct_claim": True,
+                    "new_user_only": is_new_user,
                     "action_type": "copy_and_open",
-                    "how_to_claim": f"1. 點「複製代碼＋直達」自動複製「{code}」。\n2. 開啟 {platform_name} App 結帳頁輸入代碼（截止 {exp_iso}）。\n3. 來源核對：{src_link}",
+                    "how_to_claim": f"1. 點「複製代碼＋直達」自動複製「{code}」。\n2. 開啟 {platform_name} 官方 App／網頁結帳輸入（截止 {exp_iso}）。\n3. 來源核對：{src_link}",
+                    "checked_at": checked_at,
                 },
             ))
 
     candidates.sort(key=lambda x: (x[0], x[1]))
-    return [c[2] for c in candidates[:limit]]
+    chosen = [c[2] for c in candidates[:limit]]
+    stats["valid"] = len(chosen)
+    stats["pool_total"] = len(candidates)
+    LAST_FETCH_STATS[platform_name] = stats
+    return chosen
 
 
 def fetch_kfc_coupons() -> list[dict]:
@@ -349,54 +404,110 @@ def fetch_kfc_coupons() -> list[dict]:
         brand_name="肯德基 KFC",
         id_prefix="coupon-kfc-",
         official_url=KFC_OFFICIAL_URL,
-        limit=6,
-        max_price=450,
+        limit=22,
+        max_price=550,
     )
 
 
 def fetch_pizzahut_coupons() -> list[dict]:
-    time.sleep(1.0)
+    time.sleep(0.8)
     return _fetch_fastfood_table(
         api_url=CALLING_PH_API,
         brand_name="必勝客 Pizza Hut",
         id_prefix="coupon-ph-",
         official_url=PH_OFFICIAL_URL,
-        limit=6,
-        max_price=666,
+        limit=18,
+        max_price=750,
     )
 
 
 def fetch_foodpanda_coupons() -> list[dict]:
-    time.sleep(1.0)
+    time.sleep(0.8)
     return _fetch_delivery_tables(
         api_url=KB56_FP_API,
         platform_name="foodpanda",
         id_prefix="coupon-fp-",
         official_url=FP_URL,
-        limit=6,
+        limit=18,
     )
 
 
 def fetch_ubereats_coupons() -> list[dict]:
-    time.sleep(1.0)
+    time.sleep(0.8)
     return _fetch_delivery_tables(
         api_url=KB56_UE_API,
         platform_name="Uber Eats",
         id_prefix="coupon-ue-",
         official_url=UE_URL,
-        limit=6,
+        limit=28,
     )
 
 
 def fetch_foodomo_coupons() -> list[dict]:
-    time.sleep(1.0)
+    time.sleep(0.8)
     return _fetch_delivery_tables(
         api_url=KB56_FMD_API,
         platform_name="foodomo",
         id_prefix="coupon-fmd-",
         official_url=FMD_URL,
-        limit=4,
+        limit=24,
     )
+
+
+def fetch_uber_ride_coupons() -> list[dict]:
+    time.sleep(0.8)
+    return _fetch_delivery_tables(
+        api_url=KB56_UBER_API,
+        platform_name="Uber 乘車",
+        id_prefix="coupon-uber-",
+        official_url=UBER_RIDE_URL,
+        limit=14,
+        force_category="coupon",
+    )
+
+
+def fetch_ride_other_coupons() -> list[dict]:
+    out: list[dict] = []
+    for api, name, url, lim in (
+        (KB56_LINEGO_API, "LINE GO", LINEGO_URL, 6),
+        (KB56_YOXI_API, "yoxi", YOXI_URL, 6),
+        (KB56_55688_API, "台灣大車隊 55688", TAIWAN_TAXI_URL, 6),
+    ):
+        time.sleep(0.6)
+        try:
+            out.extend(_fetch_delivery_tables(
+                api_url=api,
+                platform_name=name,
+                id_prefix="coupon-ride-",
+                official_url=url,
+                limit=lim,
+                force_category="coupon",
+            ))
+        except Exception:
+            continue
+    return out
+
+
+def fetch_travel_platform_coupons() -> list[dict]:
+    out: list[dict] = []
+    for api, name, url, lim in (
+        (KB56_KLOOK_API, "Klook", KLOOK_URL, 10),
+        (KB56_KKDAY_API, "KKday", KKDAY_URL, 10),
+        (KB56_TRIP_API, "Trip.com", TRIP_URL, 10),
+    ):
+        time.sleep(0.6)
+        try:
+            out.extend(_fetch_delivery_tables(
+                api_url=api,
+                platform_name=name,
+                id_prefix="coupon-travel-",
+                official_url=url,
+                limit=lim,
+                force_category="coupon",
+            ))
+        except Exception:
+            continue
+    return out
 
 
 def main() -> int:

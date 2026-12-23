@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>[史低異常低價] LEGO Star Wars 便宜 92%！現價 US$5.77（約 NT$185，原價 US$69.99）</title>
-<meta name="description" content="撿漏雷達即時警報：LEGO Star Wars（原價 US$69.99 → 現價 US$5.77（約 NT$185），便宜 92%）。已比對基準價過濾假特價，另有 258 筆有效情報。">
+<meta name="description" content="撿漏雷達即時警報：LEGO Star Wars（原價 US$69.99 → 現價 US$5.77（約 NT$185），便宜 92%）。已比對基準價過濾假特價，另有 459 筆有效情報。">
 <meta property="og:title" content="[史低異常低價] LEGO Star Wars 便宜 92%！現價 US$5.77（約 NT$185，原價 US$69.99）">
-<meta property="og:description" content="撿漏雷達即時警報：LEGO Star Wars（原價 US$69.99 → 現價 US$5.77（約 NT$185），便宜 92%）。已比對基準價過濾假特價，另有 258 筆有效情報。">
+<meta property="og:description" content="撿漏雷達即時警報：LEGO Star Wars（原價 US$69.99 → 現價 US$5.77（約 NT$185），便宜 92%）。已比對基準價過濾假特價，另有 459 筆有效情報。">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://deals.mintung.com/public/og.png?v=202612231309-bc9efdc5">
+<meta property="og:image" content="https://deals.mintung.com/public/og.png?v=202612231352-cf54e612">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="[史低異常低價] LEGO Star Wars 便宜 92%！現價 US$5.77（約 NT$185，原價 US$69.99）">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="[史低異常低價] LEGO Star Wars 便宜 92%！現價 US$5.77（約 NT$185，原價 US$69.99）">
-<meta name="twitter:description" content="撿漏雷達即時警報：LEGO Star Wars（原價 US$69.99 → 現價 US$5.77（約 NT$185），便宜 92%）。已比對基準價過濾假特價，另有 258 筆有效情報。">
-<meta name="twitter:image" content="https://deals.mintung.com/public/og.png?v=202612231309-bc9efdc5">
+<meta name="twitter:description" content="撿漏雷達即時警報：LEGO Star Wars（原價 US$69.99 → 現價 US$5.77（約 NT$185），便宜 92%）。已比對基準價過濾假特價，另有 459 筆有效情報。">
+<meta name="twitter:image" content="https://deals.mintung.com/public/og.png?v=202612231352-cf54e612">
 <!-- big-company-ui-v1 -->
 <meta name="theme-color" content="#FFFFFF">
 <link rel="manifest" href="public/manifest.json">
@@ -885,6 +885,15 @@ function sourceTag(it) {
   if (id.startsWith("coupon-fp-")) return "foodpanda";
   if (id.startsWith("coupon-ue-")) return "Uber Eats";
   if (id.startsWith("coupon-fmd-")) return "foodomo";
+  if (id.startsWith("coupon-uber-")) return "Uber 乘車";
+  if (id.startsWith("coupon-ride-")) return String(it.title || "").includes("LINE GO") ? "LINE GO" : (String(it.title || "").includes("yoxi") ? "yoxi" : "台灣大車隊");
+  if (id.startsWith("coupon-travel-")) return String(it.title || "").includes("Klook") ? "Klook" : (String(it.title || "").includes("KKday") ? "KKday" : "Trip.com");
+  if (id.startsWith("hn-show-")) return "Hacker News";
+  if (id.startsWith("ph-free-")) return "Product Hunt";
+  if (id.startsWith("gog-free-")) return "GOG";
+  if (id.startsWith("pchome-onsale-")) return "PChome 24h";
+  if (id.startsWith("soft-giveaway-")) return String(it.source_platform || "").trim() || "官方限免";
+  if (id.startsWith("ptt-eshop-")) return "PTT 網購";
   if (id.startsWith("shopee-voucher-")) return "蝦皮官方";
   if (id.startsWith("shopee-pick-")) {
     return String(it.title || "").startsWith("Q哥") || note.includes("Q哥") ? "Q哥 蝦皮" : "蝦皮精選";
@@ -1040,6 +1049,15 @@ function friendlyCta(it, isCompare) {
   if (id.startsWith("coupon-fp-")) return "去 foodpanda →";
   if (id.startsWith("coupon-ue-")) return "去 Uber Eats →";
   if (id.startsWith("coupon-fmd-")) return "去 foodomo →";
+  if (id.startsWith("coupon-uber-")) return "去 Uber 乘車 →";
+  if (id.startsWith("coupon-ride-")) return "去叫車領優惠 →";
+  if (id.startsWith("coupon-travel-")) return "去訂票輸碼 →";
+  if (id.startsWith("hn-show-")) return "去 HN 看工具 →";
+  if (id.startsWith("ph-free-")) return "去 PH 看新品 →";
+  if (id.startsWith("gog-free-")) return "去 GOG 免費領 →";
+  if (id.startsWith("pchome-onsale-")) return "去 PChome 搶 →";
+  if (id.startsWith("soft-giveaway-")) return "去官方領序號 →";
+  if (id.startsWith("ptt-eshop-")) return "去 PTT 網購看 →";
   if (id.startsWith("gamerpower-")) {
     return ["Steam", "Epic", "GOG", "IndieGala", "Itch.io"].includes(src)
       ? `去 ${src} 免費領 →`
@@ -1192,6 +1210,10 @@ function isAnomalyOrViral(it) {
   return Boolean(it.anomaly_badge) || String(it.deal_price || "").includes("爆");
 }
 
+function isNewUserDeal(it) {
+  return Boolean(it && it.new_user_only) || /【限新戶】|限新戶/.test(String(it && it.title || ""));
+}
+
 function sortDeals(items) {
   const mapped = items.map((item, idx) => ({ item, idx }));
   const cmpBase = (a, b) => {
@@ -1221,6 +1243,10 @@ function sortDeals(items) {
     if (deadA !== deadB) return deadA - deadB;
     const pinDiff = (b.item.pinned ? 1 : 0) - (a.item.pinned ? 1 : 0);
     if (pinDiff !== 0) return pinDiff;
+    // 新戶碼固定沉底（不與一般全用戶碼混淆）
+    const newA = isNewUserDeal(a.item) ? 1 : 0;
+    const newB = isNewUserDeal(b.item) ? 1 : 0;
+    if (newA !== newB) return newA - newB;
 
     // 「最新」與「快到期」模式優先照真實日期／期限排序，不被分類層級蓋過
     if (sortMode === "latest") {
@@ -1623,6 +1649,7 @@ function renderTicker() {
 
 function singleBadge(it, dead, saved) {
   if (dead) return { label: "已失效", cls: "border-zinc-300 bg-zinc-100 text-zinc-600" };
+  if (isNewUserDeal(it)) return { label: "限新戶", cls: "border-zinc-300 bg-zinc-100 text-zinc-600" };
   const anomalyText = String(it.anomaly_badge || "").trim();
   if (anomalyText) {
     const shortAnom = anomalyText.length > 10 ? anomalyText.split("·")[0].trim() : anomalyText;
@@ -1767,6 +1794,21 @@ function renderKillerCard() {
     </div>`;
 }
 
+function pickRadarPreview(radarId, limit = 3) {
+  const pool = activeItemsInRadar(radarId).filter((it) => votes[it.id] !== "dead");
+  const general = pool.filter((it) => !isNewUserDeal(it));
+  const usePool = general.length ? general : pool;
+  const ranked = usePool.slice().sort((a, b) => {
+    const codeA = String(a.code || "").trim() ? 1 : 0;
+    const codeB = String(b.code || "").trim() ? 1 : 0;
+    if (radarId !== "freebie" && codeA !== codeB) return codeB - codeA;
+    const sDiff = extractHotScore(b) - extractHotScore(a);
+    if (sDiff !== 0) return sDiff;
+    return extractDeadlineInfo(a).urgency - extractDeadlineInfo(b).urgency;
+  });
+  return ranked.slice(0, limit);
+}
+
 function renderRadarHub() {
   const hub = $("radar-hub");
   const metaEl = $("overview-total-meta");
@@ -1780,19 +1822,39 @@ function renderRadarHub() {
     const style = RADAR_TONE_STYLES[r.tone] || RADAR_TONE_STYLES.orange;
     const count = activeItemsInRadar(r.id).length;
     const isLast = idx === RADARS.length - 1 || r.id === "dev";
+    const previews = pickRadarPreview(r.id, 3);
+    const previewHtml = previews.map((it) => {
+      const codeStr = String(it.code || "").trim();
+      const shortTtl = String(it.title || "").replace(/^LINE 免費貼圖｜/, "").trim();
+      const actionBtn = codeStr
+        ? `<button type="button" data-copy-open="${esc(codeStr)}" data-url="${esc(it.url)}"
+             class="shrink-0 rounded-md bg-orange-600 px-2 py-1 text-[10.5px] font-bold text-white transition hover:bg-orange-700">複製 ${esc(codeStr.slice(0, 10))}${codeStr.length > 10 ? "…" : ""}</button>`
+        : `<a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer" data-preview-link="1"
+             class="shrink-0 rounded-md border border-zinc-200 bg-zinc-50 px-2 py-1 text-[10.5px] font-bold text-zinc-700 transition hover:bg-zinc-100">領取 →</a>`;
+      return `
+        <div class="flex items-center justify-between gap-2 border-t border-zinc-100 py-1.5">
+          <span class="min-w-0 flex-1 truncate text-[11.5px] font-semibold ${isLast ? "text-slate-700" : "text-zinc-800"}">${esc(shortTtl)}</span>
+          ${actionBtn}
+        </div>`;
+    }).join("");
+
     return `
-      <button type="button" data-radar-card="${esc(r.id)}"
-        class="deal-card group flex min-h-[82px] w-full items-center gap-3 rounded-2xl border p-3.5 text-left transition active:scale-[0.99] ${style.card}">
-        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border text-2xl leading-none ${style.iconBg}">${esc(r.icon)}</div>
-        <div class="min-w-0 flex-1">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="text-[15px] font-extrabold tracking-tight ${isLast ? "text-slate-700" : "text-zinc-900"}">${esc(r.name)}</span>
-            <span class="shrink-0 rounded-full border px-2 py-0.5 text-[10.5px] font-bold leading-none ${style.pill}">進行中 ${count} 筆</span>
+      <div class="deal-card rounded-2xl border p-3.5 transition ${style.card}">
+        <button type="button" data-radar-card="${esc(r.id)}" class="group flex w-full items-center gap-3 text-left">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border text-xl leading-none ${style.iconBg}">${esc(r.icon)}</div>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[15px] font-extrabold tracking-tight ${isLast ? "text-slate-700" : "text-zinc-900"}">${esc(r.name)}</span>
+              <span class="shrink-0 rounded-full border px-2 py-0.5 text-[10.5px] font-bold leading-none ${style.pill}">進行中 ${count} 筆</span>
+            </div>
+            <p class="mt-0.5 truncate text-[11.5px] font-medium ${isLast ? "text-slate-500" : "text-zinc-500"}">${esc(r.subtitle)}</p>
           </div>
-          <p class="mt-0.5 truncate text-[12px] font-medium ${isLast ? "text-slate-500" : "text-zinc-500"}">${esc(r.subtitle)}</p>
-        </div>
-        <span class="shrink-0 text-base font-bold text-zinc-400 transition group-hover:translate-x-0.5 group-hover:text-orange-600" aria-hidden="true">→</span>
-      </button>`;
+          <span class="shrink-0 text-base font-bold text-zinc-400 transition group-hover:translate-x-0.5 group-hover:text-orange-600" aria-hidden="true">→</span>
+        </button>
+        ${previewHtml ? `<div class="mt-2 pt-0.5" data-radar-preview-list="${esc(r.id)}">${previewHtml}</div>` : ""}
+        <button type="button" data-radar-card="${esc(r.id)}"
+          class="mt-1.5 flex min-h-[32px] w-full items-center justify-center rounded-lg border border-zinc-200/80 bg-zinc-50/80 text-[11.5px] font-bold text-zinc-700 transition hover:bg-zinc-100">展開全部 ${count} 筆 →</button>
+      </div>`;
   }).join("");
 }
 
@@ -2682,6 +2744,16 @@ if (killerEl) {
 const radarHubEl = $("radar-hub");
 if (radarHubEl) {
   radarHubEl.addEventListener("click", (e) => {
+    const copyOpenBtn = e.target.closest("[data-copy-open]");
+    if (copyOpenBtn) {
+      e.stopPropagation();
+      handleCopyOpenClick(copyOpenBtn);
+      return;
+    }
+    if (e.target.closest("[data-preview-link]")) {
+      e.stopPropagation();
+      return;
+    }
     const card = e.target.closest("[data-radar-card]");
     if (card) openRadar(card.dataset.radarCard);
   });

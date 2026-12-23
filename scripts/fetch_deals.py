@@ -47,6 +47,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -71,6 +72,9 @@ from fetch_coupons import (  # noqa: E402
     fetch_foodpanda_coupons,
     fetch_kfc_coupons,
     fetch_pizzahut_coupons,
+    fetch_ride_other_coupons,
+    fetch_travel_platform_coupons,
+    fetch_uber_ride_coupons,
     fetch_ubereats_coupons,
 )
 from fetch_evergreen import (  # noqa: E402
@@ -387,6 +391,7 @@ def _item(**kw) -> dict:
     source_platform = kw.pop("source_platform", None)
     checked_at = kw.pop("checked_at", None)
     pchome_history = kw.pop("pchome_history", None)
+    new_user_only = kw.pop("new_user_only", None)
     base = {
         "id": "",
         "title": "",
@@ -443,6 +448,8 @@ def _item(**kw) -> dict:
         base["checked_at"] = str(checked_at).strip()
     if isinstance(pchome_history, dict):
         base["pchome_history"] = pchome_history
+    if new_user_only:
+        base["new_user_only"] = True
     return base
 
 
@@ -1891,6 +1898,41 @@ def fetch_bitsdujour_deals() -> list[dict]:
     return [_item(**d) for d in _fetch_bitsdujour_free()]
 
 
+def fetch_hn_show_v3() -> list[dict]:
+    from fetch_v3_sources import fetch_hn_show_deals
+    return [_item(**d) for d in fetch_hn_show_deals()]
+
+
+def fetch_ffd_diff_v3() -> list[dict]:
+    from fetch_v3_sources import fetch_ffd_diff_deals
+    return [_item(**d) for d in fetch_ffd_diff_deals()]
+
+
+def fetch_ph_free_v3() -> list[dict]:
+    from fetch_v3_sources import fetch_producthunt_free
+    return [_item(**d) for d in fetch_producthunt_free()]
+
+
+def fetch_gog_free_v3() -> list[dict]:
+    from fetch_v3_sources import fetch_gog_free_games
+    return [_item(**d) for d in fetch_gog_free_games()]
+
+
+def fetch_pchome_onsale_v3() -> list[dict]:
+    from fetch_v3_sources import fetch_pchome_onsale
+    return [_item(**d) for d in fetch_pchome_onsale()]
+
+
+def fetch_soft_giveaways_v3() -> list[dict]:
+    from fetch_v3_sources import fetch_official_software_giveaways
+    return [_item(**d) for d in fetch_official_software_giveaways()]
+
+
+def fetch_ptt_eshop_v3() -> list[dict]:
+    from fetch_v3_sources import fetch_ptt_eshopping_codes
+    return [_item(**d) for d in fetch_ptt_eshopping_codes()]
+
+
 def main() -> int:
     run_now_iso = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
     sources = [
@@ -1901,6 +1943,11 @@ def main() -> int:
         ("foodpanda 公開優惠碼 (kb56)", fetch_foodpanda_coupons, "coupon-fp-"),
         ("Uber Eats 公開優惠碼 (kb56)", fetch_ubereats_coupons, "coupon-ue-"),
         ("foodomo 公開優惠碼 (kb56)", fetch_foodomo_coupons, "coupon-fmd-"),
+        ("Uber 乘車公開優惠碼 (kb56)", fetch_uber_ride_coupons, "coupon-uber-"),
+        ("LINE GO／yoxi／55688 公開優惠碼 (kb56)", fetch_ride_other_coupons, "coupon-ride-"),
+        ("Klook／KKday／Trip.com 公開優惠碼 (kb56)", fetch_travel_platform_coupons, "coupon-travel-"),
+        ("PTT e-shopping 公開折扣碼", fetch_ptt_eshop_v3, "ptt-eshop-"),
+        ("PChome 24h 每日特殺 API", fetch_pchome_onsale_v3, "pchome-onsale-"),
         ("蝦皮神價比價 (PChome 查價)", fetch_price_compare, "price-compare-"),
         ("蝦皮官方優惠券專區", fetch_shopee_vouchers, "shopee-voucher-"),
         ("蝦皮精選暢銷商品 (Q哥等)", fetch_shopee_picks, "shopee-pick-"),
@@ -1923,6 +1970,11 @@ def main() -> int:
         ("Giveaway of the Day 正版限免", fetch_giveawayoftheday, "gotd-"),
         ("SharewareOnSale 免費限免", fetch_sharewareonsale, "sos-"),
         ("BitsDuJour 100% 免費正版軟體 RSS", fetch_bitsdujour_deals, "bitsdujour-"),
+        ("官方免費完整版／限免序號頁 (VideoProc/Ashampoo)", fetch_soft_giveaways_v3, "soft-giveaway-"),
+        ("GOG 免費完整版遊戲 API", fetch_gog_free_v3, "gog-free-"),
+        ("Hacker News Show HN 開源免費工具", fetch_hn_show_v3, "hn-show-"),
+        ("free-for.dev GitHub commit diff 新增額度", fetch_ffd_diff_v3, "grant-ffd-diff-"),
+        ("Product Hunt 免費／開源 RSS", fetch_ph_free_v3, "ph-free-"),
         ("Reddit Udemy 免費課程", fetch_reddit_udemy, "reddit-udemy-"),
         ("Reddit AppHookup 限免", fetch_reddit_apphookup, "reddit-apphookup-"),
         ("IsThereAnyDeal 授權跨店史低", fetch_itad_deals, "itad-"),
@@ -1979,18 +2031,23 @@ def main() -> int:
         print(f"[warn] 信息差分類更新失敗（{exc}），保留舊資料 {len(old_ig)} 筆", file=sys.stderr)
         items.extend(old_ig)
 
-    # 去重（同 id 只留第一筆，MANUAL 優先）＋ 全域優惠碼去重（不分分類，同碼只留第一筆）＋ 置頂排最前
+    # 去重（同 id 只留第一筆，MANUAL 優先）＋ category + NFKC 正規化優惠碼去重 ＋ 噪音黑名單防呆 ＋ 置頂排最前
+    _noise_filter_re = re.compile(r"抽獎|填問卷|問卷調查|7\s*天試用|免費試用\s*7\s*天", re.I)
     seen: set[str] = set()
-    seen_codes: set[str] = set()
+    seen_codes: set[tuple[str, str]] = set()
     deduped = []
     for it in items:
         if it["id"] in seen:
             continue
-        code_norm = str(it.get("code") or "").strip().upper()
-        if code_norm:
-            if code_norm in seen_codes:
+        if _noise_filter_re.search(f"{it.get('title', '')} {it.get('deal_price', '')}"):
+            continue
+        code_raw = str(it.get("code") or "").strip()
+        if code_raw:
+            code_norm = unicodedata.normalize("NFKC", code_raw).strip().upper()
+            dedup_key = (str(it.get("category") or ""), code_norm)
+            if dedup_key in seen_codes:
                 continue
-            seen_codes.add(code_norm)
+            seen_codes.add(dedup_key)
         seen.add(it["id"])
         deduped.append(it)
     deduped.sort(key=lambda i: not i.get("pinned"))
