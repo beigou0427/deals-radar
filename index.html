@@ -177,9 +177,9 @@
   <section id="scratch-zone-banner" class="deal-card mb-2.5 hidden rounded-xl border border-amber-300 bg-amber-50/80 px-3 py-2.5" aria-label="刮除好價專區">
     <div class="flex items-center justify-between gap-2">
       <h1 class="text-[14px] font-extrabold text-zinc-900">🪙 刮除好價專區</h1>
-      <span id="scratch-zone-count" class="shrink-0 rounded-full border border-amber-400 bg-white px-2.5 py-0.5 text-[11px] font-bold text-amber-900">15 張刮刮樂</span>
+      <span id="scratch-zone-count" class="shrink-0 rounded-full border border-amber-400 bg-white px-2.5 py-0.5 text-[11px] font-bold text-amber-900">載入中…</span>
     </div>
-    <p class="mt-0.5 text-[11.5px] font-medium text-zinc-700">卡面直接看 PChome 參考價，左右刮開看蝦皮好價與幾折（刮不動點右下直接開）。</p>
+    <p class="mt-0.5 text-[11.5px] font-medium text-zinc-700">只顯示已核實分潤短鏈與真實蝦皮價的好價卡；卡面看 PChome 參考價，左右刮開看折數，無真價者先隱藏。</p>
     <p class="mt-1 text-[10.5px] font-semibold text-amber-900/90">🛡️ 不經手付款、直跳原賣場｜部分蝦皮連結含分潤，不影響你的購買價格。</p>
   </section>
 
@@ -1251,12 +1251,20 @@ function renderSortBar() {
   }
 }
 
+function isQualifiedScratchCard(it) {
+  if (!it || it.category !== "price_compare") return false;
+  const url = String(it.url || "").trim();
+  const isAffiliateShortLink = /^https?:\/\/s\.shopee\.tw\/[A-Za-z0-9_-]+(?:[?#].*)?$/i.test(url) && !/\/an_redir\b/i.test(url);
+  const hasRealPrice = Number(it.shopee_price_min) > 0;
+  return isAffiliateShortLink && hasRealPrice;
+}
+
 function itemsInPrimary(tab) {
   if (tab === "featured") return allItems.filter(isFeaturedDeal);
   if (tab === "free") return allItems.filter(isFreeDeal);
   if (tab === "bargain") return allItems.filter((it) => !isFreeDeal(it));
   if (tab === "anomaly") return allItems.filter((it) => Boolean(it.anomaly_badge));
-  if (tab === "scratch") return allItems.filter((it) => it.category === "price_compare");
+  if (tab === "scratch") return allItems.filter(isQualifiedScratchCard);
   return allItems;
 }
 
