@@ -1386,8 +1386,12 @@ function itemsInRadar(radarId) {
   return allItems.filter((it) => radarForItem(it) === radarId);
 }
 
+function activeValidItems() {
+  return allItems.filter((it) => !isExpiredDeal(it) && !(hideDead && votes[it.id] === "dead"));
+}
+
 function activeItemsInRadar(radarId) {
-  return itemsInRadar(radarId).filter((it) => !isExpiredDeal(it) && !(hideDead && votes[it.id] === "dead"));
+  return activeValidItems().filter((it) => radarForItem(it) === radarId);
 }
 
 function isQualifiedScratchCard(it) {
@@ -1468,10 +1472,11 @@ function pickTodayKiller() {
     return b.score - a.score;
   });
   const best = ranked[0];
-  return best ? { ...best, otherCount: Math.max(0, eligible.length - 1) } : null;
+  const activeTotal = activeValidItems().length;
+  return best ? { ...best, otherCount: Math.max(0, activeTotal - 1) } : null;
 }
 
-window.__radarTest = { radarForItem, itemsInRadar, pickTodayKiller, isExpiredDeal };
+window.__radarTest = { radarForItem, itemsInRadar, activeValidItems, pickTodayKiller, isExpiredDeal };
 
 function pickMustGrab() {
   // 今日必拿嚴格排除：已失效、非直達、課程電子書／遊戲／補助／拍賣／學生驗證／開發者工具
@@ -1760,8 +1765,10 @@ function renderRadarHub() {
   const hub = $("radar-hub");
   const metaEl = $("overview-total-meta");
   if (!hub || isLoading) return;
-  const activeTotal = allItems.filter((it) => !isExpiredDeal(it) && !(hideDead && votes[it.id] === "dead")).length;
+  const activeTotal = activeValidItems().length;
   if (metaEl) metaEl.textContent = `有效情報共 ${activeTotal} 筆`;
+  const totalEl = $("total-count");
+  if (totalEl) totalEl.textContent = `${activeTotal} 筆`;
 
   hub.innerHTML = RADARS.map((r, idx) => {
     const style = RADAR_TONE_STYLES[r.tone] || RADAR_TONE_STYLES.orange;
@@ -1892,6 +1899,10 @@ function renderNav() {
   const detailEl = $("detail-screen");
   if (overviewEl) overviewEl.classList.toggle("hidden", !showOverview);
   if (detailEl) detailEl.classList.toggle("hidden", showOverview);
+  if (!isLoading && allItems.length) {
+    const totalEl = $("total-count");
+    if (totalEl) totalEl.textContent = `${activeValidItems().length} 筆`;
+  }
 
   syncBottomNavHighlight();
   renderKillerCard();
@@ -2753,7 +2764,7 @@ async function loadData() {
       const data = await resp.json();
       allItems = Array.isArray(data.items) ? data.items : [];
       isLoading = false;
-      $("total-count").textContent = `${allItems.length} 筆`;
+      $("total-count").textContent = `${activeValidItems().length} 筆`;
       const d = new Date(data.updated_at);
       $("updated-at").textContent = isNaN(d)
         ? (data.updated_at || "")
