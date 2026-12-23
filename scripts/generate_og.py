@@ -138,9 +138,11 @@ def _parse_mmdd_in_text(text: str, today: date) -> date | None:
 
 
 def _strip_metadata_dates(text: str) -> str:
-    """Remove purely administrative timestamps (updated/checked/PTT post dates) before event-date scanning."""
+    """Remove purely administrative timestamps (updated/checked/PTT post dates/ratio X/14 天) before event-date scanning."""
     s = str(text or "")
     s = re.sub(r"(?:更新|查價日|最後更新|發佈|上架|來源更新)[^)\n）·｜]{0,20}", " ", s)
+    s = re.sub(r"[（(]\s*\d{1,2}/\d{1,2}\s*更新\s*[）)]", " ", s)
+    s = re.sub(r"\d{1,2}/\d{1,2}\s*天", " ", s)
     s = re.sub(r"PTT\s*情報日期[：:]\s*\d{1,2}/\d{1,2}", " ", s)
     s = re.sub(r"（\s*\d{1,2}/\d{1,2}\s*[，,][^）]*）", " ", s)
     s = re.sub(r"·\s*\d{1,2}/\d{1,2}", " ", s)
@@ -170,9 +172,9 @@ def _deadline_info(it: dict, today: date) -> tuple[date | None, int, bool]:
         days_left = (dl - today).days
         return dl, days_left, (days_left < 0)
 
-    # 2) Explicit event MM/DD in title
+    # 2) Explicit event MM/DD in title (after stripping metadata/update timestamps)
     title = str(it.get("title") or "")
-    title_dl = _parse_mmdd_in_text(title, today)
+    title_dl = _parse_mmdd_in_text(_strip_metadata_dates(title), today)
     if title_dl is not None:
         days_left = (title_dl - today).days
         return title_dl, days_left, (days_left < 0)
@@ -267,16 +269,93 @@ def _is_hero_eligible(it: dict) -> bool:
     return True
 
 
+def _verified_savings_twd(it: dict) -> tuple[int, str]:
+    """Compute strictly evidence-backed TWD savings. Returns (0, '') if no numeric proof exists."""
+    cat = str(it.get("category") or "")
+    dp = str(it.get("deal_price") or "").strip()
+    op = str(it.get("original_price") or "").strip()
+    title = str(it.get("title") or "").strip()
+    note = str(it.get("baseline_note") or "").strip()
+
+    # 1) Real price_compare (Shopee vs PChome benchmark)
+    if cat == "price_compare" and isinstance(it.get("shopee_price_min"), (int, float)):
+        pmin = float(it["shopee_price_min"])
+        comps = it.get("competitors") or []
+        comp_min = float(comps[0]["price"]) if comps and comps[0].get("price") else 0.0
+        if comp_min > pmin > 0:
+            diff = int(round(comp_min - pmin))
+            return diff, f"省 NT${diff:,}"
+
+    orig_num, orig_cur = _parse_money(op)
+    deal_num, deal_cur = _parse_money(dp)
+    is_free = (
+        dp in {"免費", "限免", "免費序號", "免費禮包", "免費貼圖", "免費自取", "Free", "100% off"}
+        or str(it.get("id") or "").startswith("sticker-line-")
+        or (orig_num > 0 and re.fullmatch(r"(?:US\$|NT\$|\$)?0(?:\.0+)?", dp, re.I) is not None)
+    )
+
+    # 2) Free item with explicit original_price
+    if is_free and orig_num > 0:
+        if orig_cur in ("US$", "$"):
+            twd = int(round(orig_num * USD_TO_TWD_RATE))
+            return twd, f"約省 NT${twd:,}"
+        diff = int(round(orig_num))
+        return diff, f"省 NT${diff:,}"
+
+    # 3) Explicit original_price vs deal_price
+    if orig_num > 0 and deal_num > 0 and orig_num > deal_num:
+        diff_raw = orig_num - deal_num
+        if orig_cur == "US$" or deal_cur == "US$":
+            twd = int(round(diff_raw * USD_TO_TWD_RATE))
+            return twd, f"約省 NT${twd:,}"
+        diff = int(round(diff_raw))
+        return diff, f"省 NT${diff:,}"
+
+    # 4) Explicit cap/discount dollar amount in title/deal_price/baseline_note
+    scan_txt = f"{title} {dp} {note}"
+    m_cap = re.search(r"最高(?:可)?折抵?\s*(?:NT)?\$\s*([\d,]+)", scan_txt, re.I)
+    if m_cap:
+        amt = int(m_cap.group(1).replace(",", ""))
+        if amt > 0:
+            return amt, f"最多省 NT${amt:,}"
+    m_off = re.search(r"(?:現折|折抵|折)\s*(?:NT)?\$\s*([\d,]+)", scan_txt, re.I)
+    if m_off:
+        amt = int(m_off.group(1).replace(",", ""))
+        if amt > 0:
+            return amt, f"現折 NT${amt:,}"
+
+    return 0, ""
+
+
+def compute_site_stats(items: list[dict], today: date) -> dict[str, int]:
+    """Compute exact real counts aligned with frontend activeValidItems()."""
+    today_iso = today.isoformat()
+    active_all = [it for it in items if not _is_expired(it, today)]
+    code_count = sum(1 for it in active_all if str(it.get("code") or "").strip())
+    sticker_count = sum(1 for it in active_all if str(it.get("id") or "").startswith("sticker-line-"))
+    today_exp_count = sum(
+        1 for it in active_all
+        if str(it.get("expires_at") or "").strip()[:10] == today_iso
+    )
+    return {
+        "active_count": len(active_all),
+        "code_count": code_count,
+        "sticker_count": sticker_count,
+        "today_expiring_count": today_exp_count,
+        "other_count": max(0, len(active_all) - 1),
+    }
+
+
 def _analyze_deal(it: dict, today: date) -> dict:
-    """Extract verified discount %, anchor prices, free status, and urgency metadata."""
+    """Extract verified discount %, savings TWD, anchor prices, and honest expiry metadata."""
     cid = str(it.get("id") or "")
     cat = str(it.get("category") or "")
     title = str(it.get("title") or "").strip()
     dp = str(it.get("deal_price") or "").strip()
     op = str(it.get("original_price") or "").strip()
-    anom = str(it.get("anomaly_badge") or "").strip()
     note = str(it.get("source_note") or "").strip()
     dl, days_left, _ = _deadline_info(it, today)
+    expires_today = str(it.get("expires_at") or "").strip()[:10] == today.isoformat()
 
     orig_num, orig_cur = _parse_money(op)
     deal_num, deal_cur = _parse_money(dp)
@@ -285,7 +364,6 @@ def _analyze_deal(it: dict, today: date) -> dict:
     deal_str = ""
     is_free = False
 
-    # Check free status honestly
     if (
         dp in {"免費", "限免", "免費序號", "免費禮包", "免費貼圖", "免費自取", "Free", "100% off"}
         or cid.startswith("sticker-line-")
@@ -296,8 +374,6 @@ def _analyze_deal(it: dict, today: date) -> dict:
         if orig_num > 0:
             orig_str = _fmt_price(orig_num, orig_cur)
         discount_pct = 100
-
-    # Real price_compare (Shopee vs PChome benchmark)
     elif cat == "price_compare" and isinstance(it.get("shopee_price_min"), (int, float)):
         pmin = float(it["shopee_price_min"])
         comps = it.get("competitors") or []
@@ -308,14 +384,10 @@ def _analyze_deal(it: dict, today: date) -> dict:
             orig_str = _fmt_price(comp_min, "NT$")
             deal_str = _fmt_price(pmin, "NT$")
             discount_pct = int(round(((comp_min - pmin) / comp_min) * 100))
-
-    # Real original_price vs deal_price (e.g. CheapShark US$74.99 -> US$5.95)
     elif orig_num > 0 and deal_num > 0 and orig_num > deal_num:
         orig_str = _fmt_price(orig_num, orig_cur)
         deal_str = _fmt_price(deal_num, deal_cur or orig_cur)
         discount_pct = int(round(((orig_num - deal_num) / orig_num) * 100))
-
-    # Explicit fold / half-price in coupon or PTT title
     else:
         m_fold = re.search(r"(\d+(?:\.\d+)?)\s*折", dp)
         if m_fold:
@@ -327,34 +399,30 @@ def _analyze_deal(it: dict, today: date) -> dict:
             discount_pct = 50
             deal_str = "半價"
 
-    is_hist_low = ("史低" in anom) or ("歷史低價" in note)
+    savings_twd, savings_label = _verified_savings_twd(it)
     push = _push_score(it)
-    steam_pct = _steam_positive_pct(it)
     has_code = bool(str(it.get("code") or "").strip())
 
-    # Priority Tier: A (discount >= 40% non-free) > B (limited $0 freebie) > C (viral / freshly confirmed)
-    if (not is_free) and discount_pct >= 40:
-        tier = "A"
+    # Honest tiering: NEVER emit unverified "史低異常低價"
+    if expires_today and savings_twd > 0:
+        tier = "TODAY"
+        tag_text = "今天午夜到期"
+    elif expires_today:
+        tier = "TODAY_FREE"
+        tag_text = "今天午夜到期"
+    elif savings_twd > 0:
+        tier = "SAVINGS"
+        tag_text = "實算可省"
     elif is_free:
-        tier = "B"
+        tier = "FREE"
+        tag_text = "限時免費"
     else:
-        tier = "C"
+        tier = "INFO"
+        tag_text = "最新整理"
 
-    # USD-equivalent rough value for ranking Priority B freebies honestly
-    orig_usd_equiv = orig_num / USD_TO_TWD_RATE if orig_cur == "NT$" else orig_num
-    is_usd_deal = deal_cur == "US$" or (orig_cur == "US$" and deal_num > 0) or deal_str.startswith("US$")
-    is_usd_orig = orig_cur == "US$" or orig_str.startswith("US$")
+    is_usd_deal = deal_cur == "US$" or deal_str.startswith("US$")
     twd_approx = int(round(deal_num * USD_TO_TWD_RATE)) if (is_usd_deal and deal_num > 0 and not is_free) else None
     twd_approx_str = f"約 NT${twd_approx:,}" if twd_approx else ""
-    orig_twd_approx = int(round(orig_num * USD_TO_TWD_RATE)) if (is_usd_orig and orig_num > 0) else None
-    orig_twd_approx_str = f"約 NT${orig_twd_approx:,}" if orig_twd_approx else ""
-
-    if tier == "A":
-        tag_text = "史低異常低價" if is_hist_low else "疑似異常低價"
-    elif tier == "B":
-        tag_text = "限時 $0"
-    else:
-        tag_text = "雷達即時情報"
 
     return {
         "id": cid,
@@ -362,109 +430,85 @@ def _analyze_deal(it: dict, today: date) -> dict:
         "tier": tier,
         "tag_text": tag_text,
         "raw_title": title,
-        "short_title": _compact_radar_title(it, max_len=16),
+        "short_title": _compact_radar_title(it, max_len=28),
         "orig_str": orig_str,
         "orig_num": orig_num,
         "orig_cur": orig_cur,
-        "orig_usd_equiv": orig_usd_equiv,
-        "orig_twd_approx_str": orig_twd_approx_str,
         "deal_str": deal_str or (format_cjk_spacing(dp) if dp else "限時優惠"),
         "deal_num": deal_num,
         "deal_cur": deal_cur,
-        "twd_approx": twd_approx,
         "twd_approx_str": twd_approx_str,
         "discount_pct": discount_pct,
+        "savings_twd": savings_twd,
+        "savings_label": savings_label,
+        "expires_today": expires_today,
         "is_free": is_free,
-        "is_hist_low": is_hist_low,
+        "is_hist_low": False,
         "has_code": has_code,
         "code": str(it.get("code") or "").strip(),
         "push_score": push,
-        "steam_pct": steam_pct,
         "deadline": dl,
         "days_left": days_left,
         "checked_at": str(it.get("checked_at") or "").strip(),
         "url": str(it.get("url") or ""),
         "source_note": note,
+        "source_platform": str(it.get("source_platform") or "").strip(),
+        "expire_text": str(it.get("expire_text") or "").strip(),
     }
 
 
-def _compact_radar_title(it: dict, max_len: int = 16) -> str:
-    """Clean item title to <= 16 visible chars for punchy radar card headline."""
+def _compact_radar_title(it: dict, max_len: int = 24) -> str:
+    """Clean item title for readable single-focus handwritten OG card."""
     raw = str(it.get("title") or "").strip()
     raw = re.sub(r"^\[[^\]]+\]\s*", "", raw)
-    raw = re.sub(r"（(?:PC\s*遊戲(?:史低)?特價|限時免費遊戲|每日正版限免軟體|正版限時免費軟體|遊戲虛寶／序號禮包)）", "", raw)
-    raw = re.sub(r"\([^)]*(?:IndieGala|Epic Games|itch\.io|Stove|Steam|GOG)[^)]*\)", "", raw, flags=re.I)
+    raw = re.sub(r"（(?:PC\s*遊戲(?:史低)?特價|限時免費遊戲|每日正版限免軟體|正版限時免費軟體|遊戲虛寶／序號禮包|-\d+%)）", "", raw)
     raw = re.sub(r"^【[^】]+】\s*", "", raw)
-    if "｜" in raw:
-        raw = raw.split("｜", 1)[0].strip()
+    raw = re.sub(r"^PChome\s*24h\s*特殺｜", "PChome ", raw, flags=re.I)
+    raw = raw.replace("｜", " ").strip()
     raw = re.sub(r"\s+", " ", raw).strip(" -–—:：")
-    # Remove trailing generic subtitles on very long game editions
     if len(raw) > max_len:
-        if ":" in raw:
-            before_colon = raw.split(":", 1)[0].strip()
-            if 5 <= len(before_colon) <= max_len:
-                raw = before_colon
-    if len(raw) > max_len:
-        cut = raw[: max_len - 1]
-        if " " in cut and cut.rfind(" ") >= 8:
-            cut = cut[: cut.rfind(" ")]
-        raw = cut.rstrip(" ,.-–—:") + "…"
-    spaced = format_cjk_spacing(raw)
-    if len(spaced) > max_len:
-        spaced = spaced[: max_len - 1].rstrip() + "…"
-    return spaced
+        raw = raw[: max_len - 1].rstrip(" ,.-–—:") + "…"
+    return format_cjk_spacing(raw)
 
 
 def pick_og_killer(items: list[dict], today: date) -> tuple[dict, int]:
-    """Filter expired items strictly, then pick the single strongest deal (Priority A > B > C)."""
+    """Filter expired items strictly, then prioritize:
+    1) expires_at == today with highest verified TWD savings
+    2) expires_at == today freebie / sticker
+    3) unexpired item with highest verified TWD savings
+    4) unexpired sticker / code deal
+    Never picks unverified '史低' claims.
+    """
     active_all = [it for it in items if not _is_expired(it, today)]
     if not active_all:
         raise RuntimeError("No non-expired items available for OG generation")
 
-    eligible = [it for it in active_all if _is_hero_eligible(it)]
+    eligible = [it for it in active_all if _is_hero_eligible(it) or str(it.get("id") or "").startswith("sticker-line-")]
     if not eligible:
         eligible = active_all
 
     analyzed = [_analyze_deal(it, today) for it in eligible]
 
-    tier_a = [a for a in analyzed if a["tier"] == "A"]
-    tier_b = [a for a in analyzed if a["tier"] == "B"]
-    tier_c = [a for a in analyzed if a["tier"] == "C"]
+    t_today_save = [a for a in analyzed if a["tier"] == "TODAY"]
+    t_today_free = [a for a in analyzed if a["tier"] == "TODAY_FREE"]
+    t_save = [a for a in analyzed if a["tier"] == "SAVINGS"]
+    t_free = [a for a in analyzed if a["tier"] == "FREE"]
 
-    if tier_a:
-        tier_a.sort(
-            key=lambda a: (
-                a["discount_pct"],
-                1 if a["is_hist_low"] else 0,
-                1 if a["orig_num"] > 0 else 0,
-                a["steam_pct"],
-                a["push_score"],
-                -a["days_left"],
-            ),
-            reverse=True,
-        )
-        winner = tier_a[0]
-    elif tier_b:
-        tier_b.sort(
-            key=lambda a: (
-                a["orig_usd_equiv"],
-                1 if a["orig_num"] > 0 else 0,
-                1 if a["has_code"] else 0,
-                -a["days_left"],
-            ),
-            reverse=True,
-        )
-        winner = tier_b[0]
+    if t_today_save:
+        t_today_save.sort(key=lambda a: (a["savings_twd"], 1 if a["has_code"] else 0, a["discount_pct"]), reverse=True)
+        winner = t_today_save[0]
+    elif t_today_free:
+        t_today_free.sort(key=lambda a: (1 if a["has_code"] else 0, 1 if a["id"].startswith("sticker-line-") else 0, a["push_score"]), reverse=True)
+        winner = t_today_free[0]
+    elif t_save:
+        t_save.sort(key=lambda a: (a["savings_twd"], 1 if a["has_code"] else 0, -a["days_left"]), reverse=True)
+        winner = t_save[0]
+    elif t_free:
+        t_free.sort(key=lambda a: (1 if a["id"].startswith("sticker-line-") else 0, 1 if a["has_code"] else 0, -a["days_left"]), reverse=True)
+        winner = t_free[0]
     else:
-        tier_c.sort(
-            key=lambda a: (
-                a["push_score"],
-                1 if a["has_code"] else 0,
-                -a["days_left"],
-            ),
-            reverse=True,
-        )
-        winner = tier_c[0]
+        analyzed.sort(key=lambda a: (1 if a["has_code"] else 0, a["push_score"], -a["days_left"]), reverse=True)
+        winner = analyzed[0]
 
     other_count = max(0, len(active_all) - 1)
     return winner, other_count
@@ -504,60 +548,46 @@ def _urgency_subtitle(killer: dict) -> str:
     return "剛剛確認有效・隨時可能結束"
 
 
-def build_og_html(killer: dict, other_count: int, now_dt: datetime, data_updated_at: str = "") -> str:
-    ts_label = _format_checked_badge(killer, data_updated_at, now_dt)
-    tier = killer["tier"]
-    is_free = killer["is_free"]
-
-    if tier == "A":
-        pill_text = killer.get("tag_text") or ("史低異常低價" if killer["is_hist_low"] else "疑似異常低價")
-        pill_border = "#F97316"
-        pill_bg = "rgba(249, 115, 22, 0.14)"
-        pill_fg = "#FDBA74"
-        accent_color = "#F97316"
-        hero_metric = f"→ 便宜 {killer['discount_pct']}%"
-        sub_price = f"現價 {killer['deal_str']}" if killer["deal_str"] else ""
-        twd_hint = killer.get("twd_approx_str") or ""
-    elif tier == "B":
-        pill_text = "限時 $0 警報"
-        pill_border = "#22C55E"
-        pill_bg = "rgba(34, 197, 94, 0.14)"
-        pill_fg = "#86EFAC"
-        accent_color = "#22C55E"
-        hero_metric = "→ 免費 $0"
-        sub_price = ""
-        twd_hint = ""
-    else:
-        pill_text = killer.get("tag_text") or "雷達即時情報"
-        pill_border = "#F97316"
-        pill_bg = "rgba(249, 115, 22, 0.14)"
-        pill_fg = "#FDBA74"
-        accent_color = "#F97316"
-        hero_metric = f"→ {killer['deal_str']}"
-        sub_price = ""
-        twd_hint = killer.get("twd_approx_str") or ""
-
-    orig_html = (
-        f'<span style="font-size:32px;font-weight:700;color:#94A3B8;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#64748B;white-space:nowrap;">'
-        f'{html.escape(format_cjk_spacing("原價 " + killer["orig_str"]))}</span>'
-        if killer["orig_str"]
-        else ""
-    )
-    twd_span = (
-        f'<span style="color:#FDBA74;font-weight:900;margin-left:10px;">· {html.escape(format_cjk_spacing(twd_hint))}</span>'
-        if twd_hint
-        else ""
-    )
-    sub_price_html = (
-        f'<span style="font-size:24px;font-weight:800;color:#E2E8F0;background:rgba(30,41,59,0.92);border:1px solid rgba(148,163,184,0.32);border-radius:10px;padding:7px 14px;white-space:nowrap;">'
-        f'{html.escape(format_cjk_spacing(sub_price))}{twd_span}</span>'
-        if sub_price
-        else ""
-    )
-    subtitle = _urgency_subtitle(killer)
+def build_og_html(killer: dict, stats: dict[str, int] | int, now_dt: datetime, data_updated_at: str = "") -> str:
+    if isinstance(stats, int):
+        stats = {"active_count": stats + 1, "code_count": 0, "sticker_count": 0, "today_expiring_count": 1 if killer.get("expires_today") else 0}
+    md_label = f"{now_dt.month}/{now_dt.day}"
+    stamp_txt = "今天午夜到期" if killer.get("expires_today") else "已核對有效"
     title_text = killer["short_title"]
-    title_size = "74px" if len(title_text) <= 12 else "64px"
-    trust_text = format_cjk_spacing(f"已比對基準價過濾假特價・另有 {other_count} 筆有效情報")
+    orig_str = killer.get("orig_str") or ""
+    deal_str = killer.get("deal_str") or ""
+    savings_lbl = killer.get("savings_label") or ""
+    code_str = killer.get("code") or ""
+
+    if killer.get("expires_today") and savings_lbl:
+        sub_line = f"今天不領明天沒了・直接輸入「{code_str}」" if code_str else "僅限今日活動檔期・實際庫存與價格以原平台為準"
+    elif killer.get("is_free"):
+        sub_line = f"一鍵複製序號「{code_str}」前往兌換" if code_str else "官方頁面免費領取・無須經過第三方金流"
+    else:
+        sub_line = "已過濾過期活動・只留查證有據的優惠"
+    sub_line = format_cjk_spacing(sub_line)
+
+    price_row_html = ""
+    if orig_str:
+        price_row_html += (
+            f'<span style="font-size:32px;font-weight:700;color:#78716C;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#A8A29E;margin-right:18px;">'
+            f'{html.escape(format_cjk_spacing("原價 " + orig_str))}</span>'
+        )
+    if deal_str:
+        price_row_html += (
+            f'<span style="font-size:58px;font-weight:900;color:#1C1917;letter-spacing:-0.02em;">'
+            f'{html.escape(format_cjk_spacing(deal_str))}</span>'
+        )
+    if savings_lbl:
+        price_row_html += (
+            f'<span style="display:inline-block;margin-left:20px;font-size:44px;font-weight:900;color:#C2410C;border-bottom:6px solid #DC2626;padding-bottom:2px;">'
+            f'{html.escape(format_cjk_spacing(savings_lbl))}</span>'
+        )
+
+    footer_left = format_cjk_spacing(
+        f"站內實算：{stats['code_count']} 組優惠碼 · {stats['sticker_count']} 組免費貼圖 · 今日到期 {stats['today_expiring_count']} 筆"
+    )
+    title_size = "62px" if len(title_text) <= 16 else "52px"
 
     return f"""<!DOCTYPE html>
 <html lang="zh-Hant">
@@ -569,96 +599,52 @@ def build_og_html(killer: dict, other_count: int, now_dt: datetime, data_updated
     width: {OG_WIDTH}px;
     height: {OG_HEIGHT}px;
     overflow: hidden;
-    background: #0F172A;
+    background: #FDFBF7;
     font-family: "PingFang TC", "Hiragino Sans", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
   }}
-  .radar-bg {{
+  .paper {{
     position: relative;
     width: {OG_WIDTH}px;
     height: {OG_HEIGHT}px;
-    padding: 44px 68px 40px 68px;
+    padding: 52px 72px 44px 86px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    background-color: #0F172A;
+    background-color: #FDFBF7;
     background-image:
-      radial-gradient(circle at 82% 28%, rgba({'34,197,94' if is_free else '249,115,22'}, 0.16) 0%, transparent 46%),
-      linear-gradient(to right, rgba(148, 163, 184, 0.075) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(148, 163, 184, 0.075) 1px, transparent 1px);
-    background-size: 100% 100%, 48px 48px, 48px 48px;
-  }}
-  .radar-ring {{
-    position: absolute;
-    right: -110px;
-    top: 40px;
-    width: 460px;
-    height: 460px;
-    border-radius: 50%;
-    border: 1.5px solid rgba(148, 163, 184, 0.10);
-    pointer-events: none;
-  }}
-  .radar-ring.inner {{
-    right: -10px;
-    top: 140px;
-    width: 260px;
-    height: 260px;
-    border-color: rgba({'34,197,94' if is_free else '249,115,22'}, 0.16);
-  }}
-  .dot {{
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: #22C55E;
-    box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.22), 0 0 18px rgba(34, 197, 94, 0.9);
-    display: inline-block;
+      linear-gradient(to right, transparent 58px, rgba(220, 38, 38, 0.22) 58px, rgba(220, 38, 38, 0.22) 60px, transparent 60px),
+      repeating-linear-gradient(to bottom, transparent 0, transparent 47px, rgba(168, 162, 158, 0.20) 48px);
   }}
 </style>
 </head>
 <body>
-  <div class="radar-bg">
-    <div class="radar-ring"></div>
-    <div class="radar-ring inner"></div>
-
-    <!-- Top status bar -->
-    <div style="position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;">
-      <div style="display:flex;align-items:center;gap:14px;">
-        <span class="dot"></span>
-        <span style="font-size:26px;font-weight:800;color:#F1F5F9;letter-spacing:0.04em;">撿漏雷達即時警報</span>
+  <div class="paper">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <div style="font-size:28px;font-weight:900;color:#44403C;letter-spacing:0.02em;">
+        {html.escape(md_label)} 全台撿漏筆記
       </div>
-      <div style="font-size:22px;font-weight:700;color:#94A3B8;background:rgba(15,23,42,0.75);border:1px solid rgba(148,163,184,0.22);border-radius:999px;padding:7px 18px;">
-        {html.escape(ts_label)}
+      <div style="font-size:26px;font-weight:900;color:#B91C1C;border:3.5px solid #B91C1C;border-radius:10px;padding:6px 18px;transform:rotate(-2deg);background:#FEF2F2;">
+        {html.escape(stamp_txt)}
       </div>
     </div>
 
-    <!-- Center sole focus -->
-    <div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:18px;margin:8px 0;">
-      <div style="display:inline-flex;align-items:center;border:2px solid {pill_border};background:{pill_bg};color:{pill_fg};font-size:24px;font-weight:900;letter-spacing:0.05em;border-radius:999px;padding:7px 22px;">
-        {html.escape(pill_text)}
-      </div>
-
-      <h1 style="font-size:{title_size};line-height:1.12;font-weight:900;color:#FFFFFF;letter-spacing:-0.015em;max-width:1020px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+    <div style="display:flex;flex-direction:column;gap:22px;margin:10px 0;">
+      <h1 style="font-size:{title_size};line-height:1.18;font-weight:900;color:#1C1917;letter-spacing:-0.015em;max-width:1010px;">
         {html.escape(title_text)}
       </h1>
-
-      <div style="display:flex;flex-wrap:nowrap;align-items:center;gap:18px;margin-top:4px;">
-        {orig_html}
-        <span style="font-size:66px;line-height:1.0;font-weight:900;color:{accent_color};letter-spacing:-0.025em;white-space:nowrap;text-shadow:0 6px 30px rgba({'34,197,94' if is_free else '249,115,22'}, 0.25);">
-          {html.escape(format_cjk_spacing(hero_metric))}
-        </span>
-        {sub_price_html}
+      <div style="display:flex;flex-wrap:wrap;align-items:baseline;row-gap:10px;">
+        {price_row_html}
       </div>
-
-      <p style="font-size:29px;line-height:1.3;font-weight:700;color:#CBD5E1;letter-spacing:0.01em;margin-top:4px;">
-        {html.escape(subtitle)}
+      <p style="font-size:28px;line-height:1.35;font-weight:700;color:#57534E;">
+        {html.escape(sub_line)}
       </p>
     </div>
 
-    <!-- Bottom trust bar -->
-    <div style="position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(148,163,184,0.22);padding-top:20px;">
-      <div style="font-size:22px;font-weight:600;color:#94A3B8;">
-        {html.escape(trust_text)}
+    <div style="display:flex;align-items:center;justify-content:space-between;border-top:2px solid rgba(120,113,108,0.28);padding-top:20px;">
+      <div style="font-size:23px;font-weight:700;color:#57534E;">
+        {html.escape(footer_left)}
       </div>
-      <div style="font-family:'SF Mono','Menlo','Consolas',monospace;font-size:23px;font-weight:700;color:#E2E8F0;letter-spacing:0.02em;">
+      <div style="font-family:'SF Mono','Menlo','Consolas',monospace;font-size:24px;font-weight:800;color:#1C1917;">
         deals.mintung.com
       </div>
     </div>
@@ -811,49 +797,40 @@ def render_png_via_chrome(html_str: str, out_path: Path) -> tuple[int, int]:
         return w, h
 
 
-def build_meta_copy(killer: dict, other_count: int, now_dt: datetime | date, img_hash: str = "") -> dict[str, str]:
+def build_meta_copy(killer: dict, stats: dict[str, int] | int, now_dt: datetime | date, img_hash: str = "") -> dict[str, str]:
+    if isinstance(stats, int):
+        stats = {
+            "active_count": stats + 1,
+            "code_count": 0,
+            "sticker_count": 0,
+            "today_expiring_count": 1 if killer.get("expires_today") else 0,
+        }
     if isinstance(now_dt, datetime):
         ts_ver = now_dt.strftime("%Y%m%d%H%M")
     else:
         ts_ver = now_dt.strftime("%Y%m%d")
-    tier = killer["tier"]
-    tag_text = killer.get("tag_text") or ("史低異常低價" if killer.get("is_hist_low") else "疑似異常低價")
-    twd_str = killer.get("twd_approx_str") or ""
-    if tier == "B":
-        if killer["orig_str"]:
-            orig_part = f"原價 {killer['orig_str']}" + (f"（{killer['orig_twd_approx_str']}）" if killer.get("orig_twd_approx_str") else "")
-            raw_title = f"[限時 $0] {killer['short_title']} 突發免費領！{orig_part}，附一鍵領取連結"
-        else:
-            raw_title = f"[限時 $0] {killer['short_title']} 突發免費領！附一鍵領取連結"
+
+    md = f"{now_dt.month}/{now_dt.day}"
+    code_n = int(stats.get("code_count") or 0)
+    sticker_n = int(stats.get("sticker_count") or 0)
+    today_n = int(stats.get("today_expiring_count") or 0)
+    active_n = int(stats.get("active_count") or 0)
+
+    if today_n > 0:
+        raw_title = f"{md} 全台撿漏資訊：{code_n} 組優惠碼、{sticker_n} 組免費 LINE 貼圖，今天到期先領"
+    else:
+        raw_title = f"{md} 全台撿漏資訊：{code_n} 組優惠碼、{sticker_n} 組免費 LINE 貼圖"
+
+    save_part = f"（{killer['savings_label']}）" if killer.get("savings_label") else ""
+    if today_n > 0:
         raw_desc = (
-            f"撿漏雷達剛掃到限時 $0 免費領：{killer['short_title']}"
-            f"{('（原價 ' + killer['orig_str'] + '）') if killer['orig_str'] else ''}。"
-            f"已比對基準價過濾假特價，另有 {other_count} 筆有效情報點開直達。"
-        )
-    elif tier == "A":
-        if killer["orig_str"]:
-            if twd_str:
-                paren = f"（{twd_str}，原價 {killer['orig_str']}）"
-            else:
-                paren = f"（原價 {killer['orig_str']}）"
-        else:
-            paren = f"（{twd_str}）" if twd_str else ""
-        raw_title = f"[{tag_text}] {killer['short_title']} 便宜 {killer['discount_pct']}%！現價 {killer['deal_str']}{paren}"
-        twd_desc = f"（{twd_str}）" if twd_str else ""
-        anchor_desc = (
-            f"原價 {killer['orig_str']} → 現價 {killer['deal_str']}{twd_desc}"
-            if killer["orig_str"] and killer["deal_str"]
-            else f"現價 {killer['deal_str']}{twd_desc}"
-        )
-        raw_desc = (
-            f"撿漏雷達即時警報：{killer['short_title']}（{anchor_desc}，便宜 {killer['discount_pct']}%）。"
-            f"已比對基準價過濾假特價，另有 {other_count} 筆有效情報。"
+            f"今日到期 {today_n} 筆｜焦點：{killer['short_title']}{save_part}。"
+            f"全站實算 {active_n} 筆有效情報（含 {code_n} 組優惠碼、{sticker_n} 組免費 LINE 貼圖），已過濾過期項目。"
         )
     else:
-        raw_title = f"[{tag_text}] {killer['short_title']} 剛確認有效！現價 {killer['deal_str']}"
         raw_desc = (
-            f"撿漏雷達即時確認：{killer['short_title']}（{killer['deal_str']}）。"
-            f"已比對基準價過濾假特價，另有 {other_count} 筆有效情報。"
+            f"今日焦點：{killer['short_title']}{save_part}。"
+            f"全站實算 {active_n} 筆有效情報（含 {code_n} 組優惠碼、{sticker_n} 組免費 LINE 貼圖），已過濾過期項目。"
         )
 
     og_title = format_cjk_spacing(raw_title)
@@ -904,9 +881,10 @@ def generate_og_assets(
     updated_at = str(data.get("updated_at") or "")
     now_dt = _now_tpe()
     today = now_dt.date()
+    stats = compute_site_stats(items, today)
     killer, other_count = pick_og_killer(items, today)
 
-    og_html = build_og_html(killer, other_count, now_dt, data_updated_at=updated_at)
+    og_html = build_og_html(killer, stats, now_dt, data_updated_at=updated_at)
     w, h = render_png_via_chrome(og_html, og_image_path)
     png_bytes = og_image_path.read_bytes()
     if og_alias_path is not None:
@@ -915,7 +893,7 @@ def generate_og_assets(
         tmp_alias.write_bytes(png_bytes)
         os.replace(tmp_alias, og_alias_path)
     img_hash = hashlib.sha256(png_bytes).hexdigest()[:8]
-    meta = build_meta_copy(killer, other_count, now_dt, img_hash=img_hash)
+    meta = build_meta_copy(killer, stats, now_dt, img_hash=img_hash)
     update_index_meta(index_path, meta)
 
     return {
@@ -923,6 +901,7 @@ def generate_og_assets(
         "size": f"{w}x{h}",
         "bytes": len(png_bytes),
         "other_count": other_count,
+        "stats": stats,
         "killer": killer,
         "meta": meta,
     }
@@ -931,8 +910,10 @@ def generate_og_assets(
 def main() -> int:
     result = generate_og_assets()
     k = result["killer"]
+    st = result["stats"]
     print(f"[ok] OG 圖已更新：{OG_IMAGE_PATH} + {OG_ALIAS_PATH} ({result['size']}, {result['bytes']} bytes)")
-    print(f"[ok] 挑選結果（Priority {k['tier']}）：{k['id']} | {k['short_title']} | orig={k['orig_str'] or '無'} | deal={k['deal_str']} | discount={k['discount_pct']}% | hist_low={k['is_hist_low']} | OTHER_COUNT={result['other_count']}")
+    print(f"[ok] 實算統計：active={st['active_count']} | codes={st['code_count']} | stickers={st['sticker_count']} | today_expiring={st['today_expiring_count']}")
+    print(f"[ok] 挑選結果（{k['tier']}）：{k['id']} | {k['short_title']} | orig={k['orig_str'] or '無'} | deal={k['deal_str']} | savings={k['savings_label'] or '無'} | expires_today={k['expires_today']}")
     print(f"[ok] og:title = {result['meta']['title']}")
     print(f"[ok] og:description = {result['meta']['description']}")
     print(f"[ok] og:image = {result['meta']['image']}")

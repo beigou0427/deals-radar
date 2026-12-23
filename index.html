@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>[史低異常低價] LEGO Star Wars 便宜 92%！現價 US$5.77（約 NT$185，原價 US$69.99）</title>
-<meta name="description" content="撿漏雷達即時警報：LEGO Star Wars（原價 US$69.99 → 現價 US$5.77（約 NT$185），便宜 92%）。已比對基準價過濾假特價，另有 461 筆有效情報。">
-<meta property="og:title" content="[史低異常低價] LEGO Star Wars 便宜 92%！現價 US$5.77（約 NT$185，原價 US$69.99）">
-<meta property="og:description" content="撿漏雷達即時警報：LEGO Star Wars（原價 US$69.99 → 現價 US$5.77（約 NT$185），便宜 92%）。已比對基準價過濾假特價，另有 461 筆有效情報。">
+<title>12/23 全台撿漏資訊：204 組優惠碼、38 組免費 LINE 貼圖，今天到期先領</title>
+<meta name="description" content="今日到期 12 筆｜焦點：PChome 歐樂 B 3D 電動牙刷(藍+黑) 買一送一…（省 NT$6,086）。全站實算 483 筆有效情報（含 204 組優惠碼、38 組免費 LINE 貼圖），已過濾過期項目。">
+<meta property="og:title" content="12/23 全台撿漏資訊：204 組優惠碼、38 組免費 LINE 貼圖，今天到期先領">
+<meta property="og:description" content="今日到期 12 筆｜焦點：PChome 歐樂 B 3D 電動牙刷(藍+黑) 買一送一…（省 NT$6,086）。全站實算 483 筆有效情報（含 204 組優惠碼、38 組免費 LINE 貼圖），已過濾過期項目。">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://deals.mintung.com/public/og.png?v=202612231437-db721b71">
+<meta property="og:image" content="https://deals.mintung.com/public/og.png?v=202612231442-4345163c">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="[史低異常低價] LEGO Star Wars 便宜 92%！現價 US$5.77（約 NT$185，原價 US$69.99）">
+<meta property="og:image:alt" content="12/23 全台撿漏資訊：204 組優惠碼、38 組免費 LINE 貼圖，今天到期先領">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="[史低異常低價] LEGO Star Wars 便宜 92%！現價 US$5.77（約 NT$185，原價 US$69.99）">
-<meta name="twitter:description" content="撿漏雷達即時警報：LEGO Star Wars（原價 US$69.99 → 現價 US$5.77（約 NT$185），便宜 92%）。已比對基準價過濾假特價，另有 461 筆有效情報。">
-<meta name="twitter:image" content="https://deals.mintung.com/public/og.png?v=202612231437-db721b71">
+<meta name="twitter:title" content="12/23 全台撿漏資訊：204 組優惠碼、38 組免費 LINE 貼圖，今天到期先領">
+<meta name="twitter:description" content="今日到期 12 筆｜焦點：PChome 歐樂 B 3D 電動牙刷(藍+黑) 買一送一…（省 NT$6,086）。全站實算 483 筆有效情報（含 204 組優惠碼、38 組免費 LINE 貼圖），已過濾過期項目。">
+<meta name="twitter:image" content="https://deals.mintung.com/public/og.png?v=202612231442-4345163c">
 <!-- big-company-ui-v1 -->
 <meta name="theme-color" content="#FFFFFF">
 <link rel="manifest" href="public/manifest.json">
@@ -168,6 +168,9 @@
         <div class="mt-3 h-10 w-full rounded-xl bg-slate-700/60"></div>
       </div>
     </section>
+
+    <!-- 今日到期專區（嚴格 expires_at = 今天台北日期、按實證可省金額降序、倒數到午夜） -->
+    <section id="today-expiring-section" aria-label="今天到期專區" class="hidden"></section>
 
     <!-- 五大雷達入口卡（開發者固定墊底） -->
     <section aria-label="五大撿漏雷達入口">
@@ -1368,14 +1371,32 @@ function getTaipeiTodayParts() {
 function isExpiredDeal(it) {
   if (!it) return true;
   const today = getTaipeiTodayParts();
-  const expIso = String(it.expires_at || "").trim();
-  if (/^\d{4}-\d{2}-\d{2}$/.test(expIso) && expIso < today.iso) return true;
+  const expIso = String(it.expires_at || "").trim().slice(0, 10);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(expIso)) {
+    return expIso < today.iso;
+  }
 
-  const text = `${String(it.title || "")} ${String(it.expire_text || "")}`;
-  // 若標題或期限欄位含 2027 年明確日期，視為未過期跨年檔
-  if (/\b202[7-9]\b/.test(text) && !/\b202[0-6]\b/.test(expIso)) return false;
+  const rawTitle = String(it.title || "");
+  const rawExpTxt = String(it.expire_text || "");
+  // 舊貼文標題含「今天/今日/今晚」且發文日 < 今天，直接判定過期（與 generate_og.py 規則一致）
+  if (/今天|今日|今晚|限今日/.test(rawTitle)) {
+    const mPost = rawExpTxt.match(/PTT\s*情報日期[：:]\s*(\d{1,2})\/(\d{1,2})/);
+    if (mPost) {
+      const mm = Number(mPost[1]), dd = Number(mPost[2]);
+      let yr = today.year;
+      if (today.month <= 2 && mm >= 11) yr -= 1;
+      const postTs = Date.UTC(yr, mm - 1, dd);
+      if (postTs < today.ts) return true;
+    }
+  }
 
-  // 檢查「截至／限時／僅限 MM/DD」或明確過去 MM/DD（避免誤殺無關數字，只比對 delta -45..-1 且非跨年）
+  // 去除中繼日期（PTT 情報日期、更新標記、12/14 天降雨率比例）避免誤殺
+  const text = `${rawTitle} ${rawExpTxt}`
+    .replace(/PTT\s*情報日期[：:]\s*\d{1,2}\/\d{1,2}/g, " ")
+    .replace(/[（(]\s*\d{1,2}\/\d{1,2}\s*更新\s*[）)]/g, " ")
+    .replace(/\d{1,2}\/\d{1,2}\s*天/g, " ");
+  if (/\b202[7-9]\b/.test(text)) return false;
+
   const re = /(?:^|[^\d/])(\d{1,2})\/(\d{1,2})(?=[^\d/]|$)/g;
   let m;
   let hasPast = false;
@@ -1384,7 +1405,6 @@ function isExpiredDeal(it) {
     const mm = Number(m[1]);
     const dd = Number(m[2]);
     if (mm < 1 || mm > 12 || dd < 1 || dd > 31) continue;
-    // 排除跨年情境（12 月看到 1–2 月）
     let yr = today.year;
     if (today.month >= 11 && mm <= 2) yr += 1;
     const candTs = Date.UTC(yr, mm - 1, dd);
@@ -1393,7 +1413,6 @@ function isExpiredDeal(it) {
     else if (deltaDays >= -45 && deltaDays <= -1) hasPast = true;
   }
   if (hasPast && !hasFuture) {
-    // 若標題包含明確「僅限／限定／到期／止／前／截止」等時效詞，直接判定過期
     if (/僅限|限定|截止|到期|止|優惠|活動|買一送一|特價|限時/.test(text)) return true;
   }
   return false;
@@ -1465,11 +1484,176 @@ function fmtUsdToTwdHint(priceStr) {
   return `約 NT$${twd.toLocaleString("zh-TW")}`;
 }
 
+function computeVerifiedSavings(it) {
+  if (!it) return null;
+  // 1) price_compare real Shopee vs PChome benchmark
+  if (it.category === "price_compare" && Number(it.shopee_price_min) > 0) {
+    const pmin = Number(it.shopee_price_min);
+    const comps = Array.isArray(it.competitors) ? it.competitors.filter((c) => c && Number(c.price) > 0) : [];
+    const compMin = comps.length ? Math.min(...comps.map((c) => Number(c.price))) : 0;
+    if (compMin > pmin) {
+      const diff = Math.round(compMin - pmin);
+      return { twd: diff, label: `省 NT$${diff.toLocaleString("zh-TW")}` };
+    }
+  }
+  const opStr = String(it.original_price || "").trim();
+  const dpStr = String(it.deal_price || "").trim();
+  const origNum = parseNTPrice(opStr);
+  const dealNum = parseNTPrice(dpStr);
+  const isUsdOrig = /US\$/i.test(opStr);
+  const isUsdDeal = /US\$/i.test(dpStr);
+  const isDollarOrig = !isUsdOrig && !/NT\$/i.test(opStr) && /^\$\d/.test(opStr);
+
+  // 2) Free item with explicit original price
+  if (isFreeDeal(it) && origNum > 0) {
+    if (isUsdOrig || isDollarOrig) {
+      const twd = Math.round(origNum * USD_TO_TWD);
+      return { twd, label: `約省 NT$${twd.toLocaleString("zh-TW")}` };
+    }
+    const diff = Math.round(origNum);
+    return { twd: diff, label: `省 NT$${diff.toLocaleString("zh-TW")}` };
+  }
+
+  // 3) Explicit original_price vs deal_price
+  if (origNum > 0 && dealNum > 0 && origNum > dealNum) {
+    const diffRaw = origNum - dealNum;
+    if (isUsdOrig || isUsdDeal) {
+      const twd = Math.round(diffRaw * USD_TO_TWD);
+      return { twd, label: `約省 NT$${twd.toLocaleString("zh-TW")}` };
+    }
+    const diff = Math.round(diffRaw);
+    return { twd: diff, label: `省 NT$${diff.toLocaleString("zh-TW")}` };
+  }
+
+  // 4) Explicit cap/discount dollar amount in title / deal_price / baseline_note
+  const scanTxt = `${it.title || ""} ${dpStr} ${it.baseline_note || ""}`;
+  const mCap = scanTxt.match(/最高(?:可)?折抵?\s*(?:NT)?\$\s*([\d,]+)/i);
+  if (mCap) {
+    const amt = Number(mCap[1].replace(/,/g, ""));
+    if (amt > 0) return { twd: amt, label: `最多省 NT$${amt.toLocaleString("zh-TW")}` };
+  }
+  const mOff = scanTxt.match(/(?:現折|折抵|折)\s*(?:NT)?\$\s*([\d,]+)/i);
+  if (mOff) {
+    const amt = Number(mOff[1].replace(/,/g, ""));
+    if (amt > 0) return { twd: amt, label: `現折 NT$${amt.toLocaleString("zh-TW")}` };
+  }
+  return null;
+}
+
+function isTrulyUrgentOrLimited(it) {
+  if (!it) return false;
+  const today = getTaipeiTodayParts();
+  const expIso = String(it.expires_at || "").trim().slice(0, 10);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(expIso) && expIso === today.iso) return "今天到期・錯過可惜";
+  const txt = `${it.expire_text || ""} ${it.source_note || ""} ${it.title || ""}`;
+  if (/今日限定|僅今日|24\s*小時|24h/.test(txt)) return "限時快閃・錯過可惜";
+  if (/限量|限前\s*[\d,]+|送完為止|領完為止|數量有限/.test(txt)) return "限量・領完即止";
+  return "";
+}
+
+function todayExpiringItems() {
+  const todayIso = getTaipeiTodayParts().iso;
+  return allItems
+    .filter((it) => it && votes[it.id] !== "dead" && String(it.expires_at || "").trim().slice(0, 10) === todayIso)
+    .map((it) => ({ it, sav: computeVerifiedSavings(it) }))
+    .sort((a, b) => {
+      const sa = a.sav ? a.sav.twd : 0;
+      const sb = b.sav ? b.sav.twd : 0;
+      if (sa !== sb) return sb - sa;
+      const ca = String(a.it.code || "").trim() ? 1 : 0;
+      const cb = String(b.it.code || "").trim() ? 1 : 0;
+      if (ca !== cb) return cb - ca;
+      return extractHotScore(b.it) - extractHotScore(a.it);
+    });
+}
+
+function fmtMidnightCountdown() {
+  try {
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Taipei",
+      hour12: false,
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+    }).formatToParts(new Date());
+    const h = Number(parts.find((p) => p.type === "hour")?.value || 0);
+    const m = Number(parts.find((p) => p.type === "minute")?.value || 0);
+    const s = Number(parts.find((p) => p.type === "second")?.value || 0);
+    const rem = Math.max(0, 86400 - (h * 3600 + m * 60 + s));
+    const hh = String(Math.floor(rem / 3600)).padStart(2, "0");
+    const mm = String(Math.floor((rem % 3600) / 60)).padStart(2, "0");
+    const ss = String(rem % 60).padStart(2, "0");
+    return `${hh}:${mm}:${ss}`;
+  } catch (e) {
+    return "--:--:--";
+  }
+}
+
+let todayExpiringExpanded = false;
+
+function renderTodayExpiring() {
+  const sec = $("today-expiring-section");
+  if (!sec || isLoading) return;
+  const rows = todayExpiringItems();
+  sec.classList.remove("hidden");
+  if (!rows.length) {
+    sec.innerHTML = `
+      <div class="deal-card rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-[12px] font-medium text-zinc-500">
+        ⏰ 今日暫無午夜到期活動，可直接逛下方五雷達（不塞非今日項目充數）。
+      </div>`;
+    return;
+  }
+  const shown = todayExpiringExpanded ? rows : rows.slice(0, 4);
+  const rowsHtml = shown.map(({ it, sav }) => {
+    const codeStr = String(it.code || "").trim();
+    const isNonDirect = it.direct_claim === false;
+    const savBadge = sav
+      ? `<span class="shrink-0 rounded bg-rose-50 px-1.5 py-0.5 text-[10.5px] font-extrabold text-rose-700">${esc(sav.label)}</span>`
+      : "";
+    const btnHtml = codeStr
+      ? `<button type="button" data-copy-open="${esc(codeStr)}" data-url="${esc(it.url)}"
+           class="shrink-0 rounded-lg bg-orange-600 px-2.5 py-1.5 text-[11px] font-bold text-white transition hover:bg-orange-700">複製 ${esc(codeStr.slice(0, 10))}</button>`
+      : (isNonDirect
+        ? `<button type="button" data-guide-id="${esc(it.id)}"
+             class="shrink-0 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-[11px] font-bold text-amber-800 hover:bg-amber-100">看步驟</button>`
+        : `<a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer"
+             class="shrink-0 rounded-lg bg-zinc-900 px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-zinc-800">前往領 →</a>`);
+    return `
+      <div class="flex items-center justify-between gap-2 border-t border-rose-100 py-2" data-today-exp-item="${esc(it.id)}">
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${savBadge}
+            <span class="min-w-0 truncate text-[12.5px] font-bold text-zinc-900">${esc(it.title)}</span>
+          </div>
+          <p class="mt-0.5 text-[10.5px] font-medium text-rose-700">今天到期・錯過可惜</p>
+        </div>
+        ${btnHtml}
+      </div>`;
+  }).join("");
+
+  const toggleBtn = rows.length > 4
+    ? `<button type="button" id="today-exp-toggle" class="mt-1.5 flex min-h-[34px] w-full items-center justify-center rounded-lg border border-rose-200 bg-white text-[11.5px] font-bold text-rose-700 transition hover:bg-rose-50">${todayExpiringExpanded ? "收合 ▴" : `展開全部 ${rows.length} 筆今天到期 ▾`}</button>`
+    : "";
+
+  sec.innerHTML = `
+    <div class="deal-card rounded-2xl border border-rose-200 bg-rose-50/60 p-3.5">
+      <div class="mb-1.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5">
+          <h2 class="text-[14px] font-extrabold text-rose-900">⏰ 今天到期先領</h2>
+          <span class="rounded-full border border-rose-300 bg-white px-2 py-0.5 text-[10.5px] font-bold text-rose-700">${rows.length} 筆</span>
+        </div>
+        <span id="midnight-countdown" class="shrink-0 rounded-md bg-rose-600 px-2 py-0.5 font-mono text-[11px] font-bold text-white">距午夜 ${fmtMidnightCountdown()}</span>
+      </div>
+      <div>${rowsHtml}</div>
+      ${toggleBtn}
+    </div>`;
+}
+
 function pickTodayKiller() {
+  const todayIso = getTaipeiTodayParts().iso;
   const eligible = allItems.filter((it) => {
     if (!it || votes[it.id] === "dead") return false;
     if (isExpiredDeal(it)) return false;
-    if (it.direct_claim === false) return false;
     if (it.category === "dev_tool") return false;
     return true;
   });
@@ -1477,26 +1661,27 @@ function pickTodayKiller() {
 
   const scoreItem = (it) => {
     const disc = extractDiscountPct(it);
-    const rev = it.category === "price_compare" ? computeScratchReveal(it) : null;
+    const sav = computeVerifiedSavings(it);
+    const savTwd = sav ? sav.twd : 0;
+    const isToday = String(it.expires_at || "").trim().slice(0, 10) === todayIso;
     const isFree = isFreeDeal(it);
-    const orig = parseNTPrice(it.original_price);
-    const hot = extractHotScore(it);
-    let tier = 3;
-    let score = hot;
-    // Priority A：真實折扣 >= 40%（含 CheapShark 史低與實測蝦皮價差）
-    if (!isFree && (disc >= 40 || (rev && rev.hasRealDiscount && disc >= 40))) {
+    const hasCode = Boolean(String(it.code || "").trim());
+    let tier = 4;
+    let score = extractHotScore(it);
+    if (isToday && savTwd > 0) {
       tier = 1;
-      score = disc * 10 + (String(it.anomaly_badge || "").includes("史低") ? 120 : 0) + hot * 0.2;
-    } else if (isFree && (orig > 0 || String(it.id || "").startsWith("sticker-line-") || it.category === "app_free")) {
-      // Priority B：限時 $0／高原價免費領
+      score = savTwd * 10 + (hasCode ? 50 : 0) + disc;
+    } else if (isToday) {
       tier = 2;
-      score = orig + (String(it.anomaly_badge || "") ? 200 : 0) + hot;
-    } else {
-      // Priority C：高熱度未過期情報
+      score = (hasCode ? 100 : 0) + (String(it.id || "").startsWith("sticker-line-") ? 80 : 0) + extractHotScore(it);
+    } else if (savTwd > 0) {
       tier = 3;
-      score = hot;
+      score = savTwd * 10 + (hasCode ? 40 : 0) + disc;
+    } else if (isFree) {
+      tier = 4;
+      score = (String(it.id || "").startsWith("sticker-line-") ? 80 : 0) + (hasCode ? 40 : 0) + extractHotScore(it);
     }
-    return { it, tier, score, disc };
+    return { it, tier, score, disc, sav, isToday };
   };
 
   const ranked = eligible.map(scoreItem).sort((a, b) => {
@@ -1508,7 +1693,16 @@ function pickTodayKiller() {
   return best ? { ...best, otherCount: Math.max(0, activeTotal - 1) } : null;
 }
 
-window.__radarTest = { radarForItem, itemsInRadar, activeValidItems, pickTodayKiller, isExpiredDeal };
+window.__radarTest = {
+  radarForItem,
+  itemsInRadar,
+  activeValidItems,
+  pickTodayKiller,
+  isExpiredDeal,
+  computeVerifiedSavings,
+  todayExpiringItems,
+  isTrulyUrgentOrLimited,
+};
 
 function pickMustGrab() {
   // 今日必拿嚴格排除：已失效、非直達、課程電子書／遊戲／補助／拍賣／學生驗證／開發者工具
@@ -1747,19 +1941,20 @@ function renderKillerCard() {
     return;
   }
   sec.classList.remove("hidden");
-  const { it, disc, otherCount } = pick;
+  const { it, sav, isToday, otherCount } = pick;
   const rId = radarForItem(it);
   const rMeta = RADAR_MAP[rId] || { icon: "🎯", short_name: "撿漏雷達" };
   const isFree = isFreeDeal(it);
-  const badgeText = String(it.anomaly_badge || "").trim()
-    || (isFree ? "限時 $0 警報" : (disc >= 40 ? `比原價便宜 ${disc}%` : "今日焦點警報"));
+  const badgeText = isToday
+    ? "今天午夜到期"
+    : (sav ? sav.label : (isFree ? "限時免費" : "今日焦點"));
   const origStr = String(it.original_price || "").trim();
   const dealStr = String(it.deal_price || (isFree ? "免費 $0" : "限時優惠")).trim();
   const twdHint = fmtUsdToTwdHint(dealStr);
   const codeStr = String(it.code || "").trim();
-  const subUrgency = isFree
-    ? "限時免費開放領取・隨時可能結束"
-    : (disc >= 40 ? `便宜 ${disc}% 比基準價低一大截・手慢可能調回原價` : "已比對基準價過濾過期活動・點入直達原平台");
+  const subUrgency = isToday
+    ? (sav ? `今天到期・${sav.label}・錯過可惜` : "今天到期・錯過可惜")
+    : (sav ? `實證可省：${sav.label}・點入直達原平台` : "已過濾過期活動・點入直達原平台");
   const ctaHtml = codeStr
     ? `<button type="button" data-copy-open="${esc(codeStr)}" data-url="${esc(it.url)}"
          class="inline-flex min-h-[42px] flex-1 items-center justify-center rounded-xl bg-orange-500 px-4 py-2 text-[13px] font-extrabold text-white transition hover:bg-orange-600 active:scale-[0.98]">📋 複製「${esc(codeStr)}」直達</button>`
@@ -1974,6 +2169,7 @@ function renderNav() {
 
   syncBottomNavHighlight();
   renderKillerCard();
+  renderTodayExpiring();
   renderRadarHub();
   renderDetailNav();
   renderTrustBar();
@@ -2354,6 +2550,15 @@ function cardHtml(it) {
          class="inline-flex min-h-[38px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-orange-600 px-3.5 py-2 text-center text-[12.5px] font-bold text-white transition hover:bg-orange-700 active:scale-[0.98]">${ctaLabel}</a>`;
   }
 
+  const savInfo = computeVerifiedSavings(it);
+  const savHtml = savInfo
+    ? `<span class="rounded bg-rose-50 px-1.5 py-0.5 text-[10.5px] font-bold text-rose-700">${esc(savInfo.label)}</span>`
+    : "";
+  const urgentLabel = !dead ? isTrulyUrgentOrLimited(it) : "";
+  const urgentHtml = urgentLabel
+    ? `<span class="rounded bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">${esc(urgentLabel)}</span>`
+    : "";
+
   return `
   <article class="deal-card flex h-full flex-col overflow-hidden rounded-xl border border-zinc-200/90 bg-white transition hover:border-zinc-300 ${it.pinned ? "ring-1 ring-orange-400" : ""} ${dead ? "card-dead" : ""}">
     <div class="flex flex-1 gap-2.5 p-2.5 sm:gap-3 sm:p-3">
@@ -2364,7 +2569,7 @@ function cardHtml(it) {
           <span data-badge class="shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-bold leading-none ${displayBadge.cls}">${esc(displayBadge.label)}</span>
         </div>
         <h2 class="line-clamp-2 mt-0.5 text-[14px] font-bold leading-[1.35] text-zinc-900">${highlightTitle(it.title)}</h2>
-        <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">${price}${original}${compareHint}${infoGapTimerHtml}</div>
+        <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">${price}${original}${savHtml}${urgentHtml}${compareHint}${infoGapTimerHtml}</div>
         ${noteText ? `<p class="mt-auto truncate pt-0.5 text-[11px] font-medium ${noteCls}">${esc(noteText)}</p>` : ""}
       </div>
     </div>
@@ -2739,6 +2944,26 @@ if (killerEl) {
     }
     const openBtn = e.target.closest("[data-open-radar]");
     if (openBtn) openRadar(openBtn.dataset.openRadar);
+  });
+}
+const todayExpEl = $("today-expiring-section");
+if (todayExpEl) {
+  todayExpEl.addEventListener("click", (e) => {
+    const copyOpenBtn = e.target.closest("[data-copy-open]");
+    if (copyOpenBtn) {
+      handleCopyOpenClick(copyOpenBtn);
+      return;
+    }
+    const guideBtn = e.target.closest("[data-guide-id]");
+    if (guideBtn) {
+      const target = allItems.find((x) => x.id === guideBtn.dataset.guideId);
+      if (target) openClaimModal(target);
+      return;
+    }
+    if (e.target.closest("#today-exp-toggle")) {
+      todayExpiringExpanded = !todayExpiringExpanded;
+      renderTodayExpiring();
+    }
   });
 }
 const radarHubEl = $("radar-hub");
@@ -3585,6 +3810,10 @@ if (flightShortcutBtn) {
 
 renderCvsBar();
 setInterval(renderCvsBar, 30000);
+setInterval(() => {
+  const el = $("midnight-countdown");
+  if (el) el.textContent = `距午夜 ${fmtMidnightCountdown()}`;
+}, 1000);
 renderNav();
 loadOilPrice();
 loadFlightHistory();
