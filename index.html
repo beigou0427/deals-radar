@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>12/23 全台撿漏資訊：204 組優惠碼、38 組免費 LINE 貼圖，今天到期先領</title>
-<meta name="description" content="今日到期 12 筆｜焦點：PChome 歐樂 B 3D 電動牙刷(藍+黑) 買一送一…（省 NT$6,086）。全站實算 483 筆有效情報（含 204 組優惠碼、38 組免費 LINE 貼圖），已過濾過期項目。">
+<meta name="description" content="今日到期 12 筆｜焦點：PChome 歐樂 B 3D 電動牙刷(藍+黑) 買一送一…（省 NT$6,086）。全站實算 484 筆有效情報（含 204 組優惠碼、38 組免費 LINE 貼圖），已過濾過期項目。">
 <meta property="og:title" content="12/23 全台撿漏資訊：204 組優惠碼、38 組免費 LINE 貼圖，今天到期先領">
-<meta property="og:description" content="今日到期 12 筆｜焦點：PChome 歐樂 B 3D 電動牙刷(藍+黑) 買一送一…（省 NT$6,086）。全站實算 483 筆有效情報（含 204 組優惠碼、38 組免費 LINE 貼圖），已過濾過期項目。">
+<meta property="og:description" content="今日到期 12 筆｜焦點：PChome 歐樂 B 3D 電動牙刷(藍+黑) 買一送一…（省 NT$6,086）。全站實算 484 筆有效情報（含 204 組優惠碼、38 組免費 LINE 貼圖），已過濾過期項目。">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://deals.mintung.com/public/og.png?v=202612231442-4345163c">
+<meta property="og:image" content="https://deals.mintung.com/public/og.png?v=202612231459-4345163c">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="12/23 全台撿漏資訊：204 組優惠碼、38 組免費 LINE 貼圖，今天到期先領">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="12/23 全台撿漏資訊：204 組優惠碼、38 組免費 LINE 貼圖，今天到期先領">
-<meta name="twitter:description" content="今日到期 12 筆｜焦點：PChome 歐樂 B 3D 電動牙刷(藍+黑) 買一送一…（省 NT$6,086）。全站實算 483 筆有效情報（含 204 組優惠碼、38 組免費 LINE 貼圖），已過濾過期項目。">
-<meta name="twitter:image" content="https://deals.mintung.com/public/og.png?v=202612231442-4345163c">
+<meta name="twitter:description" content="今日到期 12 筆｜焦點：PChome 歐樂 B 3D 電動牙刷(藍+黑) 買一送一…（省 NT$6,086）。全站實算 484 筆有效情報（含 204 組優惠碼、38 組免費 LINE 貼圖），已過濾過期項目。">
+<meta name="twitter:image" content="https://deals.mintung.com/public/og.png?v=202612231459-4345163c">
 <!-- big-company-ui-v1 -->
 <meta name="theme-color" content="#FFFFFF">
 <link rel="manifest" href="public/manifest.json">
@@ -1368,53 +1368,121 @@ function getTaipeiTodayParts() {
   }
 }
 
-function isExpiredDeal(it) {
+function parseIsoDateTs(raw) {
+  const m = String(raw || "").match(/(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return null;
+  const y = Number(m[1]);
+  const mo = Number(m[2]);
+  const d = Number(m[3]);
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) {
+    return null;
+  }
+  return dt.getTime();
+}
+
+function resolveMmddNearTs(mo, dy, today, minDelta = -60, maxDelta = 60) {
+  const years = [today.year, today.year - 1, today.year + 1];
+  for (const yr of years) {
+    const dt = new Date(Date.UTC(yr, mo - 1, dy));
+    if (dt.getUTCFullYear() !== yr || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== dy) {
+      continue;
+    }
+    const ts = dt.getTime();
+    const delta = Math.round((ts - today.ts) / 86400000);
+    if (delta >= minDelta && delta <= maxDelta) {
+      return ts;
+    }
+  }
+  return null;
+}
+
+function parseMmddInTextTs(text, today) {
+  const s = String(text || "");
+  if (!s) return null;
+  // 1) Range: 12/20-12/22, 12/20~12/25, 12/20～12/22
+  const mRng = s.match(/(?:^|[^\d])(\d{1,2})\/(\d{1,2})\s*[-~～–—]\s*(?:(\d{1,2})\/)?(\d{1,2})(?=[^\d]|$)/);
+  if (mRng) {
+    const endMo = mRng[3] ? Number(mRng[3]) : Number(mRng[1]);
+    const endDy = Number(mRng[4]);
+    return resolveMmddNearTs(endMo, endDy, today, -60, 90);
+  }
+  // 2) Single MM/DD (exclude ISO dates YYYY/MM/DD or slash chains)
+  const re = /(?:^|[^\d/])(\d{1,2})\/(\d{1,2})(?=[^\d/]|$)/g;
+  let m;
+  while ((m = re.exec(s)) !== null) {
+    const mo = Number(m[1]);
+    const dy = Number(m[2]);
+    if (mo < 1 || mo > 12 || dy < 1 || dy > 31) continue;
+    const cand = resolveMmddNearTs(mo, dy, today, -60, 45);
+    if (cand !== null) return cand;
+  }
+  return null;
+}
+
+function stripMetadataDates(text) {
+  // 與 scripts/generate_og.py _strip_metadata_dates() 完全一致的規則與順序
+  return String(text || "")
+    .replace(/[（(]\s*\d{1,2}\/\d{1,2}\s*(?:更新|整理|查核|修正)\s*[）)]/g, " ")
+    .replace(/\d{1,2}\/\d{1,2}\s*(?:更新|整理|查核|修正)/g, " ")
+    .replace(/(?:更新|查價日|最後更新|發佈|發布|上架|來源更新)[^)\n）·｜]{0,20}/g, " ")
+    .replace(/\d{1,2}\/\d{1,2}\s*天/g, " ")
+    .replace(/每年\s*\d{1,2}\/\d{1,2}(?:\s*[、,，]\s*\d{1,2}\/\d{1,2})*/g, " ")
+    .replace(/PTT\s*情報日期[：:]\s*\d{1,2}\/\d{1,2}/g, " ")
+    .replace(/（\s*\d{1,2}\/\d{1,2}\s*[，,][^）]*）/g, " ")
+    .replace(/·\s*\d{1,2}\/\d{1,2}/g, " ")
+    .replace(/20\d{2}-\d{2}-\d{2}/g, " ");
+}
+
+function extractPostDateTs(it, today) {
+  const pub = parseIsoDateTs(it.published_at || "");
+  if (pub !== null) return pub;
+  const mPtt = String(it.expire_text || "").match(/PTT\s*情報日期[：:]\s*(\d{1,2})\/(\d{1,2})/);
+  if (mPtt) {
+    return resolveMmddNearTs(Number(mPtt[1]), Number(mPtt[2]), today, -90, 2);
+  }
+  return null;
+}
+
+function isExpiredDeal(it, todayOverride) {
+  // 與 scripts/generate_og.py _deadline_info() / _is_expired() 1-to-1 統一規則
   if (!it) return true;
-  const today = getTaipeiTodayParts();
-  const expIso = String(it.expires_at || "").trim().slice(0, 10);
-  if (/^\d{4}-\d{2}-\d{2}$/.test(expIso)) {
-    return expIso < today.iso;
+  const today = todayOverride || getTaipeiTodayParts();
+
+  // 1) Explicit end_date / expires_at / deadline ISO date in expire_text
+  let dlTs = parseIsoDateTs(it.end_date || it.expires_at || "");
+  if (dlTs === null) {
+    const expText = String(it.expire_text || "");
+    if (/(?:截止|截標|有效至|期限)/.test(expText)) {
+      dlTs = parseIsoDateTs(expText);
+    }
+  }
+  if (dlTs !== null) {
+    return dlTs < today.ts;
   }
 
-  const rawTitle = String(it.title || "");
-  const rawExpTxt = String(it.expire_text || "");
-  // 舊貼文標題含「今天/今日/今晚」且發文日 < 今天，直接判定過期（與 generate_og.py 規則一致）
-  if (/今天|今日|今晚|限今日/.test(rawTitle)) {
-    const mPost = rawExpTxt.match(/PTT\s*情報日期[：:]\s*(\d{1,2})\/(\d{1,2})/);
-    if (mPost) {
-      const mm = Number(mPost[1]), dd = Number(mPost[2]);
-      let yr = today.year;
-      if (today.month <= 2 && mm >= 11) yr -= 1;
-      const postTs = Date.UTC(yr, mm - 1, dd);
-      if (postTs < today.ts) return true;
+  // 2) Explicit event MM/DD in title (after stripping metadata/update/recurring dates)
+  const title = String(it.title || "");
+  const titleDlTs = parseMmddInTextTs(stripMetadataDates(title), today);
+  if (titleDlTs !== null) {
+    return titleDlTs < today.ts;
+  }
+
+  // 3) Explicit event MM/DD in body/notes (after stripping metadata/update/recurring dates)
+  const cleanedBody = stripMetadataDates(`${it.source_note || ""}\n${it.baseline_note || ""}`);
+  const bodyDlTs = parseMmddInTextTs(cleanedBody, today);
+  if (bodyDlTs !== null && bodyDlTs < today.ts) {
+    return true;
+  }
+
+  // 4) Relative "今天 / 今日 / 今晚 / 限今日" in title from strictly older post date
+  if (/今天|今日|今晚|限今日/.test(title)) {
+    const postTs = extractPostDateTs(it, today);
+    if (postTs !== null && postTs < today.ts) {
+      return true;
     }
   }
 
-  // 去除中繼日期（PTT 情報日期、更新標記、12/14 天降雨率比例）避免誤殺
-  const text = `${rawTitle} ${rawExpTxt}`
-    .replace(/PTT\s*情報日期[：:]\s*\d{1,2}\/\d{1,2}/g, " ")
-    .replace(/[（(]\s*\d{1,2}\/\d{1,2}\s*更新\s*[）)]/g, " ")
-    .replace(/\d{1,2}\/\d{1,2}\s*天/g, " ");
-  if (/\b202[7-9]\b/.test(text)) return false;
-
-  const re = /(?:^|[^\d/])(\d{1,2})\/(\d{1,2})(?=[^\d/]|$)/g;
-  let m;
-  let hasPast = false;
-  let hasFuture = false;
-  while ((m = re.exec(text)) !== null) {
-    const mm = Number(m[1]);
-    const dd = Number(m[2]);
-    if (mm < 1 || mm > 12 || dd < 1 || dd > 31) continue;
-    let yr = today.year;
-    if (today.month >= 11 && mm <= 2) yr += 1;
-    const candTs = Date.UTC(yr, mm - 1, dd);
-    const deltaDays = Math.round((candTs - today.ts) / 86400000);
-    if (deltaDays >= 0 && deltaDays <= 60) hasFuture = true;
-    else if (deltaDays >= -45 && deltaDays <= -1) hasPast = true;
-  }
-  if (hasPast && !hasFuture) {
-    if (/僅限|限定|截止|到期|止|優惠|活動|買一送一|特價|限時/.test(text)) return true;
-  }
   return false;
 }
 

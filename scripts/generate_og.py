@@ -138,11 +138,13 @@ def _parse_mmdd_in_text(text: str, today: date) -> date | None:
 
 
 def _strip_metadata_dates(text: str) -> str:
-    """Remove purely administrative timestamps (updated/checked/PTT post dates/ratio X/14 天) before event-date scanning."""
+    """Remove purely administrative/recurring dates before event-date scanning."""
     s = str(text or "")
-    s = re.sub(r"(?:更新|查價日|最後更新|發佈|上架|來源更新)[^)\n）·｜]{0,20}", " ", s)
-    s = re.sub(r"[（(]\s*\d{1,2}/\d{1,2}\s*更新\s*[）)]", " ", s)
+    s = re.sub(r"[（(]\s*\d{1,2}/\d{1,2}\s*(?:更新|整理|查核|修正)\s*[）)]", " ", s)
+    s = re.sub(r"\d{1,2}/\d{1,2}\s*(?:更新|整理|查核|修正)", " ", s)
+    s = re.sub(r"(?:更新|查價日|最後更新|發佈|發布|上架|來源更新)[^)\n）·｜]{0,20}", " ", s)
     s = re.sub(r"\d{1,2}/\d{1,2}\s*天", " ", s)
+    s = re.sub(r"每年\s*\d{1,2}/\d{1,2}(?:\s*[、,，]\s*\d{1,2}/\d{1,2})*", " ", s)
     s = re.sub(r"PTT\s*情報日期[：:]\s*\d{1,2}/\d{1,2}", " ", s)
     s = re.sub(r"（\s*\d{1,2}/\d{1,2}\s*[，,][^）]*）", " ", s)
     s = re.sub(r"·\s*\d{1,2}/\d{1,2}", " ", s)
