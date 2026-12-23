@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>[史低異常低價] LEGO Star Wars 便宜 92%！現價 US$5.77（約 NT$185，原價 US$69.99）</title>
-<meta name="description" content="撿漏雷達即時警報：LEGO Star Wars（原價 US$69.99 → 現價 US$5.77（約 NT$185），便宜 92%）。已比對基準價過濾假特價，另有 204 筆有效情報。">
+<meta name="description" content="撿漏雷達即時警報：LEGO Star Wars（原價 US$69.99 → 現價 US$5.77（約 NT$185），便宜 92%）。已比對基準價過濾假特價，另有 258 筆有效情報。">
 <meta property="og:title" content="[史低異常低價] LEGO Star Wars 便宜 92%！現價 US$5.77（約 NT$185，原價 US$69.99）">
-<meta property="og:description" content="撿漏雷達即時警報：LEGO Star Wars（原價 US$69.99 → 現價 US$5.77（約 NT$185），便宜 92%）。已比對基準價過濾假特價，另有 204 筆有效情報。">
+<meta property="og:description" content="撿漏雷達即時警報：LEGO Star Wars（原價 US$69.99 → 現價 US$5.77（約 NT$185），便宜 92%）。已比對基準價過濾假特價，另有 258 筆有效情報。">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://deals.mintung.com/public/og.png?v=202612231127-fb4fb0ac">
+<meta property="og:image" content="https://deals.mintung.com/public/og.png?v=202612231309-bc9efdc5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="[史低異常低價] LEGO Star Wars 便宜 92%！現價 US$5.77（約 NT$185，原價 US$69.99）">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="[史低異常低價] LEGO Star Wars 便宜 92%！現價 US$5.77（約 NT$185，原價 US$69.99）">
-<meta name="twitter:description" content="撿漏雷達即時警報：LEGO Star Wars（原價 US$69.99 → 現價 US$5.77（約 NT$185），便宜 92%）。已比對基準價過濾假特價，另有 204 筆有效情報。">
-<meta name="twitter:image" content="https://deals.mintung.com/public/og.png?v=202612231127-fb4fb0ac">
+<meta name="twitter:description" content="撿漏雷達即時警報：LEGO Star Wars（原價 US$69.99 → 現價 US$5.77（約 NT$185），便宜 92%）。已比對基準價過濾假特價，另有 258 筆有效情報。">
+<meta name="twitter:image" content="https://deals.mintung.com/public/og.png?v=202612231309-bc9efdc5">
 <!-- big-company-ui-v1 -->
 <meta name="theme-color" content="#FFFFFF">
 <link rel="manifest" href="public/manifest.json">
@@ -442,7 +442,7 @@ const DEFAULT_CATEGORY_CONFIG = {
     { id: "freebie", order: 2, icon: "🎁", name: "白嫖免費薅雷達", short_name: "白嫖免費", subtitle: "免費額度、限免軟體、常駐免費與壽星好康", tone: "amber" },
     { id: "game",    order: 3, icon: "🎮", name: "遊戲序號雷達", short_name: "遊戲序號", subtitle: "限免遊戲、米哈遊與熱門虛寶兌換碼", tone: "violet" },
     { id: "bargain", order: 4, icon: "💰", name: "撿便宜雷達", short_name: "撿便宜", subtitle: "PTT 省錢情報、速食券、神價刮刮樂與便宜機票", tone: "orange" },
-    { id: "dev",     order: 5, icon: "🛠️", name: "開發者撿漏雷達", short_name: "開發者", subtitle: "free-for.dev 與開源／雲端免費開發資源", id_prefixes: ["grant-ffd-", "grant-devpost-"], tone: "slate" },
+    { id: "dev",     order: 5, icon: "🛠️", name: "開發者撿漏雷達", short_name: "開發者", subtitle: "free-for.dev 與開源／雲端免費開發資源", id_prefixes: ["grant-ffd-", "grant-devpost-", "urgent-dev-"], tone: "slate" },
   ],
   primary_tabs: [
     { key: "featured", label: "🔥 精選" },
@@ -877,6 +877,9 @@ function sourceTag(it) {
   }
   if (id.startsWith("ptt-life-")) return "PTT";
   if (id.startsWith("ptt-ff-")) return "PTT 速食";
+  if (id.startsWith("ptt-steam-")) return "PTT Steam";
+  if (id.startsWith("bitsdujour-")) return "BitsDuJour";
+  if (id.startsWith("urgent-")) return String(it.source_platform || "").trim() || "官方免費";
   if (id.startsWith("coupon-kfc-")) return "肯德基";
   if (id.startsWith("coupon-ph-")) return "必勝客";
   if (id.startsWith("coupon-fp-")) return "foodpanda";
@@ -1048,6 +1051,9 @@ function friendlyCta(it, isCompare) {
   }
   if (id.startsWith("gotd-")) return "去限免官網領 →";
   if (id.startsWith("sos-")) return "去軟體限免站領 →";
+  if (id.startsWith("bitsdujour-")) return "去 BitsDuJour 領 →";
+  if (id.startsWith("ptt-steam-")) return String(it.url || "").includes("ptt.cc") ? "去 PTT Steam 看 →" : "去領限免遊戲 →";
+  if (id.startsWith("urgent-")) return "去官方領取 →";
   if (id.startsWith("auction-shwoo-")) return "去臺北惜物網看標 →";
   if (id.startsWith("auction-customs-")) return "去關務署看公告 →";
   if (id.startsWith("auction-moj-")) return "去法務部看公告 →";

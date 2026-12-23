@@ -469,10 +469,20 @@ def fetch_gamerpower() -> list[dict]:
     if not isinstance(data, list):
         raise ValueError(f"GamerPower 回傳非陣列: {str(data)[:200]}")
 
+    today_iso = datetime.now(timezone.utc).astimezone().strftime("%Y-%m-%d")
     items = []
-    for g in data[:10]:
+    for g in data:
+        if str(g.get("status") or "Active").strip().lower() != "active":
+            continue
         worth = (g.get("worth") or "").strip()
         end = (g.get("end_date") or "").strip()
+        expires_at = None
+        if end not in ("", "N/A"):
+            m_end = re.match(r"^(\d{4}-\d{2}-\d{2})", end)
+            if m_end:
+                expires_at = m_end.group(1)
+                if expires_at < today_iso:
+                    continue
         expire = "限時領取，領完／到期為止" if end in ("", "N/A") else f"截止：{end}"
         platforms = (g.get("platforms") or "PC").strip().replace("DRM-Free", "免 DRM 版")
         items.append(
@@ -485,6 +495,7 @@ def fetch_gamerpower() -> list[dict]:
                 code=None,
                 url=g.get("open_giveaway_url") or g.get("gamerpower_url") or "",
                 expire_text=expire,
+                expires_at=expires_at,
                 source_note=f"{platforms} 限免，點進去照步驟領取入庫，領了就是你的。",
                 pinned=False,
                 image=g.get("image") or g.get("thumbnail") or None,
@@ -496,6 +507,8 @@ def fetch_gamerpower() -> list[dict]:
                 filter_pass=f"{platforms} 正版限免 · 依熱門度排序",
             )
         )
+        if len(items) >= 16:
+            break
     return items
 
 
@@ -670,10 +683,10 @@ def fetch_cheapshark() -> list[dict]:
 
 
 def fetch_giveawayoftheday() -> list[dict]:
-    """Giveaway of the Day：每日正版限免軟體 RSS（取最新 5 筆）。"""
+    """Giveaway of the Day：每日正版限免軟體 RSS（取最新 8 筆）。"""
     root = get_xml(GOTD_RSS_URL)
     items = []
-    for node in root.findall(".//item")[:5]:
+    for node in root.findall(".//item")[:8]:
         title = re.sub(r"\s+", " ", node.findtext("title") or "").strip()
         link = (node.findtext("link") or "").strip()
         guid = (node.findtext("guid") or "").strip()
@@ -1860,6 +1873,24 @@ def fetch_game_redeem_deals() -> list[dict]:
     return [_item(**d) for d in _fetch_game_redeem()]
 
 
+def fetch_urgent_quotas_deals() -> list[dict]:
+    from fetch_urgent_quotas import fetch_urgent_quotas as _fetch_urgent_quotas
+
+    return [_item(**d) for d in _fetch_urgent_quotas()]
+
+
+def fetch_ptt_steam_deals() -> list[dict]:
+    from fetch_supply_feeds import fetch_ptt_steam_free as _fetch_ptt_steam_free
+
+    return [_item(**d) for d in _fetch_ptt_steam_free()]
+
+
+def fetch_bitsdujour_deals() -> list[dict]:
+    from fetch_supply_feeds import fetch_bitsdujour_free as _fetch_bitsdujour_free
+
+    return [_item(**d) for d in _fetch_bitsdujour_free()]
+
+
 def main() -> int:
     run_now_iso = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
     sources = [
@@ -1874,6 +1905,7 @@ def main() -> int:
         ("蝦皮官方優惠券專區", fetch_shopee_vouchers, "shopee-voucher-"),
         ("蝦皮精選暢銷商品 (Q哥等)", fetch_shopee_picks, "shopee-pick-"),
         ("官方補助與雲端免費額度", fetch_official_grants, "grant-official-"),
+        ("官方急迫痛點免費額度與合法試用", fetch_urgent_quotas_deals, "urgent-"),
         ("Devpost 線上競賽獎金", fetch_devpost_grants, "grant-devpost-"),
         ("free-for.dev 免費額度", fetch_free_for_dev_grants, "grant-ffd-"),
         ("臺北惜物網 政府拍賣", fetch_shwoo, "auction-shwoo-"),
@@ -1883,12 +1915,14 @@ def main() -> int:
         ("國產署 標售公告", fetch_fnp, "auction-fnp-"),
         ("反向旅遊雷達 (機票+天氣)", fetch_travel, "travel-"),
         ("GamerPower 遊戲限免", fetch_gamerpower, "gamerpower-"),
+        ("PTT Steam 遊戲限免情報", fetch_ptt_steam_deals, "ptt-steam-"),
         ("PTT miHoYo 序號情報＋人工前瞻", fetch_mihoyo_ptt_deals, "game-redeem-ptt-"),
-        ("巴哈姆特 miHoYo 列表標題", fetch_bahamut_mihoyo_deals, "game-redeem-baha-"),
+        ("巴哈姆特 miHoYo／熱門手遊列表標題", fetch_bahamut_mihoyo_deals, "game-redeem-baha-"),
         ("遊戲序號區 (原神/星穹/絕區零/GamerPower 虛寶)", fetch_game_redeem_deals, "game-redeem-"),
         ("CheapShark 史低特價", fetch_cheapshark, "cheapshark-"),
         ("Giveaway of the Day 正版限免", fetch_giveawayoftheday, "gotd-"),
         ("SharewareOnSale 免費限免", fetch_sharewareonsale, "sos-"),
+        ("BitsDuJour 100% 免費正版軟體 RSS", fetch_bitsdujour_deals, "bitsdujour-"),
         ("Reddit Udemy 免費課程", fetch_reddit_udemy, "reddit-udemy-"),
         ("Reddit AppHookup 限免", fetch_reddit_apphookup, "reddit-apphookup-"),
         ("IsThereAnyDeal 授權跨店史低", fetch_itad_deals, "itad-"),

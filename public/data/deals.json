@@ -1,6 +1,23 @@
 {
-  "updated_at": "2026-12-23T10:47:33+08:00",
+  "updated_at": "2026-12-23T13:09:35+08:00",
   "items": [
+    {
+      "id": "ptt-life-m-1797986764-a-dca",
+      "title": "[情報] PCHOME 150P",
+      "category": "eat_drink",
+      "original_price": null,
+      "deal_price": "🔥 34 推",
+      "code": null,
+      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1797986764.A.DCA.html",
+      "expire_text": "PTT 情報日期：12/23",
+      "source_note": "PTT Lifeismoney 省錢板（34 推 · 12/23），點下方看 PTT 原文與推文回報。",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "社群熱度：PTT Lifeismoney 34 推（12/23，未附市價基準）",
+      "filter_pass": "PTT [情報] 非回文 · 34 推（門檻 ≥10 推）· 近 3 天內",
+      "action_type": "direct_link",
+      "direct_claim": true
+    },
     {
       "id": "ptt-life-m-1797775795-a-58a",
       "title": "[情報] 露得清洗面乳49元",
@@ -50,6 +67,24 @@
       "baseline_note": "社群熱度：PTT Lifeismoney 23 推（12/21，未附市價基準）",
       "filter_pass": "PTT [情報] 非回文 · 23 推（門檻 ≥10 推）· 近 3 天內",
       "action_type": "direct_link",
+      "direct_claim": true
+    },
+    {
+      "id": "ptt-life-m-1797991877-a-bd3",
+      "title": "[情報] 12/23-12/29 7-11包裹安心取 會員贈5元購物抵用券",
+      "category": "eat_drink",
+      "original_price": null,
+      "deal_price": "🔥 10 推",
+      "code": null,
+      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1797991877.A.BD3.html",
+      "expire_text": "截止：2026-12-29",
+      "source_note": "PTT Lifeismoney 省錢板（10 推 · 12/23），點下方看 PTT 原文與推文回報。",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "社群熱度：PTT Lifeismoney 10 推（12/23，未附市價基準）",
+      "filter_pass": "PTT [情報] 非回文 · 10 推（門檻 ≥10 推）· 近 3 天內",
+      "action_type": "direct_link",
+      "expires_at": "2026-12-29",
       "direct_claim": true
     },
     {
@@ -366,6 +401,26 @@
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「16028」。\n2. 在 必勝客 Pizza Hut 官方優惠券頁輸入代碼結帳（截止 2027-01-31）。\n3. 來源核對：https://www.callingtaiwan.com.tw/pizzahut-coupon-code/"
     },
     {
+      "id": "coupon-fp-1944e0d3",
+      "title": "foodpanda × 肯德基｜免費自取 肯德基午茶小憩套餐 $0（原價 $191） 原味蛋撻 1…",
+      "category": "fastfood",
+      "original_price": null,
+      "deal_price": "免費自取",
+      "code": "肯德基請你吃",
+      "url": "https://www.foodpanda.com.tw/",
+      "expire_text": "截止：2026-12-30",
+      "expires_at": "2026-12-30",
+      "source_note": "事實整理自 kb56.tw 公開優惠碼表（更新 2026-12-23）；適用門市與名額以 foodpanda App 結帳頁為準。",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "優惠碼：肯德基請你吃｜適用：指定 pandapro 會員及門市",
+      "filter_pass": "有效期限 2026-12-30（未過期）· 來源更新 2026-12-23 · 僅取碼/店家/期限事實",
+      "direct_claim": false,
+      "manual_reason": "點按鈕先複製代碼，再於 foodpanda App 結帳頁輸入",
+      "action_type": "copy_and_open",
+      "how_to_claim": "1. 點「複製代碼＋直達」自動複製「肯德基請你吃」。\n2. 開啟 foodpanda App 結帳頁輸入代碼（截止 2026-12-30）。\n3. 來源核對：https://kb56.tw/foodpanda-coupon/"
+    },
+    {
       "id": "coupon-fp-46e60220",
       "title": "foodpanda × 吉野家｜免費自取 吉野家指定牛丼免費兌換 外帶自取｜中份經典牛丼｜每人限…",
       "category": "eat_drink",
@@ -446,44 +501,24 @@
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「年末叫必勝客」。\n2. 開啟 foodpanda App 結帳頁輸入代碼（截止 2026-12-30）。\n3. 來源核對：https://kb56.tw/foodpanda-coupon/"
     },
     {
-      "id": "coupon-fp-1bc53b54",
-      "title": "foodpanda｜於指定店家滿 $360 現折 $110 於指定店家滿 $260 現…",
+      "id": "coupon-fp-6f3d8a92",
+      "title": "foodpanda｜・團購 揪團訂餐最高享 8 折 3 人滿 $290 享 92 折…",
       "category": "eat_drink",
       "original_price": null,
-      "deal_price": "滿360折110",
-      "code": "天天取天天爽",
+      "deal_price": "8 折",
+      "code": "GROUPBUY",
       "url": "https://www.foodpanda.com.tw/",
       "expire_text": "截止：2026-12-31",
       "expires_at": "2026-12-31",
       "source_note": "事實整理自 kb56.tw 公開優惠碼表（更新 2026-12-23）；適用門市與名額以 foodpanda App 結帳頁為準。",
       "pinned": false,
       "image": null,
-      "baseline_note": "優惠碼：天天取天天爽｜適用：外帶自取",
+      "baseline_note": "優惠碼：GROUPBUY｜適用：指定用戶・指定店家團購訂單",
       "filter_pass": "有效期限 2026-12-31（未過期）· 來源更新 2026-12-23 · 僅取碼/店家/期限事實",
       "direct_claim": false,
       "manual_reason": "點按鈕先複製代碼，再於 foodpanda App 結帳頁輸入",
       "action_type": "copy_and_open",
-      "how_to_claim": "1. 點「複製代碼＋直達」自動複製「天天取天天爽」。\n2. 開啟 foodpanda App 結帳頁輸入代碼（截止 2026-12-31）。\n3. 來源核對：https://kb56.tw/foodpanda-coupon/"
-    },
-    {
-      "id": "coupon-fp-24d1fbc6",
-      "title": "foodpanda｜外帶自取滿 $100 享 5 折 最高折 $60 限用 1 次",
-      "category": "eat_drink",
-      "original_price": null,
-      "deal_price": "5 折",
-      "code": "pu2612",
-      "url": "https://www.foodpanda.com.tw/",
-      "expire_text": "截止：2026-12-31",
-      "expires_at": "2026-12-31",
-      "source_note": "事實整理自 kb56.tw 公開優惠碼表（更新 2026-12-23）；適用門市與名額以 foodpanda App 結帳頁為準。",
-      "pinned": false,
-      "image": null,
-      "baseline_note": "優惠碼：pu2612｜適用：外帶自取",
-      "filter_pass": "有效期限 2026-12-31（未過期）· 來源更新 2026-12-23 · 僅取碼/店家/期限事實",
-      "direct_claim": false,
-      "manual_reason": "點按鈕先複製代碼，再於 foodpanda App 結帳頁輸入",
-      "action_type": "copy_and_open",
-      "how_to_claim": "1. 點「複製代碼＋直達」自動複製「pu2612」。\n2. 開啟 foodpanda App 結帳頁輸入代碼（截止 2026-12-31）。\n3. 來源核對：https://kb56.tw/foodpanda-coupon/"
+      "how_to_claim": "1. 點「複製代碼＋直達」自動複製「GROUPBUY」。\n2. 開啟 foodpanda App 結帳頁輸入代碼（截止 2026-12-31）。\n3. 來源核對：https://kb56.tw/foodpanda-coupon/"
     },
     {
       "id": "coupon-ue-9ac44f67",
@@ -707,18 +742,18 @@
       "filter_pass": "PChome v4.3 排除配件／福利品後取新品最低對照價",
       "action_type": "direct_link",
       "direct_claim": true,
-      "checked_at": "2026-12-23T10:46:08+08:00",
+      "checked_at": "2026-12-23T13:07:53+08:00",
       "pchome_history": {
         "days": 1,
-        "samples": 1,
+        "samples": 2,
         "current_price": 6599,
-        "prev_price": null,
+        "prev_price": 6599,
         "min_price": 6599,
         "avg_7d": null,
         "min_30d": null,
         "radar_badge": null,
-        "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 1 筆）",
-        "checked_at": "2026-12-23T10:46:08+08:00"
+        "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 2 筆）",
+        "checked_at": "2026-12-23T13:07:53+08:00"
       }
     },
     {
@@ -743,18 +778,18 @@
       "filter_pass": "PChome v4.3 排除配件／福利品後取新品最低對照價",
       "action_type": "direct_link",
       "direct_claim": true,
-      "checked_at": "2026-12-23T10:46:08+08:00",
+      "checked_at": "2026-12-23T13:07:53+08:00",
       "pchome_history": {
         "days": 1,
-        "samples": 1,
+        "samples": 2,
         "current_price": 15580,
-        "prev_price": null,
+        "prev_price": 15580,
         "min_price": 15580,
         "avg_7d": null,
         "min_30d": null,
         "radar_badge": null,
-        "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 1 筆）",
-        "checked_at": "2026-12-23T10:46:08+08:00"
+        "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 2 筆）",
+        "checked_at": "2026-12-23T13:07:53+08:00"
       }
     },
     {
@@ -779,18 +814,18 @@
       "filter_pass": "PChome v4.3 排除配件／福利品後取新品最低對照價",
       "action_type": "direct_link",
       "direct_claim": true,
-      "checked_at": "2026-12-23T10:46:08+08:00",
+      "checked_at": "2026-12-23T13:07:53+08:00",
       "pchome_history": {
         "days": 1,
-        "samples": 1,
+        "samples": 2,
         "current_price": 2380,
-        "prev_price": null,
+        "prev_price": 2380,
         "min_price": 2380,
         "avg_7d": null,
         "min_30d": null,
         "radar_badge": null,
-        "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 1 筆）",
-        "checked_at": "2026-12-23T10:46:08+08:00"
+        "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 2 筆）",
+        "checked_at": "2026-12-23T13:07:53+08:00"
       }
     },
     {
@@ -802,31 +837,31 @@
       "code": null,
       "url": "https://s.shopee.tw/an_redir?origin_link=https%3A%2F%2Fshopee.tw%2Fsearch%3Fkeyword%3DApple%2520Watch%2520GPS&affiliate_id=16351380010&sub_id=dealsradar",
       "expire_text": "常駐比價監控，價格以結帳頁為準",
-      "source_note": "對照 PChome 24h 新品最低價 NT$8,277（排除配件／福利品）；未爬蝦皮不杜撰價格，點擊前往蝦皮搜尋比價。",
+      "source_note": "對照 PChome 24h 新品最低價 NT$7,347（排除配件／福利品）；未爬蝦皮不杜撰價格，點擊前往蝦皮搜尋比價。",
       "pinned": false,
       "image": null,
       "competitors": [
         {
           "store": "PChome 24h",
-          "price": 8277
+          "price": 7347
         }
       ],
-      "baseline_note": "PChome 24h 新品最低對照價 NT$8,277｜點進蝦皮核對券後價",
+      "baseline_note": "PChome 24h 新品最低對照價 NT$7,347｜點進蝦皮核對券後價",
       "filter_pass": "PChome v4.3 排除配件／福利品後取新品最低對照價",
       "action_type": "direct_link",
       "direct_claim": true,
-      "checked_at": "2026-12-23T10:46:08+08:00",
+      "checked_at": "2026-12-23T13:07:53+08:00",
       "pchome_history": {
         "days": 1,
-        "samples": 2,
-        "current_price": 8277,
-        "prev_price": 7347,
+        "samples": 3,
+        "current_price": 7347,
+        "prev_price": 8277,
         "min_price": 7347,
         "avg_7d": null,
         "min_30d": null,
         "radar_badge": null,
-        "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 2 筆）",
-        "checked_at": "2026-12-23T10:46:08+08:00"
+        "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 3 筆）",
+        "checked_at": "2026-12-23T13:07:53+08:00"
       }
     },
     {
@@ -851,18 +886,18 @@
       "filter_pass": "PChome v4.3 排除配件／福利品後取新品最低對照價",
       "action_type": "direct_link",
       "direct_claim": true,
-      "checked_at": "2026-12-23T10:46:08+08:00",
+      "checked_at": "2026-12-23T13:07:53+08:00",
       "pchome_history": {
         "days": 1,
-        "samples": 1,
+        "samples": 2,
         "current_price": 8999,
-        "prev_price": null,
+        "prev_price": 8999,
         "min_price": 8999,
         "avg_7d": null,
         "min_30d": null,
         "radar_badge": null,
-        "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 1 筆）",
-        "checked_at": "2026-12-23T10:46:08+08:00"
+        "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 2 筆）",
+        "checked_at": "2026-12-23T13:07:53+08:00"
       }
     },
     {
@@ -887,18 +922,18 @@
       "filter_pass": "PChome v4.3 排除配件／福利品後取新品最低對照價",
       "action_type": "direct_link",
       "direct_claim": true,
-      "checked_at": "2026-12-23T10:46:08+08:00",
+      "checked_at": "2026-12-23T13:07:53+08:00",
       "pchome_history": {
         "days": 1,
-        "samples": 1,
+        "samples": 2,
         "current_price": 2990,
-        "prev_price": null,
+        "prev_price": 2990,
         "min_price": 2990,
         "avg_7d": null,
         "min_30d": null,
         "radar_badge": null,
-        "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 1 筆）",
-        "checked_at": "2026-12-23T10:46:08+08:00"
+        "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 2 筆）",
+        "checked_at": "2026-12-23T13:07:53+08:00"
       }
     },
     {
@@ -923,18 +958,18 @@
       "filter_pass": "PChome v4.3 排除配件／福利品後取新品最低對照價",
       "action_type": "direct_link",
       "direct_claim": true,
-      "checked_at": "2026-12-23T10:46:08+08:00",
+      "checked_at": "2026-12-23T13:07:53+08:00",
       "pchome_history": {
         "days": 1,
-        "samples": 1,
+        "samples": 2,
         "current_price": 2990,
-        "prev_price": null,
+        "prev_price": 2990,
         "min_price": 2990,
         "avg_7d": null,
         "min_30d": null,
         "radar_badge": null,
-        "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 1 筆）",
-        "checked_at": "2026-12-23T10:46:08+08:00"
+        "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 2 筆）",
+        "checked_at": "2026-12-23T13:07:53+08:00"
       }
     },
     {
@@ -946,31 +981,31 @@
       "code": null,
       "url": "https://s.shopee.tw/an_redir?origin_link=https%3A%2F%2Fshopee.tw%2Fsearch%3Fkeyword%3DRoborock%2520%25E6%258E%2583%25E6%258B%2596%25E6%25A9%259F%25E5%2599%25A8%25E4%25BA%25BA&affiliate_id=16351380010&sub_id=dealsradar",
       "expire_text": "常駐比價監控，價格以結帳頁為準",
-      "source_note": "對照 PChome 24h 新品最低價 NT$18,999（排除配件／福利品）；未爬蝦皮不杜撰價格，點擊前往蝦皮搜尋比價。",
+      "source_note": "對照 PChome 24h 新品最低價 NT$16,888（排除配件／福利品）；未爬蝦皮不杜撰價格，點擊前往蝦皮搜尋比價。",
       "pinned": false,
       "image": null,
       "competitors": [
         {
           "store": "PChome 24h",
-          "price": 18999
+          "price": 16888
         }
       ],
-      "baseline_note": "PChome 24h 新品最低對照價 NT$18,999｜點進蝦皮核對券後價",
+      "baseline_note": "PChome 24h 新品最低對照價 NT$16,888｜點進蝦皮核對券後價",
       "filter_pass": "PChome v4.3 排除配件／福利品後取新品最低對照價",
       "action_type": "direct_link",
       "direct_claim": true,
-      "checked_at": "2026-12-23T10:46:08+08:00",
+      "checked_at": "2026-12-23T13:07:53+08:00",
       "pchome_history": {
         "days": 1,
-        "samples": 1,
-        "current_price": 18999,
-        "prev_price": null,
-        "min_price": 18999,
+        "samples": 2,
+        "current_price": 16888,
+        "prev_price": 18999,
+        "min_price": 16888,
         "avg_7d": null,
         "min_30d": null,
         "radar_badge": null,
-        "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 1 筆）",
-        "checked_at": "2026-12-23T10:46:08+08:00"
+        "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 2 筆）",
+        "checked_at": "2026-12-23T13:07:53+08:00"
       }
     },
     {
@@ -1053,18 +1088,18 @@
         "對照 PChome 24h（冷萃 8g×10入）：NT$122"
       ],
       "multi_spec_range": false,
-      "checked_at": "2026-12-23T10:46:14+08:00",
+      "checked_at": "2026-12-23T13:07:58+08:00",
       "pchome_history": {
         "days": 1,
-        "samples": 1,
+        "samples": 2,
         "current_price": 122,
-        "prev_price": null,
+        "prev_price": 122,
         "min_price": 122,
         "avg_7d": null,
         "min_30d": null,
         "radar_badge": null,
-        "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 1 筆）",
-        "checked_at": "2026-12-23T10:46:14+08:00"
+        "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 2 筆）",
+        "checked_at": "2026-12-23T13:07:58+08:00"
       }
     },
     {
@@ -1099,18 +1134,18 @@
         "對照 PChome 24h 30 顆袋裝：NT$299（約 10.0 元/顆）"
       ],
       "multi_spec_range": false,
-      "checked_at": "2026-12-23T10:46:14+08:00",
+      "checked_at": "2026-12-23T13:07:58+08:00",
       "pchome_history": {
         "days": 1,
-        "samples": 1,
+        "samples": 2,
         "current_price": 299,
-        "prev_price": null,
+        "prev_price": 299,
         "min_price": 299,
         "avg_7d": null,
         "min_30d": null,
         "radar_badge": null,
-        "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 1 筆）",
-        "checked_at": "2026-12-23T10:46:14+08:00"
+        "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 2 筆）",
+        "checked_at": "2026-12-23T13:07:58+08:00"
       }
     },
     {
@@ -1145,18 +1180,18 @@
         "對照 PChome 24h：30 顆單袋 NT$299–399｜2 袋組 NT$699"
       ],
       "multi_spec_range": true,
-      "checked_at": "2026-12-23T10:46:14+08:00",
+      "checked_at": "2026-12-23T13:07:58+08:00",
       "pchome_history": {
         "days": 1,
-        "samples": 1,
+        "samples": 2,
         "current_price": 399,
-        "prev_price": null,
+        "prev_price": 399,
         "min_price": 399,
         "avg_7d": null,
         "min_30d": null,
         "radar_badge": null,
-        "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 1 筆）",
-        "checked_at": "2026-12-23T10:46:14+08:00"
+        "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 2 筆）",
+        "checked_at": "2026-12-23T13:07:58+08:00"
       }
     },
     {
@@ -1305,6 +1340,610 @@
       "how_to_claim": "1. 前往 AWS 免費方案頁建立新帳號並完成驗證。\n2. 領取新戶免費額度與指定免費層服務。\n3. 若為未滿 10 年自籌新創，可另於 Activate 專頁申請 Founders 額度。"
     },
     {
+      "id": "urgent-win11-eval",
+      "title": "Windows 11 企業評估版｜微軟官方 90 天免費試用 ISO（免序號合法安裝）",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "官方 90 天試用",
+      "code": null,
+      "url": "https://www.microsoft.com/en-us/evalcenter/evaluate-windows-11-enterprise",
+      "expire_text": "常駐官方試用（下載起算 90 天）",
+      "source_note": "痛點：新機／重灌暫時無授權｜微軟 Evaluation Center 官方合法 ISO，免盜版／免 KMS，需留意 90 天到期後須重裝或轉正版。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "微軟官方評估中心 · 合法 90 天試用 ISO",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "source_platform": "Microsoft 官方",
+      "checked_at": "2026-12-23T13:08:02+08:00"
+    },
+    {
+      "id": "urgent-win11-dl",
+      "title": "Windows 11 官方安裝媒體與原機數位授權重啟（免第三方不明映像）",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "官方免費下載",
+      "code": null,
+      "url": "https://www.microsoft.com/zh-tw/software-download/windows11",
+      "expire_text": "常駐官方免費下載",
+      "source_note": "痛點：重灌系統／升級安裝｜微軟官方安裝小幫手與 ISO 下載頁；已啟用過之品牌機重灌連網自動恢復數位授權，未授權新機需另購正版。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "微軟官方軟體下載頁 · 需原機數位授權或另購正版",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "source_platform": "Microsoft 官方",
+      "checked_at": "2026-12-23T13:08:02+08:00"
+    },
+    {
+      "id": "urgent-m365-web",
+      "title": "Microsoft 365 網頁版｜官方永久免費 Word／Excel／PowerPoint（免安裝免綁卡）",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "永久免費",
+      "code": null,
+      "url": "https://www.microsoft.com/zh-tw/microsoft-365/free-office-online-for-the-web",
+      "expire_text": "常駐官方免費",
+      "source_note": "痛點：Office 到期急著交作業／開檔案｜登入免費 Microsoft 帳號即可於瀏覽器直接編輯 Word、Excel、簡報並存 OneDrive（含 5GB）。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "微軟官方免費網頁版 · 免綁卡即開即用",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "source_platform": "Microsoft 官方",
+      "checked_at": "2026-12-23T13:08:02+08:00",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "free-for.dev 查證永久免費層"
+        }
+      ]
+    },
+    {
+      "id": "urgent-m365-try",
+      "title": "Microsoft 365 家用版官方 1 個月免費試用（完整桌面版 Office＋1TB OneDrive）",
+      "category": "grant",
+      "original_price": "NT$320/月",
+      "deal_price": "官方 1 個月試用",
+      "code": null,
+      "url": "https://www.microsoft.com/zh-tw/microsoft-365/try",
+      "expire_text": "常駐官方試用（限新試用帳號）",
+      "source_note": "痛點：急需桌面版進階 Excel／Word 功能交報告｜需綁定付款方式，提醒設鬧鐘於到期前取消訂閱以免自動續費。（今日有標價折扣池共 7 筆，折扣 99.7% 達前 10% 門檻）",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "微軟官方正版試用 · 需綁卡到期前可取消",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "source_platform": "Microsoft 官方",
+      "checked_at": "2026-12-23T13:08:02+08:00",
+      "anomaly_badge": "🔥 今日池前10%折扣"
+    },
+    {
+      "id": "urgent-libreoffice",
+      "title": "LibreOffice 官方免費開源 Office 套件（相容 docx／xlsx／pptx・離線可用）",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "永久免費",
+      "code": null,
+      "url": "https://www.libreoffice.org/download/",
+      "expire_text": "常駐開源免費",
+      "source_note": "痛點：Office 到期／不想續訂｜開源社群維護、Windows/macOS/Linux 全支援，無廣告免登入直接編輯報告與試算表。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "開源免費無廣告 · 支援繁體中文與 Microsoft 格式",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "source_platform": "LibreOffice 官方",
+      "checked_at": "2026-12-23T13:08:02+08:00",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "free-for.dev 查證永久免費層"
+        }
+      ]
+    },
+    {
+      "id": "urgent-onlyoffice",
+      "title": "ONLYOFFICE Desktop Editors 官方免費桌面版（介面貼近 MS Office）",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "永久免費",
+      "code": null,
+      "url": "https://www.onlyoffice.com/download-desktop.aspx",
+      "expire_text": "常駐官方免費",
+      "source_note": "痛點：Office 到期且重視排版相容｜免費個人桌面版主打高相容 .docx/.xlsx/.pptx 排版，支援離線編輯。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "官方個人免費版 · 高排版相容度",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "source_platform": "ONLYOFFICE 官方",
+      "checked_at": "2026-12-23T13:08:02+08:00",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "free-for.dev 查證永久免費層"
+        }
+      ]
+    },
+    {
+      "id": "urgent-ai-studio",
+      "title": "Google AI Studio｜免綁卡使用 Gemini 免費層額度（日常長文問答急救）",
+      "category": "grant",
+      "original_price": null,
+      "deal_price": "永久免費層",
+      "code": null,
+      "url": "https://aistudio.google.com/",
+      "expire_text": "常駐官方免費層（有速率限制）",
+      "source_note": "痛點：ChatGPT／Claude 額度用完｜登入 Google 帳號即可免費使用 Gemini 模型對話、讀 PDF 與產出程式碼（免費層數據可能用於改進模型，請勿上傳機密）。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "Google 官方免費額度 · 免綁信用卡",
+      "action_type": "guide_modal",
+      "direct_claim": false,
+      "source_platform": "Google 官方",
+      "checked_at": "2026-12-23T13:08:02+08:00",
+      "manual_reason": "落點為官網首頁，需手動搜尋優惠位置",
+      "how_to_claim": "痛點：ChatGPT／Claude 額度用完｜登入 Google 帳號即可免費使用 Gemini 模型對話、讀 PDF 與產出程式碼（免費層數據可能用於改進模型，請勿上傳機密）。"
+    },
+    {
+      "id": "urgent-notebooklm",
+      "title": "Google NotebookLM｜免費上傳 PDF／講義自動摘要與生成問答筆記",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "永久免費層",
+      "code": null,
+      "url": "https://notebooklm.google.com/",
+      "expire_text": "常駐官方免費層",
+      "source_note": "痛點：考前／報告前讀不完大量 PDF｜依據上傳來源回答降低幻覺，支援中文重點整理與語音摘要，一般 Google 帳號免費開用。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "Google 官方免費工具 · 適合學生與上班族",
+      "action_type": "guide_modal",
+      "direct_claim": false,
+      "source_platform": "Google 官方",
+      "checked_at": "2026-12-23T13:08:02+08:00",
+      "manual_reason": "落點為官網首頁，需手動搜尋優惠位置",
+      "how_to_claim": "痛點：考前／報告前讀不完大量 PDF｜依據上傳來源回答降低幻覺，支援中文重點整理與語音摘要，一般 Google 帳號免費開用。"
+    },
+    {
+      "id": "urgent-dev-groq",
+      "title": "Groq Cloud API｜超高速免費推論層（開源模型免綁卡 API Key）",
+      "category": "grant",
+      "original_price": null,
+      "deal_price": "免費 API 額度",
+      "code": null,
+      "url": "https://console.groq.com/",
+      "expire_text": "常駐官方免費層（依 TPM／RPD 限流）",
+      "source_note": "痛點：LLM API 額度耗盡／測試需要低延遲｜支援 Llama／Qwen／Whisper 等開源模型，免費註冊即可取得 API Key（依官方 rate limit 為準）。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "開發者免費 API · 免綁卡高速推論",
+      "action_type": "guide_modal",
+      "direct_claim": false,
+      "source_platform": "Groq 官方",
+      "checked_at": "2026-12-23T13:08:02+08:00",
+      "manual_reason": "落點為官網首頁，需手動搜尋優惠位置",
+      "how_to_claim": "痛點：LLM API 額度耗盡／測試需要低延遲｜支援 Llama／Qwen／Whisper 等開源模型，免費註冊即可取得 API Key（依官方 rate limit 為準）。"
+    },
+    {
+      "id": "urgent-dev-openrouter",
+      "title": "OpenRouter 免費模型專區（:free 標籤模型免付費統一 API 入口）",
+      "category": "grant",
+      "original_price": null,
+      "deal_price": "免費模型 API",
+      "code": null,
+      "url": "https://openrouter.ai/models?max_price=0",
+      "expire_text": "常駐免費清單（隨上游供應調整）",
+      "source_note": "痛點：單一模型額度歸零想快速備援切換｜相容 OpenAI SDK 格式，篩選 max_price=0 即可查當下可免費呼叫之模型。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "相容 OpenAI SDK · 官方即時免費模型列表",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "source_platform": "OpenRouter 官方",
+      "checked_at": "2026-12-23T13:08:02+08:00"
+    },
+    {
+      "id": "urgent-dev-cf-workers-ai",
+      "title": "Cloudflare Workers AI｜每日免費 10,000 Neurons 推論額度",
+      "category": "grant",
+      "original_price": null,
+      "deal_price": "每日免費額度",
+      "code": null,
+      "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "expire_text": "常駐官方免費層（每日重置）",
+      "source_note": "痛點：小工具／Side Project 需要長期免費 AI 推論｜內建於 Cloudflare 帳號，涵蓋文字生成、Embedding 與圖片辨識模型。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "每日重置 Neurons 額度 · Cloudflare 官方",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "source_platform": "Cloudflare 官方",
+      "checked_at": "2026-12-23T13:08:02+08:00"
+    },
+    {
+      "id": "urgent-dev-cerebras",
+      "title": "Cerebras Inference｜免費高速 LLM API 測試額度（開發備援）",
+      "category": "grant",
+      "original_price": null,
+      "deal_price": "免費 API 額度",
+      "code": null,
+      "url": "https://cloud.cerebras.ai/",
+      "expire_text": "常駐官方免費層（依官方限流）",
+      "source_note": "痛點：原型開發 AI 額度不足｜註冊即可申請 API Key，以晶圓級推論速度呼叫開源模型，實際免費配額以登入後台為準。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "開發者免費試用 API · 官方主控台",
+      "action_type": "guide_modal",
+      "direct_claim": false,
+      "source_platform": "Cerebras 官方",
+      "checked_at": "2026-12-23T13:08:02+08:00",
+      "manual_reason": "落點為官網首頁，需手動搜尋優惠位置",
+      "how_to_claim": "痛點：原型開發 AI 額度不足｜註冊即可申請 API Key，以晶圓級推論速度呼叫開源模型，實際免費配額以登入後台為準。"
+    },
+    {
+      "id": "urgent-dev-github-models",
+      "title": "GitHub Models｜有 GitHub 帳號即可免費試玩主流開源與商業模型",
+      "category": "grant",
+      "original_price": null,
+      "deal_price": "免費試用額度",
+      "code": null,
+      "url": "https://github.com/features/models",
+      "expire_text": "常駐官方免費層（速率限制）",
+      "source_note": "痛點：想快速比較不同 AI 模型或串小型測試｜免另辦多間 API 帳號，直接用 GitHub Token 即可呼叫開發測試額度。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "GitHub 官方生態 · 免另綁 API 帳單",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "source_platform": "GitHub 官方",
+      "checked_at": "2026-12-23T13:08:02+08:00"
+    },
+    {
+      "id": "urgent-dev-mistral",
+      "title": "Mistral AI La Plateforme｜免費實驗層 API 額度（含 Mistral／Codestral）",
+      "category": "grant",
+      "original_price": null,
+      "deal_price": "免費實驗層",
+      "code": null,
+      "url": "https://mistral.ai/products/la-plateforme",
+      "expire_text": "常駐官方免費層（Experiment tier）",
+      "source_note": "痛點：寫程式／對話 API 備援｜官方提供免費實驗層供開發與評估測試，可切換至 OpenAI 相容端點使用。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "官方免費實驗層 · 支援歐系開源模型",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "source_platform": "Mistral 官方",
+      "checked_at": "2026-12-23T13:08:02+08:00"
+    },
+    {
+      "id": "urgent-google-one-clean",
+      "title": "Google 空間官方免費清理工具（免付費秒揪大附件、重複照片與垃圾郵件）",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "永久免費",
+      "code": null,
+      "url": "https://one.google.com/storage/management",
+      "expire_text": "常駐官方免費工具",
+      "source_note": "痛點：Gmail 收不到信／Google 雲端 15GB 爆滿｜官方免費清理面板，免急著刷卡升級 Google One，一鍵清出大容量影片與附件。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "Google One 官方管理頁 · 免升級空間也能用",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "source_platform": "Google 官方",
+      "checked_at": "2026-12-23T13:08:02+08:00",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "free-for.dev 查證永久免費層"
+        }
+      ]
+    },
+    {
+      "id": "urgent-mega-20g",
+      "title": "MEGA 雲端硬碟｜官方免費 20GB 端對端加密空間（照片／備份救急）",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "免費 20GB",
+      "code": null,
+      "url": "https://mega.io/storage",
+      "expire_text": "常駐官方免費層",
+      "source_note": "痛點：雲端硬碟滿了需要臨時大容量備份｜免費註冊即享 20GB（需留意流量配額與定期登入保活）。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "官方免費 20GB · 端對端加密",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "source_platform": "MEGA 官方",
+      "checked_at": "2026-12-23T13:08:02+08:00"
+    },
+    {
+      "id": "urgent-proton-drive",
+      "title": "Proton Drive｜瑞士隱私端對端加密雲端免費 5GB（免廣告不掃檔）",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "免費 5GB",
+      "code": null,
+      "url": "https://proton.me/drive/pricing",
+      "expire_text": "常駐官方免費層",
+      "source_note": "痛點：敏感證件／重要文件需要獨立備份｜開源端對端加密，免費帳號含文件與相簿備份功能。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "開源端對端加密 · 官方永久免費層",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "source_platform": "Proton 官方",
+      "checked_at": "2026-12-23T13:08:02+08:00"
+    },
+    {
+      "id": "urgent-dev-cf-r2",
+      "title": "Cloudflare R2 物件儲存｜每月永久免費 10GB＋零流量出口費（免驚喜帳單）",
+      "category": "grant",
+      "original_price": null,
+      "deal_price": "免費 10GB/月",
+      "code": null,
+      "url": "https://developers.cloudflare.com/r2/pricing/",
+      "expire_text": "常駐官方免費層（每月重置請求數）",
+      "source_note": "痛點：網站圖床／備份 S3 出口費太貴｜相容 S3 API，每月免費 10GB 儲存、100 萬次寫入、1000 萬次讀取且零 egress 費用。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "S3 相容零出口費 · Cloudflare 官方",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "source_platform": "Cloudflare 官方",
+      "checked_at": "2026-12-23T13:08:02+08:00"
+    },
+    {
+      "id": "urgent-dev-backblaze-b2",
+      "title": "Backblaze B2 雲端物件儲存｜永久免費 10GB（相容 S3 備份空間）",
+      "category": "grant",
+      "original_price": null,
+      "deal_price": "永久免費 10GB",
+      "code": null,
+      "url": "https://www.backblaze.com/cloud-storage/pricing",
+      "expire_text": "常駐官方免費層",
+      "source_note": "痛點：NAS／資料庫異地冷備份｜免費帳號首 10GB 免收費，適合個人小型專案定時備份。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "官方 10GB 永久免費 · S3 API 相容",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "source_platform": "Backblaze 官方",
+      "checked_at": "2026-12-23T13:08:02+08:00"
+    },
+    {
+      "id": "urgent-pdf24",
+      "title": "PDF24 Tools（繁中）｜永久免費合併／分割／壓縮／轉檔／簽名 PDF（無次數限制）",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "永久免費",
+      "code": null,
+      "url": "https://tools.pdf24.org/zh/",
+      "expire_text": "常駐官方免費",
+      "source_note": "痛點：Acrobat 到期／其他 PDF 站卡每日 2 次限制｜德國團隊開發，無浮水印、免註冊，也提供 Windows 離線桌面版。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "官方免費無浮水印 · 支援繁體中文",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "source_platform": "PDF24 官方",
+      "checked_at": "2026-12-23T13:08:02+08:00",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "free-for.dev 查證永久免費層"
+        }
+      ]
+    },
+    {
+      "id": "urgent-proton-vpn",
+      "title": "Proton VPN 免費版｜官方不限流量無廣告加密 VPN（免綁卡）",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "永久免費不限流",
+      "code": null,
+      "url": "https://protonvpn.com/free-vpn",
+      "expire_text": "常駐官方免費層",
+      "source_note": "痛點：咖啡廳公共 Wi-Fi 安全／VPN 到期｜少數通過獨立審計且不限流量的免費 VPN，免費版單裝置、自動指派國家節點。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "不限流量無廣告 · 官方開源免費版",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "source_platform": "Proton 官方",
+      "checked_at": "2026-12-23T13:08:02+08:00"
+    },
+    {
+      "id": "urgent-cf-warp",
+      "title": "Cloudflare 1.1.1.1 + WARP｜官方免費加速 DNS 與加密網路連線",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "永久免費",
+      "code": null,
+      "url": "https://one.one.one.one/",
+      "expire_text": "常駐官方免費",
+      "source_note": "痛點：連線不穩／DNS 被劫持或公共網路加密｜支援 Windows/macOS/iOS/Android 一鍵開啟，官方不販售瀏覽紀錄。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "Cloudflare 官方工具 · 跨平台一鍵安裝",
+      "action_type": "guide_modal",
+      "direct_claim": false,
+      "source_platform": "Cloudflare 官方",
+      "checked_at": "2026-12-23T13:08:02+08:00",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "free-for.dev 查證永久免費層"
+        }
+      ],
+      "manual_reason": "落點為官網首頁，需手動搜尋優惠位置",
+      "how_to_claim": "痛點：連線不穩／DNS 被劫持或公共網路加密｜支援 Windows/macOS/iOS/Android 一鍵開啟，官方不販售瀏覽紀錄。"
+    },
+    {
+      "id": "urgent-windscribe",
+      "title": "Windscribe VPN 免費版｜驗證信箱每月免費 10GB（含多國節點可選）",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "免費 10GB/月",
+      "code": null,
+      "url": "https://windscribe.com/features/use-for-free",
+      "expire_text": "常駐官方免費層（每月重置）",
+      "source_note": "痛點：偶爾需要指定國家節點連線｜比多數免費 VPN 多支援自選地區，免綁卡驗證信箱即給 10GB/月。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "免綁卡自選多國節點 · 官方免費方案",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "source_platform": "Windscribe 官方",
+      "checked_at": "2026-12-23T13:08:02+08:00"
+    },
+    {
+      "id": "urgent-bitdefender-free",
+      "title": "Bitdefender Antivirus Free｜官方永久免費即時防毒（Windows 免煩人推銷）",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "永久免費",
+      "code": null,
+      "url": "https://www.bitdefender.com/en-us/consumer/free-antivirus",
+      "expire_text": "常駐官方免費版",
+      "source_note": "痛點：防毒軟體授權到期／擔心勒索與釣魚｜知名防毒大廠官方免費版，提供低資源佔用即時防護。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "官方正版免費防毒 · 非破解／免序號",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "source_platform": "Bitdefender 官方",
+      "checked_at": "2026-12-23T13:08:02+08:00",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "free-for.dev 查證永久免費層"
+        }
+      ]
+    },
+    {
+      "id": "urgent-malwarebytes-free",
+      "title": "Malwarebytes Free｜官方免費木馬與廣告軟體掃描急救工具",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "官方免費掃描",
+      "code": null,
+      "url": "https://www.malwarebytes.com/mwb-download",
+      "expire_text": "常駐官方免費版（按需掃描）",
+      "source_note": "痛點：電腦疑似中毒／瀏覽器被綁架急救｜免費版提供完整手動深度掃描與移除惡意程式（即時防護需付費版）。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "官方正版掃毒急救 · 按需掃描永久免費",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "source_platform": "Malwarebytes 官方",
+      "checked_at": "2026-12-23T13:08:02+08:00"
+    },
+    {
+      "id": "urgent-photopea",
+      "title": "Photopea 線上修圖｜免安裝免費開 PSD／AI／Figma 檔（Photoshop 急用替代）",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "永久免費",
+      "code": null,
+      "url": "https://www.photopea.com/",
+      "expire_text": "常駐官方免費（含側欄廣告）",
+      "source_note": "痛點：Adobe PS 到期急改 PSD／去背合成｜開瀏覽器即用，圖層／遮色片／文字排版幾乎完全相容 Photoshop 快捷鍵。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "瀏覽器直開免安裝 · 支援 .psd/.ai 原檔",
+      "action_type": "guide_modal",
+      "direct_claim": false,
+      "source_platform": "Photopea 官方",
+      "checked_at": "2026-12-23T13:08:02+08:00",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "free-for.dev 查證永久免費層"
+        }
+      ],
+      "manual_reason": "落點為官網首頁，需手動搜尋優惠位置",
+      "how_to_claim": "痛點：Adobe PS 到期急改 PSD／去背合成｜開瀏覽器即用，圖層／遮色片／文字排版幾乎完全相容 Photoshop 快捷鍵。"
+    },
+    {
+      "id": "urgent-davinci-free",
+      "title": "DaVinci Resolve 官方免費專業剪輯軟體（無浮水印・支援 4K 輸出）",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "永久免費",
+      "code": null,
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve",
+      "expire_text": "常駐官方免費版",
+      "source_note": "痛點：Premiere／剪映付費功能到期急剪片｜好萊塢級調色與剪輯工具，免費版無浮水印可商用（Windows/macOS/Linux 全支援）。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "無浮水印可 4K 輸出 · 官方正版免費",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "source_platform": "Blackmagic 官方",
+      "checked_at": "2026-12-23T13:08:02+08:00",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "free-for.dev 查證永久免費層"
+        }
+      ]
+    },
+    {
+      "id": "urgent-bitwarden-free",
+      "title": "Bitwarden 密碼管理器免費版｜開源不限裝置數／不限密碼筆數同步",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "永久免費",
+      "code": null,
+      "url": "https://bitwarden.com/pricing/",
+      "expire_text": "常駐官方免費層",
+      "source_note": "痛點：付費密碼管理工具到期／跨手機電腦同步｜開源通過安全審計，免費層無裝置數量限制（不像部分競品限單裝置）。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "開源通過審計 · 免費不限裝置同步",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "source_platform": "Bitwarden 官方",
+      "checked_at": "2026-12-23T13:08:02+08:00",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "free-for.dev 查證永久免費層"
+        }
+      ]
+    },
+    {
+      "id": "grant-devpost-32319",
+      "title": "ForgeHacks December 2026（線上黑客松競賽）",
+      "category": "grant",
+      "original_price": null,
+      "deal_price": "總獎金 US$33,001",
+      "code": null,
+      "url": "https://forgehacks-december-2026.devpost.com/",
+      "expire_text": "截止：12月20日 - 27, 2026（剩 4 天）",
+      "source_note": "Devpost 公開線上競賽獎金池，全球皆可免費報名組隊（無保證獲獎，請確認賽制資格）。",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "總獎金 US$33,001｜門檻：公開線上免費報名（免公司登記）｜剩 4 天",
+      "filter_pass": "Devpost 公開介面 · 線上開放報名 · 總獎金 ≥ US$25,000 · 依截止日優先",
+      "direct_claim": true,
+      "action_type": "direct_link"
+    },
+    {
       "id": "grant-devpost-32395",
       "title": "checkpoint x lineage — unfinished business（線上黑客松競賽）",
       "category": "grant",
@@ -1317,23 +1956,6 @@
       "pinned": false,
       "image": null,
       "baseline_note": "總獎金 US$25,563｜門檻：公開線上免費報名（免公司登記）｜剩 4 天",
-      "filter_pass": "Devpost 公開介面 · 線上開放報名 · 總獎金 ≥ US$25,000 · 依截止日優先",
-      "direct_claim": true,
-      "action_type": "direct_link"
-    },
-    {
-      "id": "grant-devpost-32319",
-      "title": "ForgeHacks December 2026（線上黑客松競賽）",
-      "category": "grant",
-      "original_price": null,
-      "deal_price": "總獎金 US$33,001",
-      "code": null,
-      "url": "https://forgehacks-december-2026.devpost.com/",
-      "expire_text": "截止：12月20日 - 27, 2026（剩 5 天）",
-      "source_note": "Devpost 公開線上競賽獎金池，全球皆可免費報名組隊（無保證獲獎，請確認賽制資格）。",
-      "pinned": false,
-      "image": null,
-      "baseline_note": "總獎金 US$33,001｜門檻：公開線上免費報名（免公司登記）｜剩 5 天",
       "filter_pass": "Devpost 公開介面 · 線上開放報名 · 總獎金 ≥ US$25,000 · 依截止日優先",
       "direct_claim": true,
       "action_type": "direct_link"
@@ -1535,14 +2157,14 @@
       "title": "【高雄市茂林區】iPad第八代32GB-WIFI版(編號199)",
       "category": "auction",
       "original_price": null,
-      "deal_price": "出價 NT$1,030",
+      "deal_price": "出價 NT$1,330",
       "code": null,
       "url": "https://shwoo.gov.taipei/shwoo/newproduct/newproduct00/product?AUID=965427",
-      "expire_text": "截標：2026-12-25",
+      "expire_text": "截標：2026-12-24",
       "source_note": "臺北惜物網公開拍賣標的，須依原站規定註冊與競標（未估市價、不宣稱折數）。",
       "pinned": false,
       "image": null,
-      "baseline_note": "起標底價 NT$200｜目前出價 NT$1,030｜截標：2026-12-25（政府公開標售，未估市價）",
+      "baseline_note": "起標底價 NT$200｜目前出價 NT$1,330｜截標：2026-12-24（政府公開標售，未估市價）",
       "filter_pass": "臺北惜物網公開拍賣 · 截止日未過 · 篩選 3C／車輛／家電等一般人有感標的",
       "direct_claim": true,
       "action_type": "direct_link"
@@ -1555,28 +2177,11 @@
       "deal_price": "出價 NT$8,200",
       "code": null,
       "url": "https://shwoo.gov.taipei/shwoo/newproduct/newproduct00/product?AUID=965997",
-      "expire_text": "截標：2026-12-25",
+      "expire_text": "截標：2026-12-24",
       "source_note": "臺北惜物網公開拍賣標的，須依原站規定註冊與競標（未估市價、不宣稱折數）。",
       "pinned": false,
       "image": null,
-      "baseline_note": "起標底價 NT$500｜目前出價 NT$8,200｜截標：2026-12-25（政府公開標售，未估市價）",
-      "filter_pass": "臺北惜物網公開拍賣 · 截止日未過 · 篩選 3C／車輛／家電等一般人有感標的",
-      "direct_claim": true,
-      "action_type": "direct_link"
-    },
-    {
-      "id": "auction-shwoo-965508",
-      "title": "【臺北市中山區】冷氣5組及裝置藝術一組",
-      "category": "auction",
-      "original_price": null,
-      "deal_price": "出價 NT$6,010",
-      "code": null,
-      "url": "https://shwoo.gov.taipei/shwoo/newproduct/newproduct00/product?AUID=965508",
-      "expire_text": "截標：2026-12-25",
-      "source_note": "臺北惜物網公開拍賣標的，須依原站規定註冊與競標（未估市價、不宣稱折數）。",
-      "pinned": false,
-      "image": null,
-      "baseline_note": "起標底價 NT$100｜目前出價 NT$6,010｜截標：2026-12-25（政府公開標售，未估市價）",
+      "baseline_note": "起標底價 NT$500｜目前出價 NT$8,200｜截標：2026-12-24（政府公開標售，未估市價）",
       "filter_pass": "臺北惜物網公開拍賣 · 截止日未過 · 篩選 3C／車輛／家電等一般人有感標的",
       "direct_claim": true,
       "action_type": "direct_link"
@@ -1589,11 +2194,11 @@
       "deal_price": "出價 NT$7,380",
       "code": null,
       "url": "https://shwoo.gov.taipei/shwoo/newproduct/newproduct00/product?AUID=965676",
-      "expire_text": "截標：2026-12-25",
+      "expire_text": "截標：2026-12-24",
       "source_note": "臺北惜物網公開拍賣標的，須依原站規定註冊與競標（未估市價、不宣稱折數）。",
       "pinned": false,
       "image": null,
-      "baseline_note": "起標底價 NT$50｜目前出價 NT$7,380｜截標：2026-12-25（政府公開標售，未估市價）",
+      "baseline_note": "起標底價 NT$50｜目前出價 NT$7,380｜截標：2026-12-24（政府公開標售，未估市價）",
       "filter_pass": "臺北惜物網公開拍賣 · 截止日未過 · 篩選 3C／車輛／家電等一般人有感標的",
       "direct_claim": true,
       "action_type": "direct_link"
@@ -1606,28 +2211,45 @@
       "deal_price": "出價 NT$2,220",
       "code": null,
       "url": "https://shwoo.gov.taipei/shwoo/newproduct/newproduct00/product?AUID=965969",
-      "expire_text": "截標：2026-12-25",
+      "expire_text": "截標：2026-12-24",
       "source_note": "臺北惜物網公開拍賣標的，須依原站規定註冊與競標（未估市價、不宣稱折數）。",
       "pinned": false,
       "image": null,
-      "baseline_note": "起標底價 NT$600｜目前出價 NT$2,220｜截標：2026-12-25（政府公開標售，未估市價）",
+      "baseline_note": "起標底價 NT$600｜目前出價 NT$2,220｜截標：2026-12-24（政府公開標售，未估市價）",
       "filter_pass": "臺北惜物網公開拍賣 · 截止日未過 · 篩選 3C／車輛／家電等一般人有感標的",
       "direct_claim": true,
       "action_type": "direct_link"
     },
     {
-      "id": "auction-shwoo-965509",
-      "title": "【桃園市蘆竹區】電腦主機3台,筆電1台,數位照相機1台,電子秤2台,計算機1台",
+      "id": "auction-shwoo-965975",
+      "title": "【金門縣金湖鎮】平板B(iPAD MINI A2133)",
       "category": "auction",
       "original_price": null,
-      "deal_price": "出價 NT$2,000",
+      "deal_price": "出價 NT$2,830",
       "code": null,
-      "url": "https://shwoo.gov.taipei/shwoo/newproduct/newproduct00/product?AUID=965509",
-      "expire_text": "截標：2026-12-25",
+      "url": "https://shwoo.gov.taipei/shwoo/newproduct/newproduct00/product?AUID=965975",
+      "expire_text": "截標：2026-12-24",
       "source_note": "臺北惜物網公開拍賣標的，須依原站規定註冊與競標（未估市價、不宣稱折數）。",
       "pinned": false,
       "image": null,
-      "baseline_note": "起標底價 NT$300｜目前出價 NT$2,000｜截標：2026-12-25（政府公開標售，未估市價）",
+      "baseline_note": "起標底價 NT$600｜目前出價 NT$2,830｜截標：2026-12-24（政府公開標售，未估市價）",
+      "filter_pass": "臺北惜物網公開拍賣 · 截止日未過 · 篩選 3C／車輛／家電等一般人有感標的",
+      "direct_claim": true,
+      "action_type": "direct_link"
+    },
+    {
+      "id": "auction-shwoo-965673",
+      "title": "【金門縣金湖鎮】canon相機",
+      "category": "auction",
+      "original_price": null,
+      "deal_price": "出價 NT$6,900",
+      "code": null,
+      "url": "https://shwoo.gov.taipei/shwoo/newproduct/newproduct00/product?AUID=965673",
+      "expire_text": "截標：2026-12-24",
+      "source_note": "臺北惜物網公開拍賣標的，須依原站規定註冊與競標（未估市價、不宣稱折數）。",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "起標底價 NT$500｜目前出價 NT$6,900｜截標：2026-12-24（政府公開標售，未估市價）",
       "filter_pass": "臺北惜物網公開拍賣 · 截止日未過 · 篩選 3C／車輛／家電等一般人有感標的",
       "direct_claim": true,
       "action_type": "direct_link"
@@ -1704,52 +2326,52 @@
     },
     {
       "id": "travel-tpe-hkg",
-      "title": "#1 TPE→HKG 香港（港澳）｜未來14天均雨率 9% · 12–19°C",
+      "title": "#1 TPE→HKG 香港（港澳）｜未來14天均雨率 10% · 12–19°C",
       "category": "travel",
       "original_price": null,
       "deal_price": "來回 NT$4,221",
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+HKG+on+2027-03-14",
       "expire_text": "參考出發：2027-03-14｜查價日：2026-12-22",
-      "source_note": "反向旅遊第 1 名（便宜＋好天氣 93.3 分）：未來 14 天（2026-12-23～2027-01-05）有 12/14 天降雨率 ≤30%，均溫 11.7–19.1°C；直飛（UO）。追蹤狀態：追蹤中（累積第 7 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 1 名（便宜＋好天氣 92.9 分）：未來 14 天（2026-12-23～2027-01-05）有 12/14 天降雨率 ≤30%，均溫 11.7–19.1°C；直飛（UO）。追蹤狀態：追蹤中（累積第 7 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
-      "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-03-14）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 9%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 93.3 分 · 追蹤中（無歷史統計極端值宣稱）",
+      "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-03-14）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 10%）",
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 92.9 分 · 追蹤中（無歷史統計極端值宣稱）",
       "direct_claim": true,
       "action_type": "direct_link"
     },
     {
       "id": "travel-tpe-oka",
-      "title": "#2 TPE→OKA 沖繩那霸（日本）｜未來14天均雨率 33% · 15–19°C",
+      "title": "#2 TPE→OKA 沖繩那霸（日本）｜未來14天均雨率 32% · 15–19°C",
       "category": "travel",
       "original_price": null,
       "deal_price": "來回 NT$4,539",
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+OKA+on+2027-01-10",
       "expire_text": "參考出發：2027-01-10｜查價日：2026-12-22",
-      "source_note": "反向旅遊第 2 名（便宜＋好天氣 84.0 分）：未來 14 天（2026-12-23～2027-01-05）有 8/14 天降雨率 ≤30%，均溫 14.8–19.1°C；直飛（VZ）。追蹤狀態：追蹤中（累積第 7 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 2 名（便宜＋好天氣 84.1 分）：未來 14 天（2026-12-23～2027-01-05）有 9/14 天降雨率 ≤30%，均溫 14.8–19.1°C；直飛（VZ）。追蹤狀態：追蹤中（累積第 7 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
-      "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-01-10）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 33%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 84.0 分 · 追蹤中（無歷史統計極端值宣稱）",
+      "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-01-10）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 32%）",
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 84.1 分 · 追蹤中（無歷史統計極端值宣稱）",
       "direct_claim": true,
       "action_type": "direct_link"
     },
     {
       "id": "travel-tpe-bkk",
-      "title": "#3 TPE→BKK 曼谷（泰國）｜未來14天均雨率 3% · 22–32°C",
+      "title": "#3 TPE→BKK 曼谷（泰國）｜未來14天均雨率 5% · 22–32°C",
       "category": "travel",
       "original_price": null,
       "deal_price": "來回 NT$6,657",
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+BKK+on+2027-03-05",
       "expire_text": "參考出發：2027-03-05｜查價日：2026-12-22",
-      "source_note": "反向旅遊第 3 名（便宜＋好天氣 75.7 分）：未來 14 天（2026-12-23～2027-01-05）有 14/14 天降雨率 ≤30%，均溫 22.0–31.8°C；直飛（FD）。追蹤狀態：追蹤中（累積第 8 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 3 名（便宜＋好天氣 75.3 分）：未來 14 天（2026-12-23～2027-01-05）有 13/14 天降雨率 ≤30%，均溫 22.0–31.8°C；直飛（FD）。追蹤狀態：追蹤中（累積第 8 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
-      "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-03-05）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 3%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 75.7 分 · 追蹤中（無歷史統計極端值宣稱）",
+      "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-03-05）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 5%）",
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 75.3 分 · 追蹤中（無歷史統計極端值宣稱）",
       "direct_claim": true,
       "action_type": "direct_link"
     },
@@ -1762,113 +2384,113 @@
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+PUS+on+2027-01-05",
       "expire_text": "參考出發：2027-01-05｜查價日：2026-12-22",
-      "source_note": "反向旅遊第 4 名（便宜＋好天氣 74.7 分）：未來 14 天（2026-12-23～2027-01-05）有 12/14 天降雨率 ≤30%，均溫 -2.9–5.9°C；直飛（LJ）。追蹤狀態：追蹤中（累積第 8 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 4 名（便宜＋好天氣 74.8 分）：未來 14 天（2026-12-23～2027-01-05）有 12/14 天降雨率 ≤30%，均溫 -2.8–5.9°C；直飛（LJ）。追蹤狀態：追蹤中（累積第 8 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
       "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-01-05）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 10%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 74.7 分 · 追蹤中（無歷史統計極端值宣稱）",
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 74.8 分 · 追蹤中（無歷史統計極端值宣稱）",
       "direct_claim": true,
       "action_type": "direct_link"
     },
     {
       "id": "travel-tpe-sgn",
-      "title": "#5 TPE→SGN 胡志明市（越南）｜未來14天均雨率 30% · 23–33°C",
+      "title": "#5 TPE→SGN 胡志明市（越南）｜未來14天均雨率 33% · 23–33°C",
       "category": "travel",
       "original_price": null,
       "deal_price": "來回 NT$5,960",
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+SGN+on+2027-03-02",
       "expire_text": "參考出發：2027-03-02｜查價日：2026-12-22",
-      "source_note": "反向旅遊第 5 名（便宜＋好天氣 72.2 分）：未來 14 天（2026-12-23～2027-01-05）有 11/14 天降雨率 ≤30%，均溫 23.3–33.4°C；直飛（VJ）。追蹤狀態：追蹤中（累積第 7 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 5 名（便宜＋好天氣 71.4 分）：未來 14 天（2026-12-23～2027-01-05）有 11/14 天降雨率 ≤30%，均溫 23.3–33.4°C；直飛（VJ）。追蹤狀態：追蹤中（累積第 7 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
-      "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-03-02）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 30%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 72.2 分 · 追蹤中（無歷史統計極端值宣稱）",
+      "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-03-02）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 33%）",
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 71.4 分 · 追蹤中（無歷史統計極端值宣稱）",
       "direct_claim": true,
       "action_type": "direct_link"
     },
     {
       "id": "travel-tpe-icn",
-      "title": "#6 TPE→ICN 首爾仁川（韓國）｜未來14天均雨率 13% · -7–1°C",
+      "title": "#6 TPE→ICN 首爾仁川（韓國）｜未來14天均雨率 11% · -7–1°C",
       "category": "travel",
       "original_price": null,
       "deal_price": "來回 NT$5,862",
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+ICN+on+2027-02-23",
       "expire_text": "參考出發：2027-02-23｜查價日：2026-12-22",
-      "source_note": "反向旅遊第 6 名（便宜＋好天氣 68.6 分）：未來 14 天（2026-12-23～2027-01-05）有 12/14 天降雨率 ≤30%，均溫 -7.3–1.3°C；直飛（IT）。追蹤狀態：追蹤中（累積第 8 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 6 名（便宜＋好天氣 69.5 分）：未來 14 天（2026-12-23～2027-01-05）有 12/14 天降雨率 ≤30%，均溫 -7.4–1.3°C；直飛（IT）。追蹤狀態：追蹤中（累積第 8 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
-      "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-02-23）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 13%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 68.6 分 · 追蹤中（無歷史統計極端值宣稱）",
+      "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-02-23）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 11%）",
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 69.5 分 · 追蹤中（無歷史統計極端值宣稱）",
       "direct_claim": true,
       "action_type": "direct_link"
     },
     {
       "id": "travel-tpe-mfm",
-      "title": "#7 TPE→MFM 澳門（港澳）｜未來14天均雨率 8% · 12–18°C",
+      "title": "#7 TPE→MFM 澳門（港澳）｜未來14天均雨率 9% · 12–18°C",
       "category": "travel",
       "original_price": null,
       "deal_price": "來回 NT$7,211",
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+MFM+on+2027-03-01",
       "expire_text": "參考出發：2027-03-01｜查價日：2026-12-22",
-      "source_note": "反向旅遊第 7 名（便宜＋好天氣 68.3 分）：未來 14 天（2026-12-23～2027-01-05）有 14/14 天降雨率 ≤30%，均溫 11.7–18.2°C；直飛（JX）。追蹤狀態：追蹤中（累積第 5 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 7 名（便宜＋好天氣 68.1 分）：未來 14 天（2026-12-23～2027-01-05）有 14/14 天降雨率 ≤30%，均溫 11.7–18.2°C；直飛（JX）。追蹤狀態：追蹤中（累積第 5 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
-      "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-03-01）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 8%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 68.3 分 · 追蹤中（無歷史統計極端值宣稱）",
+      "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-03-01）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 9%）",
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 68.1 分 · 追蹤中（無歷史統計極端值宣稱）",
       "direct_claim": true,
       "action_type": "direct_link"
     },
     {
       "id": "travel-tpe-kix",
-      "title": "#8 TPE→KIX 大阪關西（日本）｜未來14天均雨率 30% · 2–9°C",
+      "title": "#8 TPE→KIX 大阪關西（日本）｜未來14天均雨率 32% · 2–9°C",
       "category": "travel",
       "original_price": null,
       "deal_price": "來回 NT$8,156",
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+KIX+on+2027-02-10",
       "expire_text": "參考出發：2027-02-10｜查價日：2026-12-22",
-      "source_note": "反向旅遊第 8 名（便宜＋好天氣 47.7 分）：未來 14 天（2026-12-23～2027-01-05）有 10/14 天降雨率 ≤30%，均溫 1.9–8.9°C；直飛（GK）。追蹤狀態：追蹤中（累積第 5 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 8 名（便宜＋好天氣 47.2 分）：未來 14 天（2026-12-23～2027-01-05）有 10/14 天降雨率 ≤30%，均溫 1.9–9.0°C；直飛（GK）。追蹤狀態：追蹤中（累積第 5 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
-      "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-02-10）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 30%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 47.7 分 · 追蹤中（無歷史統計極端值宣稱）",
+      "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-02-10）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 32%）",
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 47.2 分 · 追蹤中（無歷史統計極端值宣稱）",
       "direct_claim": true,
       "action_type": "direct_link"
     },
     {
       "id": "travel-tpe-nrt",
-      "title": "#9 TPE→NRT 東京成田（日本）｜未來14天均雨率 25% · -0–9°C",
+      "title": "#9 TPE→NRT 東京成田（日本）｜未來14天均雨率 23% · -0–8°C",
       "category": "travel",
       "original_price": null,
       "deal_price": "來回 NT$8,382",
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+NRT+on+2027-03-15",
       "expire_text": "參考出發：2027-03-15｜查價日：2026-12-22",
-      "source_note": "反向旅遊第 9 名（便宜＋好天氣 46.9 分）：未來 14 天（2026-12-23～2027-01-05）有 11/14 天降雨率 ≤30%，均溫 -0.2–8.7°C；直飛（TR）。追蹤狀態：追蹤中（累積第 7 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 9 名（便宜＋好天氣 47.2 分）：未來 14 天（2026-12-23～2027-01-05）有 11/14 天降雨率 ≤30%，均溫 -0.1–8.5°C；直飛（TR）。追蹤狀態：追蹤中（累積第 7 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
-      "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-03-15）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 25%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 46.9 分 · 追蹤中（無歷史統計極端值宣稱）",
+      "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-03-15）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 23%）",
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 47.2 分 · 追蹤中（無歷史統計極端值宣稱）",
       "direct_claim": true,
       "action_type": "direct_link"
     },
     {
       "id": "travel-khh-kix",
-      "title": "#10 KHH→KIX 大阪關西（日本）｜未來14天均雨率 30% · 2–9°C",
+      "title": "#10 KHH→KIX 大阪關西（日本）｜未來14天均雨率 32% · 2–9°C",
       "category": "travel",
       "original_price": null,
       "deal_price": "來回 NT$10,838",
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+KHH+to+KIX+on+2027-01-22",
       "expire_text": "參考出發：2027-01-22｜查價日：2026-12-22",
-      "source_note": "反向旅遊第 10 名（便宜＋好天氣 25.4 分）：未來 14 天（2026-12-23～2027-01-05）有 10/14 天降雨率 ≤30%，均溫 1.9–8.9°C；轉機 1 次（UO）。追蹤狀態：追蹤中（累積第 4 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 10 名（便宜＋好天氣 24.9 分）：未來 14 天（2026-12-23～2027-01-05）有 10/14 天降雨率 ≤30%，均溫 1.9–9.0°C；轉機 1 次（UO）。追蹤狀態：追蹤中（累積第 4 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
-      "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-01-22）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 30%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 25.4 分 · 追蹤中（無歷史統計極端值宣稱）",
+      "baseline_note": "機票參考價：Aviasales Data API（查價日 2026-12-22，出發 2027-01-22）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 32%）",
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 24.9 分 · 追蹤中（無歷史統計極端值宣稱）",
       "direct_claim": true,
       "action_type": "direct_link"
     },
@@ -2006,6 +2628,7 @@
       "image": "https://www.gamerpower.com/offers/1b/6b0a0de4276dc.jpg",
       "baseline_note": "基準對照：原價 $6.99，目前限時免費",
       "filter_pass": "PC, Itch.io 正版限免 · 依熱門度排序",
+      "expires_at": "2026-12-31",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -2030,6 +2653,7 @@
       "image": "https://www.gamerpower.com/offers/1b/6b1a056d75138.jpg",
       "baseline_note": "基準對照：原價 $4.99，目前限時免費",
       "filter_pass": "PC, Epic Games Store 正版限免 · 依熱門度排序",
+      "expires_at": "2027-01-09",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -2054,30 +2678,7 @@
       "image": "https://www.gamerpower.com/offers/1b/6b1a077733ee3.jpg",
       "baseline_note": "基準對照：原價 $4.99，目前限時免費",
       "filter_pass": "PC, Epic Games Store 正版限免 · 依熱門度排序",
-      "deal_tags": [
-        {
-          "label": "免費拿",
-          "tone": "free",
-          "basis": "100% 免費領取（免付費）"
-        }
-      ],
-      "direct_claim": true,
-      "action_type": "direct_link"
-    },
-    {
-      "id": "gamerpower-3878",
-      "title": "TTPK (Stove)（限時免費遊戲）",
-      "category": "game_code",
-      "original_price": "$2.99",
-      "deal_price": "免費",
-      "code": null,
-      "url": "https://www.gamerpower.com/open/ttpk-stove-giveaway",
-      "expire_text": "截止：2026-12-22 23:59:00",
-      "source_note": "PC 限免，點進去照步驟領取入庫，領了就是你的。",
-      "pinned": false,
-      "image": "https://www.gamerpower.com/offers/1b/6b1a0b99b867e.jpg",
-      "baseline_note": "基準對照：原價 $2.99，目前限時免費",
-      "filter_pass": "PC 正版限免 · 依熱門度排序",
+      "expires_at": "2027-01-09",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -2102,6 +2703,7 @@
       "image": "https://www.gamerpower.com/offers/1b/6b207153c5fa5.jpg",
       "baseline_note": "基準對照：原價 $4.99，目前限時免費",
       "filter_pass": "PC, Epic Games Store 正版限免 · 依熱門度排序",
+      "expires_at": "2026-12-31",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -2111,6 +2713,203 @@
       ],
       "direct_claim": true,
       "action_type": "direct_link"
+    },
+    {
+      "id": "gamerpower-3887",
+      "title": "Courier of the Dead (Epic Games)（限時免費遊戲）",
+      "category": "game_code",
+      "original_price": "$6.99",
+      "deal_price": "免費",
+      "code": null,
+      "url": "https://www.gamerpower.com/open/courier-of-the-dead-epic-games-giveaway",
+      "expire_text": "截止：2027-01-03 23:59:00",
+      "source_note": "PC, Epic Games Store 限免，點進去照步驟領取入庫，領了就是你的。",
+      "pinned": false,
+      "image": "https://www.gamerpower.com/offers/1b/6b21cfbee416f.jpg",
+      "baseline_note": "基準對照：原價 $6.99，目前限時免費",
+      "filter_pass": "PC, Epic Games Store 正版限免 · 依熱門度排序",
+      "expires_at": "2027-01-03",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "100% 免費領取（免付費）"
+        }
+      ],
+      "direct_claim": true,
+      "action_type": "direct_link"
+    },
+    {
+      "id": "gamerpower-3906",
+      "title": "Dungeon Clawler (Epic Games)（限時免費遊戲）",
+      "category": "game_code",
+      "original_price": "$14.99",
+      "deal_price": "免費",
+      "code": null,
+      "url": "https://www.gamerpower.com/open/dungeon-clawler-epic-games-giveaway",
+      "expire_text": "截止：2026-12-23 23:59:00",
+      "source_note": "PC, Epic Games Store 限免，點進去照步驟領取入庫，領了就是你的。",
+      "pinned": false,
+      "image": "https://www.gamerpower.com/offers/1b/6b2a9f4876bde.jpg",
+      "baseline_note": "基準對照：原價 $14.99，目前限時免費",
+      "filter_pass": "PC, Epic Games Store 正版限免 · 依熱門度排序",
+      "expires_at": "2026-12-23",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "100% 免費領取（免付費）"
+        }
+      ],
+      "direct_claim": true,
+      "action_type": "direct_link"
+    },
+    {
+      "id": "gamerpower-3446",
+      "title": "GigaBash (Stove)（限時免費遊戲）",
+      "category": "game_code",
+      "original_price": "$24.99",
+      "deal_price": "免費",
+      "code": null,
+      "url": "https://www.gamerpower.com/open/gigabash-pc-giveaway",
+      "expire_text": "限時領取，領完／到期為止",
+      "source_note": "PC 限免，點進去照步驟領取入庫，領了就是你的。",
+      "pinned": false,
+      "image": "https://www.gamerpower.com/offers/1b/69567c4ee0fa3.jpg",
+      "baseline_note": "基準對照：原價 $24.99，目前限時免費",
+      "filter_pass": "PC 正版限免 · 依熱門度排序",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "100% 免費領取（免付費）"
+        }
+      ],
+      "direct_claim": true,
+      "action_type": "direct_link"
+    },
+    {
+      "id": "gamerpower-3716",
+      "title": "Dwarven Realms (Steam) Key（限時免費遊戲）",
+      "category": "game_code",
+      "original_price": "$9.99",
+      "deal_price": "免費",
+      "code": null,
+      "url": "https://www.gamerpower.com/open/dwarven-realms-steam-key-giveaway",
+      "expire_text": "限時領取，領完／到期為止",
+      "source_note": "PC, Steam 限免，點進去照步驟領取入庫，領了就是你的。",
+      "pinned": false,
+      "image": "https://www.gamerpower.com/offers/1b/6a59119a8eb8d.jpg",
+      "baseline_note": "基準對照：原價 $9.99，目前限時免費",
+      "filter_pass": "PC, Steam 正版限免 · 依熱門度排序",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "100% 免費領取（免付費）"
+        }
+      ],
+      "direct_claim": true,
+      "action_type": "direct_link"
+    },
+    {
+      "id": "gamerpower-2204",
+      "title": "Dual Chroma: Academy Carols (itch.io)（限時免費遊戲）",
+      "category": "game_code",
+      "original_price": "$2.00",
+      "deal_price": "免費",
+      "code": null,
+      "url": "https://www.gamerpower.com/open/dual-chroma-academy-carols-itch-io-giveaway",
+      "expire_text": "限時領取，領完／到期為止",
+      "source_note": "PC, Itch.io, 免 DRM 版 限免，點進去照步驟領取入庫，領了就是你的。",
+      "pinned": false,
+      "image": "https://www.gamerpower.com/offers/1b/63c6f67bb9c8b.jpg",
+      "baseline_note": "基準對照：原價 $2.00，目前限時免費",
+      "filter_pass": "PC, Itch.io, 免 DRM 版 正版限免 · 依熱門度排序",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "100% 免費領取（免付費）"
+        }
+      ],
+      "direct_claim": true,
+      "action_type": "direct_link"
+    },
+    {
+      "id": "gamerpower-1482",
+      "title": "Will Glow the Wisp (itchio)（限時免費遊戲）",
+      "category": "game_code",
+      "original_price": "$2.99",
+      "deal_price": "免費",
+      "code": null,
+      "url": "https://www.gamerpower.com/open/will-glow-the-wisp-itchio",
+      "expire_text": "截止：2027-01-05 23:59:59",
+      "source_note": "PC, Itch.io, 免 DRM 版 限免，點進去照步驟領取入庫，領了就是你的。",
+      "pinned": false,
+      "image": "https://www.gamerpower.com/offers/1b/626ffdf25e02f.jpg",
+      "baseline_note": "基準對照：原價 $2.99，目前限時免費",
+      "filter_pass": "PC, Itch.io, 免 DRM 版 正版限免 · 依熱門度排序",
+      "expires_at": "2027-01-05",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "100% 免費領取（免付費）"
+        }
+      ],
+      "direct_claim": true,
+      "action_type": "direct_link"
+    },
+    {
+      "id": "gamerpower-3316",
+      "title": "Leaper (IndieGala)（限時免費遊戲）",
+      "category": "game_code",
+      "original_price": "$4.99",
+      "deal_price": "免費",
+      "code": null,
+      "url": "https://www.gamerpower.com/open/leaper-pc-giveaway",
+      "expire_text": "限時領取，領完／到期為止",
+      "source_note": "PC, 免 DRM 版 限免，點進去照步驟領取入庫，領了就是你的。",
+      "pinned": false,
+      "image": "https://www.gamerpower.com/offers/1b/68e6513c31514.jpg",
+      "baseline_note": "基準對照：原價 $4.99，目前限時免費",
+      "filter_pass": "PC, 免 DRM 版 正版限免 · 依熱門度排序",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "100% 免費領取（免付費）"
+        }
+      ],
+      "direct_claim": true,
+      "action_type": "direct_link"
+    },
+    {
+      "id": "ptt-steam-1797965656-0E3",
+      "title": "Dungeon Clawler (Epic)（PTT Steam 限免）",
+      "category": "game_code",
+      "original_price": null,
+      "deal_price": "免費",
+      "code": null,
+      "url": "https://store.epicgames.com/p/dungeon-clawler-e9f16f",
+      "expire_text": "發佈：2026-12-23，限時領取（點擊確認是否仍在活動期）",
+      "source_note": "來源：PTT Steam 板 12/23 情報，已直達官方領取頁。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "PTT Steam 近期 [限免] · 過濾已結束推文",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "published_at": "2026-12-23",
+      "source_platform": "PTT Steam",
+      "checked_at": "2026-12-23T13:08:39+08:00",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "100% 免費領取（免付費）"
+        }
+      ]
     },
     {
       "id": "game-redeem-ptt-hkrpg-redvelvetfr1",
@@ -2129,7 +2928,7 @@
       "direct_claim": true,
       "published_at": "2026-12-12",
       "source_platform": "PTT miHoYo",
-      "checked_at": "2026-12-23T10:46:56+08:00",
+      "checked_at": "2026-12-23T13:08:42+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 REDVELVETFR1 並前往領取頁貼上使用。"
     },
     {
@@ -2149,7 +2948,7 @@
       "direct_claim": true,
       "published_at": "2026-12-12",
       "source_platform": "PTT miHoYo",
-      "checked_at": "2026-12-23T10:46:56+08:00",
+      "checked_at": "2026-12-23T13:08:42+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 2026HYFXOXO 並前往領取頁貼上使用。"
     },
     {
@@ -2169,7 +2968,7 @@
       "direct_claim": true,
       "published_at": "2026-12-12",
       "source_platform": "PTT miHoYo",
-      "checked_at": "2026-12-23T10:46:56+08:00",
+      "checked_at": "2026-12-23T13:08:42+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 7B4VU9SSYEVT 並前往領取頁貼上使用。"
     },
     {
@@ -2190,7 +2989,7 @@
       "direct_claim": true,
       "published_at": "2026-12-11",
       "source_platform": "PTT miHoYo",
-      "checked_at": "2026-12-23T10:46:56+08:00",
+      "checked_at": "2026-12-23T13:08:42+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 PTPLCOZYGIFT 並前往領取頁貼上使用。"
     },
     {
@@ -2210,7 +3009,7 @@
       "direct_claim": true,
       "published_at": "2026-12-08",
       "source_platform": "PTT miHoYo",
-      "checked_at": "2026-12-23T10:46:56+08:00",
+      "checked_at": "2026-12-23T13:08:42+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 PJ2KEBRAYSRM 並前往領取頁貼上使用。"
     },
     {
@@ -2230,7 +3029,7 @@
       "direct_claim": true,
       "published_at": "2026-12-08",
       "source_platform": "PTT miHoYo",
-      "checked_at": "2026-12-23T10:46:56+08:00",
+      "checked_at": "2026-12-23T13:08:42+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 BDDXLL2RKD9S 並前往領取頁貼上使用。"
     },
     {
@@ -2250,7 +3049,7 @@
       "direct_claim": true,
       "published_at": "2026-12-08",
       "source_platform": "PTT miHoYo",
-      "checked_at": "2026-12-23T10:46:56+08:00",
+      "checked_at": "2026-12-23T13:08:42+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 POYMANSXF877 並前往領取頁貼上使用。"
     },
     {
@@ -2270,7 +3069,7 @@
       "direct_claim": true,
       "published_at": "2026-12-01",
       "source_platform": "PTT miHoYo",
-      "checked_at": "2026-12-23T10:46:56+08:00",
+      "checked_at": "2026-12-23T13:08:42+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 ZZZ34SUNBRINGER 並前往領取頁貼上使用。"
     },
     {
@@ -2290,7 +3089,7 @@
       "direct_claim": true,
       "published_at": "2026-12-01",
       "source_platform": "PTT miHoYo",
-      "checked_at": "2026-12-23T10:46:56+08:00",
+      "checked_at": "2026-12-23T13:08:42+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 ZZZHSRCOLLAB 並前往領取頁貼上使用。"
     },
     {
@@ -2310,7 +3109,7 @@
       "direct_claim": true,
       "published_at": "2026-12-01",
       "source_platform": "PTT miHoYo",
-      "checked_at": "2026-12-23T10:46:56+08:00",
+      "checked_at": "2026-12-23T13:08:42+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 HOLLOWRUN34 並前往領取頁貼上使用。"
     },
     {
@@ -2330,7 +3129,7 @@
       "direct_claim": true,
       "published_at": "2026-12-01",
       "source_platform": "PTT miHoYo",
-      "checked_at": "2026-12-23T10:46:56+08:00",
+      "checked_at": "2026-12-23T13:08:42+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 LEVELUP34 並前往領取頁貼上使用。"
     },
     {
@@ -2350,7 +3149,7 @@
       "direct_claim": true,
       "published_at": "2026-12-01",
       "source_platform": "PTT miHoYo",
-      "checked_at": "2026-12-23T10:46:56+08:00",
+      "checked_at": "2026-12-23T13:08:42+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 INKSHIFT34 並前往領取頁貼上使用。"
     },
     {
@@ -2370,7 +3169,7 @@
       "direct_claim": true,
       "published_at": "2026-12-23",
       "source_platform": "巴哈姆特",
-      "checked_at": "2026-12-23T10:47:17+08:00"
+      "checked_at": "2026-12-23T13:09:08+08:00"
     },
     {
       "id": "game-redeem-baha-36730-10120",
@@ -2389,7 +3188,26 @@
       "direct_claim": true,
       "published_at": "2026-12-23",
       "source_platform": "巴哈姆特",
-      "checked_at": "2026-12-23T10:47:17+08:00"
+      "checked_at": "2026-12-23T13:09:08+08:00"
+    },
+    {
+      "id": "game-redeem-baha-74934-8166",
+      "title": "鳴潮｜【非一次性兌換碼！】鳴潮「非一次性」兌換碼分享串！非一次性！很重要說三次 (12/22更新)",
+      "category": "game_redeem",
+      "original_price": null,
+      "deal_price": "看原串",
+      "code": null,
+      "url": "https://forum.gamer.com.tw/C.php?bsn=74934&snA=8166&tnum=1064",
+      "expire_text": "期限未明（點擊看巴哈原串）",
+      "source_note": "巴哈姆特 B.php 列表標題（robots.txt 允許），未抓內文，點擊直達原串。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "巴哈姆特列表標題 · robots.txt 合規低頻抓取",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "published_at": "2026-12-23",
+      "source_platform": "巴哈姆特",
+      "checked_at": "2026-12-23T13:09:08+08:00"
     },
     {
       "id": "game-redeem-genshin-tsaritsascalltoarms",
@@ -2407,7 +3225,7 @@
       "action_type": "copy_and_open",
       "direct_claim": true,
       "source_platform": "原神 官方",
-      "checked_at": "2026-12-23T10:47:19+08:00",
+      "checked_at": "2026-12-23T13:09:15+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 TSARITSASCALLTOARMS 並前往領取頁貼上使用。"
     },
     {
@@ -2426,7 +3244,7 @@
       "action_type": "copy_and_open",
       "direct_claim": true,
       "source_platform": "原神 官方",
-      "checked_at": "2026-12-23T10:47:19+08:00",
+      "checked_at": "2026-12-23T13:09:15+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 QYJWFB784MFL 並前往領取頁貼上使用。"
     },
     {
@@ -2445,7 +3263,7 @@
       "action_type": "copy_and_open",
       "direct_claim": true,
       "source_platform": "崩壞：星穹鐵道 官方",
-      "checked_at": "2026-12-23T10:47:19+08:00",
+      "checked_at": "2026-12-23T13:09:15+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 OMEGA 並前往領取頁貼上使用。"
     },
     {
@@ -2464,7 +3282,7 @@
       "action_type": "copy_and_open",
       "direct_claim": true,
       "source_platform": "崩壞：星穹鐵道 官方",
-      "checked_at": "2026-12-23T10:47:19+08:00",
+      "checked_at": "2026-12-23T13:09:15+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 CREATIONNYMPH 並前往領取頁貼上使用。"
     },
     {
@@ -2483,7 +3301,7 @@
       "action_type": "copy_and_open",
       "direct_claim": true,
       "source_platform": "崩壞：星穹鐵道 官方",
-      "checked_at": "2026-12-23T10:47:19+08:00",
+      "checked_at": "2026-12-23T13:09:15+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 FAREWELL 並前往領取頁貼上使用。"
     },
     {
@@ -2502,7 +3320,7 @@
       "action_type": "copy_and_open",
       "direct_claim": true,
       "source_platform": "崩壞：星穹鐵道 官方",
-      "checked_at": "2026-12-23T10:47:19+08:00",
+      "checked_at": "2026-12-23T13:09:15+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 IFYOUAREREADINGTHIS 並前往領取頁貼上使用。"
     },
     {
@@ -2521,7 +3339,7 @@
       "action_type": "copy_and_open",
       "direct_claim": true,
       "source_platform": "絕區零 官方",
-      "checked_at": "2026-12-23T10:47:19+08:00",
+      "checked_at": "2026-12-23T13:09:15+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 RETURN2ZZZ 並前往領取頁貼上使用。"
     },
     {
@@ -2540,7 +3358,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "GamerPower 虛寶",
-      "checked_at": "2026-12-23T10:47:19+08:00"
+      "checked_at": "2026-12-23T13:09:15+08:00"
     },
     {
       "id": "game-redeem-gp-5",
@@ -2558,7 +3376,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "GamerPower 虛寶",
-      "checked_at": "2026-12-23T10:47:19+08:00"
+      "checked_at": "2026-12-23T13:09:15+08:00"
     },
     {
       "id": "game-redeem-gp-6",
@@ -2576,7 +3394,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "GamerPower 虛寶",
-      "checked_at": "2026-12-23T10:47:19+08:00"
+      "checked_at": "2026-12-23T13:09:15+08:00"
     },
     {
       "id": "game-redeem-gp-7",
@@ -2594,7 +3412,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "GamerPower 虛寶",
-      "checked_at": "2026-12-23T10:47:19+08:00"
+      "checked_at": "2026-12-23T13:09:15+08:00"
     },
     {
       "id": "game-redeem-gp-2823",
@@ -2612,7 +3430,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "GamerPower 虛寶",
-      "checked_at": "2026-12-23T10:47:19+08:00"
+      "checked_at": "2026-12-23T13:09:15+08:00"
     },
     {
       "id": "game-redeem-gp-3592",
@@ -2630,7 +3448,188 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "GamerPower 虛寶",
-      "checked_at": "2026-12-23T10:47:19+08:00"
+      "checked_at": "2026-12-23T13:09:15+08:00"
+    },
+    {
+      "id": "game-redeem-gp-9",
+      "title": "Free Rocket League Codes（遊戲虛寶／序號禮包）",
+      "category": "game_redeem",
+      "original_price": null,
+      "deal_price": "免費禮包",
+      "code": null,
+      "url": "https://www.gamerpower.com/open/free-rocket-league-codes",
+      "expire_text": "限時領取，領完／到期為止",
+      "source_note": "PC, Playstation 4, Xbox One DLC 免費虛寶／序號禮包，點進去照步驟領取。",
+      "pinned": false,
+      "image": "https://www.gamerpower.com/offers/1/5ec53f97228a6.jpg",
+      "filter_pass": "PC, Playstation 4, Xbox One 虛寶／序號禮包 · GamerPower 熱門排序",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "source_platform": "GamerPower 虛寶",
+      "checked_at": "2026-12-23T13:09:15+08:00"
+    },
+    {
+      "id": "game-redeem-gp-3849",
+      "title": "Kettlebell: Inferno Hotel Afterimage Effect Key（遊戲虛寶／序號禮包）",
+      "category": "game_redeem",
+      "original_price": null,
+      "deal_price": "免費禮包",
+      "code": null,
+      "url": "https://www.gamerpower.com/open/kettlebell-inferno-hotel-afterimage-effect-key-giveaway",
+      "expire_text": "限時領取，領完／到期為止",
+      "source_note": "PC DLC 免費虛寶／序號禮包，點進去照步驟領取。",
+      "pinned": false,
+      "image": "https://www.gamerpower.com/offers/1b/6af362798d714.jpg",
+      "filter_pass": "PC 虛寶／序號禮包 · GamerPower 熱門排序",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "source_platform": "GamerPower 虛寶",
+      "checked_at": "2026-12-23T13:09:15+08:00"
+    },
+    {
+      "id": "game-redeem-gp-1546",
+      "title": "Dead by Daylight 100k Bloodpoints Key（遊戲虛寶／序號禮包）",
+      "category": "game_redeem",
+      "original_price": null,
+      "deal_price": "免費禮包",
+      "code": null,
+      "url": "https://www.gamerpower.com/open/dead-by-daylight-100k-bloodpoints-key-giveaway",
+      "expire_text": "截止：2026-12-31 23:59:59",
+      "source_note": "PC DLC 免費虛寶／序號禮包，點進去照步驟領取。",
+      "pinned": false,
+      "image": "https://www.gamerpower.com/offers/1b/62ab8480b0e8f.jpg",
+      "filter_pass": "PC 虛寶／序號禮包 · GamerPower 熱門排序",
+      "action_type": "direct_link",
+      "expires_at": "2026-12-31",
+      "direct_claim": true,
+      "source_platform": "GamerPower 虛寶",
+      "checked_at": "2026-12-23T13:09:15+08:00"
+    },
+    {
+      "id": "game-redeem-gp-14",
+      "title": "Free MTG: Arena Codes（遊戲虛寶／序號禮包）",
+      "category": "game_redeem",
+      "original_price": null,
+      "deal_price": "免費禮包",
+      "code": null,
+      "url": "https://www.gamerpower.com/open/free-mtg-arena-codes",
+      "expire_text": "限時領取，領完／到期為止",
+      "source_note": "PC DLC 免費虛寶／序號禮包，點進去照步驟領取。",
+      "pinned": false,
+      "image": "https://www.gamerpower.com/offers/1b/5ec55592ed50b.jpg",
+      "filter_pass": "PC 虛寶／序號禮包 · GamerPower 熱門排序",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "source_platform": "GamerPower 虛寶",
+      "checked_at": "2026-12-23T13:09:15+08:00"
+    },
+    {
+      "id": "game-redeem-gp-2318",
+      "title": "Dinogen Online Survival Bundle Key（遊戲虛寶／序號禮包）",
+      "category": "game_redeem",
+      "original_price": null,
+      "deal_price": "免費禮包",
+      "code": null,
+      "url": "https://www.gamerpower.com/open/dinogen-online-survival-bundle-key-giveaway",
+      "expire_text": "限時領取，領完／到期為止",
+      "source_note": "PC DLC 免費虛寶／序號禮包，點進去照步驟領取。",
+      "pinned": false,
+      "image": "https://www.gamerpower.com/offers/1b/643082d312595.jpg",
+      "filter_pass": "PC 虛寶／序號禮包 · GamerPower 熱門排序",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "source_platform": "GamerPower 虛寶",
+      "checked_at": "2026-12-23T13:09:15+08:00"
+    },
+    {
+      "id": "game-redeem-gp-3086",
+      "title": "3on3 FreeStyle: Beginner's Starter Kit (Steam)（遊戲虛寶／序號禮包）",
+      "category": "game_redeem",
+      "original_price": null,
+      "deal_price": "免費禮包",
+      "code": null,
+      "url": "https://www.gamerpower.com/open/3on3-freestyle-beginner-s-starter-kit-steam-giveaway",
+      "expire_text": "限時領取，領完／到期為止",
+      "source_note": "PC, Steam DLC 免費虛寶／序號禮包，點進去照步驟領取。",
+      "pinned": false,
+      "image": "https://www.gamerpower.com/offers/1b/67b5dc10c00d3.jpg",
+      "filter_pass": "PC, Steam 虛寶／序號禮包 · GamerPower 熱門排序",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "source_platform": "GamerPower 虛寶",
+      "checked_at": "2026-12-23T13:09:15+08:00"
+    },
+    {
+      "id": "game-redeem-gp-16",
+      "title": "Collective Free Hero Skin Key（遊戲虛寶／序號禮包）",
+      "category": "game_redeem",
+      "original_price": null,
+      "deal_price": "免費禮包",
+      "code": null,
+      "url": "https://www.gamerpower.com/open/collective-free-hero-skin-key",
+      "expire_text": "限時領取，領完／到期為止",
+      "source_note": "PC DLC 免費虛寶／序號禮包，點進去照步驟領取。",
+      "pinned": false,
+      "image": "https://www.gamerpower.com/offers/1b/5ec614b0bde18.jpg",
+      "filter_pass": "PC 虛寶／序號禮包 · GamerPower 熱門排序",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "source_platform": "GamerPower 虛寶",
+      "checked_at": "2026-12-23T13:09:15+08:00"
+    },
+    {
+      "id": "game-redeem-gp-785",
+      "title": "Magic: The Gathering Arena - 5 Card Sleeves（遊戲虛寶／序號禮包）",
+      "category": "game_redeem",
+      "original_price": null,
+      "deal_price": "免費禮包",
+      "code": null,
+      "url": "https://www.gamerpower.com/open/magic-the-gathering-arena-5-card-sleeves",
+      "expire_text": "限時領取，領完／到期為止",
+      "source_note": "PC DLC 免費虛寶／序號禮包，點進去照步驟領取。",
+      "pinned": false,
+      "image": "https://www.gamerpower.com/offers/1b/6060897e655b5.jpg",
+      "filter_pass": "PC 虛寶／序號禮包 · GamerPower 熱門排序",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "source_platform": "GamerPower 虛寶",
+      "checked_at": "2026-12-23T13:09:15+08:00"
+    },
+    {
+      "id": "game-redeem-gp-2835",
+      "title": "EVERSPACE 2 Decal DLC Steam Key（遊戲虛寶／序號禮包）",
+      "category": "game_redeem",
+      "original_price": null,
+      "deal_price": "免費禮包",
+      "code": null,
+      "url": "https://www.gamerpower.com/open/everspace-2-decal-dlc-steam-key-giveaway",
+      "expire_text": "限時領取，領完／到期為止",
+      "source_note": "PC, Steam DLC 免費虛寶／序號禮包，點進去照步驟領取。",
+      "pinned": false,
+      "image": "https://www.gamerpower.com/offers/1b/662fe7544661a.jpg",
+      "filter_pass": "PC, Steam 虛寶／序號禮包 · GamerPower 熱門排序",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "source_platform": "GamerPower 虛寶",
+      "checked_at": "2026-12-23T13:09:15+08:00"
+    },
+    {
+      "id": "game-redeem-gp-1812",
+      "title": "Untrusted Starter Pack Key（遊戲虛寶／序號禮包）",
+      "category": "game_redeem",
+      "original_price": null,
+      "deal_price": "免費禮包",
+      "code": null,
+      "url": "https://www.gamerpower.com/open/untrusted-starter-pack-key-giveaway",
+      "expire_text": "限時領取，領完／到期為止",
+      "source_note": "PC DLC 免費虛寶／序號禮包，點進去照步驟領取。",
+      "pinned": false,
+      "image": "https://www.gamerpower.com/offers/1b/62fa8b140e8dd.jpg",
+      "filter_pass": "PC 虛寶／序號禮包 · GamerPower 熱門排序",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "source_platform": "GamerPower 虛寶",
+      "checked_at": "2026-12-23T13:09:15+08:00"
     },
     {
       "id": "cheapshark-165849",
@@ -2641,19 +3640,12 @@
       "code": null,
       "url": "https://www.cheapshark.com/redirect?dealID=tbfhAnpKWgIw3AyPA%252BDmIaYpwSY8JzEReS2X69F3zo4%253D",
       "expire_text": "GameBillet 特價中，折扣隨時結束",
-      "source_note": "折扣 -92%，Steam 好評 79%，GameBillet 領取。（今日有標價折扣池共 5 筆，折扣 92.1% 達前 10% 門檻）",
+      "source_note": "折扣 -92%，Steam 好評 79%，GameBillet 領取。",
       "pinned": false,
       "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/75825/capsule_231x87.jpg?t=1705948029",
       "anomaly_badge": "🚨 史詩級異常低價",
       "baseline_note": "基準對照：原價 US$74.99，CheapShark 實測歷史低價 US$2.81（目前 -92%）",
       "filter_pass": "Steam 13,116 則評價 · 好評 79% · 折扣 ≥85%",
-      "deal_tags": [
-        {
-          "label": "🔥 今日池前10%折扣",
-          "tone": "fire",
-          "basis": "今日有標價折扣池共 5 筆，本則折扣 92.1% 達前 10% 門檻（≥ 92.1%）"
-        }
-      ],
       "direct_claim": true,
       "action_type": "direct_link"
     },
@@ -2671,7 +3663,7 @@
       "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/785847/capsule_231x87.jpg?t=1698432746",
       "anomaly_badge": "🏆 史低價 · 史詩級異常低價",
       "baseline_note": "基準對照：原價 US$69.99，CheapShark 實測歷史低價 US$5.77（目前 -92%）",
-      "filter_pass": "Steam 38,786 則評價 · 好評 90% · 折扣 ≥85%",
+      "filter_pass": "Steam 38,785 則評價 · 好評 90% · 折扣 ≥85%",
       "direct_claim": true,
       "action_type": "direct_link"
     },
@@ -2696,7 +3688,7 @@
       ],
       "anomaly_badge": "🚨 史詩級異常低價",
       "baseline_note": "基準對照：原價 US$69.99，CheapShark 實測歷史低價 US$5.59（目前 -92%）",
-      "filter_pass": "Steam 154,343 則評價 · 好評 90% · 折扣 ≥85%",
+      "filter_pass": "Steam 154,350 則評價 · 好評 90% · 折扣 ≥85%",
       "direct_claim": true,
       "action_type": "direct_link"
     },
@@ -2714,7 +3706,7 @@
       "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/1150220/a0ced8851916c07adebcaff392330545e078fe1d/capsule_231x87.jpg?t=1738590604",
       "anomaly_badge": "🚨 史詩級異常低價",
       "baseline_note": "基準對照：原價 US$69.99，CheapShark 實測歷史低價 US$6.09（目前 -90%）",
-      "filter_pass": "Steam 169,344 則評價 · 好評 79% · 折扣 ≥85%",
+      "filter_pass": "Steam 169,368 則評價 · 好評 79% · 折扣 ≥85%",
       "direct_claim": true,
       "action_type": "direct_link"
     },
@@ -2732,7 +3724,25 @@
       "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1677350/capsule_231x87.jpg?t=1777395708",
       "anomaly_badge": "🏆 史低價 · 史詩級異常低價",
       "baseline_note": "基準對照：原價 US$69.99，CheapShark 實測歷史低價 US$6.99（目前 -90%）",
-      "filter_pass": "Steam 1,998 則評價 · 好評 55% · 折扣 ≥85%",
+      "filter_pass": "Steam 1,999 則評價 · 好評 55% · 折扣 ≥85%",
+      "direct_claim": true,
+      "action_type": "direct_link"
+    },
+    {
+      "id": "cheapshark-227763",
+      "title": "F.I.S.H.（PC 遊戲特價）",
+      "category": "game_code",
+      "original_price": "US$99.99",
+      "deal_price": "US$9.99",
+      "code": null,
+      "url": "https://www.cheapshark.com/redirect?dealID=6FgBtLeVAhfRHQicVsUlIBV2YA4PmAQMbgcTakTWz3k%253D",
+      "expire_text": "Epic Games Store 特價中，折扣隨時結束",
+      "source_note": "折扣 -90%，Steam 好評 95%，Epic Games Store 領取。",
+      "pinned": false,
+      "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4312850/debd684f836f828c88ac9b9997cc619a16350181/capsule_231x87.jpg?t=1796970338",
+      "anomaly_badge": "🚨 史詩級異常低價",
+      "baseline_note": "基準對照：原價 US$99.99，CheapShark 實測歷史低價 US$3.99（目前 -90%）",
+      "filter_pass": "Steam 970 則評價 · 好評 95% · 折扣 ≥85%",
       "direct_claim": true,
       "action_type": "direct_link"
     },
@@ -2852,6 +3862,75 @@
       "action_type": "direct_link"
     },
     {
+      "id": "gotd-coolmuster-pdf-creator-pro-2-7-3-2",
+      "title": "Coolmuster PDF Creator Pro 2.7.3（每日正版限免軟體）",
+      "category": "app_free",
+      "original_price": null,
+      "deal_price": "限免",
+      "code": null,
+      "url": "https://www.giveawayoftheday.com/coolmuster-pdf-creator-pro-2-7-3-2/",
+      "expire_text": "發佈：2026-12-18，通常 24 小時內限免（點擊確認是否有效）",
+      "source_note": "Giveaway of the Day 每日正版限免軟體，通常僅限 24 小時免費下載啟用，點入依頁內步驟領取。",
+      "pinned": false,
+      "image": "https://giveawayoftheday.com/wp-content/uploads/2024/01/d8b24e5631d3bfc2f0f5b3f57a7c3dfd.png",
+      "filter_pass": "每日正版限免精選最新前 5 筆",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "100% 免費領取（免付費）"
+        }
+      ],
+      "direct_claim": true,
+      "action_type": "direct_link"
+    },
+    {
+      "id": "gotd-softorbits-photo-retoucher-pro-14-10",
+      "title": "SoftOrbits Photo Retoucher Pro 14.10（每日正版限免軟體）",
+      "category": "app_free",
+      "original_price": null,
+      "deal_price": "限免",
+      "code": null,
+      "url": "https://www.giveawayoftheday.com/softorbits-photo-retoucher-pro-14-10/",
+      "expire_text": "發佈：2026-12-17，通常 24 小時內限免（點擊確認是否有效）",
+      "source_note": "Giveaway of the Day 每日正版限免軟體，通常僅限 24 小時免費下載啟用，點入依頁內步驟領取。",
+      "pinned": false,
+      "image": "https://giveawayoftheday.com/wp-content/uploads/2019/09/536ca017f3cd396989f9052acac8a5b3.png",
+      "filter_pass": "每日正版限免精選最新前 5 筆",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "100% 免費領取（免付費）"
+        }
+      ],
+      "direct_claim": true,
+      "action_type": "direct_link"
+    },
+    {
+      "id": "gotd-360-total-security",
+      "title": "360 Total Security 12.0 Premium（每日正版限免軟體）",
+      "category": "app_free",
+      "original_price": null,
+      "deal_price": "限免",
+      "code": null,
+      "url": "https://www.giveawayoftheday.com/360-total-security/",
+      "expire_text": "發佈：2026-12-16，通常 24 小時內限免（點擊確認是否有效）",
+      "source_note": "Giveaway of the Day 每日正版限免軟體，通常僅限 24 小時免費下載啟用，點入依頁內步驟領取。",
+      "pinned": false,
+      "image": "https://giveawayoftheday.com/wp-content/uploads/2026/10/4f1a930f15b577bc31a8e0ec60256174.png",
+      "filter_pass": "每日正版限免精選最新前 5 筆",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "100% 免費領取（免付費）"
+        }
+      ],
+      "direct_claim": true,
+      "action_type": "direct_link"
+    },
+    {
       "id": "sos-free-vcap-downloader-pro-100-discount",
       "title": "VCap Downloader PRO（正版限時免費軟體）",
       "category": "app_free",
@@ -2919,6 +3998,32 @@
       ],
       "direct_claim": true,
       "action_type": "direct_link"
+    },
+    {
+      "id": "bitsdujour-5939b0edfb",
+      "title": "Desktop Notes for PC（正版限時免費軟體）",
+      "category": "app_free",
+      "original_price": null,
+      "deal_price": "限免",
+      "code": null,
+      "url": "https://www.bitsdujour.com/software/desktop-notes",
+      "expire_text": "BitsDuJour 當日 100% 限免（點擊確認倒數）",
+      "source_note": "BitsDuJour 官方 RSS（robots.txt 允許），僅篩 100% 免費正版軟體，領取前請確認授權條款。",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "官方 RSS 僅篩 100% Off · 排除付費折扣與 OS/Office",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "published_at": "2026-12-23",
+      "source_platform": "BitsDuJour",
+      "checked_at": "2026-12-23T13:09:27+08:00",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "100% 免費領取（免付費）"
+        }
+      ]
     },
     {
       "id": "course-ntu-ocw",
@@ -4476,10 +5581,10 @@
       "code": null,
       "url": "https://github.com/tiimgreen/github-cheat-sheet",
       "expire_text": "最後更新 2024-04-15，MIT 授權可商用改造",
-      "source_note": "GitHub 高星 MIT 開源專案（★ 61,146・主要語言：多語言），多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
+      "source_note": "GitHub 高星 MIT 開源專案（★ 61,147・主要語言：多語言），多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
       "image": "https://avatars.githubusercontent.com/u/4130574?v=4",
-      "filter_pass": "★ 61,146 · MIT 授權 · 未封存 · 最後更新 2024-04-15",
+      "filter_pass": "★ 61,147 · MIT 授權 · 未封存 · 最後更新 2024-04-15",
       "direct_claim": true,
       "action_type": "direct_link"
     },
@@ -4614,28 +5719,28 @@
       "published_at": "2026-12-21",
       "mechanism_type": "🪙 隱藏點數／領金",
       "source_platform": "PTT Lifeismoney",
-      "checked_at": "2026-12-23T10:45:39+08:00"
+      "checked_at": "2026-12-23T13:07:26+08:00"
     },
     {
       "id": "infogap-ptt-m-1797925551-a-426",
       "title": "[情報] LG 27G411A 27吋螢幕 2608元",
       "category": "info_gap",
       "original_price": null,
-      "deal_price": "🔥 42 推",
+      "deal_price": "🔥 43 推",
       "code": null,
       "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1797925551.A.426.html",
       "expire_text": "PTT 情報日期：12/22（隨時可能修復／額滿）",
       "source_note": "信息差機制：🚨 錯價／破盤價 · 來源：PTT Lifeismoney，點入確認最新回報與名額。",
       "pinned": false,
       "image": null,
-      "baseline_note": "社群熱度：PTT Lifeismoney 42 推（12/22，未附市價基準）",
-      "filter_pass": "信息差自動分類（🚨 錯價／破盤價）· PTT [情報] 非回文 · 42 推（門檻 ≥10 推）· 近 3 天內",
+      "baseline_note": "社群熱度：PTT Lifeismoney 43 推（12/22，未附市價基準）",
+      "filter_pass": "信息差自動分類（🚨 錯價／破盤價）· PTT [情報] 非回文 · 43 推（門檻 ≥10 推）· 近 3 天內",
       "action_type": "direct_link",
       "direct_claim": true,
       "published_at": "2026-12-22",
       "mechanism_type": "🚨 錯價／破盤價",
       "source_platform": "PTT Lifeismoney",
-      "checked_at": "2026-12-23T10:45:39+08:00"
+      "checked_at": "2026-12-23T13:07:26+08:00"
     },
     {
       "id": "infogap-ptt-m-1797848264-a-32d",
@@ -4656,7 +5761,7 @@
       "published_at": "2026-12-21",
       "mechanism_type": "🪙 隱藏點數／領金",
       "source_platform": "PTT Lifeismoney",
-      "checked_at": "2026-12-23T10:45:39+08:00"
+      "checked_at": "2026-12-23T13:07:26+08:00"
     },
     {
       "id": "infogap-ptt-m-1797783259-a-98f",
@@ -4677,7 +5782,7 @@
       "published_at": "2026-12-21",
       "mechanism_type": "🚨 錯價／破盤價",
       "source_platform": "PTT Lifeismoney",
-      "checked_at": "2026-12-23T10:45:39+08:00"
+      "checked_at": "2026-12-23T13:07:26+08:00"
     },
     {
       "id": "infogap-ptt-m-1797828215-a-5d4",
@@ -4698,7 +5803,7 @@
       "published_at": "2026-12-21",
       "mechanism_type": "⏱️ 限時價差／快閃",
       "source_platform": "PTT Lifeismoney",
-      "checked_at": "2026-12-23T10:45:39+08:00"
+      "checked_at": "2026-12-23T13:07:26+08:00"
     },
     {
       "id": "infogap-ptt-m-1797838803-a-ad5",
@@ -4719,7 +5824,7 @@
       "published_at": "2026-12-21",
       "mechanism_type": "🪙 隱藏點數／領金",
       "source_platform": "PTT Lifeismoney",
-      "checked_at": "2026-12-23T10:45:39+08:00"
+      "checked_at": "2026-12-23T13:07:26+08:00"
     },
     {
       "id": "infogap-ptt-m-1797833965-a-288",
@@ -4740,28 +5845,28 @@
       "published_at": "2026-12-21",
       "mechanism_type": "⏱️ 限時價差／快閃",
       "source_platform": "PTT Lifeismoney",
-      "checked_at": "2026-12-23T10:45:39+08:00"
+      "checked_at": "2026-12-23T13:07:26+08:00"
     },
     {
       "id": "infogap-ptt-m-1797821437-a-f07",
       "title": "[情報] 黑松聖誕老人實習生/line社群集章",
       "category": "info_gap",
       "original_price": null,
-      "deal_price": "🔥 12 推",
+      "deal_price": "🔥 13 推",
       "code": null,
       "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1797821437.A.F07.html",
       "expire_text": "PTT 情報日期：12/21（隨時可能修復／額滿）",
       "source_note": "信息差機制：🪙 隱藏點數／領金 · 來源：PTT Lifeismoney，點入確認最新回報與名額。",
       "pinned": false,
       "image": null,
-      "baseline_note": "社群熱度：PTT Lifeismoney 12 推（12/21，未附市價基準）",
-      "filter_pass": "信息差自動分類（🪙 隱藏點數／領金）· PTT [情報] 非回文 · 12 推（門檻 ≥10 推）· 近 3 天內",
+      "baseline_note": "社群熱度：PTT Lifeismoney 13 推（12/21，未附市價基準）",
+      "filter_pass": "信息差自動分類（🪙 隱藏點數／領金）· PTT [情報] 非回文 · 13 推（門檻 ≥10 推）· 近 3 天內",
       "action_type": "direct_link",
       "direct_claim": true,
       "published_at": "2026-12-21",
       "mechanism_type": "🪙 隱藏點數／領金",
       "source_platform": "PTT Lifeismoney",
-      "checked_at": "2026-12-23T10:45:39+08:00"
+      "checked_at": "2026-12-23T13:07:26+08:00"
     },
     {
       "id": "infogap-ptt-m-1797817377-a-794",
@@ -4782,7 +5887,28 @@
       "published_at": "2026-12-21",
       "mechanism_type": "💳 卡友名額／登錄",
       "source_platform": "PTT Lifeismoney",
-      "checked_at": "2026-12-23T10:45:39+08:00"
+      "checked_at": "2026-12-23T13:07:26+08:00"
+    },
+    {
+      "id": "infogap-ptt-m-1797990265-a-52e",
+      "title": "[情報] 全聯：可樂果mini，巧克力派買一送一",
+      "category": "info_gap",
+      "original_price": null,
+      "deal_price": "🔥 11 推",
+      "code": null,
+      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1797990265.A.52E.html",
+      "expire_text": "PTT 情報日期：12/23（隨時可能修復／額滿）",
+      "source_note": "信息差機制：⏱️ 限時價差／快閃 · 來源：PTT Lifeismoney，點入確認最新回報與名額。",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "社群熱度：PTT Lifeismoney 11 推（12/23，未附市價基準）",
+      "filter_pass": "信息差自動分類（⏱️ 限時價差／快閃）· PTT [情報] 非回文 · 11 推（門檻 ≥10 推）· 近 3 天內",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "published_at": "2026-12-23",
+      "mechanism_type": "⏱️ 限時價差／快閃",
+      "source_platform": "PTT Lifeismoney",
+      "checked_at": "2026-12-23T13:07:26+08:00"
     }
   ]
 }

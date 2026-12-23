@@ -192,13 +192,14 @@ def _fetch_hoyo_game(cfg: dict, checked_at: str) -> list[dict]:
     return items
 
 
-def _fetch_gamerpower_loot(checked_at: str, cap: int = 6) -> list[dict]:
+def _fetch_gamerpower_loot(checked_at: str, cap: int = 16) -> list[dict]:
     resp = requests.get(GAMERPOWER_LOOT_URL, headers=HEADERS, timeout=TIMEOUT)
     resp.raise_for_status()
     data = resp.json()
     if not isinstance(data, list):
         return []
 
+    today_iso = datetime.now(timezone.utc).astimezone().strftime("%Y-%m-%d")
     items: list[dict] = []
     for g in data:
         if not isinstance(g, dict):
@@ -212,6 +213,13 @@ def _fetch_gamerpower_loot(checked_at: str, cap: int = 6) -> list[dict]:
             continue
         worth = str(g.get("worth") or "").strip()
         end = str(g.get("end_date") or "").strip()
+        expires_at = None
+        if end not in ("", "N/A"):
+            m_end = re.match(r"^(\d{4}-\d{2}-\d{2})", end)
+            if m_end:
+                expires_at = m_end.group(1)
+                if expires_at < today_iso:
+                    continue
         expire = "限時領取，領完／到期為止" if end in ("", "N/A") else f"截止：{end}"
         platforms = str(g.get("platforms") or "PC").strip().replace("DRM-Free", "免 DRM 版")
         gtype = str(g.get("type") or "DLC").strip()
@@ -225,6 +233,7 @@ def _fetch_gamerpower_loot(checked_at: str, cap: int = 6) -> list[dict]:
                 "code": None,
                 "url": url,
                 "expire_text": expire,
+                "expires_at": expires_at,
                 "source_note": f"{platforms} {gtype} 免費虛寶／序號禮包，點進去照步驟領取。",
                 "source_platform": "GamerPower 虛寶",
                 "pinned": False,
@@ -254,7 +263,7 @@ def fetch_game_redeem() -> list[dict]:
             errors.append(f"{cfg['zh_name']}: {type(exc).__name__}")
 
     try:
-        out.extend(_fetch_gamerpower_loot(checked_at, cap=6))
+        out.extend(_fetch_gamerpower_loot(checked_at, cap=16))
     except Exception as exc:  # noqa: BLE001
         errors.append(f"GamerPower 虛寶: {type(exc).__name__}")
 

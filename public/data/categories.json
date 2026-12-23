@@ -47,7 +47,7 @@
       "name": "開發者撿漏雷達",
       "short_name": "開發者",
       "subtitle": "free-for.dev 與開源／雲端免費開發資源",
-      "id_prefixes": ["grant-ffd-", "grant-devpost-"],
+      "id_prefixes": ["grant-ffd-", "grant-devpost-", "urgent-dev-"],
       "tone": "slate"
     }
   ],

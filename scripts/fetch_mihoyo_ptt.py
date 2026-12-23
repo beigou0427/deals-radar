@@ -89,6 +89,10 @@ BAHA_BOARDS = [
     {"bsn": 36730, "game": "genshin", "zh_name": "原神"},
     {"bsn": 72822, "game": "hkrpg", "zh_name": "崩壞：星穹鐵道"},
     {"bsn": 74860, "game": "nap", "zh_name": "絕區零"},
+    {"bsn": 74934, "game": "wuwa", "zh_name": "鳴潮"},
+    {"bsn": 36390, "game": "nikke", "zh_name": "勝利女神：妮姬"},
+    {"bsn": 38898, "game": "ba", "zh_name": "蔚藍檔案"},
+    {"bsn": 74604, "game": "endfield", "zh_name": "明日方舟：終末地"},
 ]
 
 TITLE_KEYWORDS = ("兌換碼", "序號", "前瞻", "原石", "星瓊", "菲林", "直播")
@@ -819,7 +823,7 @@ def fetch_ptt_mihoyo_codes(*, max_age_days: int = 25, max_posts: int = 12) -> li
     return out
 
 
-def fetch_bahamut_mihoyo_titles(cap: int = 3) -> list[dict]:
+def fetch_bahamut_mihoyo_titles(cap: int = 8) -> list[dict]:
     """依 robots.txt（僅 Disallow /Bo.php、/embed.php，允許 /B.php）低頻抓列表標題。"""
     now_iso = datetime.now(TPE_TZ).isoformat(timespec="seconds")
     today_iso = datetime.now(TPE_TZ).strftime("%Y-%m-%d")
@@ -848,7 +852,7 @@ def fetch_bahamut_mihoyo_titles(cap: int = 3) -> list[dict]:
             title = html_mod.unescape(re.sub(r"<[^>]+>", "", title_raw)).strip()
             if not title:
                 continue
-            is_code_post = any(k in title for k in ("兌換碼", "序號")) or (
+            is_code_post = any(k in title for k in ("兌換碼", "序號", "禮包碼", "虛寶")) or (
                 "前瞻" in title and any(k in title for k in ("整理", "懶人包", "直播", "獎勵"))
             )
             if not is_code_post:
