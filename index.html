@@ -98,16 +98,30 @@
     opacity: 0;
     pointer-events: none;
   }
+  .killer-radar-card {
+    background-color: #0F172A;
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  @keyframes radar-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.92); }
+  }
+  .radar-dot { animation: radar-pulse 1.8s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    .radar-dot { animation: none !important; }
+  }
 </style>
 </head>
 <body class="min-h-screen text-zinc-900 antialiased">
 
-<!-- 吸頂導航：常駐搜尋列 ＋ 底線主分頁（對標 Dealabs / 什麼值得買 / Slickdeals / DealRadar） -->
+<!-- 吸頂導航：極簡品牌 ＋ 全站搜尋框 -->
 <header class="sticky top-0 z-30 border-b border-zinc-200 bg-white">
   <div class="mx-auto w-full max-w-2xl px-3 sm:max-w-4xl sm:px-4">
-    <!-- Row 1：品牌 ＋ 常駐搜尋列 ＋ 總數/工具 -->
     <div class="flex h-14 items-center gap-2">
-      <button type="button" id="brand-home" class="flex min-h-[40px] shrink-0 items-center gap-1 text-left transition hover:opacity-80" aria-label="回到精選首頁">
+      <button type="button" id="brand-home" class="flex min-h-[40px] shrink-0 items-center gap-1 text-left transition hover:opacity-80" aria-label="回到五雷達總覽首頁">
         <span class="text-lg leading-none">🎯</span>
         <span class="text-[15px] font-extrabold tracking-tight text-zinc-900 sm:text-base">撿漏吧</span>
       </button>
@@ -117,7 +131,7 @@
           <path d="M13.5 13.5L17 17" stroke-linecap="round"></path>
         </svg>
         <input id="search" type="search" inputmode="search" autocomplete="off"
-          placeholder="搜尋貼圖、速食、優惠碼、品牌…"
+          placeholder="搜尋貼圖、速食、優惠碼、遊戲序號…"
           class="h-10 w-full rounded-full border border-zinc-200 bg-zinc-100 pl-9 pr-10 text-[13px] font-medium text-zinc-900 placeholder:text-zinc-400 transition focus:border-orange-500 focus:bg-white focus:outline-none">
         <button id="search-clear" type="button" aria-label="清除搜尋"
           class="absolute right-1 top-1/2 hidden h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-zinc-300/80 text-xs font-bold leading-none text-zinc-700 hover:bg-zinc-400">✕</button>
@@ -127,95 +141,124 @@
         <button type="button" id="desktop-scratch-btn" class="hidden min-h-[36px] items-center rounded-full border border-zinc-200 bg-white px-3 py-1 text-[11.5px] font-semibold text-zinc-700 transition hover:bg-zinc-50 sm:inline-flex">🪙 刮除好價</button>
       </div>
     </div>
-
-    <!-- Row 2：底線主分頁（🔥 精選 / 🎁 免費拿 / 💰 撿便宜 / 🚨 異常神價） -->
-    <nav id="primary-tabs" class="no-scrollbar -mb-px flex items-center gap-3.5 overflow-x-auto sm:gap-5" aria-label="主分類">
-      <button type="button" data-ptab="featured" class="inline-flex min-h-[42px] shrink-0 items-center whitespace-nowrap border-b-2 border-orange-600 px-0.5 text-[13px] font-bold text-orange-600 sm:text-[13.5px]">🔥 精選</button>
-      <button type="button" data-ptab="free" class="inline-flex min-h-[42px] shrink-0 items-center whitespace-nowrap border-b-2 border-transparent px-0.5 text-[13px] font-semibold text-zinc-500 sm:text-[13.5px]">🎁 免費拿</button>
-      <button type="button" data-ptab="bargain" class="inline-flex min-h-[42px] shrink-0 items-center whitespace-nowrap border-b-2 border-transparent px-0.5 text-[13px] font-semibold text-zinc-500 sm:text-[13.5px]">💰 撿便宜</button>
-      <button type="button" data-ptab="anomaly" class="inline-flex min-h-[42px] shrink-0 items-center whitespace-nowrap border-b-2 border-transparent px-0.5 text-[13px] font-semibold text-zinc-500 sm:text-[13.5px]">🚨 異常神價</button>
-    </nav>
   </div>
 </header>
 
-<div class="main-wrap mx-auto w-full max-w-2xl px-3 pt-2.5 sm:max-w-4xl sm:px-4 sm:pt-3">
+<div class="main-wrap mx-auto w-full max-w-2xl px-3 pt-3 sm:max-w-4xl sm:px-4 sm:pt-4">
   <!-- 搜尋提示 -->
-  <div id="search-hint" class="mb-2 hidden items-center justify-between gap-2 rounded-lg border border-orange-200 bg-orange-50 px-3 py-1.5 text-xs font-semibold text-orange-800">
+  <div id="search-hint" class="mb-2.5 hidden items-center justify-between gap-2 rounded-lg border border-orange-200 bg-orange-50 px-3 py-1.5 text-xs font-semibold text-orange-800">
     <span id="search-hint-text" class="min-w-0 truncate"></span>
     <button type="button" id="search-hint-clear" class="inline-flex min-h-[32px] shrink-0 items-center rounded-md border border-orange-300 bg-white px-2.5 text-[11.5px] font-bold text-orange-700 hover:bg-orange-100">清除搜尋</button>
   </div>
 
-  <!-- 細分類橫滑膠囊（直接外露，預設骨架防止 0 閃爍） -->
-  <div id="sub-tabs" class="no-scrollbar mb-2 flex items-center gap-1.5 overflow-x-auto pb-0.5" aria-label="細分類">
-    <span class="skel inline-block h-[36px] w-16 shrink-0 rounded-full" aria-hidden="true"></span>
-    <span class="skel inline-block h-[36px] w-24 shrink-0 rounded-full" aria-hidden="true"></span>
-    <span class="skel inline-block h-[36px] w-24 shrink-0 rounded-full" aria-hidden="true"></span>
-    <span class="skel inline-block h-[36px] w-20 shrink-0 rounded-full" aria-hidden="true"></span>
-  </div>
+  <!-- 首屏總覽區（只留：搜尋框 + 今日最殺 1 筆 + 五大雷達入口卡） -->
+  <section id="overview-screen" aria-label="五雷達首頁總覽" class="space-y-3.5">
+    <!-- 今日最殺 1 筆 -->
+    <section id="killer-section" aria-label="今日最殺 1 筆">
+      <div class="killer-radar-card rounded-2xl border border-slate-700/80 p-4 text-white shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <div class="inline-flex items-center gap-1.5 text-[11.5px] font-bold text-emerald-400">
+            <span class="radar-dot inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
+            <span>今日最殺警報</span>
+          </div>
+          <span class="text-[11px] font-medium text-slate-400">雷達掃描中…</span>
+        </div>
+        <div class="mt-3 h-5 w-4/5 rounded bg-slate-700/70"></div>
+        <div class="mt-2 h-7 w-1/2 rounded bg-slate-700/60"></div>
+        <div class="mt-3 h-10 w-full rounded-xl bg-slate-700/60"></div>
+      </div>
+    </section>
 
-  <!-- 好康網式透明信任三件套（預設單行精簡，點擊展開三項承諾） -->
-  <section id="trust-bar" class="mb-2 hidden overflow-hidden rounded-xl border border-emerald-200 bg-emerald-50/75" aria-label="站長把關透明聲明">
-    <button id="trust-toggle" type="button" aria-expanded="false" aria-controls="trust-drawer"
-      class="flex min-h-[38px] w-full items-center justify-between gap-2 px-3 py-1.5 text-left transition hover:bg-emerald-50">
-      <span class="truncate text-[11.5px] font-bold text-emerald-950">🛡️ 站長把關：實測基準價 · 沒便宜不造假折數 · 不經手付款，直跳原平台</span>
-      <span id="trust-chevron" class="shrink-0 rounded-full border border-emerald-300 bg-white px-2 py-0.5 text-[10px] font-bold text-emerald-800">把關標準 ⓘ</span>
-    </button>
-    <div id="trust-drawer" class="hidden border-t border-emerald-200/80 bg-white/80 px-3 py-2 text-[11px] leading-relaxed text-zinc-700">
-      <ul class="space-y-1">
-        <li><strong class="text-zinc-900">1. 沒便宜不造假：</strong>遇蝦皮流量驗證或查無實價時誠實標示「點入看即時價」，絕不杜撰折數。</li>
-        <li><strong class="text-zinc-900">2. 歷史價滿天數才亮燈：</strong>PChome 滿 7/30 天、機票滿 14 天才顯示統計標籤，未滿只標追蹤進度。</li>
-        <li><strong class="text-zinc-900">3. 不經手金流・分潤透明：</strong>點擊直跳官方／原平台；部分電商連結含分潤，不影響你的購買價格。</li>
-      </ul>
-    </div>
+    <!-- 五大雷達入口卡（開發者固定墊底） -->
+    <section aria-label="五大撿漏雷達入口">
+      <div class="mb-2 flex items-center justify-between gap-2 px-0.5">
+        <h1 class="text-[14px] font-extrabold tracking-tight text-zinc-900">📡 選一個雷達開逛</h1>
+        <span id="overview-total-meta" class="text-[11px] font-semibold text-zinc-500">載入中…</span>
+      </div>
+      <div id="radar-hub" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        <div class="deal-card h-[84px] rounded-2xl border border-zinc-200 bg-white p-3.5"><div class="skel h-full w-full rounded-xl"></div></div>
+        <div class="deal-card h-[84px] rounded-2xl border border-zinc-200 bg-white p-3.5"><div class="skel h-full w-full rounded-xl"></div></div>
+        <div class="deal-card h-[84px] rounded-2xl border border-zinc-200 bg-white p-3.5"><div class="skel h-full w-full rounded-xl"></div></div>
+        <div class="deal-card h-[84px] rounded-2xl border border-zinc-200 bg-white p-3.5"><div class="skel h-full w-full rounded-xl"></div></div>
+        <div class="deal-card h-[84px] rounded-2xl border border-zinc-200 bg-white p-3.5 sm:col-span-2"><div class="skel h-full w-full rounded-xl"></div></div>
+      </div>
+    </section>
   </section>
 
-  <!-- 好康網式今日最殺 TOP 3（僅在精選首頁、無搜尋字時顯示） -->
-  <section id="top3-section" class="mb-2.5 hidden" aria-label="今日最殺 TOP 3"></section>
-
-  <!-- 刮除好價專區標題條（僅切到「🪙 刮除好價」時顯示） -->
-  <section id="scratch-zone-banner" class="deal-card mb-2.5 hidden rounded-xl border border-amber-300 bg-amber-50/80 px-3 py-2.5" aria-label="刮除好價專區">
-    <div class="flex items-center justify-between gap-2">
-      <h1 class="text-[14px] font-extrabold text-zinc-900">🪙 刮除好價專區</h1>
-      <span id="scratch-zone-count" class="shrink-0 rounded-full border border-amber-400 bg-white px-2.5 py-0.5 text-[11px] font-bold text-amber-900">載入中…</span>
+  <!-- 雷達展開區（預設收合隱藏，點選任一雷達或搜尋才顯示） -->
+  <section id="detail-screen" class="hidden" aria-label="雷達情報列表">
+    <!-- 頂部返回總覽 ＋ 單手切換五雷達快捷列 -->
+    <div id="radar-detail-nav" class="mb-2.5 rounded-xl border border-zinc-200 bg-white p-2.5 shadow-sm">
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" id="back-to-overview"
+          class="inline-flex min-h-[36px] shrink-0 items-center gap-1 rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-[12px] font-bold text-zinc-800 transition hover:bg-zinc-100 active:scale-[0.98]">
+          ← 五雷達總覽
+        </button>
+        <div class="flex min-w-0 items-center gap-1.5 text-right">
+          <span id="active-radar-title" class="truncate text-[13px] font-extrabold text-zinc-900"></span>
+          <span id="active-radar-count" class="shrink-0 rounded-full bg-orange-50 px-2 py-0.5 text-[10.5px] font-bold text-orange-700"></span>
+        </div>
+      </div>
+      <div id="radar-switcher-pills" class="no-scrollbar mt-2 flex items-center gap-1.5 overflow-x-auto pb-0.5" aria-label="切換其他雷達"></div>
     </div>
-    <p class="mt-0.5 text-[11.5px] font-medium text-zinc-700">只顯示已核實分潤短鏈與真實蝦皮價的好價卡；卡面看 PChome 參考價，左右刮開看折數，無真價者先隱藏。</p>
-    <p class="mt-1 text-[10.5px] font-semibold text-amber-900/90">🛡️ 不經手付款、直跳原賣場｜部分蝦皮連結含分潤，不影響你的購買價格。</p>
+
+    <!-- 細分類橫滑膠囊（直接外露，只有多於 1 類時顯示） -->
+    <div id="sub-tabs" class="no-scrollbar mb-2 hidden items-center gap-1.5 overflow-x-auto pb-0.5" aria-label="細分類"></div>
+
+    <!-- 好康網式透明信任三件套（預設單行精簡，點擊展開三項承諾） -->
+    <section id="trust-bar" class="mb-2 hidden overflow-hidden rounded-xl border border-emerald-200 bg-emerald-50/75" aria-label="站長把關透明聲明">
+      <button id="trust-toggle" type="button" aria-expanded="false" aria-controls="trust-drawer"
+        class="flex min-h-[38px] w-full items-center justify-between gap-2 px-3 py-1.5 text-left transition hover:bg-emerald-50">
+        <span class="truncate text-[11.5px] font-bold text-emerald-950">🛡️ 站長把關：實測基準價 · 沒便宜不造假折數 · 不經手付款，直跳原平台</span>
+        <span id="trust-chevron" class="shrink-0 rounded-full border border-emerald-300 bg-white px-2 py-0.5 text-[10px] font-bold text-emerald-800">把關標準 ⓘ</span>
+      </button>
+      <div id="trust-drawer" class="hidden border-t border-emerald-200/80 bg-white/80 px-3 py-2 text-[11px] leading-relaxed text-zinc-700">
+        <ul class="space-y-1">
+          <li><strong class="text-zinc-900">1. 沒便宜不造假：</strong>遇蝦皮流量驗證或查無實價時誠實標示「點入看即時價」，絕不杜撰折數。</li>
+          <li><strong class="text-zinc-900">2. 歷史價滿天數才亮燈：</strong>PChome 滿 7/30 天、機票滿 14 天才顯示統計標籤，未滿只標追蹤進度。</li>
+          <li><strong class="text-zinc-900">3. 不經手金流・分潤透明：</strong>點擊直跳官方／原平台；部分電商連結含分潤，不影響你的購買價格。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 刮除好價專區標題條（僅切到「🪙 刮除好價」時顯示） -->
+    <section id="scratch-zone-banner" class="deal-card mb-2.5 hidden rounded-xl border border-amber-300 bg-amber-50/80 px-3 py-2.5" aria-label="刮除好價專區">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-[14px] font-extrabold text-zinc-900">🪙 刮除好價專區</h2>
+        <span id="scratch-zone-count" class="shrink-0 rounded-full border border-amber-400 bg-white px-2.5 py-0.5 text-[11px] font-bold text-amber-900">載入中…</span>
+      </div>
+      <p class="mt-0.5 text-[11.5px] font-medium text-zinc-700">只顯示已核實分潤短鏈與真實蝦皮價的好價卡；卡面看 PChome 參考價，左右刮開看折數，無真價者先隱藏。</p>
+      <p class="mt-1 text-[10.5px] font-semibold text-amber-900/90">🛡️ 不經手付款、直跳原賣場｜部分蝦皮連結含分潤，不影響你的購買價格。</p>
+    </section>
+
+    <!-- 排序與狀態列（熱門 / 最新 / 快到期 + 筆數與更新時間） -->
+    <div id="sort-bar" class="mb-2.5 flex items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-1" role="group" aria-label="排序方式">
+        <button type="button" data-sort="hot" class="inline-flex min-h-[36px] items-center rounded-md bg-zinc-900 px-3 py-1.5 text-[12px] font-bold text-white transition">熱門</button>
+        <button type="button" data-sort="latest" class="inline-flex min-h-[36px] items-center rounded-md px-3 py-1.5 text-[12px] font-semibold text-zinc-600 transition hover:bg-zinc-200/70">最新</button>
+        <button type="button" data-sort="expiring" class="inline-flex min-h-[36px] items-center rounded-md px-3 py-1.5 text-[12px] font-semibold text-zinc-600 transition hover:bg-zinc-200/70">快到期</button>
+        <button type="button" id="toggle-hide-dead" class="hidden min-h-[36px] shrink-0 items-center rounded-md border border-zinc-200 bg-white px-3 py-1.5 text-[12px] font-semibold text-zinc-600 transition hover:border-zinc-300"></button>
+      </div>
+      <div class="flex shrink-0 items-center gap-1 text-[11px] font-medium text-zinc-500">
+        <span id="result-meta"></span>
+        <span id="updated-at" class="hidden sm:inline"></span>
+      </div>
+    </div>
+
+    <!-- 壽星免費月份篩選（僅切到「🎂 壽星免費」時顯示） -->
+    <div id="month-filter" class="mb-2.5 hidden w-full flex-col gap-1.5 rounded-xl border border-pink-200 bg-pink-50 px-3 py-2" aria-label="生日月份篩選"></div>
+
+    <!-- 機票 10 航線歷史價格走勢圖（僅切到「✈️ 反向旅遊」時顯示，純 SVG 無外部套件） -->
+    <section id="flight-trend-panel" class="deal-card mb-3 hidden rounded-xl border border-zinc-200 bg-white p-3.5" aria-label="機票歷史價格走勢圖"></section>
+
+    <!-- 卡片列表（分段每次 24 筆） -->
+    <main id="list" class="grid grid-cols-1 items-stretch gap-2 sm:grid-cols-2 sm:gap-3"></main>
+    <div id="load-more-wrap" class="mt-3 hidden text-center">
+      <button type="button" id="load-more-btn" class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-zinc-300 bg-white px-5 py-2 text-xs font-bold text-zinc-800 shadow-sm transition hover:bg-zinc-50 active:scale-[0.98]"></button>
+    </div>
+    <p id="empty" class="hidden rounded-xl border border-dashed border-zinc-300 bg-white px-5 py-10 text-center text-sm font-medium text-zinc-500">找不到符合條件的好康，試試清除搜尋或切換其他雷達。</p>
   </section>
-
-  <!-- 排序與狀態列（熱門 / 最新 / 快到期 + 筆數與更新時間） -->
-  <div id="sort-bar" class="mb-2.5 flex items-center justify-between gap-2">
-    <div class="flex flex-wrap items-center gap-1" role="group" aria-label="排序方式">
-      <button type="button" data-sort="hot" class="inline-flex min-h-[36px] items-center rounded-md bg-zinc-900 px-3 py-1.5 text-[12px] font-bold text-white transition">熱門</button>
-      <button type="button" data-sort="latest" class="inline-flex min-h-[36px] items-center rounded-md px-3 py-1.5 text-[12px] font-semibold text-zinc-600 transition hover:bg-zinc-200/70">最新</button>
-      <button type="button" data-sort="expiring" class="inline-flex min-h-[36px] items-center rounded-md px-3 py-1.5 text-[12px] font-semibold text-zinc-600 transition hover:bg-zinc-200/70">快到期</button>
-      <button type="button" id="toggle-hide-dead" class="hidden min-h-[36px] shrink-0 items-center rounded-md border border-zinc-200 bg-white px-3 py-1.5 text-[12px] font-semibold text-zinc-600 transition hover:border-zinc-300"></button>
-    </div>
-    <div class="flex shrink-0 items-center gap-1 text-[11px] font-medium text-zinc-500">
-      <span id="result-meta">載入中…</span>
-      <span id="updated-at" class="hidden sm:inline"></span>
-    </div>
-  </div>
-
-  <!-- 壽星免費月份篩選（僅切到「🎂 壽星免費」時顯示） -->
-  <div id="month-filter" class="mb-2.5 hidden w-full flex-col gap-1.5 rounded-xl border border-pink-200 bg-pink-50 px-3 py-2" aria-label="生日月份篩選"></div>
-
-  <!-- 機票 10 航線歷史價格走勢圖（僅切到「✈️ 反向旅遊」時顯示，純 SVG 無外部套件） -->
-  <section id="flight-trend-panel" class="deal-card mb-3 hidden rounded-xl border border-zinc-200 bg-white p-3.5" aria-label="機票歷史價格走勢圖"></section>
-
-  <!-- 卡片列表（預設 6 張等高骨架屏防止跳版；載入後分段每次 24 筆） -->
-  <main id="list" class="grid grid-cols-1 items-stretch gap-2 sm:grid-cols-2 sm:gap-3">
-    <div data-skeleton class="deal-card flex min-h-[146px] flex-col overflow-hidden rounded-xl border border-zinc-200/90 bg-white" aria-hidden="true"><div class="flex flex-1 gap-2.5 p-2.5 sm:gap-3 sm:p-3"><div class="skel h-[70px] w-[70px] shrink-0 rounded-lg"></div><div class="flex flex-1 flex-col gap-2"><div class="skel h-3 w-2/5 rounded"></div><div class="skel h-4 w-11/12 rounded"></div><div class="skel h-4 w-3/5 rounded"></div></div></div><div class="flex items-center justify-between border-t border-zinc-100 bg-zinc-50/70 px-2.5 py-2"><div class="skel h-8 w-28 rounded-lg"></div><div class="skel h-8 w-24 rounded-lg"></div></div></div>
-    <div data-skeleton class="deal-card flex min-h-[146px] flex-col overflow-hidden rounded-xl border border-zinc-200/90 bg-white" aria-hidden="true"><div class="flex flex-1 gap-2.5 p-2.5 sm:gap-3 sm:p-3"><div class="skel h-[70px] w-[70px] shrink-0 rounded-lg"></div><div class="flex flex-1 flex-col gap-2"><div class="skel h-3 w-2/5 rounded"></div><div class="skel h-4 w-11/12 rounded"></div><div class="skel h-4 w-3/5 rounded"></div></div></div><div class="flex items-center justify-between border-t border-zinc-100 bg-zinc-50/70 px-2.5 py-2"><div class="skel h-8 w-28 rounded-lg"></div><div class="skel h-8 w-24 rounded-lg"></div></div></div>
-    <div data-skeleton class="deal-card flex min-h-[146px] flex-col overflow-hidden rounded-xl border border-zinc-200/90 bg-white" aria-hidden="true"><div class="flex flex-1 gap-2.5 p-2.5 sm:gap-3 sm:p-3"><div class="skel h-[70px] w-[70px] shrink-0 rounded-lg"></div><div class="flex flex-1 flex-col gap-2"><div class="skel h-3 w-2/5 rounded"></div><div class="skel h-4 w-11/12 rounded"></div><div class="skel h-4 w-3/5 rounded"></div></div></div><div class="flex items-center justify-between border-t border-zinc-100 bg-zinc-50/70 px-2.5 py-2"><div class="skel h-8 w-28 rounded-lg"></div><div class="skel h-8 w-24 rounded-lg"></div></div></div>
-    <div data-skeleton class="deal-card flex min-h-[146px] flex-col overflow-hidden rounded-xl border border-zinc-200/90 bg-white" aria-hidden="true"><div class="flex flex-1 gap-2.5 p-2.5 sm:gap-3 sm:p-3"><div class="skel h-[70px] w-[70px] shrink-0 rounded-lg"></div><div class="flex flex-1 flex-col gap-2"><div class="skel h-3 w-2/5 rounded"></div><div class="skel h-4 w-11/12 rounded"></div><div class="skel h-4 w-3/5 rounded"></div></div></div><div class="flex items-center justify-between border-t border-zinc-100 bg-zinc-50/70 px-2.5 py-2"><div class="skel h-8 w-28 rounded-lg"></div><div class="skel h-8 w-24 rounded-lg"></div></div></div>
-    <div data-skeleton class="deal-card flex min-h-[146px] flex-col overflow-hidden rounded-xl border border-zinc-200/90 bg-white" aria-hidden="true"><div class="flex flex-1 gap-2.5 p-2.5 sm:gap-3 sm:p-3"><div class="skel h-[70px] w-[70px] shrink-0 rounded-lg"></div><div class="flex flex-1 flex-col gap-2"><div class="skel h-3 w-2/5 rounded"></div><div class="skel h-4 w-11/12 rounded"></div><div class="skel h-4 w-3/5 rounded"></div></div></div><div class="flex items-center justify-between border-t border-zinc-100 bg-zinc-50/70 px-2.5 py-2"><div class="skel h-8 w-28 rounded-lg"></div><div class="skel h-8 w-24 rounded-lg"></div></div></div>
-    <div data-skeleton class="deal-card flex min-h-[146px] flex-col overflow-hidden rounded-xl border border-zinc-200/90 bg-white" aria-hidden="true"><div class="flex flex-1 gap-2.5 p-2.5 sm:gap-3 sm:p-3"><div class="skel h-[70px] w-[70px] shrink-0 rounded-lg"></div><div class="flex flex-1 flex-col gap-2"><div class="skel h-3 w-2/5 rounded"></div><div class="skel h-4 w-11/12 rounded"></div><div class="skel h-4 w-3/5 rounded"></div></div></div><div class="flex items-center justify-between border-t border-zinc-100 bg-zinc-50/70 px-2.5 py-2"><div class="skel h-8 w-28 rounded-lg"></div><div class="skel h-8 w-24 rounded-lg"></div></div></div>
-  </main>
-  <div id="load-more-wrap" class="mt-3 hidden text-center">
-    <button type="button" id="load-more-btn" class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-zinc-300 bg-white px-5 py-2 text-xs font-bold text-zinc-800 shadow-sm transition hover:bg-zinc-50 active:scale-[0.98]"></button>
-  </div>
-  <p id="empty" class="hidden rounded-xl border border-dashed border-zinc-300 bg-white px-5 py-10 text-center text-sm font-medium text-zinc-500">找不到符合條件的好康，試試清除搜尋或切換其他分類。</p>
-  <p id="error" class="hidden rounded-xl border border-rose-200 bg-rose-50 px-5 py-8 text-center text-sm font-semibold text-rose-700">暫時載入不到資料，請稍後重新整理。</p>
+  <p id="error" class="mt-3 hidden rounded-xl border border-rose-200 bg-rose-50 px-5 py-8 text-center text-sm font-semibold text-rose-700">暫時載入不到資料，請稍後重新整理。</p>
 
   <!-- 頁尾工具箱（預設摺疊保留全部功能：跑馬燈 / 超商即期倒數 / 中油油價 / 機票走勢入口 / 單價換算器） -->
   <section id="tools-section" aria-label="省錢工具箱與即時快訊" class="mt-6 border-t border-zinc-200 pt-4">
@@ -356,8 +399,8 @@
 <nav id="bottom-nav" aria-label="快捷導航"
   class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-zinc-200 bg-white px-1 pt-1 shadow-[0_-2px_10px_rgba(15,23,42,0.06)] sm:hidden"
   style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom));">
-  <button type="button" data-bnav="featured" class="flex min-h-[48px] flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-bold text-orange-600 transition"><span>🔥</span><span>精選</span></button>
-  <button type="button" data-bnav="free" class="flex min-h-[48px] flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold text-zinc-500 transition"><span>🎁</span><span>免費拿</span></button>
+  <button type="button" data-bnav="home" class="flex min-h-[48px] flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-bold text-orange-600 transition"><span>📡</span><span>五雷達</span></button>
+  <button type="button" data-bnav="sticker" class="flex min-h-[48px] flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold text-zinc-500 transition"><span>🎨</span><span>貼圖</span></button>
   <button type="button" data-bnav="bargain" class="flex min-h-[48px] flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold text-zinc-500 transition"><span>💰</span><span>撿便宜</span></button>
   <button type="button" data-bnav="scratch" class="flex min-h-[48px] flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] font-semibold text-zinc-500 transition"><span>🪙</span><span>刮除好價</span></button>
 </nav>
@@ -394,6 +437,13 @@
 "use strict";
 // 預設精簡備援設定（不含任何新增動態分類；主分類真相來源為 public/data/categories.json，加分類只需改設定檔）
 const DEFAULT_CATEGORY_CONFIG = {
+  radars: [
+    { id: "sticker", order: 1, icon: "🎨", name: "免費 LINE 貼圖雷達", short_name: "LINE 貼圖", subtitle: "官方免費貼圖一鍵領，直接進 LINE Store", id_prefixes: ["sticker-line-"], tone: "emerald" },
+    { id: "freebie", order: 2, icon: "🎁", name: "白嫖免費薅雷達", short_name: "白嫖免費", subtitle: "免費額度、限免軟體、常駐免費與壽星好康", tone: "amber" },
+    { id: "game",    order: 3, icon: "🎮", name: "遊戲序號雷達", short_name: "遊戲序號", subtitle: "限免遊戲、米哈遊與熱門虛寶兌換碼", tone: "violet" },
+    { id: "bargain", order: 4, icon: "💰", name: "撿便宜雷達", short_name: "撿便宜", subtitle: "PTT 省錢情報、速食券、神價刮刮樂與便宜機票", tone: "orange" },
+    { id: "dev",     order: 5, icon: "🛠️", name: "開發者撿漏雷達", short_name: "開發者", subtitle: "free-for.dev 與開源／雲端免費開發資源", id_prefixes: ["grant-ffd-", "grant-devpost-"], tone: "slate" },
+  ],
   primary_tabs: [
     { key: "featured", label: "🔥 精選" },
     { key: "free",     label: "🎁 免費拿" },
@@ -404,26 +454,29 @@ const DEFAULT_CATEGORY_CONFIG = {
     { id: "sticker", label_featured: "🎨 LINE 貼圖", label_free: "🎨 LINE 貼圖", label_bargain: "🎨 LINE 貼圖", badge_label: "LINE 貼圖", badge_cls: "bg-emerald-50 text-emerald-700 border-emerald-200", thumb_icon: "🎨", thumb_label: "貼圖", thumb_cls: "bg-emerald-50 text-emerald-700 border-emerald-100", ease_tier: 1, ease_sub_priority: 1, sub_order_featured: 1, sub_order_free: 1, sub_order_bargain: null, featured_eligible: true, top3_eligible: true },
     { id: "code", label_featured: "🎟️ 真碼現折", label_free: "🎟️ 真碼現折", label_bargain: "🎟️ 真碼現折", badge_label: "有優惠碼", badge_cls: "bg-orange-50 text-orange-700 border-orange-200", thumb_icon: "🎟️", thumb_label: "優惠碼", thumb_cls: "bg-orange-50 text-orange-700 border-orange-100", ease_tier: 1, ease_sub_priority: 2, sub_order_featured: 2, sub_order_free: null, sub_order_bargain: null, featured_eligible: true, top3_eligible: true },
     { id: "course_ebook", label_featured: "📖 課程電子書", label_free: "📖 課程電子書", label_bargain: "📖 課程電子書", badge_label: "課程書", badge_cls: "bg-zinc-100 text-zinc-700 border-zinc-200", thumb_icon: "📖", thumb_label: "課程書", thumb_cls: "bg-zinc-100 text-zinc-600 border-zinc-200", ease_tier: 5, ease_sub_priority: 39, sub_order_featured: null, sub_order_free: 9, sub_order_bargain: 10, featured_eligible: false, top3_eligible: false, promote_with_code: false },
+    { id: "scratch_qualified", label_featured: "🪙 刮除好價", label_free: "🪙 刮除好價", label_bargain: "🪙 刮除好價", badge_label: "刮除好價", badge_cls: "bg-amber-50 text-amber-800 border-amber-300", thumb_icon: "🪙", thumb_label: "刮刮樂", thumb_cls: "bg-amber-50 text-amber-700 border-amber-200", ease_tier: 1, ease_sub_priority: 6.5, sub_order_featured: null, sub_order_free: null, sub_order_bargain: 0.5, featured_eligible: false, top3_eligible: true, promote_with_code: false },
   ],
   categories: [
-    { id: "info_gap", label_featured: "⚡ 信息差", label_free: "⚡ 信息差", label_bargain: "⚡ 信息差", badge_label: "信息差", badge_cls: "bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200", thumb_icon: "⚡", thumb_label: "信息差", thumb_cls: "bg-fuchsia-50 text-fuchsia-700 border-fuchsia-100", default_cta: "去看原帖 →", free_rule: "auto", ease_tier: 1, ease_sub_priority: 3, category_order: 0, sub_order_featured: 3, sub_order_free: 2, sub_order_bargain: 1, featured_eligible: true, top3_eligible: true, promote_with_code: true },
-    { id: "fastfood", label_featured: "🍔 速食優惠", label_free: "🍔 速食優惠", label_bargain: "🍔 速食優惠", badge_label: "速食優惠", badge_cls: "bg-red-50 text-red-700 border-red-200", thumb_icon: "🍔", thumb_label: "速食", thumb_cls: "bg-red-50 text-red-700 border-red-100", default_cta: "去官方券專區 →", free_rule: "auto", ease_tier: 1, ease_sub_priority: 4, category_order: 1, sub_order_featured: 4, sub_order_free: null, sub_order_bargain: 3, featured_eligible: true, top3_eligible: true, promote_with_code: true },
-    { id: "eat_drink", label_featured: "💰 省錢情報", label_free: "💰 免費情報", label_bargain: "💰 省錢情報", badge_label: "省錢情報", badge_cls: "bg-amber-50 text-amber-700 border-amber-200", thumb_icon: "💰", thumb_label: "情報", thumb_cls: "bg-amber-50 text-amber-700 border-amber-100", default_cta: "去 PTT 看原文 →", free_rule: "title_free_or_auto", ease_tier: 1, ease_sub_priority: 5, category_order: 0, sub_order_featured: 5, sub_order_free: 3, sub_order_bargain: 2, featured_eligible: true, top3_eligible: true, promote_with_code: true },
-    { id: "coupon", label_featured: "🎟️ 免費券", label_free: "🎟️ 免費券", label_bargain: "🎟️ 優惠券", badge_label: "優惠券", badge_cls: "bg-amber-50 text-amber-700 border-amber-200", thumb_icon: "🎟️", thumb_label: "折價券", thumb_cls: "bg-amber-50 text-amber-700 border-amber-100", default_cta: "去領優惠券 →", free_rule: "auto", ease_tier: 1, ease_sub_priority: 6, category_order: 5, sub_order_featured: 6, sub_order_free: 4, sub_order_bargain: 4, featured_eligible: true, top3_eligible: true, promote_with_code: true },
-    { id: "price_compare", label_featured: "🔥 神價比價", label_free: "🔥 神價比價", label_bargain: "🔥 神價比價", badge_label: "神價比價", badge_cls: "bg-rose-50 text-rose-700 border-rose-200", thumb_icon: "🔥", thumb_label: "比價", thumb_cls: "bg-rose-50 text-rose-700 border-rose-100", default_cta: "去蝦皮比價 →", free_rule: "auto", ease_tier: 1, ease_sub_priority: 7, category_order: 3, sub_order_featured: 7, sub_order_free: null, sub_order_bargain: 5, featured_eligible: true, top3_eligible: true, promote_with_code: true },
-    { id: "resource", label_featured: "📚 常駐免費", label_free: "📚 常駐免費", label_bargain: "📚 常駐免費", badge_label: "常駐免費", badge_cls: "bg-cyan-50 text-cyan-700 border-cyan-200", thumb_icon: "🏛️", thumb_label: "免費", thumb_cls: "bg-cyan-50 text-cyan-700 border-cyan-100", default_cta: "去官網使用 →", free_rule: "always_free", ease_tier: 2, ease_sub_priority: 10, category_order: 6, sub_order_featured: null, sub_order_free: 5, sub_order_bargain: null, featured_eligible: false, top3_eligible: true, promote_with_code: true },
-    { id: "birthday", label_featured: "🎂 壽星免費", label_free: "🎂 壽星免費", label_bargain: "🎂 壽星免費", badge_label: "壽星免費", badge_cls: "bg-pink-50 text-pink-700 border-pink-200", thumb_icon: "🎂", thumb_label: "壽星", thumb_cls: "bg-pink-50 text-pink-700 border-pink-100", default_cta: "去官網看規則 →", free_rule: "always_free", ease_tier: 2, ease_sub_priority: 11, category_order: 7, sub_order_featured: null, sub_order_free: 6, sub_order_bargain: null, featured_eligible: false, top3_eligible: true, promote_with_code: true },
-    { id: "travel", label_featured: "✈️ 反向旅遊", label_free: "✈️ 反向旅遊", label_bargain: "✈️ 反向旅遊", badge_label: "反向旅遊", badge_cls: "bg-sky-50 text-sky-700 border-sky-200", thumb_icon: "✈️", thumb_label: "機票", thumb_cls: "bg-sky-50 text-sky-700 border-sky-100", default_cta: "去查機票 →", free_rule: "always_bargain", ease_tier: 2, ease_sub_priority: 12, category_order: 1, sub_order_featured: null, sub_order_free: null, sub_order_bargain: 6, featured_eligible: false, top3_eligible: true, promote_with_code: true },
-    { id: "credit_card", label_featured: "💳 信用卡", label_free: "💳 信用卡", label_bargain: "💳 信用卡", badge_label: "信用卡", badge_cls: "bg-blue-50 text-blue-700 border-blue-200", thumb_icon: "💳", thumb_label: "刷卡", thumb_cls: "bg-blue-50 text-blue-700 border-blue-100", default_cta: "去銀行官網查 →", free_rule: "always_bargain", ease_tier: 2, ease_sub_priority: 13, category_order: 6, sub_order_featured: null, sub_order_free: null, sub_order_bargain: 7, featured_eligible: false, top3_eligible: true, promote_with_code: true },
-    { id: "app_free", label_featured: "📱 限免軟體", label_free: "📱 限免軟體", label_bargain: "📱 特價軟體", badge_label: "限免軟體", badge_cls: "bg-emerald-50 text-emerald-700 border-emerald-200", thumb_icon: "📱", thumb_label: "軟體", thumb_cls: "bg-emerald-50 text-emerald-700 border-emerald-100", default_cta: "去限免官網領 →", free_rule: "auto", ease_tier: 3, ease_sub_priority: 20, category_order: 4, sub_order_featured: null, sub_order_free: 7, sub_order_bargain: 8, featured_eligible: false, top3_eligible: true, promote_with_code: true },
-    { id: "game_code", label_featured: "🎮 遊戲限免", label_free: "🎮 遊戲限免", label_bargain: "🎮 高折扣遊戲", badge_label: "遊戲", badge_cls: "bg-violet-50 text-violet-700 border-violet-200", thumb_icon: "🎮", thumb_label: "遊戲", thumb_cls: "bg-violet-50 text-violet-700 border-violet-100", default_cta: "去遊戲限免頁領 →", free_rule: "auto", ease_tier: 4, ease_sub_priority: 30, category_order: 3, sub_order_featured: null, sub_order_free: 8, sub_order_bargain: 9, featured_eligible: false, top3_eligible: false, promote_with_code: false },
-    { id: "grant", label_featured: "🎓 補助額度", label_free: "🎓 補助額度", label_bargain: "🎓 補助額度", badge_label: "補助額度", badge_cls: "bg-teal-50 text-teal-700 border-teal-200", thumb_icon: "🎓", thumb_label: "補助", thumb_cls: "bg-teal-50 text-teal-700 border-teal-100", default_cta: "去官網申請 →", free_rule: "always_free", ease_tier: 5, ease_sub_priority: 40, category_order: 2, sub_order_featured: null, sub_order_free: 10, sub_order_bargain: null, featured_eligible: false, top3_eligible: false, promote_with_code: false },
-    { id: "student", label_featured: "🎒 學生免費", label_free: "🎒 學生免費", label_bargain: "🎒 學生優惠", badge_label: "學生優惠", badge_cls: "bg-lime-50 text-lime-700 border-lime-200", thumb_icon: "🎒", thumb_label: "學生", thumb_cls: "bg-lime-50 text-lime-700 border-lime-100", default_cta: "去官方申請頁 →", free_rule: "price_includes_free", ease_tier: 5, ease_sub_priority: 41, category_order: 8, sub_order_featured: null, sub_order_free: 11, sub_order_bargain: 12, featured_eligible: false, top3_eligible: false, promote_with_code: false },
-    { id: "auction", label_featured: "🏛️ 政府拍賣", label_free: "🏛️ 政府拍賣", label_bargain: "🏛️ 政府拍賣", badge_label: "政府拍賣", badge_cls: "bg-indigo-50 text-indigo-700 border-indigo-200", thumb_icon: "⚖️", thumb_label: "拍賣", thumb_cls: "bg-indigo-50 text-indigo-700 border-indigo-100", default_cta: "去拍賣公告看標 →", free_rule: "always_bargain", ease_tier: 5, ease_sub_priority: 42, category_order: 2, sub_order_featured: null, sub_order_free: null, sub_order_bargain: 11, featured_eligible: false, top3_eligible: false, promote_with_code: false },
-    { id: "dev_tool", label_featured: "🛠️ 開發者", label_free: "🛠️ 開發者", label_bargain: "🛠️ 開發者", badge_label: "開發者", badge_cls: "bg-slate-100 text-slate-700 border-slate-200", thumb_icon: "🛠️", thumb_label: "開發", thumb_cls: "bg-slate-100 text-slate-600 border-slate-200", default_cta: "去 GitHub 看專案 →", free_rule: "auto", ease_tier: 6, ease_sub_priority: 99, category_order: 9, sub_order_featured: null, sub_order_free: null, sub_order_bargain: 13, featured_eligible: false, top3_eligible: false, promote_with_code: false },
+    { id: "info_gap", radar: "bargain", radar_sub_order: 1, label_featured: "⚡ 信息差", label_free: "⚡ 信息差", label_bargain: "⚡ 信息差", badge_label: "信息差", badge_cls: "bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200", thumb_icon: "⚡", thumb_label: "信息差", thumb_cls: "bg-fuchsia-50 text-fuchsia-700 border-fuchsia-100", default_cta: "去看原帖 →", free_rule: "auto", ease_tier: 1, ease_sub_priority: 3, category_order: 0, sub_order_featured: 3, sub_order_free: 2, sub_order_bargain: 1, featured_eligible: true, top3_eligible: true, promote_with_code: true },
+    { id: "fastfood", radar: "bargain", radar_sub_order: 2, label_featured: "🍔 速食優惠", label_free: "🍔 速食優惠", label_bargain: "🍔 速食優惠", badge_label: "速食優惠", badge_cls: "bg-red-50 text-red-700 border-red-200", thumb_icon: "🍔", thumb_label: "速食", thumb_cls: "bg-red-50 text-red-700 border-red-100", default_cta: "去官方券專區 →", free_rule: "auto", ease_tier: 1, ease_sub_priority: 4, category_order: 1, sub_order_featured: 4, sub_order_free: null, sub_order_bargain: 3, featured_eligible: true, top3_eligible: true, promote_with_code: true },
+    { id: "eat_drink", radar: "bargain", radar_sub_order: 3, label_featured: "💰 省錢情報", label_free: "💰 免費情報", label_bargain: "💰 省錢情報", badge_label: "省錢情報", badge_cls: "bg-amber-50 text-amber-700 border-amber-200", thumb_icon: "💰", thumb_label: "情報", thumb_cls: "bg-amber-50 text-amber-700 border-amber-100", default_cta: "去 PTT 看原文 →", free_rule: "title_free_or_auto", ease_tier: 1, ease_sub_priority: 5, category_order: 0, sub_order_featured: 5, sub_order_free: 3, sub_order_bargain: 2, featured_eligible: true, top3_eligible: true, promote_with_code: true },
+    { id: "coupon", radar: "bargain", radar_sub_order: 4, label_featured: "🎟️ 免費券", label_free: "🎟️ 免費券", label_bargain: "🎟️ 優惠券", badge_label: "優惠券", badge_cls: "bg-amber-50 text-amber-700 border-amber-200", thumb_icon: "🎟️", thumb_label: "折價券", thumb_cls: "bg-amber-50 text-amber-700 border-amber-100", default_cta: "去領優惠券 →", free_rule: "auto", ease_tier: 1, ease_sub_priority: 6, category_order: 5, sub_order_featured: 6, sub_order_free: 4, sub_order_bargain: 4, featured_eligible: true, top3_eligible: true, promote_with_code: true },
+    { id: "price_compare", radar: "bargain", radar_sub_order: 5, label_featured: "🔥 神價比價", label_free: "🔥 神價比價", label_bargain: "🔥 神價比價", badge_label: "神價比價", badge_cls: "bg-rose-50 text-rose-700 border-rose-200", thumb_icon: "🔥", thumb_label: "比價", thumb_cls: "bg-rose-50 text-rose-700 border-rose-100", default_cta: "去蝦皮比價 →", free_rule: "auto", ease_tier: 1, ease_sub_priority: 7, category_order: 3, sub_order_featured: 7, sub_order_free: null, sub_order_bargain: 5, featured_eligible: true, top3_eligible: true, promote_with_code: true },
+    { id: "resource", radar: "freebie", radar_sub_order: 2, label_featured: "📚 常駐免費", label_free: "📚 常駐免費", label_bargain: "📚 常駐免費", badge_label: "常駐免費", badge_cls: "bg-cyan-50 text-cyan-700 border-cyan-200", thumb_icon: "🏛️", thumb_label: "免費", thumb_cls: "bg-cyan-50 text-cyan-700 border-cyan-100", default_cta: "去官網使用 →", free_rule: "always_free", ease_tier: 2, ease_sub_priority: 10, category_order: 6, sub_order_featured: null, sub_order_free: 5, sub_order_bargain: null, featured_eligible: false, top3_eligible: true, promote_with_code: true },
+    { id: "birthday", radar: "freebie", radar_sub_order: 3, label_featured: "🎂 壽星免費", label_free: "🎂 壽星免費", label_bargain: "🎂 壽星免費", badge_label: "壽星免費", badge_cls: "bg-pink-50 text-pink-700 border-pink-200", thumb_icon: "🎂", thumb_label: "壽星", thumb_cls: "bg-pink-50 text-pink-700 border-pink-100", default_cta: "去官網看規則 →", free_rule: "always_free", ease_tier: 2, ease_sub_priority: 11, category_order: 7, sub_order_featured: null, sub_order_free: 6, sub_order_bargain: null, featured_eligible: false, top3_eligible: true, promote_with_code: true },
+    { id: "travel", radar: "bargain", radar_sub_order: 6, label_featured: "✈️ 反向旅遊", label_free: "✈️ 反向旅遊", label_bargain: "✈️ 反向旅遊", badge_label: "反向旅遊", badge_cls: "bg-sky-50 text-sky-700 border-sky-200", thumb_icon: "✈️", thumb_label: "機票", thumb_cls: "bg-sky-50 text-sky-700 border-sky-100", default_cta: "去查機票 →", free_rule: "always_bargain", ease_tier: 2, ease_sub_priority: 12, category_order: 1, sub_order_featured: null, sub_order_free: null, sub_order_bargain: 6, featured_eligible: false, top3_eligible: true, promote_with_code: true },
+    { id: "credit_card", radar: "bargain", radar_sub_order: 7, label_featured: "💳 信用卡", label_free: "💳 信用卡", label_bargain: "💳 信用卡", badge_label: "信用卡", badge_cls: "bg-blue-50 text-blue-700 border-blue-200", thumb_icon: "💳", thumb_label: "刷卡", thumb_cls: "bg-blue-50 text-blue-700 border-blue-100", default_cta: "去銀行官網查 →", free_rule: "always_bargain", ease_tier: 2, ease_sub_priority: 13, category_order: 6, sub_order_featured: null, sub_order_free: null, sub_order_bargain: 7, featured_eligible: false, top3_eligible: true, promote_with_code: true },
+    { id: "app_free", radar: "freebie", radar_sub_order: 1, label_featured: "📱 限免軟體", label_free: "📱 限免軟體", label_bargain: "📱 特價軟體", badge_label: "限免軟體", badge_cls: "bg-emerald-50 text-emerald-700 border-emerald-200", thumb_icon: "📱", thumb_label: "軟體", thumb_cls: "bg-emerald-50 text-emerald-700 border-emerald-100", default_cta: "去限免官網領 →", free_rule: "auto", ease_tier: 3, ease_sub_priority: 20, category_order: 4, sub_order_featured: null, sub_order_free: 7, sub_order_bargain: 8, featured_eligible: false, top3_eligible: true, promote_with_code: true },
+    { id: "game_code", radar: "game", radar_sub_order: 2, label_featured: "🎮 遊戲限免", label_free: "🎮 遊戲限免", label_bargain: "🎮 高折扣遊戲", badge_label: "遊戲", badge_cls: "bg-violet-50 text-violet-700 border-violet-200", thumb_icon: "🎮", thumb_label: "遊戲", thumb_cls: "bg-violet-50 text-violet-700 border-violet-100", default_cta: "去遊戲限免頁領 →", free_rule: "auto", ease_tier: 4, ease_sub_priority: 30, category_order: 3, sub_order_featured: null, sub_order_free: 8, sub_order_bargain: 9, featured_eligible: false, top3_eligible: false, promote_with_code: false },
+    { id: "grant", radar: "freebie", radar_sub_order: 4, label_featured: "🎓 補助額度", label_free: "🎓 補助額度", label_bargain: "🎓 補助額度", badge_label: "補助額度", badge_cls: "bg-teal-50 text-teal-700 border-teal-200", thumb_icon: "🎓", thumb_label: "補助", thumb_cls: "bg-teal-50 text-teal-700 border-teal-100", default_cta: "去官網申請 →", free_rule: "always_free", ease_tier: 5, ease_sub_priority: 40, category_order: 2, sub_order_featured: null, sub_order_free: 10, sub_order_bargain: null, featured_eligible: false, top3_eligible: false, promote_with_code: false },
+    { id: "student", radar: "freebie_if_free", radar_sub_order: 5, label_featured: "🎒 學生免費", label_free: "🎒 學生免費", label_bargain: "🎒 學生優惠", badge_label: "學生優惠", badge_cls: "bg-lime-50 text-lime-700 border-lime-200", thumb_icon: "🎒", thumb_label: "學生", thumb_cls: "bg-lime-50 text-lime-700 border-lime-100", default_cta: "去官方申請頁 →", free_rule: "price_includes_free", ease_tier: 5, ease_sub_priority: 41, category_order: 8, sub_order_featured: null, sub_order_free: 11, sub_order_bargain: 12, featured_eligible: false, top3_eligible: false, promote_with_code: false },
+    { id: "auction", radar: "bargain", radar_sub_order: 8, label_featured: "🏛️ 政府拍賣", label_free: "🏛️ 政府拍賣", label_bargain: "🏛️ 政府拍賣", badge_label: "政府拍賣", badge_cls: "bg-indigo-50 text-indigo-700 border-indigo-200", thumb_icon: "⚖️", thumb_label: "拍賣", thumb_cls: "bg-indigo-50 text-indigo-700 border-indigo-100", default_cta: "去拍賣公告看標 →", free_rule: "always_bargain", ease_tier: 5, ease_sub_priority: 42, category_order: 2, sub_order_featured: null, sub_order_free: null, sub_order_bargain: 11, featured_eligible: false, top3_eligible: false, promote_with_code: false },
+    { id: "dev_tool", radar: "dev", radar_sub_order: 1, label_featured: "🛠️ 開發者", label_free: "🛠️ 開發者", label_bargain: "🛠️ 開發者", badge_label: "開發者", badge_cls: "bg-slate-100 text-slate-700 border-slate-200", thumb_icon: "🛠️", thumb_label: "開發", thumb_cls: "bg-slate-100 text-slate-600 border-slate-200", default_cta: "去 GitHub 看專案 →", free_rule: "auto", ease_tier: 6, ease_sub_priority: 99, category_order: 9, sub_order_featured: null, sub_order_free: null, sub_order_bargain: 13, featured_eligible: false, top3_eligible: false, promote_with_code: false },
   ],
 };
 
+let RADARS = [];
+let RADAR_MAP = {};
 let PRIMARY_TABS = [];
 let CAT_MAP = {};
 let VIRTUAL_MAP = {};
@@ -440,6 +493,19 @@ let EASE_SUB_PRIORITY = {};
 
 function applyCategoryConfig(cfg) {
   const src = cfg && Array.isArray(cfg.categories) && cfg.categories.length ? cfg : DEFAULT_CATEGORY_CONFIG;
+  const rawRadars = Array.isArray(src.radars) && src.radars.length
+    ? src.radars
+    : DEFAULT_CATEGORY_CONFIG.radars;
+  RADARS = rawRadars.slice().sort((a, b) => {
+    const devA = a.id === "dev" ? 1 : 0;
+    const devB = b.id === "dev" ? 1 : 0;
+    if (devA !== devB) return devA - devB; // 開發者雷達永遠墊底
+    return (Number(a.order) || 99) - (Number(b.order) || 99);
+  });
+  RADAR_MAP = {};
+  for (const r of RADARS) {
+    if (r && r.id) RADAR_MAP[r.id] = r;
+  }
   PRIMARY_TABS = Array.isArray(src.primary_tabs) && src.primary_tabs.length
     ? src.primary_tabs
     : DEFAULT_CATEGORY_CONFIG.primary_tabs;
@@ -490,6 +556,7 @@ function applyCategoryConfig(cfg) {
   window.__catConfig = {
     source: src === DEFAULT_CATEGORY_CONFIG ? "fallback" : "categories.json",
     version: src.version || 1,
+    radarIds: RADARS.map((r) => r.id),
     categoryIds: Object.keys(CAT_MAP),
     subOrderFree: SUB_ORDER_FREE,
     subOrderBargain: SUB_ORDER_BARGAIN,
@@ -546,12 +613,32 @@ const TAG_STYLES = {
 };
 const VOTE_KEY = "deals-radar-votes-v1";
 const SCRATCH_KEY = "deals-radar-scratched-v1";
+const LAST_RADAR_KEY = "selected_radar";
+const VALID_RADAR_IDS = ["sticker", "freebie", "game", "bargain", "dev"];
+const USD_TO_TWD = 32;
 const SCRATCH_THRESHOLD = 0.35;
+
+const RADAR_TONE_STYLES = {
+  emerald: { card: "border-emerald-200 hover:border-emerald-400 bg-white", iconBg: "bg-emerald-50 border-emerald-200", pill: "bg-emerald-50 text-emerald-700 border-emerald-200" },
+  amber:   { card: "border-amber-200 hover:border-amber-400 bg-white", iconBg: "bg-amber-50 border-amber-200", pill: "bg-amber-50 text-amber-800 border-amber-200" },
+  violet:  { card: "border-violet-200 hover:border-violet-400 bg-white", iconBg: "bg-violet-50 border-violet-200", pill: "bg-violet-50 text-violet-700 border-violet-200" },
+  orange:  { card: "border-orange-200 hover:border-orange-400 bg-white", iconBg: "bg-orange-50 border-orange-200", pill: "bg-orange-50 text-orange-700 border-orange-200" },
+  slate:   { card: "border-slate-200 hover:border-slate-400 bg-slate-50/75 sm:col-span-2", iconBg: "bg-slate-100 border-slate-300", pill: "bg-slate-100 text-slate-700 border-slate-300" },
+};
 
 const PAGE_SIZE = 24;
 let allItems = [];
 let isLoading = true;
-let primaryTab = "featured";
+let activeView = "home"; // "home" | "radar" | "scratch"
+let activeRadar = null;
+try {
+  const qs = new URLSearchParams(window.location.search);
+  const savedRadar = localStorage.getItem(LAST_RADAR_KEY);
+  if (qs.get("overview") !== "1" && savedRadar && VALID_RADAR_IDS.includes(savedRadar)) {
+    activeView = "radar";
+    activeRadar = savedRadar;
+  }
+} catch (e) {}
 let subTab = "all";
 let sortMode = "hot";
 let hideDead = false;
@@ -1195,36 +1282,7 @@ function sortDeals(items) {
     return a.idx - b.idx;
   });
 
-  // 在「精選」首頁預設「熱門」模式下，三類泛用易領輪流穿插（貼圖 → 真碼 → 吃喝省錢），首屏一眼多元且零遊戲／零補助／零課程書
-  if (primaryTab === "featured" && subTab === "all" && sortMode === "hot" && !keyword.trim()) {
-    const stickers = [];
-    const codes = [];
-    const foods = [];
-    const rest = [];
-    for (const x of mapped) {
-      if (votes[x.item.id] === "dead" || x.item.pinned) {
-        rest.push(x);
-        continue;
-      }
-      const bk = easeBucketKey(x.item);
-      if (bk === "sticker") stickers.push(x);
-      else if (bk === "code") codes.push(x);
-      else if (claimEaseTier(x.item) === 1) foods.push(x);
-      else rest.push(x);
-    }
-    const pinned = rest.filter((x) => x.item.pinned && votes[x.item.id] !== "dead");
-    const dead = rest.filter((x) => votes[x.item.id] === "dead");
-    const other = rest.filter((x) => !x.item.pinned && votes[x.item.id] !== "dead");
-    const interleaved = [];
-    const maxLen = Math.max(stickers.length, codes.length, foods.length);
-    for (let i = 0; i < maxLen; i++) {
-      if (i < stickers.length) interleaved.push(stickers[i]);
-      if (i < codes.length) interleaved.push(codes[i]);
-      if (i < foods.length) interleaved.push(foods[i]);
-    }
-    return [...pinned, ...interleaved, ...other, ...dead].map((x) => x.item);
-  }
-
+  // 舊邏輯不再用於預設主頁，統一保留自然排序
   return mapped.map((x) => x.item);
 }
 
@@ -1250,6 +1308,88 @@ function renderSortBar() {
   }
 }
 
+function getTaipeiTodayParts() {
+  try {
+    const iso = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Taipei",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(new Date());
+    const [y, m, d] = iso.split("-").map(Number);
+    return { iso, year: y, month: m, day: d, ts: Date.UTC(y, m - 1, d) };
+  } catch (e) {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = now.getMonth() + 1;
+    const d = now.getDate();
+    return {
+      iso: `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`,
+      year: y,
+      month: m,
+      day: d,
+      ts: Date.UTC(y, m - 1, d),
+    };
+  }
+}
+
+function isExpiredDeal(it) {
+  if (!it) return true;
+  const today = getTaipeiTodayParts();
+  const expIso = String(it.expires_at || "").trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(expIso) && expIso < today.iso) return true;
+
+  const text = `${String(it.title || "")} ${String(it.expire_text || "")}`;
+  // 若標題或期限欄位含 2027 年明確日期，視為未過期跨年檔
+  if (/\b202[7-9]\b/.test(text) && !/\b202[0-6]\b/.test(expIso)) return false;
+
+  // 檢查「截至／限時／僅限 MM/DD」或明確過去 MM/DD（避免誤殺無關數字，只比對 delta -45..-1 且非跨年）
+  const re = /(?:^|[^\d/])(\d{1,2})\/(\d{1,2})(?=[^\d/]|$)/g;
+  let m;
+  let hasPast = false;
+  let hasFuture = false;
+  while ((m = re.exec(text)) !== null) {
+    const mm = Number(m[1]);
+    const dd = Number(m[2]);
+    if (mm < 1 || mm > 12 || dd < 1 || dd > 31) continue;
+    // 排除跨年情境（12 月看到 1–2 月）
+    let yr = today.year;
+    if (today.month >= 11 && mm <= 2) yr += 1;
+    const candTs = Date.UTC(yr, mm - 1, dd);
+    const deltaDays = Math.round((candTs - today.ts) / 86400000);
+    if (deltaDays >= 0 && deltaDays <= 60) hasFuture = true;
+    else if (deltaDays >= -45 && deltaDays <= -1) hasPast = true;
+  }
+  if (hasPast && !hasFuture) {
+    // 若標題包含明確「僅限／限定／到期／止／前／截止」等時效詞，直接判定過期
+    if (/僅限|限定|截止|到期|止|優惠|活動|買一送一|特價|限時/.test(text)) return true;
+  }
+  return false;
+}
+
+function radarForItem(it) {
+  if (!it) return "bargain";
+  const id = String(it.id || "");
+  for (const r of RADARS) {
+    if (Array.isArray(r.id_prefixes) && r.id_prefixes.some((pf) => pf && id.startsWith(pf))) {
+      return r.id;
+    }
+  }
+  const catCfg = CAT_MAP[it.category];
+  const mapped = catCfg && catCfg.radar;
+  if (mapped === "freebie_if_free") return isFreeDeal(it) ? "freebie" : "bargain";
+  if (mapped && RADAR_MAP[mapped]) return mapped;
+  return "bargain";
+}
+
+function itemsInRadar(radarId) {
+  return allItems.filter((it) => radarForItem(it) === radarId);
+}
+
+function activeItemsInRadar(radarId) {
+  return itemsInRadar(radarId).filter((it) => !isExpiredDeal(it) && !(hideDead && votes[it.id] === "dead"));
+}
+
 function isQualifiedScratchCard(it) {
   if (!it || it.category !== "price_compare") return false;
   const url = String(it.url || "").trim();
@@ -1259,13 +1399,79 @@ function isQualifiedScratchCard(it) {
 }
 
 function itemsInPrimary(tab) {
-  if (tab === "featured") return allItems.filter(isFeaturedDeal);
+  if (tab === "scratch") return allItems.filter(isQualifiedScratchCard);
+  if (RADAR_MAP[tab]) return itemsInRadar(tab);
   if (tab === "free") return allItems.filter(isFreeDeal);
   if (tab === "bargain") return allItems.filter((it) => !isFreeDeal(it));
   if (tab === "anomaly") return allItems.filter((it) => Boolean(it.anomaly_badge));
-  if (tab === "scratch") return allItems.filter(isQualifiedScratchCard);
   return allItems;
 }
+
+function currentPoolItems() {
+  if (activeView === "scratch") return allItems.filter(isQualifiedScratchCard);
+  if (activeView === "radar" && activeRadar) return itemsInRadar(activeRadar);
+  return allItems;
+}
+
+function subKeyForRadar(radarId, it) {
+  if (String(it.id || "").startsWith("sticker-line-")) return "sticker";
+  if (isCourseOrEbook(it)) return "course_ebook";
+  return it.category;
+}
+
+function fmtUsdToTwdHint(priceStr) {
+  const s = String(priceStr || "");
+  const m = s.match(/US\$\s*([\d,]+(?:\.\d+)?)/i);
+  if (!m) return "";
+  const usd = parseFloat(m[1].replace(/,/g, ""));
+  if (!(usd > 0)) return "";
+  const twd = Math.round(usd * USD_TO_TWD);
+  return `約 NT$${twd.toLocaleString("zh-TW")}`;
+}
+
+function pickTodayKiller() {
+  const eligible = allItems.filter((it) => {
+    if (!it || votes[it.id] === "dead") return false;
+    if (isExpiredDeal(it)) return false;
+    if (it.direct_claim === false) return false;
+    if (it.category === "dev_tool") return false;
+    return true;
+  });
+  if (!eligible.length) return null;
+
+  const scoreItem = (it) => {
+    const disc = extractDiscountPct(it);
+    const rev = it.category === "price_compare" ? computeScratchReveal(it) : null;
+    const isFree = isFreeDeal(it);
+    const orig = parseNTPrice(it.original_price);
+    const hot = extractHotScore(it);
+    let tier = 3;
+    let score = hot;
+    // Priority A：真實折扣 >= 40%（含 CheapShark 史低與實測蝦皮價差）
+    if (!isFree && (disc >= 40 || (rev && rev.hasRealDiscount && disc >= 40))) {
+      tier = 1;
+      score = disc * 10 + (String(it.anomaly_badge || "").includes("史低") ? 120 : 0) + hot * 0.2;
+    } else if (isFree && (orig > 0 || String(it.id || "").startsWith("sticker-line-") || it.category === "app_free")) {
+      // Priority B：限時 $0／高原價免費領
+      tier = 2;
+      score = orig + (String(it.anomaly_badge || "") ? 200 : 0) + hot;
+    } else {
+      // Priority C：高熱度未過期情報
+      tier = 3;
+      score = hot;
+    }
+    return { it, tier, score, disc };
+  };
+
+  const ranked = eligible.map(scoreItem).sort((a, b) => {
+    if (a.tier !== b.tier) return a.tier - b.tier;
+    return b.score - a.score;
+  });
+  const best = ranked[0];
+  return best ? { ...best, otherCount: Math.max(0, eligible.length - 1) } : null;
+}
+
+window.__radarTest = { radarForItem, itemsInRadar, pickTodayKiller, isExpiredDeal };
 
 function pickMustGrab() {
   // 今日必拿嚴格排除：已失效、非直達、課程電子書／遊戲／補助／拍賣／學生驗證／開發者工具
@@ -1489,121 +1695,213 @@ function pickTop3() {
 function renderTrustBar() {
   const bar = $("trust-bar");
   if (!bar) return;
-  const show = !isLoading && !keyword.trim() && (primaryTab === "featured" || primaryTab === "scratch");
+  const show = !isLoading && !keyword.trim() && (activeView === "scratch" || (activeView === "radar" && (activeRadar === "bargain" || subTab === "scratch_qualified")));
   bar.classList.toggle("hidden", !show);
 }
 
-function renderTop3() {
-  const sec = $("top3-section");
+function renderKillerCard() {
+  const sec = $("killer-section");
   if (!sec) return;
-  const show = !isLoading && !keyword.trim() && primaryTab === "featured" && subTab === "all";
-  if (!show) {
+  if (isLoading) return;
+  const pick = pickTodayKiller();
+  if (!pick || !pick.it) {
     sec.classList.add("hidden");
-    sec.innerHTML = "";
     return;
   }
-  const top = pickTop3();
-  if (!top.length) {
-    sec.classList.add("hidden");
-    sec.innerHTML = "";
-    return;
-  }
-  const rankStyles = [
-    "border-amber-400 bg-amber-300 text-zinc-950",
-    "border-zinc-300 bg-zinc-200 text-zinc-900",
-    "border-orange-300 bg-orange-200 text-orange-950",
-  ];
-  const cardsHtml = top.map((it, idx) => {
-    const isCompare = it.category === "price_compare";
-    const codeStr = String(it.code || "").trim();
-    const rev = isCompare ? computeScratchReveal(it) : null;
-    const priceLine = rev && rev.hasRealDiscount
-      ? rev.headline.replace(/^🔥\s*蝦皮好價\s*/, "")
-      : (it.deal_price || (isFreeDeal(it) ? "免費領" : "限時優惠"));
-    const src = sourceTag(it) || (CAT_MAP[it.category] && CAT_MAP[it.category].badge_label) || "嚴選";
-    const ctaBtn = codeStr
-      ? `<button type="button" data-copy-open="${esc(codeStr)}" data-url="${esc(it.url)}"
-           class="mt-2 inline-flex min-h-[34px] w-full items-center justify-center truncate rounded-lg bg-orange-600 px-2.5 py-1.5 text-[11.5px] font-bold text-white transition hover:bg-orange-700">📋 複製「${esc(codeStr)}」直達</button>`
-      : `<a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer"
-           class="mt-2 inline-flex min-h-[34px] w-full items-center justify-center whitespace-nowrap rounded-lg bg-zinc-900 px-2.5 py-1.5 text-[11.5px] font-bold text-white transition hover:bg-zinc-800">${esc(friendlyCta(it, isCompare))}</a>`;
-    return `
-      <article class="flex w-[76vw] max-w-[272px] shrink-0 snap-start flex-col rounded-xl border border-zinc-200 bg-white p-2.5 shadow-sm sm:w-auto sm:max-w-none">
-        <div class="flex items-center justify-between gap-1.5">
-          <span class="rounded-full border px-2 py-0.5 text-[10px] font-black leading-none ${rankStyles[idx] || rankStyles[2]}">TOP ${idx + 1}</span>
-          <span class="truncate text-[10.5px] font-semibold text-zinc-500">${esc(src)}</span>
-        </div>
-        <h3 class="line-clamp-2 mt-1.5 text-[12.5px] font-bold leading-snug text-zinc-900">${esc(it.title)}</h3>
-        <p class="mt-1 truncate text-[11.5px] font-extrabold ${isFreeDeal(it) ? "text-emerald-600" : "text-rose-600"}">${esc(priceLine)}</p>
-        <div class="mt-auto">${ctaBtn}</div>
-      </article>`;
-  }).join("");
   sec.classList.remove("hidden");
+  const { it, disc, otherCount } = pick;
+  const rId = radarForItem(it);
+  const rMeta = RADAR_MAP[rId] || { icon: "🎯", short_name: "撿漏雷達" };
+  const isFree = isFreeDeal(it);
+  const badgeText = String(it.anomaly_badge || "").trim()
+    || (isFree ? "限時 $0 警報" : (disc >= 40 ? `比原價便宜 ${disc}%` : "今日焦點警報"));
+  const origStr = String(it.original_price || "").trim();
+  const dealStr = String(it.deal_price || (isFree ? "免費 $0" : "限時優惠")).trim();
+  const twdHint = fmtUsdToTwdHint(dealStr);
+  const codeStr = String(it.code || "").trim();
+  const subUrgency = isFree
+    ? "限時免費開放領取・隨時可能結束"
+    : (disc >= 40 ? `便宜 ${disc}% 比基準價低一大截・手慢可能調回原價` : "已比對基準價過濾過期活動・點入直達原平台");
+  const ctaHtml = codeStr
+    ? `<button type="button" data-copy-open="${esc(codeStr)}" data-url="${esc(it.url)}"
+         class="inline-flex min-h-[42px] flex-1 items-center justify-center rounded-xl bg-orange-500 px-4 py-2 text-[13px] font-extrabold text-white transition hover:bg-orange-600 active:scale-[0.98]">📋 複製「${esc(codeStr)}」直達</button>`
+    : `<a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer"
+         class="inline-flex min-h-[42px] flex-1 items-center justify-center rounded-xl bg-orange-500 px-4 py-2 text-[13px] font-extrabold text-white transition hover:bg-orange-600 active:scale-[0.98]">${esc(friendlyCta(it, it.category === "price_compare"))}</a>`;
+
   sec.innerHTML = `
-    <div class="mb-1.5 flex items-center justify-between gap-2">
-      <h2 class="text-[13px] font-extrabold text-zinc-900">🏆 今日最殺 TOP 3</h2>
-      <span class="text-[10.5px] font-semibold text-zinc-500">泛用易領・點入直達</span>
-    </div>
-    <div class="no-scrollbar flex snap-x gap-2 overflow-x-auto pb-0.5 sm:grid sm:grid-cols-3 sm:overflow-visible">${cardsHtml}</div>`;
+    <div class="killer-radar-card rounded-2xl border border-slate-700/90 p-4 text-white shadow-md">
+      <div class="flex items-center justify-between gap-2">
+        <div class="inline-flex items-center gap-1.5 text-[11.5px] font-bold text-emerald-400">
+          <span class="radar-dot inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
+          <span>今日最殺 1 筆</span>
+        </div>
+        <span class="rounded-full border border-orange-500/70 bg-orange-500/15 px-2.5 py-0.5 text-[10.5px] font-bold text-orange-300">${esc(badgeText)}</span>
+      </div>
+      <h2 class="line-clamp-2 mt-2.5 text-[16px] font-extrabold leading-snug text-white sm:text-[18px]">${esc(it.title)}</h2>
+      <div class="mt-2 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+        ${origStr ? `<span class="text-[12.5px] font-medium text-slate-400 line-through">原價 ${esc(origStr)}</span>` : ""}
+        <span class="text-[22px] font-black tracking-tight ${isFree ? "text-emerald-400" : "text-orange-400"}">${esc(dealStr)}</span>
+        ${twdHint ? `<span class="rounded-md bg-slate-800 px-1.5 py-0.5 text-[11.5px] font-bold text-slate-200">${esc(twdHint)}</span>` : ""}
+      </div>
+      <p class="mt-1.5 text-[11.5px] font-medium text-slate-300">${esc(subUrgency)}</p>
+      <div class="mt-3 flex flex-wrap items-center gap-2">
+        ${ctaHtml}
+        <button type="button" data-open-radar="${esc(rId)}"
+          class="inline-flex min-h-[42px] shrink-0 items-center justify-center rounded-xl border border-slate-600 bg-slate-800/80 px-3 py-2 text-[12px] font-bold text-slate-200 transition hover:bg-slate-700">${esc(rMeta.icon)} 看${esc(rMeta.short_name)} →</button>
+      </div>
+      <div class="mt-2.5 flex items-center justify-between gap-2 border-t border-slate-700/70 pt-2 text-[10.5px] text-slate-400">
+        <span class="truncate">已過濾過期活動・另有 ${otherCount} 筆有效情報</span>
+        <span class="shrink-0 font-mono text-slate-400">deals.mintung.com</span>
+      </div>
+    </div>`;
 }
+
+function renderRadarHub() {
+  const hub = $("radar-hub");
+  const metaEl = $("overview-total-meta");
+  if (!hub || isLoading) return;
+  const activeTotal = allItems.filter((it) => !isExpiredDeal(it) && !(hideDead && votes[it.id] === "dead")).length;
+  if (metaEl) metaEl.textContent = `有效情報共 ${activeTotal} 筆`;
+
+  hub.innerHTML = RADARS.map((r, idx) => {
+    const style = RADAR_TONE_STYLES[r.tone] || RADAR_TONE_STYLES.orange;
+    const count = activeItemsInRadar(r.id).length;
+    const isLast = idx === RADARS.length - 1 || r.id === "dev";
+    return `
+      <button type="button" data-radar-card="${esc(r.id)}"
+        class="deal-card group flex min-h-[82px] w-full items-center gap-3 rounded-2xl border p-3.5 text-left transition active:scale-[0.99] ${style.card}">
+        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border text-2xl leading-none ${style.iconBg}">${esc(r.icon)}</div>
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[15px] font-extrabold tracking-tight ${isLast ? "text-slate-700" : "text-zinc-900"}">${esc(r.name)}</span>
+            <span class="shrink-0 rounded-full border px-2 py-0.5 text-[10.5px] font-bold leading-none ${style.pill}">進行中 ${count} 筆</span>
+          </div>
+          <p class="mt-0.5 truncate text-[12px] font-medium ${isLast ? "text-slate-500" : "text-zinc-500"}">${esc(r.subtitle)}</p>
+        </div>
+        <span class="shrink-0 text-base font-bold text-zinc-400 transition group-hover:translate-x-0.5 group-hover:text-orange-600" aria-hidden="true">→</span>
+      </button>`;
+  }).join("");
+}
+
+function renderDetailNav() {
+  const nav = $("radar-detail-nav");
+  if (!nav) return;
+  const isSearching = Boolean(keyword.trim());
+  if (isSearching || activeView === "home") {
+    nav.classList.add("hidden");
+    return;
+  }
+  nav.classList.remove("hidden");
+  const titleEl = $("active-radar-title");
+  const countEl = $("active-radar-count");
+  if (activeView === "scratch") {
+    if (titleEl) titleEl.textContent = "🪙 刮除好價專區";
+    const scN = itemsInPrimary("scratch").filter((it) => !(hideDead && votes[it.id] === "dead")).length;
+    if (countEl) countEl.textContent = `${scN} 張`;
+  } else {
+    const r = RADAR_MAP[activeRadar];
+    if (titleEl) titleEl.textContent = r ? `${r.icon} ${r.name}` : "";
+    const rN = activeRadar ? activeItemsInRadar(activeRadar).length : 0;
+    if (countEl) countEl.textContent = `進行中 ${rN} 筆`;
+  }
+
+  const pillsEl = $("radar-switcher-pills");
+  if (pillsEl) {
+    pillsEl.innerHTML = RADARS.map((r) => {
+      const active = activeView === "radar" && activeRadar === r.id;
+      const n = activeItemsInRadar(r.id).length;
+      return `<button type="button" data-switch-radar="${esc(r.id)}" class="inline-flex min-h-[34px] shrink-0 items-center whitespace-nowrap rounded-full border px-2.5 py-1 text-[11.5px] font-bold transition ${
+        active
+          ? "border-orange-600 bg-orange-600 text-white"
+          : "border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100"
+      }">${esc(r.icon)} ${esc(r.short_name)} <span class="ml-1 text-[10px] ${active ? "text-orange-100" : "text-zinc-400"}">${n}</span></button>`;
+    }).join("");
+  }
+}
+
+function renderTop3() { /* 已被首屏單一今日最殺卡取代 */ }
 
 function syncBottomNavHighlight() {
   const isSearching = Boolean(keyword.trim());
   document.querySelectorAll("[data-bnav]").forEach((btn) => {
     const k = btn.dataset.bnav;
-    const active = !isSearching && primaryTab === k;
+    const active = !isSearching && (
+      (k === "home" && activeView === "home") ||
+      (k === "scratch" && activeView === "scratch") ||
+      (k === activeRadar && activeView === "radar")
+    );
     btn.className = `flex min-h-[48px] flex-col items-center justify-center gap-0.5 py-1 text-[10.5px] transition ${
       active ? "font-bold text-orange-600" : "font-semibold text-zinc-500"
     }`;
   });
   const dBtn = $("desktop-scratch-btn");
   if (dBtn) {
-    const active = !isSearching && primaryTab === "scratch";
+    const active = !isSearching && (activeView === "scratch" || (activeView === "radar" && activeRadar === "bargain" && subTab === "scratch_qualified"));
     dBtn.className = active
       ? "hidden min-h-[36px] items-center rounded-full border border-orange-500 bg-orange-50 px-3 py-1 text-[11.5px] font-bold text-orange-700 transition sm:inline-flex"
       : "hidden min-h-[36px] items-center rounded-full border border-zinc-200 bg-white px-3 py-1 text-[11.5px] font-semibold text-zinc-700 transition hover:bg-zinc-50 sm:inline-flex";
   }
 }
 
+function openRadar(radarId, opts = {}) {
+  if (!RADAR_MAP[radarId]) return;
+  activeView = "radar";
+  activeRadar = radarId;
+  subTab = opts.subTab || "all";
+  activeMonth = 0;
+  keyword = "";
+  $("search").value = "";
+  if (!opts.skipSave) {
+    try { localStorage.setItem(LAST_RADAR_KEY, radarId); } catch (e) {}
+  }
+  renderNav();
+  renderList();
+  if (!opts.noScroll) window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function openOverview(opts = {}) {
+  activeView = "home";
+  activeRadar = null;
+  subTab = "all";
+  activeMonth = 0;
+  keyword = "";
+  $("search").value = "";
+  if (!opts.keepSaved) {
+    try { localStorage.removeItem(LAST_RADAR_KEY); } catch (e) {}
+  }
+  renderNav();
+  renderList();
+  if (!opts.noScroll) window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function openScratchZone() {
+  activeView = "scratch";
+  subTab = "all";
+  activeMonth = 0;
+  keyword = "";
+  $("search").value = "";
+  renderNav();
+  renderList();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
 function renderNav() {
   const isSearching = Boolean(keyword.trim());
-  const baseItems = hideDead ? allItems.filter((it) => votes[it.id] !== "dead") : allItems;
-  const featN = baseItems.filter(isFeaturedDeal).length;
-  const freeN = baseItems.filter(isFreeDeal).length;
-  const bargainN = baseItems.length - freeN;
-  const anomalyN = baseItems.filter((it) => Boolean(it.anomaly_badge)).length;
-  const counts = { featured: featN, free: freeN, bargain: bargainN, anomaly: anomalyN };
-
-  $("primary-tabs").innerHTML = PRIMARY_TABS.map((t) => {
-    const active = !isSearching && primaryTab === t.key;
-    const cnt = !isLoading && allItems.length
-      ? ` <span class="ml-1 text-[11px] font-medium ${active ? "text-orange-500" : "text-zinc-400"}">${counts[t.key]}</span>`
-      : "";
-    return `<button type="button" data-ptab="${t.key}" class="inline-flex min-h-[42px] shrink-0 items-center whitespace-nowrap border-b-2 px-0.5 text-[13px] transition sm:text-[13.5px] ${
-      active
-        ? "border-orange-600 font-bold text-orange-600"
-        : "border-transparent font-semibold text-zinc-500 hover:text-zinc-900"
-    }">${t.label}${cnt}</button>`;
-  }).join("");
-  $("primary-tabs").querySelectorAll("[data-ptab]").forEach((btn) =>
-    btn.addEventListener("click", () => {
-      primaryTab = btn.dataset.ptab;
-      subTab = "all";
-      activeMonth = 0;
-      if (keyword.trim()) {
-        keyword = "";
-        $("search").value = "";
-      }
-      renderNav();
-      renderList();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }));
+  const showOverview = !isSearching && activeView === "home";
+  const overviewEl = $("overview-screen");
+  const detailEl = $("detail-screen");
+  if (overviewEl) overviewEl.classList.toggle("hidden", !showOverview);
+  if (detailEl) detailEl.classList.toggle("hidden", showOverview);
 
   syncBottomNavHighlight();
+  renderKillerCard();
+  renderRadarHub();
+  renderDetailNav();
   renderTrustBar();
-  renderTop3();
 
   const bannerEl = $("scratch-zone-banner");
-  const showBanner = !isLoading && !isSearching && primaryTab === "scratch";
+  const isScratchMode = activeView === "scratch" || (activeView === "radar" && activeRadar === "bargain" && subTab === "scratch_qualified");
+  const showBanner = !isLoading && !isSearching && isScratchMode;
   if (bannerEl) {
     bannerEl.classList.toggle("hidden", !showBanner);
     if (showBanner) {
@@ -1616,22 +1914,16 @@ function renderNav() {
   }
 
   const subTabsEl = $("sub-tabs");
-  if (isLoading) {
-    subTabsEl.classList.remove("hidden");
-    renderMonthFilter();
-    renderFlightTrend();
-    return;
-  }
-  if (isSearching) {
+  if (isLoading || isSearching || showOverview) {
     subTabsEl.classList.add("hidden");
+    subTabsEl.classList.remove("flex");
     renderMonthFilter();
     renderFlightTrend();
     return;
   }
-  subTabsEl.classList.remove("hidden");
 
-  let subArr;
-  if (primaryTab === "scratch") {
+  let subArr = [];
+  if (activeView === "scratch") {
     const rawPool = itemsInPrimary("scratch");
     const pool = hideDead ? rawPool.filter((it) => votes[it.id] !== "dead") : rawPool;
     const realN = pool.filter((it) => Number(it.shopee_price_min) > 0).length;
@@ -1643,45 +1935,56 @@ function renderNav() {
       { key: "real_deal", label: `🔥 有真實好價 ${realN}` },
       { key: "with_pchome", label: `🏪 有 PChome 對照 ${pchomeN}` },
     ];
-  } else {
-    // 次分類膠囊（動態依主分類只顯示有資料項目；隱藏失效時同步扣除）
-    const rawPool = itemsInPrimary(primaryTab);
+  } else if (activeView === "radar" && activeRadar) {
+    const rawPool = itemsInRadar(activeRadar);
     const pool = hideDead ? rawPool.filter((it) => votes[it.id] !== "dead") : rawPool;
     const catCounts = {};
     pool.forEach((it) => {
-      const sk = subKeyForPrimary(primaryTab, it);
+      const sk = subKeyForRadar(activeRadar, it);
       catCounts[sk] = (catCounts[sk] || 0) + 1;
     });
-    const orderBase = primaryTab === "featured"
-      ? SUB_ORDER_FEATURED
-      : primaryTab === "free"
-        ? SUB_ORDER_FREE
-        : SUB_ORDER_BARGAIN;
-    const subKeys = orderBase.filter((k) => (catCounts[k] || 0) > 0);
-    Object.keys(catCounts).forEach((k) => {
-      if (!subKeys.includes(k)) subKeys.push(k);
+    const scQualified = activeRadar === "bargain" ? pool.filter(isQualifiedScratchCard).length : 0;
+    const orderKeys = Object.keys(catCounts).sort((a, b) => {
+      const oA = (CAT_MAP[a] && typeof CAT_MAP[a].radar_sub_order === "number") ? CAT_MAP[a].radar_sub_order : 50;
+      const oB = (CAT_MAP[b] && typeof CAT_MAP[b].radar_sub_order === "number") ? CAT_MAP[b].radar_sub_order : 50;
+      return oA - oB;
     });
-    if (subTab !== "all" && !subKeys.includes(subTab)) subTab = "all";
-
-    subArr = [{ key: "all", label: `全部 ${pool.length}` }].concat(
-      subKeys.map((k) => ({ key: k, label: `${subTabLabel(primaryTab, k)} ${catCounts[k]}` }))
-    );
+    const allowedKeys = scQualified > 0 ? ["scratch_qualified", ...orderKeys] : orderKeys;
+    if (subTab !== "all" && !allowedKeys.includes(subTab)) subTab = "all";
+    if (allowedKeys.length >= 2) {
+      const lblMode = activeRadar === "freebie" ? "free" : "bargain";
+      subArr = [{ key: "all", label: `全部 ${pool.length}` }].concat(
+        allowedKeys.map((k) => {
+          const n = k === "scratch_qualified" ? scQualified : catCounts[k];
+          return { key: k, label: `${subTabLabel(lblMode, k)} ${n}` };
+        })
+      );
+    }
   }
-  subTabsEl.innerHTML = subArr.map((s) => {
-    const active = subTab === s.key;
-    return `<button type="button" data-stab="${s.key}" class="inline-flex min-h-[36px] shrink-0 items-center rounded-full border px-3 py-1.5 text-[12px] font-semibold transition ${
-      active
-        ? "border-zinc-900 bg-zinc-900 text-white"
-        : "border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300"
-    }">${s.label}</button>`;
-  }).join("");
-  subTabsEl.querySelectorAll("[data-stab]").forEach((btn) =>
-    btn.addEventListener("click", () => {
-      subTab = btn.dataset.stab;
-      activeMonth = 0;
-      renderNav();
-      renderList();
-    }));
+
+  if (subArr.length === 0) {
+    subTabsEl.classList.add("hidden");
+    subTabsEl.classList.remove("flex");
+    subTabsEl.innerHTML = "";
+  } else {
+    subTabsEl.classList.remove("hidden");
+    subTabsEl.classList.add("flex");
+    subTabsEl.innerHTML = subArr.map((s) => {
+      const active = subTab === s.key;
+      return `<button type="button" data-stab="${s.key}" class="inline-flex min-h-[36px] shrink-0 items-center rounded-full border px-3 py-1.5 text-[12px] font-semibold transition ${
+        active
+          ? "border-zinc-900 bg-zinc-900 text-white"
+          : "border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300"
+      }">${s.label}</button>`;
+    }).join("");
+    subTabsEl.querySelectorAll("[data-stab]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        subTab = btn.dataset.stab;
+        activeMonth = 0;
+        renderNav();
+        renderList();
+      }));
+  }
 
   renderMonthFilter();
   renderFlightTrend();
@@ -1718,7 +2021,7 @@ function renderMonthFilter() {
   el.classList.remove("hidden");
   el.classList.add("flex");
   const curMonth = new Date().getMonth() + 1;
-  const bdayPool = itemsInPrimary(primaryTab).filter((it) => it.category === "birthday");
+  const bdayPool = currentPoolItems().filter((it) => it.category === "birthday");
   const matchCount = bdayPool.filter((it) => matchesBirthdayMonth(it, activeMonth)).length;
   const opts = [{ m: 0, label: "全部月份" }];
   for (let m = 1; m <= 12; m++) {
@@ -1766,11 +2069,11 @@ function visibleItems() {
   clearBtn.classList.toggle("flex", Boolean(kw));
 
   if (kw) {
-    // 有搜尋字就搜全站，避免漏掉另一分區的好康
+    // 有搜尋字就跨五雷達搜全站，避免漏掉另一雷達的好康
     const matched = allItems.filter((it) =>
       `${it.title} ${it.source_note} ${it.anomaly_badge || ""} ${it.baseline_note || ""} ${it.filter_pass || ""}`.toLowerCase().includes(kw)
     ).filter((it) => !(hideDead && votes[it.id] === "dead"));
-    if (hintText) hintText.textContent = `🔍 全站搜尋「${keyword.trim()}」找到 ${matched.length} 筆（跨所有分類）`;
+    if (hintText) hintText.textContent = `🔍 跨五雷達搜尋「${keyword.trim()}」找到 ${matched.length} 筆`;
     hintEl.classList.remove("hidden");
     hintEl.classList.add("flex");
     return sortDeals(matched);
@@ -1778,12 +2081,16 @@ function visibleItems() {
   hintEl.classList.add("hidden");
   hintEl.classList.remove("flex");
 
-  let pool = itemsInPrimary(primaryTab);
-  if (primaryTab === "scratch") {
+  if (activeView === "home") return [];
+
+  let pool = currentPoolItems();
+  if (activeView === "scratch") {
     if (subTab === "real_deal") pool = pool.filter((it) => Number(it.shopee_price_min) > 0);
     else if (subTab === "with_pchome") pool = pool.filter((it) => Array.isArray(it.competitors) && it.competitors.some((c) => c && Number(c.price) > 0));
+  } else if (subTab === "scratch_qualified") {
+    pool = pool.filter(isQualifiedScratchCard);
   } else if (subTab !== "all") {
-    pool = pool.filter((it) => subKeyForPrimary(primaryTab, it) === subTab);
+    pool = pool.filter((it) => subKeyForRadar(activeRadar, it) === subTab);
   }
   if (subTab === "birthday" && activeMonth > 0) {
     pool = pool.filter((it) => matchesBirthdayMonth(it, activeMonth));
@@ -2302,6 +2609,14 @@ function ensureLoadMoreObserver() {
 
 function renderList(opts = {}) {
   renderSortBar();
+  if (!keyword.trim() && activeView === "home") {
+    currentFilteredItems = [];
+    renderedCount = 0;
+    $("list").innerHTML = "";
+    $("empty").classList.add("hidden");
+    $("load-more-wrap").classList.add("hidden");
+    return;
+  }
   currentFilteredItems = visibleItems();
   renderedCount = 0;
   $("list").innerHTML = "";
@@ -2335,12 +2650,35 @@ function handleCopyOpenClick(copyOpenBtn) {
 }
 
 // 單一事件委派處理卡片互動（避免分段載入重複綁定 listener）
-const top3El = $("top3-section");
-if (top3El) {
-  top3El.addEventListener("click", (e) => {
+const killerEl = $("killer-section");
+if (killerEl) {
+  killerEl.addEventListener("click", (e) => {
     const copyOpenBtn = e.target.closest("[data-copy-open]");
-    if (copyOpenBtn) handleCopyOpenClick(copyOpenBtn);
+    if (copyOpenBtn) {
+      handleCopyOpenClick(copyOpenBtn);
+      return;
+    }
+    const openBtn = e.target.closest("[data-open-radar]");
+    if (openBtn) openRadar(openBtn.dataset.openRadar);
   });
+}
+const radarHubEl = $("radar-hub");
+if (radarHubEl) {
+  radarHubEl.addEventListener("click", (e) => {
+    const card = e.target.closest("[data-radar-card]");
+    if (card) openRadar(card.dataset.radarCard);
+  });
+}
+const radarSwitcherEl = $("radar-switcher-pills");
+if (radarSwitcherEl) {
+  radarSwitcherEl.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-switch-radar]");
+    if (btn) openRadar(btn.dataset.switchRadar);
+  });
+}
+const backOverviewBtn = $("back-to-overview");
+if (backOverviewBtn) {
+  backOverviewBtn.addEventListener("click", () => openOverview());
 }
 $("list").addEventListener("click", async (e) => {
   const scratchRevealBtn = e.target.closest("[data-scratch-reveal]");
@@ -2480,31 +2818,13 @@ $("tools-toggle").addEventListener("click", () => {
   $("tools-chevron").textContent = toolsExpanded ? "收合 ▴" : "展開 ▾";
 });
 
-// 品牌回到精選首頁
-$("brand-home").addEventListener("click", () => {
-  primaryTab = "featured";
-  subTab = "all";
-  activeMonth = 0;
-  keyword = "";
-  $("search").value = "";
-  renderNav();
-  renderList();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
+// 品牌回到五雷達總覽首頁（清除記憶，避免卡在單一雷達）
+$("brand-home").addEventListener("click", () => openOverview());
 
 // 桌機右上角「刮除好價」專區按鈕
 const desktopScratchBtn = $("desktop-scratch-btn");
 if (desktopScratchBtn) {
-  desktopScratchBtn.addEventListener("click", () => {
-    primaryTab = "scratch";
-    subTab = "all";
-    activeMonth = 0;
-    keyword = "";
-    $("search").value = "";
-    renderNav();
-    renderList();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
+  desktopScratchBtn.addEventListener("click", () => openScratchZone());
 }
 
 // 搜尋與清除
@@ -2535,17 +2855,13 @@ $("toggle-hide-dead").addEventListener("click", () => {
   renderList();
 });
 
-// 手機底部導航（精選 / 免費拿 / 撿便宜 / 刮除好價專區）
+// 手機底部導航（五雷達 / 貼圖 / 撿便宜 / 刮除好價專區）
 document.querySelectorAll("[data-bnav]").forEach((btn) =>
   btn.addEventListener("click", () => {
-    primaryTab = btn.dataset.bnav;
-    subTab = "all";
-    activeMonth = 0;
-    keyword = "";
-    $("search").value = "";
-    renderNav();
-    renderList();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const target = btn.dataset.bnav;
+    if (target === "home") openOverview();
+    else if (target === "scratch") openScratchZone();
+    else openRadar(target);
   }));
 
 // 單價換算器（純前端）
@@ -3170,13 +3486,7 @@ window.__flightTrendTest = { computeFlightSeries, renderFlightTrendSvg, renderFl
 const flightShortcutBtn = $("flight-trend-shortcut");
 if (flightShortcutBtn) {
   flightShortcutBtn.addEventListener("click", () => {
-    primaryTab = "bargain";
-    subTab = "travel";
-    activeMonth = 0;
-    keyword = "";
-    $("search").value = "";
-    renderNav();
-    renderList();
+    openRadar("bargain", { subTab: "travel", noScroll: true });
     setTimeout(() => {
       const panel = $("flight-trend-panel");
       if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });

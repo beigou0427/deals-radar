@@ -1,7 +1,56 @@
 {
-  "version": 1,
-  "updated_at": "2026-12-23T08:15:00+08:00",
-  "description": "撿漏吧獨立分類設定檔（Single Source of Truth）：新增分類只需修改本檔並讓後端輸出對應 category，無需改寫 index.html UI 程式碼。",
+  "version": 2,
+  "updated_at": "2026-12-23T12:00:00+08:00",
+  "description": "撿漏吧獨立分類設定檔（Single Source of Truth）：含五雷達入口映射，新增分類只需修改本檔並讓後端輸出對應 category，無需改寫 index.html UI 程式碼。",
+  "radars": [
+    {
+      "id": "sticker",
+      "order": 1,
+      "icon": "🎨",
+      "name": "免費 LINE 貼圖雷達",
+      "short_name": "LINE 貼圖",
+      "subtitle": "官方免費貼圖一鍵領，直接進 LINE Store",
+      "id_prefixes": ["sticker-line-"],
+      "tone": "emerald"
+    },
+    {
+      "id": "freebie",
+      "order": 2,
+      "icon": "🎁",
+      "name": "白嫖免費薅雷達",
+      "short_name": "白嫖免費",
+      "subtitle": "免費額度、限免軟體、常駐免費與壽星好康",
+      "tone": "amber"
+    },
+    {
+      "id": "game",
+      "order": 3,
+      "icon": "🎮",
+      "name": "遊戲序號雷達",
+      "short_name": "遊戲序號",
+      "subtitle": "限免遊戲、米哈遊與熱門虛寶兌換碼",
+      "tone": "violet"
+    },
+    {
+      "id": "bargain",
+      "order": 4,
+      "icon": "💰",
+      "name": "撿便宜雷達",
+      "short_name": "撿便宜",
+      "subtitle": "PTT 省錢情報、速食券、神價刮刮樂與便宜機票",
+      "tone": "orange"
+    },
+    {
+      "id": "dev",
+      "order": 5,
+      "icon": "🛠️",
+      "name": "開發者撿漏雷達",
+      "short_name": "開發者",
+      "subtitle": "free-for.dev 與開源／雲端免費開發資源",
+      "id_prefixes": ["grant-ffd-", "grant-devpost-"],
+      "tone": "slate"
+    }
+  ],
   "primary_tabs": [
     { "key": "featured", "label": "🔥 精選" },
     { "key": "free", "label": "🎁 免費拿" },
@@ -63,11 +112,32 @@
       "featured_eligible": false,
       "top3_eligible": false,
       "promote_with_code": false
+    },
+    {
+      "id": "scratch_qualified",
+      "label_featured": "🪙 刮除好價",
+      "label_free": "🪙 刮除好價",
+      "label_bargain": "🪙 刮除好價",
+      "badge_label": "刮除好價",
+      "badge_cls": "bg-amber-50 text-amber-800 border-amber-300",
+      "thumb_icon": "🪙",
+      "thumb_label": "刮刮樂",
+      "thumb_cls": "bg-amber-50 text-amber-700 border-amber-200",
+      "ease_tier": 1,
+      "ease_sub_priority": 6.5,
+      "sub_order_featured": null,
+      "sub_order_free": null,
+      "sub_order_bargain": 0.5,
+      "featured_eligible": false,
+      "top3_eligible": true,
+      "promote_with_code": false
     }
   ],
   "categories": [
     {
       "id": "info_gap",
+      "radar": "bargain",
+      "radar_sub_order": 1,
       "label_featured": "⚡ 信息差",
       "label_free": "⚡ 信息差",
       "label_bargain": "⚡ 信息差",
@@ -90,6 +160,8 @@
     },
     {
       "id": "fastfood",
+      "radar": "bargain",
+      "radar_sub_order": 2,
       "label_featured": "🍔 速食優惠",
       "label_free": "🍔 速食優惠",
       "label_bargain": "🍔 速食優惠",
@@ -112,6 +184,8 @@
     },
     {
       "id": "eat_drink",
+      "radar": "bargain",
+      "radar_sub_order": 3,
       "label_featured": "💰 省錢情報",
       "label_free": "💰 免費情報",
       "label_bargain": "💰 省錢情報",
@@ -134,6 +208,8 @@
     },
     {
       "id": "coupon",
+      "radar": "bargain",
+      "radar_sub_order": 4,
       "label_featured": "🎟️ 免費券",
       "label_free": "🎟️ 免費券",
       "label_bargain": "🎟️ 優惠券",
@@ -156,6 +232,8 @@
     },
     {
       "id": "price_compare",
+      "radar": "bargain",
+      "radar_sub_order": 5,
       "label_featured": "🔥 神價比價",
       "label_free": "🔥 神價比價",
       "label_bargain": "🔥 神價比價",
@@ -178,6 +256,8 @@
     },
     {
       "id": "resource",
+      "radar": "freebie",
+      "radar_sub_order": 2,
       "label_featured": "📚 常駐免費",
       "label_free": "📚 常駐免費",
       "label_bargain": "📚 常駐免費",
@@ -200,6 +280,8 @@
     },
     {
       "id": "birthday",
+      "radar": "freebie",
+      "radar_sub_order": 3,
       "label_featured": "🎂 壽星免費",
       "label_free": "🎂 壽星免費",
       "label_bargain": "🎂 壽星免費",
@@ -222,6 +304,8 @@
     },
     {
       "id": "travel",
+      "radar": "bargain",
+      "radar_sub_order": 6,
       "label_featured": "✈️ 反向旅遊",
       "label_free": "✈️ 反向旅遊",
       "label_bargain": "✈️ 反向旅遊",
@@ -244,6 +328,8 @@
     },
     {
       "id": "credit_card",
+      "radar": "bargain",
+      "radar_sub_order": 7,
       "label_featured": "💳 信用卡",
       "label_free": "💳 信用卡",
       "label_bargain": "💳 信用卡",
@@ -266,6 +352,8 @@
     },
     {
       "id": "app_free",
+      "radar": "freebie",
+      "radar_sub_order": 1,
       "label_featured": "📱 限免軟體",
       "label_free": "📱 限免軟體",
       "label_bargain": "📱 特價軟體",
@@ -288,6 +376,8 @@
     },
     {
       "id": "game_redeem",
+      "radar": "game",
+      "radar_sub_order": 1,
       "label_featured": "🎫 遊戲序號",
       "label_free": "🎫 遊戲序號",
       "label_bargain": "🎫 遊戲序號",
@@ -310,6 +400,8 @@
     },
     {
       "id": "game_code",
+      "radar": "game",
+      "radar_sub_order": 2,
       "label_featured": "🎮 遊戲限免",
       "label_free": "🎮 遊戲限免",
       "label_bargain": "🎮 高折扣遊戲",
@@ -332,6 +424,8 @@
     },
     {
       "id": "grant",
+      "radar": "freebie",
+      "radar_sub_order": 4,
       "label_featured": "🎓 補助額度",
       "label_free": "🎓 補助額度",
       "label_bargain": "🎓 補助額度",
@@ -354,6 +448,8 @@
     },
     {
       "id": "student",
+      "radar": "freebie_if_free",
+      "radar_sub_order": 5,
       "label_featured": "🎒 學生免費",
       "label_free": "🎒 學生免費",
       "label_bargain": "🎒 學生優惠",
@@ -376,6 +472,8 @@
     },
     {
       "id": "auction",
+      "radar": "bargain",
+      "radar_sub_order": 8,
       "label_featured": "🏛️ 政府拍賣",
       "label_free": "🏛️ 政府拍賣",
       "label_bargain": "🏛️ 政府拍賣",
@@ -398,6 +496,8 @@
     },
     {
       "id": "dev_tool",
+      "radar": "dev",
+      "radar_sub_order": 1,
       "label_featured": "🛠️ 開發者",
       "label_free": "🛠️ 開發者",
       "label_bargain": "🛠️ 開發者",
