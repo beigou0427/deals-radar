@@ -1803,6 +1803,18 @@ def load_previous(id_prefix: str) -> list[dict]:
         return []
 
 
+def fetch_mihoyo_ptt_deals() -> list[dict]:
+    from fetch_mihoyo_ptt import fetch_mihoyo_ptt_and_manual
+
+    return [_item(**d) for d in fetch_mihoyo_ptt_and_manual()]
+
+
+def fetch_bahamut_mihoyo_deals() -> list[dict]:
+    from fetch_mihoyo_ptt import fetch_bahamut_mihoyo_titles
+
+    return [_item(**d) for d in fetch_bahamut_mihoyo_titles()]
+
+
 def fetch_game_redeem_deals() -> list[dict]:
     from fetch_game_redeem import fetch_game_redeem as _fetch_game_redeem
 
@@ -1832,6 +1844,8 @@ def main() -> int:
         ("國產署 標售公告", fetch_fnp, "auction-fnp-"),
         ("反向旅遊雷達 (機票+天氣)", fetch_travel, "travel-"),
         ("GamerPower 遊戲限免", fetch_gamerpower, "gamerpower-"),
+        ("PTT miHoYo 序號情報＋人工前瞻", fetch_mihoyo_ptt_deals, "game-redeem-ptt-"),
+        ("巴哈姆特 miHoYo 列表標題", fetch_bahamut_mihoyo_deals, "game-redeem-baha-"),
         ("遊戲序號區 (原神/星穹/絕區零/GamerPower 虛寶)", fetch_game_redeem_deals, "game-redeem-"),
         ("CheapShark 史低特價", fetch_cheapshark, "cheapshark-"),
         ("Giveaway of the Day 正版限免", fetch_giveawayoftheday, "gotd-"),

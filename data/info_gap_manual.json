@@ -1,4 +1,15 @@
 {
   "note": "站長手動同步之 Threads 信息差／錯價帖清單（尊重 threads.com robots.txt 禁止自動爬蟲，僅收錄已核實直達連結；expires_at 過期自動隱藏，絕不造假）。",
-  "items": []
+  "items": [],
+  "game_redeem_note": "前瞻直播 3 組序號手動入口：將新序號陣列填入 game_redeem_codes，fetch_mihoyo_ptt.py 會自動組官方一鍵兌換連結（genshin/hsr/zenless/planet），並依 expires_at 倒數與自動下架。目前無進行中的 300 原石/星瓊/菲林前瞻 3 碼窗口，故留空不造假。",
+  "_game_redeem_example": {
+    "game": "genshin",
+    "title": "原神 7.4 前瞻序號",
+    "reward": "原石×100",
+    "codes": ["CODE1", "CODE2", "CODE3"],
+    "expires_at": "2027-01-10T12:00+08:00",
+    "mutually_exclusive": false,
+    "note": "範例格式，不會上架"
+  },
+  "game_redeem_codes": []
 }

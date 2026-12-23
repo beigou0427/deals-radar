@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-23T08:19:40+08:00",
+  "updated_at": "2026-12-23T10:19:00+08:00",
   "source": "PChome 24h 公開搜尋 API v4.3",
   "rules": {
     "recent_drop": "累計 >= 2 筆且較前次觀測跌 >= 30%",
     "low_7d": "累計 >= 7 天且較 7 日均價跌 >= 25%",
     "low_30d": "累計 >= 30 天且 <= 30 日最低價"
   },
-  "appended_this_run": 3,
+  "appended_this_run": 0,
   "tracked_items": 11,
   "items": {
     "price-compare-airpods-pro": {
@@ -19,7 +19,7 @@
       "min_30d": null,
       "radar_badge": null,
       "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 1 筆）",
-      "checked_at": "2026-12-23T08:19:40+08:00"
+      "checked_at": "2026-12-23T10:19:00+08:00"
     },
     "price-compare-switch-2": {
       "days": 1,
@@ -31,7 +31,7 @@
       "min_30d": null,
       "radar_badge": null,
       "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 1 筆）",
-      "checked_at": "2026-12-23T08:19:40+08:00"
+      "checked_at": "2026-12-23T10:19:00+08:00"
     },
     "price-compare-ps5-controller": {
       "days": 1,
@@ -43,19 +43,19 @@
       "min_30d": null,
       "radar_badge": null,
       "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 1 筆）",
-      "checked_at": "2026-12-23T08:19:40+08:00"
+      "checked_at": "2026-12-23T10:19:00+08:00"
     },
     "price-compare-apple-watch": {
       "days": 1,
-      "samples": 1,
-      "current_price": 7347,
-      "prev_price": null,
+      "samples": 2,
+      "current_price": 8277,
+      "prev_price": 7347,
       "min_price": 7347,
       "avg_7d": null,
       "min_30d": null,
       "radar_badge": null,
-      "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 1 筆）",
-      "checked_at": "2026-12-23T08:19:40+08:00"
+      "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 2 筆）",
+      "checked_at": "2026-12-23T10:19:00+08:00"
     },
     "price-compare-dyson-dryer": {
       "days": 1,
@@ -67,7 +67,7 @@
       "min_30d": null,
       "radar_badge": null,
       "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 1 筆）",
-      "checked_at": "2026-12-23T08:19:40+08:00"
+      "checked_at": "2026-12-23T10:19:00+08:00"
     },
     "price-compare-mx-master": {
       "days": 1,
@@ -79,7 +79,7 @@
       "min_30d": null,
       "radar_badge": null,
       "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 1 筆）",
-      "checked_at": "2026-12-23T08:19:40+08:00"
+      "checked_at": "2026-12-23T10:19:00+08:00"
     },
     "price-compare-logitech-kbd": {
       "days": 1,
@@ -91,7 +91,7 @@
       "min_30d": null,
       "radar_badge": null,
       "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 1 筆）",
-      "checked_at": "2026-12-23T08:19:40+08:00"
+      "checked_at": "2026-12-23T10:19:00+08:00"
     },
     "price-compare-robot-vacuum": {
       "days": 1,
@@ -103,7 +103,7 @@
       "min_30d": null,
       "radar_badge": null,
       "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 1 筆）",
-      "checked_at": "2026-12-23T08:19:40+08:00"
+      "checked_at": "2026-12-23T10:19:00+08:00"
     },
     "shopee-pick-46610979749": {
       "days": 1,
@@ -115,7 +115,7 @@
       "min_30d": null,
       "radar_badge": null,
       "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 1 筆）",
-      "checked_at": "2026-12-23T08:19:40+08:00"
+      "checked_at": "2026-12-23T10:19:00+08:00"
     },
     "shopee-pick-29588478831": {
       "days": 1,
@@ -127,7 +127,7 @@
       "min_30d": null,
       "radar_badge": null,
       "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 1 筆）",
-      "checked_at": "2026-12-23T08:19:40+08:00"
+      "checked_at": "2026-12-23T10:19:00+08:00"
     },
     "shopee-pick-2478169989": {
       "days": 1,
@@ -139,7 +139,7 @@
       "min_30d": null,
       "radar_badge": null,
       "radar_status": "PChome 歷史追蹤中（第 1/7 天・已收 1 筆）",
-      "checked_at": "2026-12-23T08:19:40+08:00"
+      "checked_at": "2026-12-23T10:19:00+08:00"
     }
   }
 }
