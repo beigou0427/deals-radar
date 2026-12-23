@@ -12,9 +12,16 @@
 from __future__ import annotations
 
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import requests
+
+try:
+    from fetch_mihoyo_ptt import KNOWN_EXPIRED_CODES
+except Exception:  # noqa: BLE001
+    KNOWN_EXPIRED_CODES = {}
+
+TPE_TZ = timezone(timedelta(hours=8))
 
 HEADERS = {
     "User-Agent": "DealsRadar/1.0 (deals.mintung.com; contact via Threads @beigou0427)",
@@ -28,21 +35,21 @@ HOYO_GAMES = [
         "zh_name": "原神",
         "redeem_url": "https://genshin.hoyoverse.com/zh-tw/gift?code={code}",
         "premium_keys": ("primogem", "原石"),
-        "cap": 4,
+        "cap": 12,
     },
     {
         "game": "hkrpg",
         "zh_name": "崩壞：星穹鐵道",
         "redeem_url": "https://hsr.hoyoverse.com/gift?code={code}",
         "premium_keys": ("stellar jade", "星瓊"),
-        "cap": 4,
+        "cap": 12,
     },
     {
         "game": "nap",
         "zh_name": "絕區零",
         "redeem_url": "https://zenless.hoyoverse.com/redemption?code={code}",
         "premium_keys": ("polychrome", "菲林"),
-        "cap": 4,
+        "cap": 12,
     },
 ]
 
@@ -141,6 +148,7 @@ def _fetch_hoyo_game(cfg: dict, checked_at: str) -> list[dict]:
     if not isinstance(raw_codes, list):
         return []
 
+    today_ymd = datetime.now(TPE_TZ).strftime("%Y-%m-%d")
     ok_codes: list[dict] = []
     seen: set[str] = set()
     for row in raw_codes:
@@ -150,6 +158,11 @@ def _fetch_hoyo_game(cfg: dict, checked_at: str) -> list[dict]:
             continue
         code = str(row.get("code") or "").strip().upper()
         if not code or code in seen:
+            continue
+        if code in KNOWN_EXPIRED_CODES and today_ymd >= KNOWN_EXPIRED_CODES[code]:
+            continue
+        # GS73 組可能互斥且未經官方確認，依規不上
+        if code.startswith("GS73"):
             continue
         seen.add(code)
         ok_codes.append(row)
@@ -172,20 +185,23 @@ def _fetch_hoyo_game(cfg: dict, checked_at: str) -> list[dict]:
         items.append(
             {
                 "id": f"game-redeem-{cfg['game']}-{code.lower()}",
-                "title": f"{zh_game} 兌換碼｜{summary}",
+                "title": f"{zh_game}（國際／亞服）兌換碼｜{summary}",
                 "category": "game_redeem",
                 "original_price": None,
                 "deal_price": "免費序號",
                 "code": code,
                 "url": cfg["redeem_url"].format(code=code),
-                "expire_text": "限時領取，隨時失效（建議立刻領）",
-                "source_note": f"獎勵：{zh_rewards}｜點按鈕自動複製並開啟 {zh_game} 官方兌換頁。",
+                "expire_text": "期限未明（限時領取，建議立刻領）",
+                "source_note": f"獎勵：{zh_rewards}｜國際／亞服｜來源：hoyo-codes API（核查 {today_ymd}）｜點按鈕自動複製並開啟 {zh_game} 官方兌換頁。",
                 "source_platform": f"{zh_game} 官方",
                 "pinned": False,
                 "image": None,
-                "filter_pass": "官方兌換頁直達 · 社群 API 驗證有效（OK）",
+                "filter_pass": f"官方兌換頁直達 · hoyo-codes API 驗證有效（OK · {today_ymd}）",
                 "direct_claim": True,
                 "action_type": "copy_and_open",
+                "region": "GLOBAL/TW",
+                "audience": "all",
+                "claim_limit": "每帳號限領 1 次",
                 "checked_at": checked_at,
             }
         )

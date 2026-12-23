@@ -93,7 +93,28 @@ BAHA_BOARDS = [
     {"bsn": 36390, "game": "nikke", "zh_name": "勝利女神：妮姬"},
     {"bsn": 38898, "game": "ba", "zh_name": "蔚藍檔案"},
     {"bsn": 74604, "game": "endfield", "zh_name": "明日方舟：終末地"},
+    {"bsn": 32550, "game": "azurlane", "zh_name": "碧藍航線"},
+    {"bsn": 75028, "game": "re1999", "zh_name": "重返未來：1999"},
+    {"bsn": 70502, "game": "gfl2", "zh_name": "少女前線 2：追放"},
 ]
+
+# 已核查確認過期之二游序號黑名單（日期感知：today >= expiry_date 才擋，保留歷史單測重播能力）
+KNOWN_EXPIRED_CODES: dict[str, str] = {
+    "POYMANSXF877": "2026-12-23",
+    "KHTQ9H12ZRJO": "2026-12-23",
+    "HT4DV8SBYFTB": "2026-12-13",
+    "7SLDDQTSZESF": "2026-12-13",
+    "4A5DU8BBHXT3": "2026-12-13",
+    "SUNBRINGERCOMBAT34": "2026-12-20",
+    "SUNCHASER": "2026-12-23",
+    "NEWFEDERATION": "2026-12-14",
+    "CHAPTEROFTHEYEAR": "2026-12-14",
+    "MECHREADY": "2026-12-14",
+    "TEMPESTWITCH": "2026-12-18",
+    "CODEOFCHIVALRY": "2026-12-18",
+    "1217CARNIVALUNVEILED": "2026-12-18",
+    "WUWA4PC": "2026-12-23",
+}
 
 TITLE_KEYWORDS = ("兌換碼", "序號", "前瞻", "原石", "星瓊", "菲林", "直播")
 TITLE_STRONG_KEYWORDS = ("兌換碼", "序號", "前瞻")
@@ -599,10 +620,16 @@ def parse_ptt_article_dict(
         ]
 
     cards: list[dict] = []
+    today_ymd = now.strftime("%Y-%m-%d")
     for game, code in all_pairs:
+        cu = code.upper()
+        if cu in KNOWN_EXPIRED_CODES and today_ymd >= KNOWN_EXPIRED_CODES[cu]:
+            if expired_sink is not None:
+                expired_sink.add(cu)
+            continue
         if _is_invalidated_by_pushes(pushes, code=code, all_codes=all_code_list):
             if expired_sink is not None:
-                expired_sink.add(code.upper())
+                expired_sink.add(cu)
             continue
 
         # 組合該碼在內文與推文中的所有上下文窗口
