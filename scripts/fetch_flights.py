@@ -225,6 +225,32 @@ def fetch_and_write_monthly(token: str, routes_cfg: list[dict], now_iso: str) ->
 
 def main() -> int:
     monthly_only = "--monthly-only" in sys.argv[1:]
+    min_interval_hours = 0.0
+    if "--min-interval-hours" in sys.argv[1:]:
+        idx = sys.argv.index("--min-interval-hours")
+        if idx + 1 < len(sys.argv):
+            try:
+                min_interval_hours = max(0.0, float(sys.argv[idx + 1]))
+            except ValueError:
+                min_interval_hours = 0.0
+
+    if not monthly_only and min_interval_hours > 0 and SUMMARY_FILE.exists():
+        try:
+            summary = json.loads(SUMMARY_FILE.read_text(encoding="utf-8"))
+            upd_raw = str(summary.get("updated_at") or "").strip()
+            if upd_raw:
+                upd_dt = datetime.fromisoformat(upd_raw.replace("Z", "+00:00"))
+                if upd_dt.tzinfo is None:
+                    upd_dt = upd_dt.replace(tzinfo=timezone.utc)
+                elapsed_hrs = (datetime.now(timezone.utc) - upd_dt.astimezone(timezone.utc)).total_seconds() / 3600.0
+                if elapsed_hrs < min_interval_hours:
+                    print(
+                        f"[skip] 機票歷史距上次更新僅 {elapsed_hrs:.1f} 小時（門檻 {min_interval_hours:g} 小時），本次略過避免每小時重複呼叫。"
+                    )
+                    return 0
+        except Exception:
+            pass
+
     token, _marker = load_credentials()
     if not token:
         print(

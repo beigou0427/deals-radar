@@ -28,7 +28,7 @@ OG_WIDTH = 1200
 OG_HEIGHT = 630
 
 TPE_TZ = timezone(timedelta(hours=8))
-EXCLUDED_CATS = {"game_code", "grant", "auction", "student", "dev_tool"}
+EXCLUDED_CATS = {"game_code", "game_redeem", "grant", "auction", "student", "dev_tool"}
 
 
 def _today_tpe() -> date:

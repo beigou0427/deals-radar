@@ -385,6 +385,8 @@ def _item(**kw) -> dict:
     multi_spec_range = kw.pop("multi_spec_range", None)
     mechanism_type = kw.pop("mechanism_type", None)
     source_platform = kw.pop("source_platform", None)
+    checked_at = kw.pop("checked_at", None)
+    pchome_history = kw.pop("pchome_history", None)
     base = {
         "id": "",
         "title": "",
@@ -437,6 +439,10 @@ def _item(**kw) -> dict:
         base["mechanism_type"] = str(mechanism_type).strip()
     if source_platform is not None and str(source_platform).strip() != "":
         base["source_platform"] = str(source_platform).strip()
+    if checked_at is not None and str(checked_at).strip() != "":
+        base["checked_at"] = str(checked_at).strip()
+    if isinstance(pchome_history, dict):
+        base["pchome_history"] = pchome_history
     return base
 
 
@@ -928,10 +934,41 @@ def fetch_pchome_min_price(
     return matches[0]
 
 
+def fetch_pchome_by_prod_id(prod_id: str) -> dict | None:
+    """以 PChome 24h prod_id 精準查詢即時價格（合法公開搜尋 API v4.3）。"""
+    pid = str(prod_id or "").strip()
+    if not pid:
+        return None
+    url = f"{PCHOME_SEARCH_URL}?q={quote(pid)}&page=1"
+    data = get_json(url)
+    prods = data.get("Prods") if isinstance(data, dict) else None
+    if not isinstance(prods, list):
+        prods = data.get("prods") if isinstance(data, dict) else None
+    if not isinstance(prods, list):
+        return None
+    exact = [p for p in prods if str(p.get("Id") or p.get("id") or "").strip() == pid]
+    if not exact:
+        return None
+    p = exact[0]
+    raw_price = p.get("Price") if p.get("Price") is not None else p.get("price")
+    price = _f(raw_price, 0.0)
+    if price <= 0:
+        return None
+    return {
+        "price": int(round(price)),
+        "name": str(p.get("Name") or p.get("name") or "").strip(),
+        "prod_id": pid,
+        "url": f"https://24h.pchome.com.tw/prod/{pid}",
+    }
+
+
 def _build_price_compare_card(
     d: dict,
     competitors: list[dict],
     affiliate_template: str | None = None,
+    *,
+    checked_at: str | None = None,
+    pchome_hist: dict | None = None,
 ) -> dict:
     """組裝完整繁體中文 price_compare 卡片。
     - 有手動 shopee_price 時顯示實價與省額（省 >=30% 才標異常神價）。
@@ -993,6 +1030,8 @@ def _build_price_compare_card(
         filter_pass="PChome v4.3 排除配件／福利品後取新品最低對照價",
         direct_claim=True,
         action_type="copy_and_open" if d.get("code") else "direct_link",
+        checked_at=checked_at or (pchome_hist.get("checked_at") if isinstance(pchome_hist, dict) else None),
+        pchome_history=pchome_hist,
     )
 
 
@@ -1054,6 +1093,8 @@ def fetch_shopee_picks() -> list[dict]:
     rows = raw.get("items") if isinstance(raw, dict) else []
     if not isinstance(rows, list):
         return []
+    now_iso = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
+    pchome_observations: list[dict] = []
     out: list[dict] = []
     for r in rows:
         if not isinstance(r, dict) or not r.get("short_url") or not r.get("id"):
@@ -1070,7 +1111,27 @@ def fetch_shopee_picks() -> list[dict]:
         )
         deal_price = str(r.get("deal_price") or "").strip() or "點入看即時價"
         has_both = bool(r.get("title") and r.get("deal_price"))
-        competitors = r.get("competitors") if isinstance(r.get("competitors"), list) else None
+        competitors = [dict(c) for c in r.get("competitors")] if isinstance(r.get("competitors"), list) else None
+        # 對有明確 PChome SKU 的商品做即時合法查價，並累積進 PChome 歷史價庫
+        if competitors and isinstance(competitors[0], dict) and competitors[0].get("prod_id"):
+            pid = str(competitors[0]["prod_id"]).strip()
+            try:
+                live_hit = fetch_pchome_by_prod_id(pid)
+                if live_hit:
+                    competitors[0]["price"] = live_hit["price"]
+                    pchome_observations.append(
+                        {
+                            "item_id": str(r["id"]),
+                            "keyword": pid,
+                            "sku": pid,
+                            "title": live_hit["name"] or title,
+                            "price": live_hit["price"],
+                            "source": "pchome_v4.3_sku",
+                        }
+                    )
+                time.sleep(0.2)
+            except Exception:
+                pass
         pmin = r.get("shopee_price_min")
         pmax = r.get("shopee_price_max")
         spec_details = r.get("spec_details") if isinstance(r.get("spec_details"), list) else None
@@ -1139,8 +1200,23 @@ def fetch_shopee_picks() -> list[dict]:
                 shopee_price_max=(int(round(pmax)) if isinstance(pmax, (int, float)) and pmax >= pmin else int(round(pmin))) if has_real_price else None,
                 spec_details=spec_details,
                 multi_spec_range=multi_spec_range if has_real_price else None,
+                checked_at=now_iso if (competitors and isinstance(competitors[0], dict) and competitors[0].get("prod_id")) else None,
             )
         )
+    if pchome_observations:
+        try:
+            from pchome_history import record_observations as _record_pchome
+
+            hist_map = _record_pchome(pchome_observations, now_iso=now_iso)
+            for card in out:
+                h = hist_map.get(card["id"])
+                if h:
+                    card["pchome_history"] = h
+                    card["checked_at"] = h.get("checked_at") or now_iso
+                    if h.get("radar_badge") and not card.get("anomaly_badge"):
+                        card["anomaly_badge"] = h["radar_badge"]
+        except Exception as exc:  # noqa: BLE001
+            print(f"[warn] PChome 歷史寫入失敗（shopee_picks）: {exc}", file=sys.stderr)
     out.sort(key=lambda x: (0 if x.get("shopee_price_min") else 1))
     return out
 
@@ -1155,8 +1231,11 @@ def fetch_price_compare() -> list[dict]:
     ]
     tpl = _load_shopee_affiliate_template()
     affiliate_ready = bool(tpl)
+    now_iso = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
     watchlist_entries: list[dict] = []
     live_cards: list[dict] = []
+    pchome_observations: list[dict] = []
+    pending_cards: list[tuple[dict, list[dict], bool]] = []
 
     for d in active_deals:
         item_id = d["id"]
@@ -1180,6 +1259,18 @@ def fetch_price_compare() -> list[dict]:
             except Exception as exc:  # noqa: BLE001 — 查價失敗不 crash，誠實標示
                 pchome_status = f"查詢失敗：{type(exc).__name__}"
 
+        if pchome_hit:
+            pchome_observations.append(
+                {
+                    "item_id": item_id,
+                    "keyword": keyword,
+                    "sku": pchome_hit.get("prod_id") or "",
+                    "title": pchome_hit.get("name") or d["title"],
+                    "price": pchome_hit["price"],
+                    "source": "pchome_v4.3_search",
+                }
+            )
+
         competitors = (
             [{"store": "PChome 24h", "price": pchome_hit["price"]}]
             if pchome_hit
@@ -1187,7 +1278,7 @@ def fetch_price_compare() -> list[dict]:
         )
         if affiliate_ready:
             card_status = "已上架 deals.json"
-            live_cards.append(_build_price_compare_card(d, competitors, affiliate_template=tpl))
+            pending_cards.append((d, competitors, bool(pchome_hit)))
         else:
             card_status = "待蝦皮分潤模板與實價（暫不上架 deals.json，不放假連結／範例碼）"
 
@@ -1206,6 +1297,28 @@ def fetch_price_compare() -> list[dict]:
             }
         )
         time.sleep(0.25)
+
+    hist_map: dict[str, dict] = {}
+    if pchome_observations:
+        try:
+            from pchome_history import record_observations as _record_pchome
+
+            hist_map = _record_pchome(pchome_observations, now_iso=now_iso)
+        except Exception as exc:  # noqa: BLE001
+            print(f"[warn] PChome 歷史寫入失敗（price_compare）: {exc}", file=sys.stderr)
+
+    for d, competitors, live_ok in pending_cards:
+        h = hist_map.get(d["id"])
+        card = _build_price_compare_card(
+            d,
+            competitors,
+            affiliate_template=tpl,
+            checked_at=now_iso if live_ok else (h.get("checked_at") if h else None),
+            pchome_hist=h,
+        )
+        if h and h.get("radar_badge") and not card.get("anomaly_badge"):
+            card["anomaly_badge"] = h["radar_badge"]
+        live_cards.append(card)
 
     WATCHLIST_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     WATCHLIST_OUTPUT.write_text(
@@ -1690,7 +1803,14 @@ def load_previous(id_prefix: str) -> list[dict]:
         return []
 
 
+def fetch_game_redeem_deals() -> list[dict]:
+    from fetch_game_redeem import fetch_game_redeem as _fetch_game_redeem
+
+    return [_item(**d) for d in _fetch_game_redeem()]
+
+
 def main() -> int:
+    run_now_iso = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
     sources = [
         ("PTT Lifeismoney 吃喝省錢", fetch_ptt_lifeismoney, "ptt-life-"),
         ("PTT Fastfood 速食優惠情報", fetch_ptt_fastfood, "ptt-ff-"),
@@ -1712,6 +1832,7 @@ def main() -> int:
         ("國產署 標售公告", fetch_fnp, "auction-fnp-"),
         ("反向旅遊雷達 (機票+天氣)", fetch_travel, "travel-"),
         ("GamerPower 遊戲限免", fetch_gamerpower, "gamerpower-"),
+        ("遊戲序號區 (原神/星穹/絕區零/GamerPower 虛寶)", fetch_game_redeem_deals, "game-redeem-"),
         ("CheapShark 史低特價", fetch_cheapshark, "cheapshark-"),
         ("Giveaway of the Day 正版限免", fetch_giveawayoftheday, "gotd-"),
         ("SharewareOnSale 免費限免", fetch_sharewareonsale, "sos-"),
@@ -1761,7 +1882,7 @@ def main() -> int:
         if consumed_ptt_ids:
             items = [it for it in items if str(it.get("id", "")) not in consumed_ptt_ids]
         ig_normalized = [
-            _item(**{k: v for k, v in d.items() if k != "_is_example"})
+            _item(**{**{k: v for k, v in d.items() if k != "_is_example"}, "checked_at": d.get("checked_at") or run_now_iso})
             for d in ig_items
         ]
         items.extend(ig_normalized)
