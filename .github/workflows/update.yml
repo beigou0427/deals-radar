@@ -54,14 +54,14 @@ jobs:
 
       - name: Commit and push updated data (rebase-safe)
         run: |
-          if git diff --quiet -- public/data/deals.json public/data/categories.json public/data/oil_price.json public/data/price_compare_watchlist.json public/data/pchome_history_summary.json public/data/flights_summary.json public/data/flights_monthly.json data/flight_history.jsonl data/pchome_price_history.jsonl public/og-image.png index.html \
-            && [ -z "$(git status --porcelain -- public/data/deals.json public/data/categories.json public/data/oil_price.json public/data/price_compare_watchlist.json public/data/pchome_history_summary.json public/data/flights_summary.json public/data/flights_monthly.json data/flight_history.jsonl data/pchome_price_history.jsonl public/og-image.png index.html)" ]; then
+          if git diff --quiet -- public/data/deals.json public/data/categories.json public/data/oil_price.json public/data/price_compare_watchlist.json public/data/pchome_history_summary.json public/data/flights_summary.json public/data/flights_monthly.json data/flight_history.jsonl data/pchome_price_history.jsonl public/og-image.png public/og.png index.html \
+            && [ -z "$(git status --porcelain -- public/data/deals.json public/data/categories.json public/data/oil_price.json public/data/price_compare_watchlist.json public/data/pchome_history_summary.json public/data/flights_summary.json public/data/flights_monthly.json data/flight_history.jsonl data/pchome_price_history.jsonl public/og-image.png public/og.png index.html)" ]; then
             echo "No data changes to commit."
             exit 0
           fi
           git config user.name "deals-radar-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/data/deals.json public/data/categories.json public/data/oil_price.json public/data/price_compare_watchlist.json public/data/pchome_history_summary.json public/data/flights_summary.json public/data/flights_monthly.json data/flight_history.jsonl data/pchome_price_history.jsonl public/og-image.png index.html
+          git add public/data/deals.json public/data/categories.json public/data/oil_price.json public/data/price_compare_watchlist.json public/data/pchome_history_summary.json public/data/flights_summary.json public/data/flights_monthly.json data/flight_history.jsonl data/pchome_price_history.jsonl public/og-image.png public/og.png index.html
           git commit -m "chore: update deals and flight history [auto]"
           for i in 1 2 3; do
             if git pull --rebase origin main && git push origin main; then

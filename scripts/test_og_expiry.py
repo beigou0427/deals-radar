@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-OG 過期擋截與單一最殺挑選 fixture 測試（DISPATCH-og-fix.md 驗收用）。
+OG 過期硬過濾、單一最殺（Priority A > B > C）、中英數字補空與標題排版測試。
 """
 from __future__ import annotations
 
@@ -9,101 +9,115 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from generate_og import _is_expired, build_ad_reply_copy, build_meta_copy, pick_og_killer
+from generate_og import _is_expired, build_meta_copy, format_cjk_spacing, pick_og_killer
 
 
 def run_tests() -> None:
     today = date(2026, 12, 23)
 
-    # 1) 真正卡住的那筆：[情報] 星巴克 12/22買一送一（expires_at=None）
-    sbux_expired = {
-        "id": "ptt-life-m-1797852472-a-1c5",
+    # 1) 中英數字半形空白清理
+    assert format_cjk_spacing("UberEats5折") == "Uber Eats 5 折", format_cjk_spacing("UberEats5折")
+    assert format_cjk_spacing("便宜92%！另有211筆") == "便宜 92%！另有 211 筆"
+    assert format_cjk_spacing("原價$69.99直接免費領") == "原價 $69.99 直接免費領"
+    assert format_cjk_spacing("[雷達警報] 剛掃到US$5.95") == "[雷達警報] 剛掃到 US$5.95"
+    print("[PASS] 1. format_cjk_spacing 中英數字補空正確")
+
+    # 2) 標題 / 內文 / expires_at / end_date / 區間 / 舊「今天」硬過濾
+    sbux_title = {
+        "id": "ptt-sbux",
         "title": "[情報] 星巴克 12/22買一送一",
         "category": "eat_drink",
         "deal_price": "🔥 61 推",
         "expires_at": None,
         "expire_text": "PTT 情報日期：12/21",
-        "direct_claim": True,
     }
-    assert _is_expired(sbux_expired, today) is True, "12/22 Starbucks MUST be expired on 12/23"
-    print("[PASS] 1. [情報] 星巴克 12/22買一送一 (expires_at=None) → 已擋下")
-
-    # 2) 明確 expires_at 已過期
-    past_iso = {
-        "id": "coupon-old",
-        "title": "測試優惠碼 5 折",
+    sbux_body = {
+        "id": "ptt-sbux-body",
+        "title": "[情報] 星巴克好友分享日",
         "category": "eat_drink",
-        "code": "OLD50",
-        "expires_at": "2026-12-22",
-        "direct_claim": True,
-    }
-    assert _is_expired(past_iso, today) is True
-    print("[PASS] 2. expires_at=2026-12-22 → 已擋下")
-
-    # 3) 日期區間已結束 vs 進行中
-    rng_exp = {
-        "id": "ptt-rng-exp",
-        "title": "[情報] 某咖啡 12/20-12/22 買一送一",
-        "category": "eat_drink",
-        "expire_text": "PTT 情報日期：12/20",
-        "direct_claim": True,
-    }
-    rng_ok = {
-        "id": "ptt-rng-ok",
-        "title": "[情報] 某飲料 12/22-12/25 買一送一",
-        "category": "eat_drink",
-        "expire_text": "PTT 情報日期：12/22",
-        "direct_claim": True,
-    }
-    assert _is_expired(rng_exp, today) is True
-    assert _is_expired(rng_ok, today) is False
-    print("[PASS] 3. 日期區間 12/20-12/22 已擋下，12/22-12/25 放行")
-
-    # 4) 舊帖標題寫「今天」但發文日為 12/21
-    stale_today = {
-        "id": "ptt-stale-today",
-        "title": "[情報] 蝦皮今天簽到加送5蝦幣",
-        "category": "info_gap",
-        "deal_price": "🔥 58 推",
+        "source_note": "限時活動 12/22 限定買一送一",
         "expire_text": "PTT 情報日期：12/21",
-        "direct_claim": True,
     }
-    assert _is_expired(stale_today, today) is True
-    print("[PASS] 4. 12/21 舊帖『今天簽到』→ 已擋下")
-
-    # 5) 單一最殺挑選：排除過期星巴克與遊戲限免，挑出今日未過期 Uber Eats 5 折
-    ue_active = {
-        "id": "coupon-ue-9ac44f67",
-        "title": "Uber Eats｜滿 $149 享 5 折 最高折抵 $80｜限用 1 次",
-        "category": "eat_drink",
-        "deal_price": "5 折",
-        "code": "週三好省",
-        "expires_at": "2026-12-23",
-        "expire_text": "截止：2026-12-23",
-        "direct_claim": True,
-    }
-    game_free = {
-        "id": "gamerpower-999",
-        "title": "Free Game X（限時免費遊戲）",
+    end_date_exp = {
+        "id": "gp-old",
+        "title": "Old Game",
         "category": "game_code",
         "deal_price": "免費",
-        "original_price": "US$59.99",
-        "expires_at": "2026-12-23",
-        "direct_claim": True,
+        "end_date": "2026-12-22",
     }
-    killer, feat_cnt = pick_og_killer([sbux_expired, past_iso, rng_exp, stale_today, game_free, rng_ok, ue_active], today)
-    assert killer["id"] == "coupon-ue-9ac44f67", killer
-    assert feat_cnt == 2, feat_cnt
-    meta = build_meta_copy(killer, feat_cnt, today, img_hash="abcd1234")
-    ad = build_ad_reply_copy(killer, feat_cnt, today)
-    assert "星巴克" not in meta["title"] and "星巴克" not in meta["description"], meta
-    assert "遊戲" not in ad and "US$" not in ad, ad
-    assert "Uber Eats" in meta["title"] and "5 折" in meta["title"], meta
-    assert "週三好省" in ad and "差點" in ad, ad
-    print("[PASS] 5. 單一最殺正確挑中 Uber Eats 5 折（無過期星巴克、無遊戲限免、無假數字）")
-    print("   og:title =", meta["title"])
-    print("   og:image =", meta["image"])
-    print("\nALL 5 OG EXPIRY & SINGLE-KILLER TESTS PASSED")
+    rng_exp = {
+        "id": "rng-exp",
+        "title": "[情報] 某咖啡 12/20-12/22 買一送一",
+        "category": "eat_drink",
+    }
+    rng_ok = {
+        "id": "rng-ok",
+        "title": "[情報] 某飲料 12/22-12/25 買一送一",
+        "category": "eat_drink",
+    }
+    stale_today = {
+        "id": "stale-today",
+        "title": "[情報] 蝦皮今天簽到加送5蝦幣",
+        "category": "info_gap",
+        "expire_text": "PTT 情報日期：12/21",
+    }
+    meta_date_ok = {
+        "id": "meta-ok",
+        "title": "Active Deal",
+        "category": "eat_drink",
+        "deal_price": "5 折",
+        "source_note": "事實整理自公開表（更新 2026-12-22）；（12/21，未附市價基準）",
+        "expires_at": "2026-12-28",
+    }
+    assert _is_expired(sbux_title, today) is True
+    assert _is_expired(sbux_body, today) is True
+    assert _is_expired(end_date_exp, today) is True
+    assert _is_expired(rng_exp, today) is True
+    assert _is_expired(rng_ok, today) is False
+    assert _is_expired(stale_today, today) is True
+    assert _is_expired(meta_date_ok, today) is False
+    print("[PASS] 2. 過期硬濾（標題/內文/end_date/區間/舊今天）與 metadata 免誤殺全過")
+
+    # 3) Priority A（折扣幅度最大 >= 40%）> B（限時 $0）> C（爆文）
+    cs_92 = {
+        "id": "cheapshark-a",
+        "title": "LEGO Star Wars: The Skywalker Saga（PC 遊戲史低特價）",
+        "category": "game_code",
+        "original_price": "US$69.99",
+        "deal_price": "US$5.77",
+        "anomaly_badge": "🏆 史低價 · 史詩級異常低價",
+        "source_note": "折扣 -92%，Steam 好評 90%",
+    }
+    gp_free = {
+        "id": "gamerpower-b",
+        "title": "Free Game（限時免費遊戲）",
+        "category": "game_code",
+        "original_price": "$29.99",
+        "deal_price": "免費",
+    }
+    viral_c = {
+        "id": "ptt-c",
+        "title": "[情報] 某爆文情報",
+        "category": "info_gap",
+        "deal_price": "🔥 95 推",
+    }
+    kA, otherA = pick_og_killer([sbux_title, gp_free, viral_c, cs_92], today)
+    assert kA["id"] == "cheapshark-a" and kA["tier"] == "A" and kA["discount_pct"] == 92 and otherA == 2
+    assert len(kA["short_title"]) <= 16
+    mA = build_meta_copy(kA, otherA, today, img_hash="1111aaaa")
+    assert mA["title"] == "[雷達警報] 剛掃到這檔便宜 92%！比基準價低一截（手慢可能沒了）", mA["title"]
+
+    kB, otherB = pick_og_killer([gp_free, viral_c], today)
+    assert kB["id"] == "gamerpower-b" and kB["tier"] == "B" and otherB == 1
+    mB = build_meta_copy(kB, otherB, today, img_hash="2222bbbb")
+    assert mB["title"] == "[限時 $0] 原價 $29.99 直接免費領！附一鍵領取連結", mB["title"]
+
+    kC, otherC = pick_og_killer([viral_c], today)
+    assert kC["id"] == "ptt-c" and kC["tier"] == "C" and otherC == 0
+    print("[PASS] 3. Priority A > B > C、<=16 字標題與 og:title 警報鉤子全過")
+    print("   A og:title =", mA["title"])
+    print("   B og:title =", mB["title"])
+    print("\nALL DARK RADAR OG TESTS PASSED")
 
 
 if __name__ == "__main__":
