@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""Generate daily urgency + pain-point OG image (1200x630) and update index.html meta tags.
+"""Generate daily single-killer, first-person discovery OG image (1200x630)
+and update index.html meta tags.
 
 Zero extra Python dependencies (uses stdlib + headless Chrome/Chromium).
-Reads strictly real Tier-1 general-purpose deals from public/data/deals.json.
+Strict rules:
+  - Strictly excludes expired items (expires_at, expire_text, M/D or M/D-M/D in title, stale 今天/今日).
+  - Strictly excludes game/grant/auction/student/dev_tool/course/ebook/non-direct items.
+  - Zero fabricated discounts, deadlines, or social proof counts.
 """
 from __future__ import annotations
 
@@ -45,25 +49,47 @@ def _parse_iso_date(raw: str) -> date | None:
         return None
 
 
+def _resolve_mmdd_near(mo: int, dy: int, today: date, *, min_delta: int = -60, max_delta: int = 60) -> date | None:
+    """Resolve M/D to the nearest plausible year around `today` (supports past & upcoming rollover)."""
+    for yr in (today.year, today.year - 1, today.year + 1):
+        try:
+            cand = date(yr, mo, dy)
+        except ValueError:
+            continue
+        delta = (cand - today).days
+        if min_delta <= delta <= max_delta:
+            return cand
+    return None
+
+
 def _parse_mmdd_in_title(title: str, today: date) -> date | None:
-    """Only trust explicit MM/DD dates in title when they are today or up to 30 days ahead."""
-    m = re.search(r"(?<!\d)(\d{1,2})/(\d{1,2})(?!\d)", str(title or ""))
+    """Parse explicit M/D-M/D range (end date) or single M/D date in title (including recently expired dates!)."""
+    s = str(title or "")
+    # 1) Range: e.g. 12/20-12/22, 12/20~12/25, 12/20～12/22
+    m_rng = re.search(
+        r"(?<!\d)(\d{1,2})/(\d{1,2})\s*[-~～–—]\s*(?:(\d{1,2})/)?(\d{1,2})(?!\d)",
+        s,
+    )
+    if m_rng:
+        end_mo = int(m_rng.group(3)) if m_rng.group(3) else int(m_rng.group(1))
+        end_dy = int(m_rng.group(4))
+        return _resolve_mmdd_near(end_mo, end_dy, today, min_delta=-60, max_delta=90)
+
+    # 2) Single explicit date: e.g. [情報] 星巴克 12/22買一送一
+    m = re.search(r"(?<!\d)(\d{1,2})/(\d{1,2})(?!\d)", s)
     if not m:
         return None
     mo, dy = int(m.group(1)), int(m.group(2))
-    try:
-        cand = date(today.year, mo, dy)
-    except ValueError:
-        return None
-    delta = (cand - today).days
-    if delta < -180:
-        try:
-            cand = date(today.year + 1, mo, dy)
-            delta = (cand - today).days
-        except ValueError:
-            return None
-    if 0 <= delta <= 30:
-        return cand
+    return _resolve_mmdd_near(mo, dy, today, min_delta=-60, max_delta=45)
+
+
+def _extract_post_date(it: dict, today: date) -> date | None:
+    pub = _parse_iso_date(it.get("published_at") or "")
+    if pub is not None:
+        return pub
+    m_ptt = re.search(r"PTT 情報日期[：:]\s*(\d{1,2})/(\d{1,2})", str(it.get("expire_text") or ""))
+    if m_ptt:
+        return _resolve_mmdd_near(int(m_ptt.group(1)), int(m_ptt.group(2)), today, min_delta=-90, max_delta=2)
     return None
 
 
@@ -76,18 +102,30 @@ def _is_featured_tier1(it: dict) -> bool:
         return False
     has_code = bool(str(it.get("code") or "").strip())
     is_sticker = cid.startswith("sticker-line-")
-    is_direct = it.get("direct_claim") is not False
+    # Copyable coupon codes (Uber Eats / foodpanda / foodomo) are valid Tier-1 OG deals
+    # even when direct_claim=False (since redemption happens inside the app checkout).
     if is_sticker or has_code:
         return True
-    return cat in {"fastfood", "eat_drink", "coupon", "price_compare"} and is_direct
+    if it.get("direct_claim") is False:
+        return False
+    if cat == "price_compare":
+        # Only verified Shopee short-link real-price cards may enter OG
+        url = str(it.get("url") or "")
+        return (
+            "s.shopee.tw/" in url
+            and "an_redir" not in url
+            and isinstance(it.get("shopee_price_min"), (int, float))
+            and float(it.get("shopee_price_min")) > 0
+        )
+    return cat in {"fastfood", "eat_drink", "coupon", "info_gap"}
 
 
 def _deadline_info(it: dict, today: date) -> tuple[date | None, int, str, str]:
-    """Return (deadline_date, sort_days_left, badge_text, tone)."""
+    """Return (deadline_date, sort_days_left, stamp_text, tone)."""
     dl = _parse_iso_date(it.get("expires_at") or "")
     if dl is None:
         exp_text = str(it.get("expire_text") or "")
-        if "截止" in exp_text or "截標" in exp_text:
+        if any(k in exp_text for k in ("截止", "截標", "有效至", "期限")):
             dl = _parse_iso_date(exp_text)
     if dl is None:
         dl = _parse_mmdd_in_title(str(it.get("title") or ""), today)
@@ -95,291 +133,204 @@ def _deadline_info(it: dict, today: date) -> tuple[date | None, int, str, str]:
     if dl is not None:
         days_left = (dl - today).days
         mmdd = dl.strftime("%m/%d")
-        if days_left <= 0:
-            return dl, 0, "今天截止", "urgent"
+        if days_left < 0:
+            return dl, days_left, f"已過期 {mmdd}", "expired"
+        if days_left == 0:
+            return dl, 0, "今天截止!", "urgent"
         if days_left == 1:
-            return dl, 1, "明天截止", "urgent"
-        return dl, days_left, f"剩 {days_left} 天 · {mmdd}止", "soon"
+            return dl, 1, "明天截止!", "urgent"
+        return dl, days_left, f"{mmdd} 截止", "soon"
 
-    # No explicit deadline: never invent one.
-    m_ptt = re.search(r"PTT 情報日期[：:]\s*(\d{1,2}/\d{1,2})", str(it.get("expire_text") or ""))
-    if m_ptt:
-        return None, 999, f"限時快搶 · {m_ptt.group(1)}報", "neutral"
-    return None, 999, "限時優惠", "neutral"
-
-
-def _clean_title(it: dict, max_chars: int = 19) -> str:
-    cid = str(it.get("id") or "")
-    raw = str(it.get("title") or "").strip()
-    raw = re.sub(r"^\[[^\]]+\]\s*", "", raw)
-    if cid.startswith("sticker-line-"):
-        raw = re.sub(r"^LINE\s*免費貼圖\s*[｜|]\s*", "", raw)
-        raw = f"LINE 貼圖｜{raw}"
-    elif "｜" in raw:
-        left, right = raw.split("｜", 1)
-        if len(left.strip()) >= 8 and cid.startswith("manual-coupon-"):
-            raw = left.strip().replace("foodpanda × ", "foodpanda ").replace("Uber Eats × ", "Uber Eats ")
-        else:
-            raw = f"{left.strip()} {right.strip()}"
-    raw = re.sub(r"\s+", " ", raw).strip()
-    if len(raw) <= max_chars:
-        return raw
-    return raw[: max_chars - 1].rstrip() + "…"
-
-
-def _value_hook(it: dict) -> tuple[str, bool]:
-    """Return (concise value text, is_free_tone)."""
-    cid = str(it.get("id") or "")
+    # Relative "今天 / 今日" in title from a strictly older post date → treat as expired yesterday
     title = str(it.get("title") or "")
-    dp = str(it.get("deal_price") or "").strip()
-    if cid.startswith("sticker-line-"):
-        return "免費領", True
-    if "買一送一" in title:
-        return "買一送一", False
-    if "1+1" in title:
-        return "限時 1+1", False
-    if "半價" in title:
-        return "直接半價", False
-    if dp and dp not in {"官方券專區"} and "推" not in dp:
-        return dp.replace("NT$", "$"), ("免費" in dp or "限免" in dp)
-    m_coin = re.search(r"送\s*(\d+)\s*蝦幣", title)
-    if m_coin:
-        return f"送 {m_coin.group(1)} 蝦幣", True
-    m_gift = re.search(r"送\s*(\d+)\s*(元[^\s,，）)]*)", title)
-    if m_gift:
-        return f"送 ${m_gift.group(1)}", True
-    m_pct = re.search(r"(\d+(?:\.\d+)?)\s*折", title)
-    if m_pct:
-        return f"{m_pct.group(1)} 折", False
-    if dp:
-        return dp.replace("🔥 ", ""), False
-    return "限時省", False
+    if re.search(r"今天|今日|今晚|限今日", title):
+        post_d = _extract_post_date(it, today)
+        if post_d is not None and post_d < today:
+            return post_d, (post_d - today).days, f"已過期 {post_d.strftime('%m/%d')}", "expired"
+
+    return None, 999, "隨時結束", "neutral"
+
+
+def _is_expired(it: dict, today: date) -> bool:
+    dl, days_left, _, tone = _deadline_info(it, today)
+    if tone == "expired":
+        return True
+    if dl is not None and days_left < 0:
+        return True
+    return False
 
 
 def _push_score(it: dict) -> int:
     dp = str(it.get("deal_price") or "")
     if "爆" in dp:
-        return 150
+        return 100
     m = re.search(r"(\d+)\s*推", dp)
     return int(m.group(1)) if m else 0
 
 
-def pick_og_top3(items: list[dict], today: date) -> tuple[list[dict], int]:
-    """Pick 3 diverse real Tier-1 deals sorted by deadline urgency."""
-    featured = [it for it in items if _is_featured_tier1(it)]
-    foods = [
-        it for it in featured
-        if not str(it.get("id") or "").startswith("sticker-line-")
-        and not str(it.get("code") or "").strip()
-        and str(it.get("category") or "") in {"eat_drink", "fastfood"}
-    ]
-    codes = [it for it in featured if str(it.get("code") or "").strip()]
-    stickers = [it for it in featured if str(it.get("id") or "").startswith("sticker-line-")]
+def _extract_killer_parts(it: dict) -> dict[str, str]:
+    """Build honest, human-spoken (brand_line, big_hook, detail_line, hook_kind) from a real deal."""
+    cid = str(it.get("id") or "")
+    cat = str(it.get("category") or "")
+    raw = re.sub(r"^\[[^\]]+\]\s*", "", str(it.get("title") or "")).strip()
+    dp = str(it.get("deal_price") or "").strip()
+    code = str(it.get("code") or "").strip()
 
-    # Exclude expired deadlines
-    def _not_expired(it: dict) -> bool:
-        dl, _, _, _ = _deadline_info(it, today)
-        return dl is None or dl >= today
+    # 1) Verified Shopee real-discount compare card
+    if cat == "price_compare" and isinstance(it.get("shopee_price_min"), (int, float)):
+        pmin = int(round(float(it["shopee_price_min"])))
+        pmax = int(round(float(it.get("shopee_price_max") or pmin)))
+        comps = it.get("competitors") or []
+        comp_min = int(round(float(comps[0]["price"]))) if comps and comps[0].get("price") else 0
+        brand = re.sub(r"^【[^】]+】\s*", "", raw).strip()
+        if len(brand) > 16:
+            brand = brand[:15].rstrip() + "…"
+        if comp_min > pmin:
+            fold = f"{(pmin / comp_min) * 10:.1f}".rstrip("0").rstrip(".")
+            saved = comp_min - pmin
+            hook = f"{fold} 折" if pmin == pmax else f"${pmin} 起"
+            detail = f"對照 PChome ${comp_min:,}，現省 ${saved:,}（蝦皮直達）"
+            return {"brand": brand, "prefix": "直接", "hook": hook, "detail": detail, "short_name": f"{brand} {hook}", "has_strong_hook": True}
+        return {"brand": brand, "prefix": "特價", "hook": f"${pmin}", "detail": "點進蝦皮確認規格與即時庫存", "short_name": f"{brand} ${pmin}", "has_strong_hook": False}
 
-    foods = [it for it in foods if _not_expired(it)]
-    codes = [it for it in codes if _not_expired(it)]
-    stickers = [it for it in stickers if _not_expired(it)]
-
-    def _enrich(it: dict, kind: str) -> dict:
-        dl, days_left, badge_txt, tone = _deadline_info(it, today)
-        val_txt, is_free = _value_hook(it)
-        code = str(it.get("code") or "").strip()
-        sub_label = {"food": "吃喝", "code": "真碼", "sticker": "貼圖"}[kind]
+    # 2) Official LINE free sticker
+    if cid.startswith("sticker-line-"):
+        name = re.sub(r"^LINE\s*免費貼圖\s*[｜|]\s*", "", raw).strip()
         return {
-            "id": str(it.get("id") or ""),
-            "kind": kind,
-            "kind_label": sub_label,
-            "title": _clean_title(it, 17 if kind == "code" else 24),
-            "raw_title": str(it.get("title") or ""),
-            "value": val_txt,
-            "is_free": is_free,
-            "code": code,
-            "deadline": dl,
-            "days_left": days_left,
-            "urgency_text": badge_txt,
-            "urgency_tone": tone,
-            "push_score": _push_score(it),
+            "brand": f"LINE 貼圖｜{name[:12]}",
+            "prefix": "",
+            "hook": "免費領",
+            "detail": "官方加好友直接下載，不用花錢",
+            "short_name": f"{name[:8]}免費貼圖",
+            "has_strong_hook": False,
         }
 
-    picked: list[dict] = []
-    seen: set[str] = set()
-
-    # 1) Most urgent real food/saving deal (tie-break by PTT push score)
-    if foods:
-        foods_sorted = sorted(
-            foods,
-            key=lambda it: (_deadline_info(it, today)[1], -_push_score(it)),
-        )
-        pick = _enrich(foods_sorted[0], "food")
-        picked.append(pick)
-        seen.add(pick["id"])
-
-    # 2) Nearest-expiring verified coupon code
-    if codes:
-        codes_sorted = sorted(codes, key=lambda it: _deadline_info(it, today)[1])
-        pick = _enrich(codes_sorted[0], "code")
-        picked.append(pick)
-        seen.add(pick["id"])
-
-    # 3) Nearest-expiring official LINE free sticker
-    if stickers:
-        stickers_sorted = sorted(stickers, key=lambda it: _deadline_info(it, today)[1])
-        pick = _enrich(stickers_sorted[0], "sticker")
-        picked.append(pick)
-        seen.add(pick["id"])
-
-    # Backfill if any bucket was empty
-    if len(picked) < 3:
-        for it in featured:
-            cid = str(it.get("id") or "")
-            if cid in seen or not _not_expired(it):
-                continue
-            kind = "sticker" if cid.startswith("sticker-line-") else ("code" if str(it.get("code") or "").strip() else "food")
-            picked.append(_enrich(it, kind))
-            seen.add(cid)
-            if len(picked) >= 3:
-                break
-
-    picked.sort(key=lambda r: (r["days_left"], -r["push_score"]))
-    return picked[:3], len(featured)
-
-
-def _short_circle_deadline(r: dict) -> str:
-    dl = r.get("deadline")
-    days_left = r.get("days_left", 999)
-    if days_left == 0:
-        return "今天截止!"
-    if days_left == 1:
-        return "明天截止!"
-    if dl is not None:
-        return f"{dl.strftime('%m/%d')} 止"
-    return "快點去領"
-
-
-def _handwritten_line(r: dict) -> tuple[str, str]:
-    """Format a real deal into natural Taiwanese spoken (main_line, sub_note)."""
-    raw = str(r.get("raw_title") or r.get("title") or "").strip()
-    raw_clean = re.sub(r"^\[[^\]]+\]\s*", "", raw).strip()
-    kind = r.get("kind")
-    val = str(r.get("value") or "").strip()
-    code = str(r.get("code") or "").strip()
-
-    if kind == "sticker":
-        name = re.sub(r"^LINE\s*免費貼圖\s*[｜|]\s*", "", raw_clean).strip()
-        # Keep concise on clean word boundaries so we never leave a dangling character
-        if len(name) > 12:
-            if " " in name:
-                acc = ""
-                for part in name.split():
-                    cand = f"{acc} {part}".strip() if acc else part
-                    if len(cand) <= 12:
-                        acc = cand
-                    else:
-                        break
-                name = acc or name[:12]
+    # 3) Platform coupon with real code (e.g. Uber Eats 5 折 / foodpanda 吉野家免費自取)
+    if "｜" in raw:
+        left, right = [p.strip() for p in raw.split("｜", 1)]
+        left_clean = left.replace("×", " ").replace("  ", " ").strip()
+        # Condense right side condition nicely
+        cond = re.sub(r"｜.*$", "", right).strip()
+        cond = re.sub(r"最高折抵", "最高折", cond)
+        cond = re.sub(r"享\s*\d+(?:\.\d+)?\s*折\s*", "", cond)
+        cond = re.sub(r"限用\s*\d+\s*次", "", cond).strip(" ｜·,，")
+        if len(cond) > 20:
+            cond = cond[:19].rstrip() + "…"
+        if code:
+            if dp == "免費自取":
+                hook, prefix, strong = "免費自取", "", True
+            elif re.search(r"^\d+(?:\.\d+)?\s*折$", dp):
+                hook, prefix, strong = dp, "直接", (float(re.search(r"\d+(?:\.\d+)?", dp).group(0)) <= 6.8)
             else:
-                name = name[:12]
-        return f"{name} 貼圖 免費領", "LINE 官方加好友"
+                hook, prefix, strong = (dp.replace("NT$", "$") or "現折"), "", ("折" in dp or "免費" in dp)
+            detail_parts = []
+            if cond and cond != hook:
+                detail_parts.append(cond)
+            detail_parts.append(f"結帳輸碼「{code}」")
+            return {
+                "brand": left_clean[:18],
+                "prefix": prefix,
+                "hook": hook,
+                "detail": " · ".join(detail_parts),
+                "short_name": f"{left_clean} {hook}",
+                "has_strong_hook": strong,
+            }
 
-    if kind == "code":
-        left = raw_clean.split("｜", 1)[0].strip()
-        m_plat = re.match(r"^(foodpanda|Uber\s*Eats)\s*[×xX]\s*(.+)$", left, re.I)
-        if m_plat:
-            plat = m_plat.group(1).strip()
-            brand = re.sub(r"首訂$", "", m_plat.group(2).strip()).strip()
-            main = f"{brand} {val}"
-            sub = f"{plat} 輸碼：{code}" if code else plat
-            return main, sub
-        main = f"{left[:12]} {val}".strip()
-        sub = f"輸碼：{code}" if code else "結帳輸入優惠碼"
-        return main, sub
-
-    # Food / saving info
-    m_date = re.search(r"(\d{1,2}/\d{1,2})", raw_clean)
-    no_date = re.sub(r"\s*\d{1,2}/\d{1,2}\s*", " ", raw_clean)
-    no_date = re.sub(r"\s+", " ", no_date).strip()
-    if val and val in no_date:
-        main = no_date
-    elif val:
-        main = f"{no_date[:10]} {val}"
+    # 4) Generic PTT / info_gap deal
+    clean_name = re.sub(r"\s+", " ", raw).strip()
+    m_pct = re.search(r"(\d+(?:\.\d+)?\s*折)", clean_name)
+    if "買一送一" in clean_name:
+        hook, prefix, strong = "買一送一", "", True
+        brand = clean_name.replace("買一送一", "").strip()
+    elif "半價" in clean_name:
+        hook, prefix, strong = "半價", "直接", True
+        brand = clean_name.replace("半價", "").strip()
+    elif m_pct:
+        hook, prefix, strong = m_pct.group(1), "直接", True
+        brand = clean_name.replace(m_pct.group(1), "").strip()
     else:
-        main = no_date[:16]
-    if m_date:
-        sub = f"{m_date.group(1)} 限定"
-    elif r.get("push_score", 0) > 0:
-        sub = f"PTT 省錢板 {r['push_score']} 推"
-    else:
-        sub = "趁有貨先領"
-    return main, sub
+        hook, prefix, strong = (dp.replace("NT$", "$") if dp and "推" not in dp else "限時省"), "", False
+        brand = clean_name
+    brand = re.sub(r"[\(（][^\)）]*$", "", brand).strip()
+    brand = brand[:18].rstrip() or "今日撿漏"
+    detail = f"結帳輸碼「{code}」" if code else "點進去直接看條件與原文"
+    return {"brand": brand, "prefix": prefix, "hook": hook, "detail": detail, "short_name": f"{brand} {hook}", "has_strong_hook": strong}
 
 
-def build_og_html(rows: list[dict], featured_count: int, today: date) -> str:
+def pick_og_killer(items: list[dict], today: date) -> tuple[dict, int]:
+    """Select the single strongest, non-expired, real general-audience deal for today's OG."""
+    active_featured = [
+        it for it in items
+        if _is_featured_tier1(it) and not _is_expired(it, today)
+    ]
+    if not active_featured:
+        raise RuntimeError("No active non-expired Tier-1 deals available for OG generation")
+
+    scored: list[tuple[int, int, int, dict, dict]] = []
+    for it in active_featured:
+        dl, days_left, stamp_txt, tone = _deadline_info(it, today)
+        parts = _extract_killer_parts(it)
+        push = _push_score(it)
+        has_code = bool(str(it.get("code") or "").strip())
+        dp = str(it.get("deal_price") or "")
+        score = 0
+
+        # Deadline urgency (strictly real deadlines only)
+        if days_left == 0:
+            score += 60
+        elif days_left == 1:
+            score += 35
+        elif 2 <= days_left <= 7:
+            score += 15
+
+        # Strong verifiable discount/value hook
+        if parts["has_strong_hook"]:
+            score += 45
+        if has_code:
+            score += 25
+        if push >= 30:
+            score += 20
+        elif push >= 15:
+            score += 10
+        if dp in {"官方活動頁", "蝦皮即時比價", "官方券專區"}:
+            score -= 30
+
+        scored.append((score, -days_left, push, it, {
+            "id": str(it.get("id") or ""),
+            "category": str(it.get("category") or ""),
+            "raw_title": str(it.get("title") or ""),
+            "code": str(it.get("code") or "").strip(),
+            "url": str(it.get("url") or ""),
+            "deadline": dl,
+            "days_left": days_left,
+            "stamp_text": stamp_txt,
+            "urgency_tone": tone,
+            "push_score": push,
+            **parts,
+        }))
+
+    scored.sort(key=lambda x: (x[0], x[1], x[2]), reverse=True)
+    return scored[0][4], len(active_featured)
+
+
+def build_og_html(killer: dict, featured_count: int, today: date) -> str:
     mmdd_today = today.strftime("%m/%d")
-    remaining = max(0, featured_count - len(rows))
-
-    # Slightly varied organic hand-drawn SVG checkmarks and red-pen ovals
-    oval_paths = [
-        "M 18 44 C 14 14, 152 6, 204 34 C 228 48, 210 82, 118 82 C 36 82, 6 66, 24 34 C 34 18, 92 12, 146 18",
-        "M 22 40 C 18 10, 168 8, 206 38 C 224 54, 198 84, 108 82 C 28 80, 8 62, 20 32 C 30 14, 110 10, 162 20",
-        "M 16 46 C 12 16, 158 6, 202 36 C 226 52, 202 82, 112 84 C 30 84, 6 64, 22 36 C 32 16, 98 12, 154 18",
-    ]
-    check_paths = [
-        "M 9 20 L 17 29 L 35 7",
-        "M 8 22 L 18 30 L 34 8",
-        "M 9 19 L 16 28 L 35 6",
-    ]
-    rotations = ["-2.6deg", "2.1deg", "-1.9deg"]
-    item_tilts = ["-0.4deg", "0.35deg", "-0.3deg"]
-
-    items_html = []
-    for idx, r in enumerate(rows):
-        main_line, sub_note = _handwritten_line(r)
-        circle_txt = _short_circle_deadline(r)
-        rot = rotations[idx % len(rotations)]
-        tilt = item_tilts[idx % len(item_tilts)]
-        oval = oval_paths[idx % len(oval_paths)]
-        chk = check_paths[idx % len(check_paths)]
-        is_urgent = r["days_left"] <= 1
-        sub_color = "#C92A2A" if r["code"] else "#6B6257"
-
-        items_html.append(f"""
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:22px;
-                    transform:rotate({tilt});padding:6px 0;">
-          <div style="display:flex;align-items:flex-start;gap:20px;min-width:0;flex:1;">
-            <!-- Hand-drawn square checkbox + red pen check -->
-            <svg width="42" height="42" viewBox="0 0 42 42" style="flex-shrink:0;margin-top:4px;overflow:visible;">
-              <path d="M 5 8 C 12 6, 26 7, 33 8 C 35 16, 34 27, 32 34 C 24 36, 13 35, 6 34 C 4 25, 5 16, 5 8 Z"
-                    fill="none" stroke="#221F1C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="{chk}" fill="none" stroke="#C92A2A" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <div style="min-width:0;flex:1;">
-              <div style="font-size:38px;line-height:1.18;font-weight:800;color:#221F1C;
-                          letter-spacing:-0.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-                {html.escape(main_line)}
-              </div>
-              <div style="margin-top:5px;font-size:23px;line-height:1.2;font-weight:600;color:{sub_color};
-                          letter-spacing:0.01em;">
-                {html.escape(sub_note)}
-              </div>
-            </div>
-          </div>
-
-          <!-- Hand-drawn imperfect red marker oval circling the deadline -->
-          <div style="position:relative;flex-shrink:0;width:222px;height:90px;display:flex;
-                      align-items:center;justify-content:center;transform:rotate({rot});">
-            <svg viewBox="0 0 226 92" width="222" height="90" style="position:absolute;inset:0;overflow:visible;">
-              <path d="{oval}" fill="none" stroke="#C92A2A" stroke-width="{ '4.2' if is_urgent else '3.4' }"
-                    stroke-linecap="round" stroke-linejoin="round" opacity="{ '0.96' if is_urgent else '0.88' }"/>
-            </svg>
-            <span style="position:relative;font-size:28px;font-weight:900;color:#C92A2A;
-                         letter-spacing:0.01em;white-space:nowrap;">{html.escape(circle_txt)}</span>
-          </div>
-        </div>""")
+    is_urgent = killer["days_left"] <= 1
+    push_html = (
+        f'<div style="margin-top:16px;font-size:24px;font-weight:800;color:#57534E;text-align:center;">'
+        f'PTT 省錢板 {killer["push_score"]} 推</div>'
+        if killer["push_score"] >= 15
+        else ""
+    )
+    prefix_html = (
+        f'<span style="margin-right:12px;">{html.escape(killer["prefix"])}</span>'
+        if killer.get("prefix")
+        else ""
+    )
+    hook_len = len(killer["hook"])
+    hook_size = "108px" if hook_len <= 4 else ("84px" if hook_len <= 6 else "68px")
+    brand_len = len(killer["brand"])
+    brand_size = "64px" if brand_len <= 10 else ("52px" if brand_len <= 14 else "44px")
 
     return f"""<!DOCTYPE html>
 <html lang="zh-Hant">
@@ -392,13 +343,13 @@ def build_og_html(rows: list[dict], featured_count: int, today: date) -> str:
     height: {OG_HEIGHT}px;
     overflow: hidden;
     background: #FAF6EC;
-    font-family: "Hiragino Maru Gothic ProN", "Yuanti TC", "PingFang TC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
+    font-family: "PingFang TC", "Hiragino Sans", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
   }}
-  .paper {{
+  .canvas {{
     position: relative;
     width: {OG_WIDTH}px;
     height: {OG_HEIGHT}px;
-    padding: 36px 68px 34px 108px;
+    padding: 46px 72px 44px 86px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -407,97 +358,93 @@ def build_og_html(rows: list[dict], featured_count: int, today: date) -> str:
       repeating-linear-gradient(
         to bottom,
         transparent 0px,
-        transparent 55px,
-        #E4DBC6 55px,
-        #E4DBC6 56px
+        transparent 62px,
+        rgba(214, 204, 180, 0.55) 62px,
+        rgba(214, 204, 180, 0.55) 63px
       );
   }}
-  .margin-line {{
+  .edge {{
     position: absolute;
     top: 0;
     bottom: 0;
-    left: 78px;
-    width: 2px;
-    background: rgba(201, 42, 42, 0.24);
-  }}
-  .holes {{
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 26px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-    padding: 46px 0;
-  }}
-  .hole {{
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: #EDE6D6;
-    border: 1.5px solid #D7CEB8;
+    left: 44px;
+    width: 3px;
+    background: rgba(185, 28, 28, 0.25);
   }}
   .hl {{
     position: relative;
     display: inline-block;
     z-index: 1;
-    padding: 0 6px;
+    padding: 0 10px;
   }}
   .hl::before {{
     content: "";
     position: absolute;
-    left: -2px;
-    right: -2px;
-    bottom: 4px;
-    height: 26px;
-    background: rgba(253, 224, 71, 0.62);
-    transform: rotate(-0.8deg);
+    left: -6px;
+    right: -6px;
+    bottom: 6px;
+    height: 44px;
+    background: rgba(253, 224, 71, 0.78);
+    transform: rotate(-1.2deg);
     z-index: -1;
-    border-radius: 4px;
+    border-radius: 6px;
   }}
 </style>
 </head>
 <body>
-  <div class="paper">
-    <div class="holes">
-      <div class="hole"></div>
-      <div class="hole"></div>
-      <div class="hole"></div>
-    </div>
-    <div class="margin-line"></div>
+  <div class="canvas">
+    <div class="edge"></div>
 
-    <!-- Top handwritten note header (plain ink, zero pills) -->
+    <!-- Eyebrow: first-person discovery -->
     <div style="display:flex;align-items:baseline;justify-content:space-between;">
-      <div style="font-size:25px;font-weight:800;color:#C92A2A;letter-spacing:0.04em;transform:rotate(-0.6deg);">
-        {html.escape(mmdd_today)} 省錢小抄
+      <div style="font-size:28px;font-weight:900;color:#B91C1C;letter-spacing:0.03em;transform:rotate(-0.6deg);">
+        {html.escape(mmdd_today)} 剛挖到這個
       </div>
-      <div style="font-size:20px;font-weight:600;color:#847A6C;">
+      <div style="font-size:22px;font-weight:700;color:#78716C;">
         deals.mintung.com
       </div>
     </div>
 
-    <!-- Spoken pain-point headline -->
-    <div style="margin-top:-2px;">
-      <h1 style="font-size:54px;line-height:1.18;font-weight:900;color:#221F1C;letter-spacing:-0.015em;">
-        今天<span class="hl">別傻傻買原價</span>！這 3 個先領
-      </h1>
-    </div>
-
-    <!-- Handwritten checklist (3 real deals, zero cards/boxes/numbers) -->
-    <div style="display:flex;flex-direction:column;gap:20px;margin:4px 0;">
-      {"".join(items_html)}
-    </div>
-
-    <!-- Quiet handwritten PS footnote + hand-drawn red arrow -->
-    <div style="display:flex;align-items:center;justify-content:space-between;padding-top:6px;">
-      <div style="font-size:22px;font-weight:600;color:#575047;">
-        （還有 {remaining} 筆貼圖・優惠碼・吃喝，點開就能直接領）
+    <!-- Single-killer center focus -->
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:40px;margin:8px 0;">
+      <div style="min-width:0;flex:1;">
+        <div style="font-size:{brand_size};line-height:1.15;font-weight:900;color:#1C1917;letter-spacing:-0.02em;word-break:break-word;">
+          {html.escape(killer["brand"])}
+        </div>
+        <div style="margin-top:6px;font-size:{hook_size};line-height:1.08;font-weight:900;color:#1C1917;letter-spacing:-0.025em;white-space:nowrap;">
+          {prefix_html}<span class="hl">{html.escape(killer["hook"])}</span>
+        </div>
+        <div style="margin-top:26px;font-size:32px;line-height:1.3;font-weight:800;color:#44403C;">
+          {html.escape(killer["detail"])}
+        </div>
       </div>
-      <div style="display:flex;align-items:center;gap:8px;transform:rotate(-1deg);">
-        <span style="font-size:25px;font-weight:900;color:#C92A2A;letter-spacing:0.02em;">點進去看</span>
-        <svg width="46" height="22" viewBox="0 0 46 22" style="overflow:visible;">
-          <path d="M 2 13 C 14 10, 28 11, 41 11" fill="none" stroke="#C92A2A" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M 32 4 L 42 11 L 32 18" fill="none" stroke="#C92A2A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Hand-drawn red marker stamp (strictly real deadline; real PTT push only if present) -->
+      <div style="flex-shrink:0;width:270px;display:flex;flex-direction:column;align-items:center;transform:rotate(-3.2deg);">
+        <div style="position:relative;width:262px;height:132px;display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 266 136" width="262" height="132" style="position:absolute;inset:0;overflow:visible;">
+            <path d="M 22 66 C 16 18, 178 6, 240 48 C 266 68, 248 122, 136 126 C 42 128, 6 98, 28 48 C 42 22, 118 14, 184 24"
+                  fill="none" stroke="#B91C1C" stroke-width="{'5.4' if is_urgent else '4.2'}"
+                  stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+          </svg>
+          <span style="position:relative;font-size:40px;font-weight:900;color:#B91C1C;letter-spacing:0.01em;white-space:nowrap;">
+            {html.escape(killer["stamp_text"])}
+          </span>
+        </div>
+        {push_html}
+      </div>
+    </div>
+
+    <!-- Bottom quiet first-person nudge -->
+    <div style="display:flex;align-items:center;justify-content:space-between;border-top:2px dashed rgba(120,113,108,0.28);padding-top:18px;">
+      <div style="font-size:25px;font-weight:700;color:#57534E;">
+        差點原價下單，其他 {max(0, featured_count - 1)} 筆還活著的優惠也一起放進站了
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+        <span style="font-size:27px;font-weight:900;color:#B91C1C;">直接去領</span>
+        <svg width="40" height="22" viewBox="0 0 40 22" style="overflow:visible;">
+          <path d="M 2 11 L 34 11" fill="none" stroke="#B91C1C" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M 26 4 L 36 11 L 26 18" fill="none" stroke="#B91C1C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
     </div>
@@ -615,7 +562,6 @@ def render_png_via_chrome(html_str: str, out_path: Path) -> tuple[int, int]:
         tmp_png = td_path / "og.png"
         html_path.write_text(html_str, encoding="utf-8")
 
-        # Try direct --screenshot first (works cleanly on Ubuntu CI & most macOS setups)
         cmd = [
             chrome_bin,
             "--headless=new",
@@ -650,35 +596,21 @@ def render_png_via_chrome(html_str: str, out_path: Path) -> tuple[int, int]:
         return w, h
 
 
-def build_meta_copy(rows: list[dict], featured_count: int, today: date, img_hash: str = "") -> dict[str, str]:
-    mmdd = today.strftime("%m/%d")
+def build_meta_copy(killer: dict, featured_count: int, today: date, img_hash: str = "") -> dict[str, str]:
     ymd = today.strftime("%Y%m%d")
-
-    short_parts = []
-    for r in rows:
-        main_line, _ = _handwritten_line(r)
-        if r["kind"] == "food":
-            compact = re.sub(r"\s+", "", main_line)
-            dl_tag = "(今天止)" if r["days_left"] == 0 else ("(明天止)" if r["days_left"] == 1 else "")
-            short_parts.append(f"{compact}{dl_tag}")
-        elif r["kind"] == "code":
-            short_parts.append(re.sub(r"\s+|最高\s*", "", main_line))
-        else:
-            short_parts.append("免費LINE貼圖")
-
-    og_title = f"{mmdd} 別買原價！{'、'.join(short_parts[:3])}先領"
+    stamp = killer["stamp_text"].replace("!", "")
+    short_deal = f"{killer['brand']} {killer['hook']}".strip()
+    og_title = f"差點原價下單！剛挖到 {short_deal}（{stamp}）"
+    if len(og_title) > 58:
+        og_title = f"差點買貴！{short_deal}（{stamp}）"
     if len(og_title) > 58:
         og_title = og_title[:57] + "…"
 
-    desc_items = []
-    for r in rows:
-        main_line, sub_note = _handwritten_line(r)
-        dl_txt = _short_circle_deadline(r).replace("!", "")
-        if r["code"]:
-            desc_items.append(f"{main_line}（{sub_note}，{dl_txt}）")
-        else:
-            desc_items.append(f"{main_line}（{dl_txt}）")
-    og_desc = f"今天先領這 3 個免得買貴：{'、'.join(desc_items)}。共 {featured_count} 筆泛用好康點開直接拿。"
+    push_part = f"（PTT {killer['push_score']} 推）" if killer["push_score"] >= 15 else ""
+    og_desc = (
+        f"剛差點直接原價買下去，結果挖到 {short_deal}{push_part}：{killer['detail']}（{stamp}）。"
+        f"順手把今天還活著的 {featured_count} 筆一起收在撿漏吧，點開直接領。"
+    )
     ver = f"{ymd}-{img_hash}" if img_hash else ymd
     img_url = f"{OG_BASE_URL}?v={ver}"
 
@@ -688,6 +620,20 @@ def build_meta_copy(rows: list[dict], featured_count: int, today: date, img_hash
         "image": img_url,
         "alt": og_title,
     }
+
+
+def build_ad_reply_copy(killer: dict, featured_count: int, today: date) -> str:
+    """First-person discovery self-reply copy synced with today's single killer deal (no game giveaway pitch)."""
+    stamp = killer["stamp_text"].replace("!", "")
+    push_line = f"（省錢板已經 {killer['push_score']} 推）" if killer["push_score"] >= 15 else ""
+    return (
+        f"差點直接原價下單\n\n"
+        f"剛剛結帳前多看一眼，挖到 {killer['brand']} {killer['hook']}{push_line}\n"
+        f"{killer['detail']}，{stamp}\n\n"
+        f"我把今天還活著的 {featured_count} 筆順手收在這，過期的都拿掉了：\n"
+        f"deals.mintung.com\n\n"
+        f"有用的幫我按一下「有效」，失效了我直接沉底。"
+    )
 
 
 def _replace_meta(html_text: str, attr_name: str, key: str, value: str) -> str:
@@ -722,14 +668,13 @@ def generate_og_assets(
     data = json.loads(deals_path.read_text(encoding="utf-8"))
     items = data.get("items") or []
     today = _today_tpe()
-    rows, featured_count = pick_og_top3(items, today)
-    if not rows:
-        raise RuntimeError("No eligible Tier-1 deals found for OG generation")
+    killer, featured_count = pick_og_killer(items, today)
 
-    og_html = build_og_html(rows, featured_count, today)
+    og_html = build_og_html(killer, featured_count, today)
     w, h = render_png_via_chrome(og_html, og_image_path)
     img_hash = hashlib.sha256(og_image_path.read_bytes()).hexdigest()[:8]
-    meta = build_meta_copy(rows, featured_count, today, img_hash=img_hash)
+    meta = build_meta_copy(killer, featured_count, today, img_hash=img_hash)
+    ad_copy = build_ad_reply_copy(killer, featured_count, today)
     update_index_meta(index_path, meta)
 
     return {
@@ -737,19 +682,22 @@ def generate_og_assets(
         "size": f"{w}x{h}",
         "bytes": og_image_path.stat().st_size,
         "featured_count": featured_count,
-        "top3": rows,
+        "killer": killer,
         "meta": meta,
+        "ad_copy": ad_copy,
     }
 
 
 def main() -> int:
     result = generate_og_assets()
+    k = result["killer"]
     print(f"[ok] OG 圖已更新：{OG_IMAGE_PATH} ({result['size']}, {result['bytes']} bytes)")
+    print(f"[ok] 單一最殺：{k['id']} | {k['brand']} {k['hook']} | {k['detail']} | {k['stamp_text']}")
     print(f"[ok] og:title = {result['meta']['title']}")
     print(f"[ok] og:description = {result['meta']['description']}")
     print(f"[ok] og:image = {result['meta']['image']}")
-    for i, r in enumerate(result["top3"], 1):
-        print(f"     {i}. [{r['kind_label']}] {r['title']} | {r['value']} | {r['urgency_text']}" + (f" | code={r['code']}" if r['code'] else ""))
+    print("[ok] 建議自回覆文案：")
+    print(result["ad_copy"])
     return 0
 
 

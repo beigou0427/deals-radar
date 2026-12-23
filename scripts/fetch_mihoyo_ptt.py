@@ -243,15 +243,22 @@ def _extract_codes_via_ollama(text: str) -> list[str]:
     if not _ollama_reachable():
         return []
     prompt = (
-        "請從以下台灣遊戲論壇文字中，找出所有「遊戲兌換碼/序號」候選字串（可能是單字大小寫混合、"
-        "全大寫單字、或 12 碼英數字）。不要編造不存在的碼。只輸出 JSON 陣列，例如 [\"CODE1\"]，沒有就輸出 []。\n\n"
+        "請從以下台灣遊戲論壇文字中，找出所有「遊戲兌換碼/序號」候選字串（可能是單字大小寫混合如 AbcDefGhiJ、"
+        "全大寫單字如 ALLCAPSWORD、或 12 碼英數字如 AB12CD34EF56）。不要編造不存在的碼。"
+        "只輸出 JSON 物件：{\"codes\": [\"CODE1\"]}，沒有就輸出 {\"codes\": []}。\n\n"
         f"{text[:1800]}"
     )
     try:
         resp = requests.post(
             OLLAMA_URL,
-            json={"model": OLLAMA_MODEL, "prompt": prompt, "stream": False, "format": "json"},
-            timeout=6,
+            json={
+                "model": OLLAMA_MODEL,
+                "prompt": prompt,
+                "stream": False,
+                "format": "json",
+                "keep_alive": "10m",
+            },
+            timeout=25,
         )
         if resp.status_code != 200:
             return []
@@ -270,36 +277,44 @@ def _extract_codes_via_ollama(text: str) -> list[str]:
             # 嚴格防幻覺：候選碼必須逐字出現在原文中
             if cs and cs in text and _is_plausible_code(cs):
                 out.append(cs)
+        if out:
+            print(f"[ollama:{OLLAMA_MODEL}] extracted verified candidates: {out}")
         return out
-    except Exception:
+    except Exception as exc:
+        print(f"[warn] ollama extract fallback ({type(exc).__name__})")
         return []
 
 
-def _extract_plain_codes(text: str, *, use_ollama: bool = True) -> list[str]:
-    """從無官方連結之本文／推文抽取通用格式序號（單字型、全大寫、12 碼英數）。"""
+def _extract_plain_codes(text: str, *, use_ollama: bool = True) -> tuple[list[str], str]:
+    """從無官方連結之本文／推文抽取通用格式序號（單字型、全大寫、12 碼英數）。
+    回傳 (codes, via)，via 為 "ollama:qwen2.5:7b" 或 "regex_fallback"。
+    """
     if not text:
-        return []
+        return [], "regex_fallback"
     # 移除網址避免誤抓 URL path/query token
     cleaned = re.sub(r"https?://\S+", " ", str(text))
     found: list[str] = []
     seen: set[str] = set()
+    via = "regex_fallback"
 
-    def _add(tok: str) -> None:
+    def _add(tok: str) -> bool:
         t = tok.strip()
         up = t.upper()
         if not _is_plausible_code(t) or up in seen:
-            return
+            return False
         seen.add(up)
         found.append(t)
+        return True
 
-    # 1) 明確標記詞後方
-    for m in re.finditer(r"(?:兌換碼|序號|禮包碼|code)\s*[：:=]?\s*([A-Za-z0-9]{6,24})", cleaned, re.I):
-        _add(m.group(1))
-
-    # 2) 本機 Ollama（僅在 127.0.0.1:11434 啟動時輔助，結果已驗原文防幻覺）
+    # 1) 本機 Ollama 優先（僅在 127.0.0.1:11434 啟動且含序號語境時呼叫，結果已驗原文防幻覺）
     if use_ollama and CODE_CONTEXT_RE.search(cleaned):
         for c in _extract_codes_via_ollama(cleaned):
-            _add(c)
+            if _add(c):
+                via = f"ollama:{OLLAMA_MODEL}"
+
+    # 2) 明確標記詞後方（補漏）
+    for m in re.finditer(r"(?:兌換碼|序號|禮包碼|code)\s*[：:=]?\s*([A-Za-z0-9]{6,24})", cleaned, re.I):
+        _add(m.group(1))
 
     # 3) 逐行規則抽碼（單字大小寫混合 / 全大寫單字 / 12 碼英數混雜）
     for line in cleaned.splitlines():
@@ -319,7 +334,7 @@ def _extract_plain_codes(text: str, *, use_ollama: bool = True) -> list[str]:
             has_d = any(c.isdigit() for c in tok)
             if (has_u and has_l and len(tok) >= 8) or (has_u and has_d and len(tok) >= 8) or (tok.isupper() and len(tok) >= 8):
                 _add(tok)
-    return found
+    return found, via
 
 
 def _parse_deadline_dt(text: str, post_dt: datetime) -> tuple[datetime | None, str | None]:
@@ -517,22 +532,27 @@ def parse_ptt_article_dict(
 
     # 2) 補掃「無官方連結」的文字/推文碼（例：TsaritsasCallToArms 僅出現於推文、LRZB85QBWU19 無連結）
     extra_codes: list[tuple[str, str]] = []
+    extract_via_map: dict[str, str] = {}
     # 先掃標題與內文（僅針對沒有連結附帶的碼）
     if not link_pairs:
-        for c in _extract_plain_codes(title_s + "\n" + body_s, use_ollama=use_ollama):
+        plain_body, body_via = _extract_plain_codes(title_s + "\n" + body_s, use_ollama=use_ollama)
+        for c in plain_body:
             if c.upper() not in seen_upper:
                 seen_upper.add(c.upper())
                 extra_codes.append((default_game, c))
+                extract_via_map[c.upper()] = body_via
     # 無論內文有沒有連結，一律再掃推文中的純文字序號（需有明確獎勵／碼語境避免誤抓英文閒聊）
     for uid, msg in pushes:
         if OFFICIAL_LINK_RE.search(msg):
             continue
         if not CODE_CONTEXT_RE.search(msg):
             continue
-        for c in _extract_plain_codes(msg, use_ollama=False):
+        plain_push, push_via = _extract_plain_codes(msg, use_ollama=use_ollama)
+        for c in plain_push:
             if c.upper() not in seen_upper:
                 seen_upper.add(c.upper())
                 extra_codes.append((infer_game_from_text(msg, default=default_game), c))
+                extract_via_map[c.upper()] = push_via
 
     all_pairs = link_pairs + extra_codes
     all_code_list = [c for _, c in all_pairs]
@@ -616,7 +636,13 @@ def parse_ptt_article_dict(
         mutual_suffix = "（擇一使用）" if is_mutual else ""
         redeem_url = build_official_redeem_url(game, code)
         from_link = any(c.upper() == code.upper() for _, c in link_pairs)
-        extract_method = "官方兌換連結反解" if from_link else "內文／推文抽碼"
+        via_tag = "official_link" if from_link else extract_via_map.get(code.upper(), "regex_fallback")
+        if from_link:
+            extract_method = "官方兌換連結反解"
+        elif via_tag.startswith("ollama:"):
+            extract_method = f"本機 Ollama ({via_tag.split(':', 1)[1]}) 抽碼"
+        else:
+            extract_method = "內文／推文規則抽碼"
 
         card = {
             "id": f"game-redeem-ptt-{game}-{code.lower()}",

@@ -48,7 +48,7 @@ import re
 import sys
 import time
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import parse_qs, quote, urlparse
@@ -1426,6 +1426,39 @@ _PTT_FASTFOOD_CAT_RE = re.compile(
 )
 
 
+def _extract_ptt_title_expires(title: str, post_ts: int) -> str | None:
+    """從 PTT 標題抽出明確日期區間結束日或單日 M/D（例：12/22買一送一 → 2026-12-22），無明確日期則回 None 不猜測。"""
+    t = str(title or "")
+    tpe_tz = timezone(timedelta(hours=8))
+    post_dt = datetime.fromtimestamp(post_ts, tz=tpe_tz).date()
+
+    def _resolve(mo: int, dy: int) -> date | None:
+        for yr in (post_dt.year, post_dt.year + 1, post_dt.year - 1):
+            try:
+                cand = date(yr, mo, dy)
+            except ValueError:
+                continue
+            if -14 <= (cand - post_dt).days <= 60:
+                return cand
+        return None
+
+    m_rng = re.search(
+        r"(?<!\d)(\d{1,2})/(\d{1,2})\s*[-~～–—]\s*(?:(\d{1,2})/)?(\d{1,2})(?!\d)",
+        t,
+    )
+    if m_rng:
+        end_mo = int(m_rng.group(3)) if m_rng.group(3) else int(m_rng.group(1))
+        end_dy = int(m_rng.group(4))
+        resolved = _resolve(end_mo, end_dy)
+        return resolved.isoformat() if resolved else None
+
+    m_one = re.search(r"(?<!\d)(\d{1,2})/(\d{1,2})(?!\d)", t)
+    if m_one:
+        resolved = _resolve(int(m_one.group(1)), int(m_one.group(2)))
+        return resolved.isoformat() if resolved else None
+    return None
+
+
 def fetch_ptt_lifeismoney() -> list[dict]:
     """PTT Lifeismoney 吃喝省錢：抓首頁＋前 5 頁（共 6 頁），只留 [情報]、推文 >=10 或爆、近 3 天，最多 16 筆。
     符合速食品牌者自動歸入 fastfood 分類，有明顯優惠碼則自動填 code 與 copy_and_open。
@@ -1506,6 +1539,7 @@ def fetch_ptt_lifeismoney() -> list[dict]:
                 if code
                 else None
             )
+            ptt_expires_at = _extract_ptt_title_expires(title, post_ts)
             candidates.append(
                 (
                     score,
@@ -1518,7 +1552,12 @@ def fetch_ptt_lifeismoney() -> list[dict]:
                         deal_price=f"🔥 {nrec_label}",
                         code=code,
                         url=target_url,
-                        expire_text=f"PTT 情報日期：{date_str}" if date_str else "PTT 近期情報",
+                        expire_text=(
+                            f"截止：{ptt_expires_at}"
+                            if ptt_expires_at
+                            else (f"PTT 情報日期：{date_str}" if date_str else "PTT 近期情報")
+                        ),
+                        expires_at=ptt_expires_at,
                         source_note=(
                             f"PTT Lifeismoney 省錢板（{nrec_label}"
                             + (f" · {date_str}" if date_str else "")
