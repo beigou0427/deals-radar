@@ -292,3 +292,12 @@ deals.mintung.com
   1. 若 Metrics 內無自動注入按鈕，改從左側 **Analytics & Logs** → **Web Analytics** → **Add a site**，輸入網域 `deals.mintung.com`。
   2. 複製頁面顯示的 `<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "..."}'></script>`。
   3. 貼入 `index.html` 的 `<!-- cloudflare-web-analytics: ... -->` 預留位後 commit + push（**切勿與方式 A 重複開啟，否則瀏覽次數會計算兩次**）。
+
+
+## Top 1 信任把關、PChome 歷史價雷達、獨立分類設定與遊戲序號區（2026-12-23）
+
+- **獨立分類設定檔（`public/data/categories.json`）**：所有主分頁、次分類標籤、徽章／縮圖樣式、免費判斷規則、排序層級與預設 CTA 集中管理。未來新增分類只需編輯 `categories.json` 並讓後端輸出對應 `category`，**不需改寫 `index.html` UI**（已用 `game_redeem` 驗證，`index.html` 內硬編碼 0 處）。
+- **PChome 24h 合法歷史價雷達（`scripts/pchome_history.py`）**：將 8 項常駐比價與 3 項蝦皮同規格 PChome SKU 每日寫入 `data/pchome_price_history.jsonl` 與 `public/data/pchome_history_summary.json`（僅首次／跨日／價差／滿 4 小時追加）。嚴守「**滿天數才亮燈**」：≥2 筆且跌 ≥30% 標「⚡ 近期急跌」、≥7 天且較 7 日均價跌 ≥25% 標「📉 7日明顯低價」、≥30 天且 ≤30 日最低價標「🏆 30日史低」。
+- **好康網式信任三件套與今日最殺 TOP 3**：首屏新增單行可展開透明把關條（實測基準價・沒便宜不造假・不經手付款直跳原平台）與 TOP 3 橫向卡片（排除遊戲／補助／拍賣／開發者與未查實價的比價卡）。
+- **遊戲序號區（`scripts/fetch_game_redeem.py`，`category="game_redeem"`）**：整合原神／崩壞：星穹鐵道／絕區零官方兌換碼（`hoyo-codes.seria.moe` 驗證 `status=OK`，直達官方兌換頁）與 GamerPower 虛寶／DLC 禮包，歸類於 `🎁 免費拿`，不搶首屏精選與 TOP 3。
+- **排程頻率**：GitHub Actions（台北 `06:00–24:00` 整點 `:00`，`01:00–05:00` 休息）與 Mac `launchd`（同區間 `:12` 分錯峰備援）皆為每日 19 次；`fetch_flights.py` 啟用 `--min-interval-hours 6` 避免每小時重複呼叫 Aviasales API。
