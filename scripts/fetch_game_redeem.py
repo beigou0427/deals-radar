@@ -178,7 +178,7 @@ def _fetch_hoyo_game(cfg: dict, checked_at: str) -> list[dict]:
                 "deal_price": "免費序號",
                 "code": code,
                 "url": cfg["redeem_url"].format(code=code),
-                "expire_text": "限時兌換碼，隨時失效（建議立刻領）",
+                "expire_text": "限時領取，隨時失效（建議立刻領）",
                 "source_note": f"獎勵：{zh_rewards}｜點按鈕自動複製並開啟 {zh_game} 官方兌換頁。",
                 "source_platform": f"{zh_game} 官方",
                 "pinned": False,
