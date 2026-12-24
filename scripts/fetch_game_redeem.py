@@ -182,6 +182,16 @@ def _fetch_hoyo_game(cfg: dict, checked_at: str) -> list[dict]:
         zh_rewards = _translate_rewards(raw_rewards)
         summary = _short_reward_summary(raw_rewards, zh_rewards)
         zh_game = cfg["zh_name"]
+        expires_at = None
+        expire_text = "期限未明（限時領取，建議立刻領）"
+        claim_limit = "每帳號限領 1 次"
+        extra_note = ""
+        if code == "TSARITSASCALLTOARMS":
+            expires_at = "2027-01-15"
+            expire_text = "截止：2027-01-15"
+        elif code in ("RETURN2ZZZ", "ZZZ34SUNBRINGER"):
+            claim_limit = "每帳號限領 1 次（二選一互斥）"
+            extra_note = "｜⚠️ 與 RETURN2ZZZ／ZZZ34SUNBRINGER 二選一互斥"
         items.append(
             {
                 "id": f"game-redeem-{cfg['game']}-{code.lower()}",
@@ -191,8 +201,9 @@ def _fetch_hoyo_game(cfg: dict, checked_at: str) -> list[dict]:
                 "deal_price": "免費序號",
                 "code": code,
                 "url": cfg["redeem_url"].format(code=code),
-                "expire_text": "期限未明（限時領取，建議立刻領）",
-                "source_note": f"獎勵：{zh_rewards}｜國際／亞服｜來源：hoyo-codes API（核查 {today_ymd}）｜點按鈕自動複製並開啟 {zh_game} 官方兌換頁。",
+                "expire_text": expire_text,
+                "expires_at": expires_at,
+                "source_note": f"獎勵：{zh_rewards}｜國際／亞服{extra_note}｜來源：hoyo-codes API（核查 {today_ymd}）｜點按鈕自動複製並開啟 {zh_game} 官方兌換頁。",
                 "source_platform": f"{zh_game} 官方",
                 "pinned": False,
                 "image": None,
@@ -201,7 +212,7 @@ def _fetch_hoyo_game(cfg: dict, checked_at: str) -> list[dict]:
                 "action_type": "copy_and_open",
                 "region": "GLOBAL/TW",
                 "audience": "all",
-                "claim_limit": "每帳號限領 1 次",
+                "claim_limit": claim_limit,
                 "checked_at": checked_at,
             }
         )

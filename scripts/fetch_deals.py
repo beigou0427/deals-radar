@@ -2031,13 +2031,16 @@ def main() -> int:
         print(f"[warn] 信息差分類更新失敗（{exc}），保留舊資料 {len(old_ig)} 筆", file=sys.stderr)
         items.extend(old_ig)
 
-    # 去重（同 id 只留第一筆，MANUAL 優先）＋ category + NFKC 正規化優惠碼去重 ＋ 噪音黑名單防呆 ＋ 置頂排最前
+    # 去重（同 id 只留第一筆，MANUAL 優先）＋ category + NFKC 正規化優惠碼去重 ＋ 噪音／已額滿黑名單防呆 ＋ 置頂排最前
     _noise_filter_re = re.compile(r"抽獎|填問卷|問卷調查|7\s*天試用|免費試用\s*7\s*天", re.I)
+    SOLD_OUT_ITEM_IDS = {
+        "ptt-life-m-1798084824-a-dd7",  # Line 逛逛領券買拿鐵咖啡 $9（已額滿勿推，2026-12-25）
+    }
     seen: set[str] = set()
     seen_codes: set[tuple[str, str]] = set()
     deduped = []
     for it in items:
-        if it["id"] in seen:
+        if it["id"] in seen or it["id"] in SOLD_OUT_ITEM_IDS:
             continue
         if _noise_filter_re.search(f"{it.get('title', '')} {it.get('deal_price', '')}"):
             continue

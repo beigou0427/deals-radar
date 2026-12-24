@@ -21,7 +21,7 @@ import requests
 UA = "DealsRadar/1.0 (deals.mintung.com; contact via Threads @beigou0427)"
 TPE_TZ = timezone(timedelta(hours=8))
 TIMEOUT = 12
-STORM_WEEKLY_URL = "https://www.storm.mg/article/11193276"
+STORM_WEEKLY_URL = "https://www.storm.mg/article/11194246"
 
 # 既有已實測確認的台灣官方免費加好友貼圖活動（備援＋聯集）
 CURATED_STICKERS: list[dict] = [
@@ -53,7 +53,7 @@ def _parse_tw_date(raw: str, today: date) -> str | None:
     m_md = re.search(r"(?<!\d)(\d{1,2})[/月](\d{1,2})", s)
     if m_md:
         mm, dd = int(m_md.group(1)), int(m_md.group(2))
-        yr = today.year + 1 if (today.month >= 11 and mm <= 2) else today.year
+        yr = today.year + 1 if (today.month >= 10 and mm <= 5) else today.year
         try:
             return date(yr, mm, dd).isoformat()
         except ValueError:
@@ -61,21 +61,8 @@ def _parse_tw_date(raw: str, today: date) -> str | None:
     return None
 
 
-def _discover_from_storm(today: date) -> dict[str, dict]:
-    """從風傳媒本週免費貼圖表解析 {id: {title, expires_at, cond}}。"""
-    found: dict[str, dict] = {}
-    try:
-        r = requests.get(
-            STORM_WEEKLY_URL,
-            headers={"User-Agent": UA, "Accept-Language": "zh-TW,zh;q=0.9"},
-            timeout=15,
-        )
-        if r.status_code != 200:
-            return found
-        body = r.text
-    except Exception:
-        return found
-
+def _extract_storm_stickers_from_html(body: str, today: date, found: dict[str, dict]) -> None:
+    """從單篇風傳媒免費貼圖文章 HTML 解析表格與非表格（段落型）貼圖 ID 與期限。"""
     for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", body, re.S | re.I):
         m_id = re.search(r"(?:sticker/|product/)(\d{5,8})", tr)
         if not m_id:
@@ -88,12 +75,76 @@ def _discover_from_storm(today: date) -> dict[str, dict]:
         exp_iso = _parse_tw_date(row_txt, today)
         title = tds[0] if tds else ""
         cond = next((c for c in tds[1:] if any(k in c for k in ("好友", "任務", "註冊", "下載", "綁定", "問卷", "活動"))), "")
-        if sid not in found:
+        if sid not in found or (exp_iso and not found[sid].get("expires_at")):
             found[sid] = {"id": sid, "title": title, "expires_at": exp_iso, "cond": cond}
-    # 補漏非表格內的貼圖連結 ID
-    for sid in re.findall(r"(?:sticker/|product/)(\d{5,8})", body):
-        if sid not in found:
-            found[sid] = {"id": sid, "title": "", "expires_at": None, "cond": ""}
+
+    # 非表格段落型貼圖：往回掃描 600 字元擷取「下載期限」與「前 N 萬／加入好友／任務」條件
+    for m_link in re.finditer(r"(?:sticker/|product/)(\d{5,8})", body):
+        sid = m_link.group(1)
+        if sid in found and found[sid].get("expires_at"):
+            continue
+        before_plain = _clean(body[max(0, m_link.start() - 600) : m_link.start()])
+        exp_iso = None
+        dl_m = re.search(r"下載期限[：:]\s*([^\n｜]{4,35})", before_plain)
+        if dl_m:
+            exp_iso = _parse_tw_date(dl_m.group(1), today)
+        cond_parts: list[str] = []
+        if re.search(r"加入好友|加好友|官方帳號好友", before_plain):
+            cond_parts.append("加入官方帳號好友")
+        lim_m = re.search(r"(?:限)?前\s*\d+\s*萬(?:名|份|組)?", before_plain)
+        if lim_m:
+            cond_parts.append(lim_m.group(0))
+        if not cond_parts and re.search(r"任務|綁定|註冊|問卷", before_plain):
+            cond_parts.append("依活動頁說明完成指定任務免費下載")
+        cond = "，".join(cond_parts)
+        prev = found.get(sid) or {"id": sid, "title": "", "expires_at": None, "cond": ""}
+        found[sid] = {
+            "id": sid,
+            "title": prev.get("title") or "",
+            "expires_at": exp_iso or prev.get("expires_at"),
+            "cond": cond or prev.get("cond") or "",
+        }
+
+
+def _discover_from_storm(today: date) -> dict[str, dict]:
+    """從風傳媒本週免費貼圖表解析 {id: {title, expires_at, cond}}；若內文連向更新文章則一併聯集。"""
+    found: dict[str, dict] = {}
+    base_m = re.search(r"/article/(\d+)", STORM_WEEKLY_URL)
+    base_id = int(base_m.group(1)) if base_m else 0
+    try:
+        r = requests.get(
+            STORM_WEEKLY_URL,
+            headers={"User-Agent": UA, "Accept-Language": "zh-TW,zh;q=0.9"},
+            timeout=15,
+        )
+        if r.status_code != 200:
+            return found
+        body = r.text
+    except Exception:
+        return found
+
+    _extract_storm_stickers_from_html(body, today, found)
+
+    # 自動偵測是否連往更新的風傳媒 LINE 免費貼圖文章 ID（聯集不漏新上架）
+    newer_ids: list[int] = []
+    for m_art in re.finditer(r"storm\.mg/article/(\d{7,9})", body):
+        aid = int(m_art.group(1))
+        if aid <= base_id or aid in newer_ids:
+            continue
+        ctx = body[max(0, m_art.start() - 160) : m_art.end() + 200]
+        if "LINE免費貼圖" in ctx or "免費貼圖" in ctx:
+            newer_ids.append(aid)
+    for aid in sorted(newer_ids, reverse=True)[:1]:
+        try:
+            rr = requests.get(
+                f"https://www.storm.mg/article/{aid}",
+                headers={"User-Agent": UA, "Accept-Language": "zh-TW,zh;q=0.9"},
+                timeout=15,
+            )
+            if rr.status_code == 200:
+                _extract_storm_stickers_from_html(rr.text, today, found)
+        except Exception:
+            pass
     return found
 
 
