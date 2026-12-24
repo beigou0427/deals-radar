@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T10:15:11+08:00",
+  "updated_at": "2026-12-24T17:50:49+08:00",
   "source": "Travelpayouts / Aviasales Data API (cached reference prices)",
   "currency": "TWD",
   "trip_type": "round_trip",
@@ -15,10 +15,10 @@
       "days_collected": 9,
       "stats_ready": false,
       "tracking_status": "追蹤中",
-      "latest_price_twd": 8381,
-      "latest_departure_at": "2027-03-15T06:50:00+08:00",
-      "latest_airline": "TR",
-      "latest_transfers": 0
+      "latest_price_twd": 7973,
+      "latest_departure_at": "2027-01-13T13:30:00+08:00",
+      "latest_airline": "FD",
+      "latest_transfers": 1
     },
     {
       "route_id": "tpe-kix",
@@ -43,9 +43,9 @@
       "days_collected": 9,
       "stats_ready": false,
       "tracking_status": "追蹤中",
-      "latest_price_twd": 4671,
-      "latest_departure_at": "2027-01-05T14:45:00+08:00",
-      "latest_airline": "VZ",
+      "latest_price_twd": 4595,
+      "latest_departure_at": "2027-01-10T09:45:00+08:00",
+      "latest_airline": "MM",
       "latest_transfers": 0
     },
     {
@@ -85,9 +85,9 @@
       "days_collected": 10,
       "stats_ready": false,
       "tracking_status": "追蹤中",
-      "latest_price_twd": 7055,
-      "latest_departure_at": "2027-01-08T19:50:00+08:00",
-      "latest_airline": "VZ",
+      "latest_price_twd": 7121,
+      "latest_departure_at": "2027-03-15T13:45:00+08:00",
+      "latest_airline": "SL",
       "latest_transfers": 0
     },
     {
