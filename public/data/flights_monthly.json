@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T17:50:49+08:00",
+  "updated_at": "2026-12-25T01:00:29+08:00",
   "type": "future_departure_calendar",
   "source": "Travelpayouts / Aviasales v1/prices/monthly（未來出發月份參考低價）",
   "currency": "TWD",
@@ -22,7 +22,7 @@
         },
         {
           "month": "2027-01",
-          "price": 7973,
+          "price": 7959,
           "airline": "FD",
           "departure_at": "2027-01-13T13:30:00+08:00",
           "return_at": "2027-01-20T13:00:00+09:00",
@@ -198,7 +198,7 @@
         },
         {
           "month": "2027-01",
-          "price": 4595,
+          "price": 4587,
           "airline": "MM",
           "departure_at": "2027-01-10T15:20:00+08:00",
           "return_at": "2027-01-15T08:15:00+09:00",
@@ -214,10 +214,10 @@
         },
         {
           "month": "2027-03",
-          "price": 5405,
-          "airline": "MM",
-          "departure_at": "2027-03-30T18:05:00+08:00",
-          "return_at": "2027-04-02T08:10:00+09:00",
+          "price": 5494,
+          "airline": "VZ",
+          "departure_at": "2027-03-01T14:45:00+08:00",
+          "return_at": "2027-03-04T08:15:00+09:00",
           "transfers": 0
         },
         {
@@ -286,7 +286,7 @@
         },
         {
           "month": "2027-02",
-          "price": 7206,
+          "price": 7194,
           "airline": "IT",
           "departure_at": "2027-02-23T20:00:00+08:00",
           "return_at": "2027-02-25T00:30:00+09:00",
@@ -446,10 +446,10 @@
         },
         {
           "month": "2027-01",
-          "price": 7055,
+          "price": 7501,
           "airline": "VZ",
-          "departure_at": "2027-01-08T19:50:00+08:00",
-          "return_at": "2027-01-10T06:20:00+07:00",
+          "departure_at": "2027-01-06T19:50:00+08:00",
+          "return_at": "2027-01-11T06:55:00+07:00",
           "transfers": 0
         },
         {
@@ -486,7 +486,7 @@
         },
         {
           "month": "2027-09",
-          "price": 5854,
+          "price": 6006,
           "airline": "FD",
           "departure_at": "2027-09-13T18:30:00+08:00",
           "return_at": "2027-09-18T07:25:00+07:00",
@@ -533,48 +533,8 @@
           "transfers": 0
         },
         {
-          "month": "2027-05",
-          "price": 8112,
-          "airline": "VJ",
-          "departure_at": "2027-05-01T19:00:00+08:00",
-          "return_at": "2027-05-04T13:30:00+07:00",
-          "transfers": 0
-        },
-        {
-          "month": "2027-06",
-          "price": 7292,
-          "airline": "TR",
-          "departure_at": "2027-06-01T01:35:00+08:00",
-          "return_at": "2027-06-04T13:30:00+07:00",
-          "transfers": 1
-        },
-        {
-          "month": "2027-08",
-          "price": 9481,
-          "airline": "CI",
-          "departure_at": "2027-08-01T07:15:00+08:00",
-          "return_at": "2027-08-04T10:50:00+07:00",
-          "transfers": 0
-        },
-        {
-          "month": "2027-10",
-          "price": 6724,
-          "airline": "VJ",
-          "departure_at": "2027-10-30T19:00:00+08:00",
-          "return_at": "2027-11-02T13:35:00+07:00",
-          "transfers": 0
-        },
-        {
-          "month": "2027-11",
-          "price": 7803,
-          "airline": "VJ",
-          "departure_at": "2027-11-01T19:00:00+08:00",
-          "return_at": "2027-11-04T13:35:00+07:00",
-          "transfers": 0
-        },
-        {
           "month": "2027-12",
-          "price": 9569,
+          "price": 9553,
           "airline": "VN",
           "departure_at": "2027-12-01T07:45:00+08:00",
           "return_at": "2027-12-04T16:45:00+07:00",
@@ -590,7 +550,7 @@
       "months": [
         {
           "month": "2026-12",
-          "price": 5355,
+          "price": 5346,
           "airline": "HB",
           "departure_at": "2026-12-29T23:55:00+08:00",
           "return_at": "2026-12-31T20:50:00+08:00",
@@ -627,14 +587,6 @@
           "departure_at": "2027-05-01T15:20:00+08:00",
           "return_at": "2027-05-04T10:55:00+08:00",
           "transfers": 0
-        },
-        {
-          "month": "2027-11",
-          "price": 4858,
-          "airline": "UO",
-          "departure_at": "2027-11-01T14:50:00+08:00",
-          "return_at": "2027-11-04T18:40:00+08:00",
-          "transfers": 0
         }
       ]
     },
@@ -645,16 +597,8 @@
       "destination_city": "澳門",
       "months": [
         {
-          "month": "2027-01",
-          "price": 8487,
-          "airline": "NX",
-          "departure_at": "2027-01-01T20:10:00+08:00",
-          "return_at": "2027-01-04T20:15:00+08:00",
-          "transfers": 0
-        },
-        {
           "month": "2027-02",
-          "price": 7834,
+          "price": 7821,
           "airline": "BR",
           "departure_at": "2027-02-05T20:10:00+08:00",
           "return_at": "2027-02-12T20:15:00+08:00",
@@ -685,14 +629,6 @@
           "transfers": 0
         },
         {
-          "month": "2027-07",
-          "price": 7848,
-          "airline": "NX",
-          "departure_at": "2027-07-01T20:05:00+08:00",
-          "return_at": "2027-07-04T18:45:00+08:00",
-          "transfers": 0
-        },
-        {
           "month": "2027-10",
           "price": 7516,
           "airline": "BR",
@@ -707,14 +643,6 @@
           "departure_at": "2027-11-01T16:30:00+08:00",
           "return_at": "2027-11-04T13:15:00+08:00",
           "transfers": 0
-        },
-        {
-          "month": "2027-12",
-          "price": 7661,
-          "airline": "BR",
-          "departure_at": "2027-12-01T16:30:00+08:00",
-          "return_at": "2027-12-04T13:15:00+08:00",
-          "transfers": 0
         }
       ]
     },
@@ -724,14 +652,6 @@
       "destination": "KIX",
       "destination_city": "大阪關西",
       "months": [
-        {
-          "month": "2026-12",
-          "price": 10984,
-          "airline": "MM",
-          "departure_at": "2026-12-25T11:10:00+08:00",
-          "return_at": "2026-12-29T16:10:00+09:00",
-          "transfers": 1
-        },
         {
           "month": "2027-01",
           "price": 10838,
