@@ -192,6 +192,9 @@ def _fetch_hoyo_game(cfg: dict, checked_at: str) -> list[dict]:
         elif code in ("RETURN2ZZZ", "ZZZ34SUNBRINGER"):
             claim_limit = "每帳號限領 1 次（二選一互斥）"
             extra_note = "｜⚠️ 與 RETURN2ZZZ／ZZZ34SUNBRINGER 二選一互斥"
+        elif code == "ZZZHSRCOLLAB":
+            claim_limit = "每帳號限領 1 次（可試、來源存疑）"
+            extra_note = "｜⚠️ 可試、來源存疑"
         items.append(
             {
                 "id": f"game-redeem-{cfg['game']}-{code.lower()}",
