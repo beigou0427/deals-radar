@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T10:09:59+08:00",
+  "updated_at": "2026-12-25T17:53:01+08:00",
   "type": "future_departure_calendar",
   "source": "Travelpayouts / Aviasales v1/prices/monthly（未來出發月份參考低價）",
   "currency": "TWD",
@@ -126,11 +126,11 @@
         },
         {
           "month": "2027-01",
-          "price": 11211,
-          "airline": "HX",
-          "departure_at": "2027-01-25T21:40:00+08:00",
-          "return_at": "2027-02-01T07:15:00+09:00",
-          "transfers": 1
+          "price": 8316,
+          "airline": "AK",
+          "departure_at": "2027-01-15T15:40:00+08:00",
+          "return_at": "2027-01-20T07:15:00+09:00",
+          "transfers": 0
         },
         {
           "month": "2027-02",
@@ -173,6 +173,30 @@
           "transfers": 0
         },
         {
+          "month": "2027-07",
+          "price": 9367,
+          "airline": "MM",
+          "departure_at": "2027-07-01T18:15:00+08:00",
+          "return_at": "2027-07-04T07:55:00+09:00",
+          "transfers": 0
+        },
+        {
+          "month": "2027-08",
+          "price": 8945,
+          "airline": "IT",
+          "departure_at": "2027-08-01T14:15:00+08:00",
+          "return_at": "2027-08-04T07:55:00+09:00",
+          "transfers": 0
+        },
+        {
+          "month": "2027-10",
+          "price": 12702,
+          "airline": "IT",
+          "departure_at": "2027-10-29T16:25:00+08:00",
+          "return_at": "2027-11-01T12:55:00+09:00",
+          "transfers": 0
+        },
+        {
           "month": "2027-11",
           "price": 10679,
           "airline": "SC",
@@ -206,10 +230,10 @@
         },
         {
           "month": "2027-02",
-          "price": 7238,
+          "price": 5184,
           "airline": "IT",
-          "departure_at": "2027-02-01T18:20:00+08:00",
-          "return_at": "2027-02-04T08:15:00+09:00",
+          "departure_at": "2027-02-15T18:20:00+08:00",
+          "return_at": "2027-02-19T08:15:00+09:00",
           "transfers": 0
         },
         {
@@ -278,11 +302,11 @@
         },
         {
           "month": "2027-01",
-          "price": 7818,
-          "airline": "IT",
-          "departure_at": "2027-01-04T20:00:00+08:00",
-          "return_at": "2027-01-10T20:50:00+09:00",
-          "transfers": 1
+          "price": 8334,
+          "airline": "TR",
+          "departure_at": "2027-01-12T18:10:00+08:00",
+          "return_at": "2027-01-16T22:55:00+09:00",
+          "transfers": 0
         },
         {
           "month": "2027-02",
@@ -390,10 +414,10 @@
         },
         {
           "month": "2027-07",
-          "price": 9847,
-          "airline": "IT",
-          "departure_at": "2027-07-02T16:40:00+08:00",
-          "return_at": "2027-07-10T20:45:00+09:00",
+          "price": 10993,
+          "airline": "ZE",
+          "departure_at": "2027-07-01T02:35:00+08:00",
+          "return_at": "2027-07-04T22:00:00+09:00",
           "transfers": 0
         },
         {
@@ -525,6 +549,14 @@
           "transfers": 0
         },
         {
+          "month": "2027-06",
+          "price": 7289,
+          "airline": "TR",
+          "departure_at": "2027-06-01T01:35:00+08:00",
+          "return_at": "2027-06-04T13:30:00+07:00",
+          "transfers": 1
+        },
+        {
           "month": "2027-12",
           "price": 9553,
           "airline": "VN",
@@ -578,6 +610,14 @@
           "airline": "UO",
           "departure_at": "2027-05-01T15:20:00+08:00",
           "return_at": "2027-05-04T10:55:00+08:00",
+          "transfers": 0
+        },
+        {
+          "month": "2027-11",
+          "price": 4850,
+          "airline": "UO",
+          "departure_at": "2027-11-01T14:50:00+08:00",
+          "return_at": "2027-11-04T18:40:00+08:00",
           "transfers": 0
         }
       ]
@@ -658,6 +698,14 @@
           "airline": "MM",
           "departure_at": "2027-02-26T14:20:00+08:00",
           "return_at": "2027-03-08T10:35:00+09:00",
+          "transfers": 0
+        },
+        {
+          "month": "2027-04",
+          "price": 13329,
+          "airline": "AK",
+          "departure_at": "2027-04-24T08:30:00+08:00",
+          "return_at": "2027-05-02T11:15:00+09:00",
           "transfers": 0
         },
         {
