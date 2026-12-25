@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T06:04:05+08:00",
+  "updated_at": "2026-12-25T10:11:04+08:00",
   "source": "PChome 24h 公開搜尋介面 v4.3（排除配件／副廠／福利品／二手）",
   "shopee_affiliate_ready": true,
   "card_publish_policy": "模板啟用後 8 品上架（蝦皮端未手動填價者標示「蝦皮即時比價」，不爬蝦皮不造價）。",
@@ -24,9 +24,9 @@
       "title": "Nintendo Switch 2 遊戲主機",
       "search_keyword": "Nintendo Switch 2 主機",
       "pchome_status": "已查得新品最低價",
-      "pchome_price": 15380,
-      "pchome_product_name": "Nintendo 任天堂 NS2 Switch2 遊戲主機 + HORI寶可夢圖鑑+周邊",
-      "pchome_url": "https://24h.pchome.com.tw/prod/DGBJR3-A900IJGDN",
+      "pchome_price": 15580,
+      "pchome_product_name": "Nintendo 任天堂 Switch 2 (NS2) 遊戲主機",
+      "pchome_url": "https://24h.pchome.com.tw/prod/DGBJR3-1900JAAYO",
       "shopee_affiliate_ready": true,
       "shopee_price": null,
       "card_status": "已上架 deals.json"
@@ -37,8 +37,8 @@
       "search_keyword": "PS5 DualSense 無線控制器",
       "pchome_status": "已查得新品最低價",
       "pchome_price": 2380,
-      "pchome_product_name": "PlayStation PS5 DualSense 無線控制器 深灰迷彩",
-      "pchome_url": "https://24h.pchome.com.tw/prod/DGBJGB-A900FO754",
+      "pchome_product_name": "PS5 DualSense 無線控制器",
+      "pchome_url": "https://24h.pchome.com.tw/prod/DGBJGB-1900AZWI9",
       "shopee_affiliate_ready": true,
       "shopee_price": null,
       "card_status": "已上架 deals.json"
@@ -85,8 +85,8 @@
       "search_keyword": "Logitech MX Keys S",
       "pchome_status": "已查得新品最低價",
       "pchome_price": 2990,
-      "pchome_product_name": "Logitech 羅技 MX KEYS S 無線智能鍵盤 - 石墨灰",
-      "pchome_url": "https://24h.pchome.com.tw/prod/DSAR0V-A900GEH7M",
+      "pchome_product_name": "Logitech 羅技 MX Keys S 無線智能鍵盤 珍珠白",
+      "pchome_url": "https://24h.pchome.com.tw/prod/DCBE2G-A900GH9KJ",
       "shopee_affiliate_ready": true,
       "shopee_price": null,
       "card_status": "已上架 deals.json"

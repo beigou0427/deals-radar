@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T01:00:29+08:00",
+  "updated_at": "2026-12-25T10:09:59+08:00",
   "type": "future_departure_calendar",
   "source": "Travelpayouts / Aviasales v1/prices/monthly（未來出發月份參考低價）",
   "currency": "TWD",
@@ -54,10 +54,10 @@
         },
         {
           "month": "2027-05",
-          "price": 9252,
-          "airline": "MM",
-          "departure_at": "2027-05-10T02:00:00+08:00",
-          "return_at": "2027-05-14T22:10:00+09:00",
+          "price": 8549,
+          "airline": "IT",
+          "departure_at": "2027-05-19T14:25:00+08:00",
+          "return_at": "2027-05-25T22:10:00+09:00",
           "transfers": 0
         },
         {
@@ -85,6 +85,14 @@
           "transfers": 0
         },
         {
+          "month": "2027-09",
+          "price": 9741,
+          "airline": "IT",
+          "departure_at": "2027-09-15T14:25:00+08:00",
+          "return_at": "2027-09-21T22:15:00+09:00",
+          "transfers": 0
+        },
+        {
           "month": "2027-10",
           "price": 10340,
           "airline": "IT",
@@ -98,14 +106,6 @@
           "airline": "SL",
           "departure_at": "2027-11-01T12:10:00+08:00",
           "return_at": "2027-11-04T17:20:00+09:00",
-          "transfers": 0
-        },
-        {
-          "month": "2027-12",
-          "price": 14620,
-          "airline": "BR",
-          "departure_at": "2027-12-01T15:20:00+08:00",
-          "return_at": "2027-12-04T20:20:00+09:00",
           "transfers": 0
         }
       ]
@@ -286,10 +286,10 @@
         },
         {
           "month": "2027-02",
-          "price": 7194,
-          "airline": "IT",
-          "departure_at": "2027-02-23T20:00:00+08:00",
-          "return_at": "2027-02-25T00:30:00+09:00",
+          "price": 7102,
+          "airline": "TR",
+          "departure_at": "2027-02-14T18:10:00+08:00",
+          "return_at": "2027-02-20T00:30:00+09:00",
           "transfers": 0
         },
         {
@@ -509,14 +509,6 @@
       "destination_city": "胡志明市",
       "months": [
         {
-          "month": "2027-01",
-          "price": 6356,
-          "airline": "VJ",
-          "departure_at": "2027-01-01T19:00:00+08:00",
-          "return_at": "2027-01-08T13:35:00+07:00",
-          "transfers": 0
-        },
-        {
           "month": "2027-02",
           "price": 7939,
           "airline": "VJ",
@@ -550,7 +542,7 @@
       "months": [
         {
           "month": "2026-12",
-          "price": 5346,
+          "price": 5181,
           "airline": "HB",
           "departure_at": "2026-12-29T23:55:00+08:00",
           "return_at": "2026-12-31T20:50:00+08:00",
@@ -596,6 +588,14 @@
       "destination": "MFM",
       "destination_city": "澳門",
       "months": [
+        {
+          "month": "2026-12",
+          "price": 8118,
+          "airline": "MF",
+          "departure_at": "2026-12-29T20:45:00+08:00",
+          "return_at": "2026-12-31T18:20:00+08:00",
+          "transfers": 1
+        },
         {
           "month": "2027-02",
           "price": 7821,
@@ -652,14 +652,6 @@
       "destination": "KIX",
       "destination_city": "大阪關西",
       "months": [
-        {
-          "month": "2027-01",
-          "price": 10838,
-          "airline": "UO",
-          "departure_at": "2027-01-22T21:00:00+08:00",
-          "return_at": "2027-01-29T07:25:00+09:00",
-          "transfers": 1
-        },
         {
           "month": "2027-02",
           "price": 11537,

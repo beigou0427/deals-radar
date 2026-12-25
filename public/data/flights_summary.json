@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T01:00:29+08:00",
+  "updated_at": "2026-12-25T10:09:59+08:00",
   "source": "Travelpayouts / Aviasales Data API (cached reference prices)",
   "currency": "TWD",
   "trip_type": "round_trip",
@@ -141,10 +141,10 @@
       "days_collected": 7,
       "stats_ready": false,
       "tracking_status": "追蹤中",
-      "latest_price_twd": 10838,
-      "latest_departure_at": "2027-01-22T21:00:00+08:00",
-      "latest_airline": "UO",
-      "latest_transfers": 1
+      "latest_price_twd": 11537,
+      "latest_departure_at": "2027-02-26T14:20:00+08:00",
+      "latest_airline": "MM",
+      "latest_transfers": 0
     }
   ]
 }
