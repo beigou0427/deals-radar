@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T17:53:57+08:00",
+  "updated_at": "2026-12-26T01:04:48+08:00",
   "source": "PChome 24h 公開搜尋介面 v4.3（排除配件／副廠／福利品／二手）",
   "shopee_affiliate_ready": true,
   "card_publish_policy": "模板啟用後 8 品上架（蝦皮端未手動填價者標示「蝦皮即時比價」，不爬蝦皮不造價）。",
@@ -48,9 +48,9 @@
       "title": "Apple Watch 智慧手錶（GPS 新品）",
       "search_keyword": "Apple Watch GPS",
       "pchome_status": "已查得新品最低價",
-      "pchome_price": 7347,
-      "pchome_product_name": "Apple 蘋果 Apple Watch SE 3 GPS 40mm 星光色鋁金屬錶殼搭配沙色動錶帶",
-      "pchome_url": "https://24h.pchome.com.tw/prod/DYAJGA-A900KFZG9",
+      "pchome_price": 8277,
+      "pchome_product_name": "Apple 蘋果 Apple Watch SE 3 GPS 44mm 午夜色鋁金屬錶殼搭配海軍色運動錶帶",
+      "pchome_url": "https://24h.pchome.com.tw/prod/DYAJGA-A900KOP1O",
       "shopee_affiliate_ready": true,
       "shopee_price": null,
       "card_status": "已上架 deals.json"
