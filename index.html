@@ -137,6 +137,11 @@
           class="absolute right-1 top-1/2 hidden h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-zinc-300/80 text-xs font-bold leading-none text-zinc-700 hover:bg-zinc-400">✕</button>
       </div>
       <div class="flex shrink-0 items-center gap-1.5">
+        <a id="header-creator-pack" href="/creator-pack.html"
+          class="inline-flex min-h-[34px] shrink-0 items-center gap-1 rounded-full border border-orange-200 bg-orange-50 px-2.5 py-1 text-[11px] font-bold text-orange-700 transition hover:bg-orange-100"
+          aria-label="前往創作者好用包試吃頁">
+          <span>📦</span><span class="sm:hidden">創作者包</span><span class="hidden sm:inline">創作者好用包</span>
+        </a>
         <span id="total-count" class="hidden rounded-full bg-zinc-100 px-2.5 py-1 text-[11px] font-semibold text-zinc-600 sm:inline-flex">載入中</span>
         <button type="button" id="desktop-scratch-btn" class="hidden min-h-[36px] items-center rounded-full border border-zinc-200 bg-white px-3 py-1 text-[11.5px] font-semibold text-zinc-700 transition hover:bg-zinc-50 sm:inline-flex">🪙 刮除好價</button>
       </div>
@@ -171,6 +176,21 @@
 
     <!-- 有路用冷知識（慾望品信息差：首屏可見，五雷達不打亂） -->
     <section id="useful-trivia-section" aria-label="有路用冷知識：慾望品信息差" class="hidden"></section>
+
+    <!-- 創作者好用包入口卡（緊接有路用冷知識與五雷達之間，手機一眼看到） -->
+    <section id="creator-pack-entry" aria-label="創作者好用包試吃入口">
+      <a href="/creator-pack.html"
+        class="deal-card flex items-center justify-between gap-3 rounded-2xl border border-orange-200 bg-gradient-to-r from-orange-50/90 via-white to-amber-50/70 p-3 transition hover:border-orange-300 hover:shadow-sm">
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[13.5px] font-extrabold text-zinc-900">📦 創作者好用包</span>
+            <span class="rounded-full bg-orange-600 px-2 py-0.5 text-[10px] font-bold text-white">免費試吃</span>
+          </div>
+          <p class="mt-0.5 truncate text-[11.5px] font-medium text-zinc-600">沒路用 Top3（WD-40／電蚊拍／蒙古烤肉）＋有路用 Top3 實測題材，先試吃再決定</p>
+        </div>
+        <span class="inline-flex min-h-[34px] shrink-0 items-center justify-center rounded-lg bg-orange-600 px-3 py-1.5 text-[11.5px] font-bold text-white transition hover:bg-orange-700">逛試吃包 →</span>
+      </a>
+    </section>
 
     <!-- 今日到期專區（嚴格 expires_at = 今天台北日期、按實證可省金額降序、倒數到午夜） -->
     <section id="today-expiring-section" aria-label="今天到期專區" class="hidden"></section>
@@ -648,10 +668,17 @@ let allItems = [];
 let isLoading = true;
 let activeView = "home"; // "home" | "radar" | "scratch"
 let activeRadar = null;
+let pendingDeepLink = { radar: "", sub: "", item: "" };
 try {
   const qs = new URLSearchParams(window.location.search);
+  pendingDeepLink = {
+    radar: String(qs.get("radar") || "").trim(),
+    sub: String(qs.get("sub") || "").trim(),
+    item: String(qs.get("item") || "").trim(),
+  };
+  const hasDeepLink = Boolean(pendingDeepLink.radar || pendingDeepLink.item);
   const savedRadar = localStorage.getItem(LAST_RADAR_KEY);
-  if (qs.get("overview") !== "1" && savedRadar && VALID_RADAR_IDS.includes(savedRadar)) {
+  if (!hasDeepLink && qs.get("overview") !== "1" && savedRadar && VALID_RADAR_IDS.includes(savedRadar)) {
     activeView = "radar";
     activeRadar = savedRadar;
   }
@@ -3335,6 +3362,55 @@ async function loadCategories() {
   applyCategoryConfig(DEFAULT_CATEGORY_CONFIG);
 }
 
+function applyPendingDeepLink() {
+  const dl = pendingDeepLink;
+  if (!dl || (!dl.radar && !dl.item)) return;
+  pendingDeepLink = { radar: "", sub: "", item: "" };
+
+  const findCardEl = (itemId) => {
+    const safeId = (window.CSS && CSS.escape) ? CSS.escape(itemId) : itemId.replace(/["\\]/g, "\\$&");
+    const direct = document.querySelector(`[data-useful-card="${safeId}"]`);
+    if (direct) return direct;
+    const inner = document.querySelector(`#list [data-id="${safeId}"], #list [data-guide-id="${safeId}"]`);
+    return inner ? inner.closest("article") : null;
+  };
+
+  if (dl.item) {
+    const target = activeValidItems().find((it) => it && it.id === dl.item);
+    if (target) {
+      const targetRadar = radarForItem(target);
+      const targetSub = target.category || dl.sub || "all";
+      openRadar(targetRadar, { subTab: targetSub, skipSave: true, noScroll: true });
+      const idx = currentFilteredItems.findIndex((it) => it && it.id === dl.item);
+      if (idx >= renderedCount) {
+        renderList({ preserveCount: idx + 1 });
+      }
+      requestAnimationFrame(() => {
+        const card = findCardEl(dl.item);
+        if (card) {
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+          card.classList.add("ring-2", "ring-orange-500", "ring-offset-2");
+          setTimeout(() => {
+            card.classList.remove("ring-2", "ring-orange-500", "ring-offset-2");
+          }, 4000);
+        }
+      });
+      return;
+    }
+    if (dl.radar && VALID_RADAR_IDS.includes(dl.radar)) {
+      openRadar(dl.radar, { subTab: dl.sub || "all", skipSave: true });
+      showToast("該筆情報目前不在有效清單內，已為你打開對應專區。");
+      return;
+    }
+    showToast("找不到該筆情報，可能已過期或下架。");
+    return;
+  }
+
+  if (dl.radar && VALID_RADAR_IDS.includes(dl.radar)) {
+    openRadar(dl.radar, { subTab: dl.sub || "all", skipSave: true });
+  }
+}
+
 async function loadData() {
   for (const path of ["public/data/deals.json", "data/deals.json"]) {
     try {
@@ -3352,6 +3428,7 @@ async function loadData() {
       renderMustGrab();
       renderNav();
       renderList();
+      applyPendingDeepLink();
       return;
     } catch (e) { /* 試下一個路徑 */ }
   }
