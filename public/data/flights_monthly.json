@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T01:03:49+08:00",
+  "updated_at": "2026-12-26T10:01:59+08:00",
   "type": "future_departure_calendar",
   "source": "Travelpayouts / Aviasales v1/prices/monthly（未來出發月份參考低價）",
   "currency": "TWD",
@@ -245,27 +245,11 @@
           "transfers": 0
         },
         {
-          "month": "2027-08",
-          "price": 6769,
-          "airline": "MM",
-          "departure_at": "2027-08-01T18:05:00+08:00",
-          "return_at": "2027-08-04T08:10:00+09:00",
-          "transfers": 0
-        },
-        {
           "month": "2027-10",
           "price": 6007,
           "airline": "MM",
           "departure_at": "2027-10-15T18:05:00+08:00",
           "return_at": "2027-10-18T08:10:00+09:00",
-          "transfers": 0
-        },
-        {
-          "month": "2027-12",
-          "price": 11002,
-          "airline": "BR",
-          "departure_at": "2027-12-01T16:50:00+08:00",
-          "return_at": "2027-12-04T10:15:00+09:00",
           "transfers": 0
         }
       ]
@@ -302,10 +286,10 @@
         },
         {
           "month": "2027-03",
-          "price": 6455,
+          "price": 7161,
           "airline": "TR",
-          "departure_at": "2027-03-10T18:10:00+08:00",
-          "return_at": "2027-03-12T00:30:00+09:00",
+          "departure_at": "2027-03-26T18:10:00+08:00",
+          "return_at": "2027-03-28T23:00:00+09:00",
           "transfers": 0
         },
         {
@@ -516,6 +500,14 @@
       "destination": "SGN",
       "destination_city": "胡志明市",
       "months": [
+        {
+          "month": "2027-01",
+          "price": 7425,
+          "airline": "VN",
+          "departure_at": "2027-01-01T07:45:00+08:00",
+          "return_at": "2027-01-08T06:00:00+07:00",
+          "transfers": 1
+        },
         {
           "month": "2027-02",
           "price": 7939,

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T06:02:40+08:00",
+  "updated_at": "2026-12-26T10:03:02+08:00",
   "source": "PChome 24h 公開搜尋介面 v4.3（排除配件／副廠／福利品／二手）",
   "shopee_affiliate_ready": true,
   "card_publish_policy": "模板啟用後 8 品上架（蝦皮端未手動填價者標示「蝦皮即時比價」，不爬蝦皮不造價）。",
@@ -73,8 +73,8 @@
       "search_keyword": "Logitech MX Master 3S",
       "pchome_status": "已查得新品最低價",
       "pchome_price": 2990,
-      "pchome_product_name": "Logitech 羅技 MX Master 3S 無線藍牙滑鼠｜石墨灰",
-      "pchome_url": "https://24h.pchome.com.tw/prod/DCAN87-A900JC4G6",
+      "pchome_product_name": "Logitech 羅技 MX Master 3S Lite 無線藍牙滑鼠-石墨灰",
+      "pchome_url": "https://24h.pchome.com.tw/prod/DSAR0X-A900J9W5M",
       "shopee_affiliate_ready": true,
       "shopee_price": null,
       "card_status": "已上架 deals.json"
@@ -85,8 +85,8 @@
       "search_keyword": "Logitech MX Keys S",
       "pchome_status": "已查得新品最低價",
       "pchome_price": 2990,
-      "pchome_product_name": "Logitech 羅技 MX Keys S 無線智能鍵盤 珍珠白",
-      "pchome_url": "https://24h.pchome.com.tw/prod/DCBE2G-A900GH9KJ",
+      "pchome_product_name": "Logitech 羅技 MX Keys S 無線智能鍵盤 石墨灰",
+      "pchome_url": "https://24h.pchome.com.tw/prod/DCBE2G-A900GH6OL",
       "shopee_affiliate_ready": true,
       "shopee_price": null,
       "card_status": "已上架 deals.json"
