@@ -328,6 +328,9 @@ def _fetch_delivery_tables(
             if not allow_county and (_COUNTY_ONLY_RE.search(target_raw) or _COUNTY_ONLY_RE.search(offer_raw)):
                 stats["county_skipped"] += 1
                 continue
+            if today.isoformat() < "2027-01-01" and re.search(r"(?:2027/1/1|2027-01-01|1/1\s*起|1/1\s*生效)", exp_raw):
+                stats["exp_skipped"] += 1
+                continue
             dl = _parse_end_date(exp_raw, today)
             if dl is None or dl < today:
                 stats["exp_skipped"] += 1
@@ -364,18 +367,29 @@ def _fetch_delivery_tables(
                     break
 
             new_tag = "【限新戶】" if is_new_user else ""
+            item_title = f"{new_tag}{title_head}｜{fact}"
+            exp_text = f"截止：{exp_iso}"
+            if re.search(r"開搶", exp_raw):
+                exp_clean = exp_raw.strip()
+                exp_text = f"{exp_clean}（截止：{exp_iso}）"
+                if "開搶" not in item_title:
+                    item_title = f"{item_title}（{exp_clean}）"
+            else:
+                wd_m = re.search(r"(?:每週|週)[一二三四五六日]", exp_raw)
+                if wd_m and wd_m.group(0) not in item_title:
+                    exp_text = f"截止：{exp_iso}（{wd_m.group(0)}）"
             candidates.append((
                 pri,
                 days_left,
                 {
                     "id": _make_id(id_prefix, ckey),
-                    "title": f"{new_tag}{title_head}｜{fact}",
+                    "title": item_title,
                     "category": cat,
                     "original_price": None,
                     "deal_price": price_label,
                     "code": code,
                     "url": official_url,
-                    "expire_text": f"截止：{exp_iso}",
+                    "expire_text": exp_text,
                     "expires_at": exp_iso,
                     "source_note": f"事實整理自 kb56.tw 公開優惠碼表（核查 {today.isoformat()}，來源更新 {mod_date}）；適用門市與名額以 {platform_name} 官方結帳頁為準。",
                     "pinned": False,
