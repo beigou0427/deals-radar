@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-23T12:00:00+08:00",
+  "updated_at": "2026-12-26T17:20:00+08:00",
   "description": "撿漏吧獨立分類設定檔（Single Source of Truth）：含五雷達入口映射，新增分類只需修改本檔並讓後端輸出對應 category，無需改寫 index.html UI 程式碼。",
   "radars": [
     {
@@ -37,7 +37,7 @@
       "icon": "💰",
       "name": "撿便宜雷達",
       "short_name": "撿便宜",
-      "subtitle": "PTT 省錢情報、速食券、神價刮刮樂與便宜機票",
+      "subtitle": "有路用冷知識、PTT 省錢情報、速食券、神價刮刮樂與便宜機票",
       "tone": "orange"
     },
     {
@@ -134,6 +134,30 @@
     }
   ],
   "categories": [
+    {
+      "id": "useful_trivia",
+      "radar": "bargain",
+      "radar_sub_order": 0.8,
+      "label_featured": "🧠 有路用冷知識",
+      "label_free": "🧠 有路用冷知識",
+      "label_bargain": "🧠 有路用冷知識",
+      "badge_label": "有路用冷知識",
+      "badge_cls": "bg-indigo-50 text-indigo-700 border-indigo-200",
+      "thumb_icon": "🧠",
+      "thumb_label": "冷知識",
+      "thumb_cls": "bg-indigo-50 text-indigo-700 border-indigo-100",
+      "default_cta": "直達官方購買頁 →",
+      "free_rule": "always_bargain",
+      "ease_tier": 1,
+      "ease_sub_priority": 2.5,
+      "category_order": 0,
+      "sub_order_featured": 2.5,
+      "sub_order_free": null,
+      "sub_order_bargain": 0.8,
+      "featured_eligible": true,
+      "top3_eligible": true,
+      "promote_with_code": false
+    },
     {
       "id": "info_gap",
       "radar": "bargain",

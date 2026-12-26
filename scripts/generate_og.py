@@ -252,6 +252,8 @@ def _steam_positive_pct(it: dict) -> int:
 def _is_hero_eligible(it: dict) -> bool:
     cat = str(it.get("category") or "")
     cid = str(it.get("id") or "")
+    if it.get("direct_claim") is False:
+        return False
     if cat in HERO_EXCLUDED_CATS:
         return False
     if cid.startswith(("course-", "ebook-")):

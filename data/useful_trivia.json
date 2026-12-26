@@ -1,0 +1,438 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-26T17:15:00+08:00",
+  "source_origin": "~/trivia-collector/useful/data/useful_db.jsonl (Paywall Judge 15/15 >= 75, GU/GZ 2026-12-26)",
+  "fx_source": "https://open.er-api.com/v6/latest/TWD",
+  "fx_date": "2026-12-26",
+  "jpy_to_twd": 0.2038,
+  "usd_to_twd": 33.0316,
+  "notes": "全部 15 筆均於 2026-12-26T17:13–17:16+08:00 逐筆對照 TW/JP/US 官方商品頁實價與庫存核查；無證據史低／最便宜／補助政令腔全禁；非直達項目（PS5 入荷待ち、Switch 2 抽選招待制、Canon R1 台灣官網缺貨）誠實標示需手動領取並沉底，絕不刪卡湊直達率。",
+  "items": [
+    {
+      "id": "useful-trivia-ps5-digital-jp",
+      "trivia_rank": 1,
+      "judge_score": 90,
+      "title": "日本 PS5 數位版比台灣少 NT$6,803，但主機硬鎖日文介面與日本 PSN 帳號",
+      "anchor_label": "台灣 Sony Store CFI-2118B01",
+      "original_price": "NT$18,180",
+      "smart_label": "日本 Sony Store 日本語専用 CFI-2200B01（¥55,000 含稅＋1.5%卡費）",
+      "deal_price": "NT$11,377",
+      "savings_twd": 6803,
+      "savings_pct": 37.4,
+      "url": "https://pur.store.sony.jp/ps5/products/ps5/CFI-2200B01_purchase/",
+      "expire_text": "常駐官價（日站現況入荷待ち｜2026-12-26 查證）",
+      "expires_at": null,
+      "checked_at": "2026-12-26T17:15:00+08:00",
+      "direct_claim": false,
+      "manual_reason": "需手動領取：日本 Sony Store 目前顯示「入荷待ち」缺貨待補，須日本帳號候貨或赴日門市碰運氣，且硬鎖日文介面與日本區 PSN、無台灣保固",
+      "how_to_claim": "台灣 Sony Store PS5 Slim 數位版 CFI-2118B01 官價 NT$18,180；日本 Sony Store 日本語専用 CFI-2200B01 含稅 ¥55,000（税抜 ¥50,000）× 0.2038 × 1.015（海外刷卡手續費）= NT$11,377，實省 NT$6,803（37.4%，未逾 NT$35,000 免稅額）。\n\n購買條件提醒：\n1. 日本版硬鎖日文系統介面與日本區 PSN 帳號，不適用繁體中文玩家，亦無台灣原廠保固。\n2. 截至 2026-12-26 查證，Sony Store JP 該頁顯示「入荷待ち」，須自行追蹤日本官網補貨或赴日本實體店詢問庫存。",
+      "source_note": "TW CFI-2118B01 NT$18,180 vs JP 日本語専用 CFI-2200B01 ¥55,000 含稅×0.2038×1.015＝NT$11,377（省 NT$6,803 / 37.4%）；日站現況入荷待ち，且鎖日文介面與日本區 PSN、無台灣保固。",
+      "source_urls": [
+        {
+          "label": "Sony Store 台灣 CFI-2118B01 (NT$18,180)",
+          "url": "https://store.sony.com.tw/product/show/8a818bc39abee3b1019ae7ff35b30f15"
+        },
+        {
+          "label": "Sony Store 日本 CFI-2200B01 (¥55,000 含稅)",
+          "url": "https://pur.store.sony.jp/ps5/products/ps5/CFI-2200B01_purchase/"
+        }
+      ]
+    },
+    {
+      "id": "useful-trivia-switch2-dom-jp",
+      "trivia_rank": 2,
+      "judge_score": 85,
+      "title": "日本 Switch 2 國內專用版比台灣少 NT$3,473，代價是不能切中文也不能綁台灣帳號",
+      "anchor_label": "台灣任天堂單主機建議售價",
+      "original_price": "NT$15,880",
+      "smart_label": "日本 My Nintendo Store 國內專用版（¥59,980 含稅＋1.5%卡費）",
+      "deal_price": "NT$12,407",
+      "savings_twd": 3473,
+      "savings_pct": 21.9,
+      "url": "https://store-jp.nintendo.com/switch2",
+      "expire_text": "常駐官價（日站採抽選／招待制｜2026-12-26 查證）",
+      "expires_at": null,
+      "checked_at": "2026-12-26T17:15:00+08:00",
+      "direct_claim": false,
+      "manual_reason": "需手動領取：My Nintendo Store JP 為特集／抽選招待制，須日本任天堂帳號資格或赴日實體店購買，且硬鎖日文介面與日帳、無台灣保固",
+      "how_to_claim": "台灣任天堂 Switch 2 單主機建議售價 NT$15,880（繁中多語系）；日本 My Nintendo Store 日本語・国内専用版 ¥59,980 × 0.2038 × 1.015 = NT$12,407，實省 NT$3,473（21.9%，未逾 NT$35,000 免稅額）。同頁多言語対応版為 ¥69,980（折合含卡費約 NT$14,475）。\n\n購買條件提醒：\n1. 國內專用版僅支援日文系統與日本區任天堂帳號，不適用中文 eShop 與台灣保固。\n2. 截至 2026-12-26 查證，My Nintendo Store JP 頁面標示抽選／招待制，須具備日本帳號資格參與或赴日實體店購買。",
+      "source_note": "TW 單主機 NT$15,880 vs JP 國內專用版 ¥59,980×0.2038×1.015＝NT$12,407（省 NT$3,473 / 21.9%）；多語版 ¥69,980。日站採抽選／招待制，鎖日文介面與日帳、無台灣保固。",
+      "source_urls": [
+        {
+          "label": "Nintendo 台灣 Switch 2 單機 (NT$15,880)",
+          "url": "https://www.nintendo.com/tw/hardware/switch2/lineup/index.html"
+        },
+        {
+          "label": "My Nintendo Store JP 國內專用版 (¥59,980)",
+          "url": "https://store-jp.nintendo.com/switch2"
+        }
+      ]
+    },
+    {
+      "id": "useful-trivia-garmin-tacx-flux2",
+      "trivia_rank": 3,
+      "judge_score": 90,
+      "title": "同一台 Garmin Tacx FLUX 2 單車訓練台，美國官網特價算完卡費比台灣少 NT$14,037（但重 23.6 kg 要先算運費）",
+      "anchor_label": "台灣 Garmin 官網（T2980.73）",
+      "original_price": "NT$30,800",
+      "smart_label": "美國 Garmin 官網特價 US$499.99（原 US$699.99＋1.5%卡費）",
+      "deal_price": "NT$16,763",
+      "savings_twd": 14037,
+      "savings_pct": 45.6,
+      "url": "https://www.garmin.com/en-US/p/pn/T2980.60/",
+      "expire_text": "美官網特價中（未標截止日｜2026-12-26 查證）",
+      "expires_at": null,
+      "checked_at": "2026-12-26T17:15:00+08:00",
+      "direct_claim": true,
+      "source_note": "TW NT$30,800 vs US 特價 US$499.99×33.0316×1.015=NT$16,763（省 NT$14,037 / 45.6%）；機身重約 23.6 kg，實際價差須再扣美州稅與托運／國際運費，且無台灣代理保固。",
+      "source_urls": [
+        {
+          "label": "Garmin 台灣 (NT$30,800)",
+          "url": "https://www.garmin.com.tw/products/intosports/tacx-flux-2-smart-trainer/"
+        },
+        {
+          "label": "Garmin 美國 (US$499.99 特價)",
+          "url": "https://www.garmin.com/en-US/p/pn/T2980.60/"
+        }
+      ]
+    },
+    {
+      "id": "useful-trivia-sony-nwwm1zm2",
+      "trivia_rank": 4,
+      "judge_score": 85,
+      "title": "Sony 金磚隨身聽 NW-WM1ZM2 連日本含稅加紅線 5% 報關稅都算完，仍比台灣官價省 NT$18,578",
+      "anchor_label": "台灣 Sony Store",
+      "original_price": "NT$92,990",
+      "smart_label": "日本 Sony 官方價 ¥350,900（含稅＋1.5%卡費＋超額 5% 報關稅）",
+      "deal_price": "NT$74,412",
+      "savings_twd": 18578,
+      "savings_pct": 20.0,
+      "url": "https://www.sony.jp/walkman/products/NW-WM1ZM2/",
+      "expire_text": "常駐官價（隨匯率浮動｜2026-12-26 查證）",
+      "expires_at": null,
+      "checked_at": "2026-12-26T17:15:00+08:00",
+      "direct_claim": true,
+      "source_note": "TW NT$92,990 vs JP ¥350,900×0.2038=NT$71,513＋1.5%卡費 NT$1,073＋逾 3.5 萬免稅額 5% 稅 NT$1,826＝NT$74,412（未扣退稅保守價，須留意無台灣保固）。",
+      "source_urls": [
+        {
+          "label": "Sony Store 台灣 (NT$92,990)",
+          "url": "https://store.sony.com.tw/product/NW-WM1ZM2"
+        },
+        {
+          "label": "Sony 日本官方 (¥350,900 含稅)",
+          "url": "https://www.sony.jp/walkman/products/NW-WM1ZM2/"
+        }
+      ]
+    },
+    {
+      "id": "useful-trivia-canon-r1-body",
+      "trivia_rank": 5,
+      "judge_score": 82,
+      "title": "去日本買相機不一定便宜：Canon EOS R1 單機身日本免稅加報關反比台灣貴 NT$22,126",
+      "anchor_label": "日本 Canon 免稅＋1.5%卡費＋紅線 5% 稅",
+      "original_price": "NT$213,126",
+      "smart_label": "台灣 Canon 公司貨（免飛日本且含台灣原廠保固）",
+      "deal_price": "NT$191,000",
+      "savings_twd": 22126,
+      "savings_pct": 10.4,
+      "url": "https://store.canon.com.tw/products/eos-r1-%E5%96%AE%E6%A9%9F%E8%BA%AB",
+      "expire_text": "常駐官價（台灣官網現缺貨｜2026-12-26 查證）",
+      "expires_at": null,
+      "checked_at": "2026-12-26T17:15:00+08:00",
+      "direct_claim": false,
+      "manual_reason": "需手動領取：Canon 台灣網路商店目前顯示缺貨（NT$191,000），須手動洽台灣授權經銷商或等官網補貨",
+      "how_to_claim": "日本 Canon 官方商城 EOS R1 單機身含稅 ¥1,089,000（免稅 ¥990,000 × 0.2038 = NT$201,762）＋1.5% 海外卡費 NT$3,026＋紅線超額 5% 營業稅 NT$8,338（免稅額 NT$35,000）= NT$213,126，反而比台灣公司貨 NT$191,000 貴 NT$22,126（10.4%）。\n\n購買方式提醒：\n截至 2026-12-26 查證，Canon 台灣網路商店顯示缺貨（OutOfStock），請手動聯繫台灣 Canon 授權經銷商詢問配貨或追蹤官網補貨。",
+      "source_note": "日本免稅加 1.5% 卡費與超額 5% 稅約 NT$213,126 vs 台灣公司貨 NT$191,000（反省 NT$22,126 且享原廠保固）；台灣官網現為缺貨。",
+      "source_urls": [
+        {
+          "label": "Canon 台灣網路商店 (NT$191,000 缺貨)",
+          "url": "https://store.canon.com.tw/products/eos-r1-%E5%96%AE%E6%A9%9F%E8%BA%AB"
+        },
+        {
+          "label": "Canon 日本官方商城 (¥1,089,000 含稅)",
+          "url": "https://store.canon.jp/online/g/g6577C001/"
+        }
+      ]
+    },
+    {
+      "id": "useful-trivia-nike-vomero5-jp",
+      "trivia_rank": 6,
+      "judge_score": 80,
+      "title": "Nike Zoom Vomero 5（BV1358-001）日本官網 85 折含稅算完卡費，仍比台灣官價少 NT$721",
+      "anchor_label": "台灣 Nike 官網",
+      "original_price": "NT$4,900",
+      "smart_label": "日本 Nike 官網特價 ¥20,199（原 ¥23,760，含稅＋1.5%卡費）",
+      "deal_price": "NT$4,179",
+      "savings_twd": 721,
+      "savings_pct": 14.7,
+      "url": "https://www.nike.com/jp/t/%E3%83%8A%E3%82%A4%E3%82%AD-%E3%82%BA%E3%83%BC%E3%83%A0-%E3%83%9C%E3%83%A1%E3%83%AD-5-%E3%83%A1%E3%83%B3%E3%82%BA%E3%82%B7%E3%83%A5%E3%83%BC%E3%82%BA-sRtskX/BV1358-001",
+      "expire_text": "日官網特價中（未標截止日｜2026-12-26 查證）",
+      "expires_at": null,
+      "checked_at": "2026-12-26T17:15:00+08:00",
+      "direct_claim": true,
+      "source_note": "TW NT$4,900 vs JP 官網 85 折 ¥20,199×0.2038×1.015=NT$4,179（省 NT$721 / 14.7%）；官網不支援線上退稅與直寄台灣，赴日實體店若同價退稅才另省，尺碼依官網即時庫存為準。",
+      "source_urls": [
+        {
+          "label": "Nike 台灣 BV1358-001 (NT$4,900)",
+          "url": "https://www.nike.com/tw/t/zoom-vomero-5-%E7%94%B7%E9%9E%8B-qZG4RJ/BV1358-001"
+        },
+        {
+          "label": "Nike 日本 BV1358-001 (¥20,199 特價)",
+          "url": "https://www.nike.com/jp/t/%E3%83%8A%E3%82%A4%E3%82%AD-%E3%82%BA%E3%83%BC%E3%83%A0-%E3%83%9C%E3%83%A1%E3%83%AD-5-%E3%83%A1%E3%83%B3%E3%82%BA%E3%82%B7%E3%83%A5%E3%83%BC%E3%82%BA-sRtskX/BV1358-001"
+        }
+      ]
+    },
+    {
+      "id": "useful-trivia-garmin-fenix8-43-amoled",
+      "trivia_rank": 7,
+      "judge_score": 90,
+      "title": "同規格藍寶石鈦金屬 Garmin fēnix 8（43mm AMOLED），美國官網特價比台灣省 NT$10,845",
+      "anchor_label": "台灣 Garmin 官網（藍寶石）",
+      "original_price": "NT$35,990",
+      "smart_label": "美國 Garmin 官網特價 US$749.99（原 US$999.99＋1.5%卡費）",
+      "deal_price": "NT$25,145",
+      "savings_twd": 10845,
+      "savings_pct": 30.1,
+      "url": "https://www.garmin.com/en-US/p/1228493/",
+      "expire_text": "美官網特價中（未標截止日｜2026-12-26 查證）",
+      "expires_at": null,
+      "checked_at": "2026-12-26T17:15:00+08:00",
+      "direct_claim": true,
+      "source_note": "TW 010-02903-15 NT$35,990 vs US 010-02903-10 Sapphire 特價 US$749.99×33.0316×1.015=NT$25,145（未逾 3.5 萬免稅額）；須另計美州稅與留意區域保固。",
+      "source_urls": [
+        {
+          "label": "Garmin 台灣 43mm AMOLED 藍寶石 (NT$35,990)",
+          "url": "https://www.garmin.com.tw/products/wearables/fenix-8-43-amoled-gold/"
+        },
+        {
+          "label": "Garmin 美國 010-02903-10 Sapphire (US$749.99)",
+          "url": "https://www.garmin.com/en-US/p/1228493/"
+        }
+      ]
+    },
+    {
+      "id": "useful-trivia-sony-xlrk3m",
+      "trivia_rank": 8,
+      "judge_score": 85,
+      "title": "拍片用的 Sony XLR-K3M 雙通道收音組，日本官網含稅未退稅就比台灣直購少 NT$7,962",
+      "anchor_label": "台灣 Sony Store",
+      "original_price": "NT$22,980",
+      "smart_label": "日本 Sony Store ¥72,600（含稅＋1.5%卡費保守價）",
+      "deal_price": "NT$15,018",
+      "savings_twd": 7962,
+      "savings_pct": 34.6,
+      "url": "https://www.sony.jp/ichigan/products/XLR-K3M/",
+      "expire_text": "常駐官價（隨匯率浮動｜2026-12-26 查證）",
+      "expires_at": null,
+      "checked_at": "2026-12-26T17:15:00+08:00",
+      "direct_claim": true,
+      "source_note": "TW NT$22,980 vs JP ¥72,600×0.2038×1.015=NT$15,018（未扣免稅保守價、未逾 3.5 萬免稅額）；須留意無台灣代理保固。",
+      "source_urls": [
+        {
+          "label": "Sony Store 台灣 XLR-K3M (NT$22,980)",
+          "url": "https://store.sony.com.tw/product/XLR-K3M"
+        },
+        {
+          "label": "Sony 日本官方 XLR-K3M (¥72,600 含稅)",
+          "url": "https://www.sony.jp/ichigan/products/XLR-K3M/"
+        }
+      ]
+    },
+    {
+      "id": "useful-trivia-canon-r5m2-body",
+      "trivia_rank": 9,
+      "judge_score": 75,
+      "title": "別再迷信去日本買相機：Canon EOS R5 Mark II 台灣官方現貨反而比日本免稅報關省 NT$18,393",
+      "anchor_label": "日本 Canon 免稅＋1.5%卡費＋紅線 5% 稅",
+      "original_price": "NT$127,393",
+      "smart_label": "台灣 Canon 網路商店現貨（原建議售價 NT$120,000，含台灣保固）",
+      "deal_price": "NT$109,000",
+      "savings_twd": 18393,
+      "savings_pct": 14.4,
+      "url": "https://store.canon.com.tw/products/eos-r5-mark-ii-%E5%96%AE%E6%A9%9F%E8%BA%AB",
+      "expire_text": "台灣官網現貨特價（未標截止日｜2026-12-26 查證）",
+      "expires_at": null,
+      "checked_at": "2026-12-26T17:15:00+08:00",
+      "direct_claim": true,
+      "source_note": "日本含稅 ¥654,500（免稅 ¥595,000≈NT$121,261＋1.5%卡費 NT$1,819＋超額 5% 稅 NT$4,313＝NT$127,393）vs 台灣網路商店現貨 NT$109,000（InStock，享台灣原廠保固）。",
+      "source_urls": [
+        {
+          "label": "Canon 台灣網路商店 InStock (NT$109,000)",
+          "url": "https://store.canon.com.tw/products/eos-r5-mark-ii-%E5%96%AE%E6%A9%9F%E8%BA%AB"
+        },
+        {
+          "label": "Canon 日本官方商城 (¥654,500 含稅)",
+          "url": "https://store.canon.jp/online/g/g6536C001/"
+        }
+      ]
+    },
+    {
+      "id": "useful-trivia-garmin-fenix8-47-amoled",
+      "trivia_rank": 10,
+      "judge_score": 90,
+      "title": "Garmin fēnix 8（47mm AMOLED 藍寶石鈦），美國官網特價 US$749.99 比台灣省 NT$10,845",
+      "anchor_label": "台灣 Garmin 官網（藍寶石）",
+      "original_price": "NT$35,990",
+      "smart_label": "美國 Garmin 官網特價 US$749.99（原 US$999.99＋1.5%卡費）",
+      "deal_price": "NT$25,145",
+      "savings_twd": 10845,
+      "savings_pct": 30.1,
+      "url": "https://www.garmin.com/en-US/p/pn/010-02904-10/",
+      "expire_text": "美官網特價中（未標截止日｜2026-12-26 查證）",
+      "expires_at": null,
+      "checked_at": "2026-12-26T17:15:00+08:00",
+      "direct_claim": true,
+      "source_note": "TW 010-02904-15 NT$35,990 vs US 010-02904-10 Sapphire Titanium 特價 US$749.99×33.0316×1.015=NT$25,145（未逾 3.5 萬免稅額）；須另計美州稅與區域保固。",
+      "source_urls": [
+        {
+          "label": "Garmin 台灣 47mm AMOLED 藍寶石 (NT$35,990)",
+          "url": "https://www.garmin.com.tw/products/wearables/fenix-8-47-amoled-orange/"
+        },
+        {
+          "label": "Garmin 美國 010-02904-10 Sapphire (US$749.99)",
+          "url": "https://www.garmin.com/en-US/p/pn/010-02904-10/"
+        }
+      ]
+    },
+    {
+      "id": "useful-trivia-sony-sel18200le",
+      "trivia_rank": 11,
+      "judge_score": 85,
+      "title": "Sony E 18-200mm LE 輕量旅遊鏡，日本官方直購含稅未退稅就比台灣少 NT$7,221",
+      "anchor_label": "台灣 Sony Store",
+      "original_price": "NT$25,880",
+      "smart_label": "日本 Sony Store ¥90,200（含稅＋1.5%卡費保守價）",
+      "deal_price": "NT$18,659",
+      "savings_twd": 7221,
+      "savings_pct": 27.9,
+      "url": "https://www.sony.jp/ichigan/products/SEL18200LE/",
+      "expire_text": "常駐官價（隨匯率浮動｜2026-12-26 查證）",
+      "expires_at": null,
+      "checked_at": "2026-12-26T17:15:00+08:00",
+      "direct_claim": true,
+      "source_note": "TW NT$25,880 vs JP ¥90,200×0.2038×1.015=NT$18,659（未扣免稅保守價、未逾 3.5 萬免稅額）；須留意區域保固條款。",
+      "source_urls": [
+        {
+          "label": "Sony Store 台灣 SEL18200LE (NT$25,880)",
+          "url": "https://store.sony.com.tw/product/SEL18200LE"
+        },
+        {
+          "label": "Sony 日本官方 SEL18200LE (¥90,200 含稅)",
+          "url": "https://www.sony.jp/ichigan/products/SEL18200LE/"
+        }
+      ]
+    },
+    {
+      "id": "useful-trivia-garmin-fenix8-51-amoled",
+      "trivia_rank": 12,
+      "judge_score": 90,
+      "title": "大錶徑 Garmin fēnix 8（51mm AMOLED 藍寶石鈦），美國官網特價 US$849.99 比台灣少 NT$10,492",
+      "anchor_label": "台灣 Garmin 官網（藍寶石）",
+      "original_price": "NT$38,990",
+      "smart_label": "美國 Garmin 官網特價 US$849.99（原 US$1,099.99＋1.5%卡費）",
+      "deal_price": "NT$28,498",
+      "savings_twd": 10492,
+      "savings_pct": 26.9,
+      "url": "https://www.garmin.com/en-US/p/1228171/",
+      "expire_text": "美官網特價中（未標截止日｜2026-12-26 查證）",
+      "expires_at": null,
+      "checked_at": "2026-12-26T17:15:00+08:00",
+      "direct_claim": true,
+      "source_note": "TW 010-02905-52 NT$38,990 vs US 010-02905-10 Sapphire Titanium 特價 US$849.99×33.0316×1.015=NT$28,498（未逾 3.5 萬免稅額）；須另計美州稅與區域保固。",
+      "source_urls": [
+        {
+          "label": "Garmin 台灣 51mm AMOLED 藍寶石 (NT$38,990)",
+          "url": "https://www.garmin.com.tw/products/wearables/fenix-8-51-amoled-orange/"
+        },
+        {
+          "label": "Garmin 美國 010-02905-10 Sapphire (US$849.99)",
+          "url": "https://www.garmin.com/en-US/p/1228171/"
+        }
+      ]
+    },
+    {
+      "id": "useful-trivia-sony-nwzx707",
+      "trivia_rank": 13,
+      "judge_score": 85,
+      "title": "Sony NW-ZX707 高解析隨身聽，日本官方含稅價算完卡費比台灣省 NT$6,104",
+      "anchor_label": "台灣 Sony Store",
+      "original_price": "NT$24,990",
+      "smart_label": "日本 Sony Store ¥91,300（含稅＋1.5%卡費保守價）",
+      "deal_price": "NT$18,886",
+      "savings_twd": 6104,
+      "savings_pct": 24.4,
+      "url": "https://www.sony.jp/walkman/products/NW-ZX707/",
+      "expire_text": "常駐官價（隨匯率浮動｜2026-12-26 查證）",
+      "expires_at": null,
+      "checked_at": "2026-12-26T17:15:00+08:00",
+      "direct_claim": true,
+      "source_note": "TW NT$24,990 vs JP ¥91,300×0.2038×1.015=NT$18,886（未扣免稅保守價、未逾 3.5 萬免稅額）；須留意無台灣代理保固。",
+      "source_urls": [
+        {
+          "label": "Sony Store 台灣 NW-ZX707 (NT$24,990)",
+          "url": "https://store.sony.com.tw/product/NW-ZX707"
+        },
+        {
+          "label": "Sony 日本官方 NW-ZX707 (¥91,300 含稅)",
+          "url": "https://www.sony.jp/walkman/products/NW-ZX707/"
+        }
+      ]
+    },
+    {
+      "id": "useful-trivia-garmin-fenix8-51-solar",
+      "trivia_rank": 14,
+      "judge_score": 90,
+      "title": "太陽能版 Garmin fēnix 8（51mm Solar 藍寶石鈦），美國官網特價比台灣省 NT$10,492",
+      "anchor_label": "台灣 Garmin 官網（藍寶石太陽能）",
+      "original_price": "NT$38,990",
+      "smart_label": "美國 Garmin 官網特價 US$849.99（原 US$1,099.99＋1.5%卡費）",
+      "deal_price": "NT$28,498",
+      "savings_twd": 10492,
+      "savings_pct": 26.9,
+      "url": "https://www.garmin.com/en-US/p/1389491/pn/010-02907-10/",
+      "expire_text": "美官網特價中（未標截止日｜2026-12-26 查證）",
+      "expires_at": null,
+      "checked_at": "2026-12-26T17:15:00+08:00",
+      "direct_claim": true,
+      "source_note": "TW 010-02907-30 NT$38,990 vs US 010-02907-10 Sapphire Titanium 特價 US$849.99×33.0316×1.015=NT$28,498（未逾 3.5 萬免稅額）；須另計美州稅與區域保固。",
+      "source_urls": [
+        {
+          "label": "Garmin 台灣 51mm Solar 藍寶石 (NT$38,990)",
+          "url": "https://www.garmin.com.tw/products/wearables/fenix-8-51-solar-carbongray/"
+        },
+        {
+          "label": "Garmin 美國 010-02907-10 Sapphire (US$849.99)",
+          "url": "https://www.garmin.com/en-US/p/1389491/pn/010-02907-10/"
+        }
+      ]
+    },
+    {
+      "id": "useful-trivia-garmin-instinct3-50-amoled",
+      "trivia_rank": 15,
+      "judge_score": 90,
+      "title": "不到台灣六折：Garmin Instinct 3（50mm AMOLED）美國官網特價 US$299.99，比台灣少 NT$6,932",
+      "anchor_label": "台灣 Garmin 官網",
+      "original_price": "NT$16,990",
+      "smart_label": "美國 Garmin 官網特價 US$299.99（原 US$399.99＋1.5%卡費）",
+      "deal_price": "NT$10,058",
+      "savings_twd": 6932,
+      "savings_pct": 40.8,
+      "url": "https://www.garmin.com/en-US/p/pn/010-03020-00/",
+      "expire_text": "美官網特價中（未標截止日｜2026-12-26 查證）",
+      "expires_at": null,
+      "checked_at": "2026-12-26T17:15:00+08:00",
+      "direct_claim": true,
+      "source_note": "TW 010-03020-12 NT$16,990 vs US 010-03020-00 特價 US$299.99×33.0316×1.015=NT$10,058（省 NT$6,932 / 40.8%，未逾 3.5 萬免稅額）；須另計美州稅與區域保固。",
+      "source_urls": [
+        {
+          "label": "Garmin 台灣 50mm AMOLED (NT$16,990)",
+          "url": "https://www.garmin.com.tw/products/wearables/instinct-3-amoled-50-green/"
+        },
+        {
+          "label": "Garmin 美國 010-03020-00 (US$299.99)",
+          "url": "https://www.garmin.com/en-US/p/pn/010-03020-00/"
+        }
+      ]
+    }
+  ]
+}

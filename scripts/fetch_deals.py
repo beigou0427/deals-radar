@@ -392,6 +392,13 @@ def _item(**kw) -> dict:
     checked_at = kw.pop("checked_at", None)
     pchome_history = kw.pop("pchome_history", None)
     new_user_only = kw.pop("new_user_only", None)
+    savings_twd = kw.pop("savings_twd", None)
+    savings_pct = kw.pop("savings_pct", None)
+    anchor_label = kw.pop("anchor_label", None)
+    smart_label = kw.pop("smart_label", None)
+    source_urls = kw.pop("source_urls", None)
+    judge_score = kw.pop("judge_score", None)
+    trivia_rank = kw.pop("trivia_rank", None)
     base = {
         "id": "",
         "title": "",
@@ -450,6 +457,20 @@ def _item(**kw) -> dict:
         base["pchome_history"] = pchome_history
     if new_user_only:
         base["new_user_only"] = True
+    if savings_twd is not None:
+        base["savings_twd"] = savings_twd
+    if savings_pct is not None:
+        base["savings_pct"] = savings_pct
+    if anchor_label is not None and str(anchor_label).strip() != "":
+        base["anchor_label"] = str(anchor_label).strip()
+    if smart_label is not None and str(smart_label).strip() != "":
+        base["smart_label"] = str(smart_label).strip()
+    if isinstance(source_urls, list) and source_urls:
+        base["source_urls"] = source_urls
+    if judge_score is not None:
+        base["judge_score"] = judge_score
+    if trivia_rank is not None:
+        base["trivia_rank"] = trivia_rank
     return base
 
 
@@ -1933,6 +1954,12 @@ def fetch_ptt_eshop_v3() -> list[dict]:
     return [_item(**d) for d in fetch_ptt_eshopping_codes()]
 
 
+def fetch_useful_trivia_deals() -> list[dict]:
+    from fetch_useful_trivia import fetch_useful_trivia as _fetch_useful_trivia
+
+    return [_item(**d) for d in _fetch_useful_trivia()]
+
+
 def main() -> int:
     run_now_iso = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
     sources = [
@@ -1987,6 +2014,7 @@ def main() -> int:
         ("速食／咖啡／貼圖／外送官方入口", fetch_phase2_curated, "fastfood-"),
         ("信用卡速查／全聯DM／Seats.aero人工精選", fetch_phase4_curated, "card-"),
         ("站長人工優惠補充檔", fetch_manual_coupons, "manual-coupon-"),
+        ("有路用冷知識（慾望品信息差）", fetch_useful_trivia_deals, "useful-trivia-"),
         ("GitHub 開發者撿漏", fetch_github, "github-"),
     ]
     # 更新台灣中油官方零售牌價工具條（失敗保留既有 public/data/oil_price.json 不中斷）
