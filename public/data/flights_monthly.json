@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T16:10:59+08:00",
+  "updated_at": "2026-12-27T23:52:15+08:00",
   "type": "future_departure_calendar",
   "source": "Travelpayouts / Aviasales v1/prices/monthly（未來出發月份參考低價）",
   "currency": "TWD",
@@ -213,14 +213,6 @@
           "transfers": 0
         },
         {
-          "month": "2027-03",
-          "price": 5494,
-          "airline": "VZ",
-          "departure_at": "2027-03-01T14:45:00+08:00",
-          "return_at": "2027-03-04T08:15:00+09:00",
-          "transfers": 0
-        },
-        {
           "month": "2027-05",
           "price": 5313,
           "airline": "MM",
@@ -314,6 +306,14 @@
           "airline": "ZE",
           "departure_at": "2027-01-05T02:50:00+08:00",
           "return_at": "2027-01-06T22:00:00+09:00",
+          "transfers": 0
+        },
+        {
+          "month": "2027-02",
+          "price": 6496,
+          "airline": "ZE",
+          "departure_at": "2027-02-14T02:50:00+08:00",
+          "return_at": "2027-02-19T22:10:00+09:00",
           "transfers": 0
         },
         {
@@ -462,10 +462,10 @@
         },
         {
           "month": "2027-01",
-          "price": 4500,
+          "price": 4498,
           "airline": "UO",
-          "departure_at": "2027-01-19T13:55:00+08:00",
-          "return_at": "2027-01-25T15:00:00+08:00",
+          "departure_at": "2027-01-14T13:55:00+08:00",
+          "return_at": "2027-01-17T12:10:00+08:00",
           "transfers": 0
         },
         {
