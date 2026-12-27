@@ -20,7 +20,7 @@
       "manual_reason": "點按鈕先複製代碼，再於 foodpanda App 結帳頁輸入",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「年末叫必勝客」。\n2. 開啟 foodpanda App 選擇必勝客滿 NT$399。\n3. 結帳頁貼上優惠碼確認折抵金額（12/30 截止）。",
-      "checked_at": "2026-12-27T06:10:00+08:00"
+      "checked_at": "2026-12-28T06:05:00+08:00"
     },
     {
       "id": "manual-coupon-fp-starbucks-tue-202612",
@@ -41,7 +41,7 @@
       "manual_reason": "點按鈕先複製代碼，再於 foodpanda App 結帳頁輸入",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「週二星享日」。\n2. 週二開啟 foodpanda App 選購星巴克。\n3. 結帳頁貼上優惠碼確認現折 NT$70。",
-      "checked_at": "2026-12-27T06:10:00+08:00"
+      "checked_at": "2026-12-28T06:05:00+08:00"
     },
     {
       "id": "manual-coupon-ue-hola-202612",
@@ -62,30 +62,7 @@
       "manual_reason": "點按鈕先複製代碼，再於 Uber Eats App 結帳頁輸入",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「HOLA99」。\n2. 開啟 Uber Eats App 搜尋 HOLA 和樂家居（限首訂新客滿 NT$599）。\n3. 結帳頁貼上優惠碼確認折抵 NT$100（12/31 截止）。",
-      "checked_at": "2026-12-27T06:10:00+08:00"
-    },
-    {
-      "id": "manual-scan-mos-122523",
-      "title": "摩斯漢堡｜耶誕雙人餐 NT$359（原價 NT$420）",
-      "category": "fastfood",
-      "original_price": "NT$420",
-      "deal_price": "NT$359",
-      "code": "122523",
-      "url": "https://www.mos.com.tw/",
-      "expire_text": "截止：2026-12-27（12/23–12/27）",
-      "expires_at": "2026-12-27",
-      "source_note": "工商時報 2026-12-23 實查（https://www.ctee.com.tw/news/20261222701221-431401）；含海洋珍珠堡＋鱈魚堡＋6 塊雞塊＋月亮薯條＋抹茶紅豆米派＋熱可可 2 杯。",
-      "source_platform": "摩斯漢堡",
-      "pinned": false,
-      "image": null,
-      "baseline_note": "優惠碼：122523｜MOS Order APP／自助點餐機輸入｜活動期間 2026-12-23～12-27",
-      "filter_pass": "工商時報 2026-12-23 實查 HTTP 200 · 未過期 · 官方代碼",
-      "direct_claim": true,
-      "action_type": "copy_and_open",
-      "region": "TW",
-      "audience": "all",
-      "checked_at": "2026-12-27T06:10:00+08:00",
-      "how_to_claim": "1. 點按鈕自動複製「122523」。\n2. 於 MOS Order APP 或門市自助點餐機輸入代碼（12/23–12/27）。"
+      "checked_at": "2026-12-28T06:05:00+08:00"
     },
     {
       "id": "manual-scan-kfc-50497",
@@ -107,7 +84,7 @@
       "action_type": "copy_and_open",
       "region": "TW",
       "audience": "all",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「50497」。\n2. 前往肯德基官方優惠券專區輸入代碼結帳（截止 2027-01-04）。"
     },
     {
@@ -130,7 +107,7 @@
       "action_type": "copy_and_open",
       "region": "TW",
       "audience": "all",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「50565」。\n2. 前往肯德基官方優惠券專區輸入代碼結帳（截止 2027-01-04）。"
     },
     {
@@ -153,7 +130,7 @@
       "action_type": "copy_and_open",
       "region": "TW",
       "audience": "all",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「50569」。\n2. 前往肯德基官方優惠券專區輸入代碼結帳（截止 2027-01-04）。"
     },
     {
@@ -176,7 +153,7 @@
       "action_type": "copy_and_open",
       "region": "TW",
       "audience": "all",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「800FREE」。\n2. 於肯德基官方外送點餐滿 NT$800 輸入代碼領蛋撻禮盒。"
     },
     {
@@ -199,7 +176,7 @@
       "action_type": "copy_and_open",
       "region": "TW",
       "audience": "all",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「FANTASQUE」。\n2. 開啟《碧藍航線》台服 → 右上齒輪 → 其他 → 貼上兌換碼。",
       "claim_limit": "每帳號限領 1 次（台服）"
     },
@@ -223,7 +200,7 @@
       "action_type": "copy_and_open",
       "region": "TW",
       "audience": "all",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「25SFQ4」。\n2. iHerb 購物車達 US$40 或 US$60 結帳輸入（截止 12/31）。"
     },
     {
@@ -246,7 +223,7 @@
       "action_type": "copy_and_open",
       "region": "TW",
       "audience": "all",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「HAYLEY25」。\n2. iHerb 單筆滿 US$70 於結帳頁貼上（截止 12/31）。"
     },
     {
@@ -270,7 +247,7 @@
       "action_type": "copy_and_open",
       "region": "TW",
       "audience": "new_user",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「WELCOME7」。\n2. 使用全新 iHerb 帳號首購結帳輸入享 7 折。"
     },
     {
@@ -293,7 +270,7 @@
       "action_type": "copy_and_open",
       "region": "TW",
       "audience": "all",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「BUYWELL」。\n2. iHerb 結帳頁貼上代碼確認折抵（截止 12/31）。"
     },
     {
@@ -316,7 +293,7 @@
       "action_type": "copy_and_open",
       "region": "TW",
       "audience": "all",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「GOLDTW」。\n2. iHerb 台灣站滿 NT$2,500 結帳輸入享 9 折。"
     },
     {
@@ -340,7 +317,7 @@
       "region": "GLOBAL/TW",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次（常駐）",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「GENSHINGIFT」。\n2. 開啟原神官方兌換頁登入並貼上兌換。"
     },
     {
@@ -364,7 +341,7 @@
       "region": "GLOBAL/TW",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「AeonAha」。\n2. 開啟星穹鐵道官方兌換頁登入並貼上兌換。"
     },
     {
@@ -388,7 +365,7 @@
       "region": "NA/EU",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次（美歐服限定疑慮，亞服可能無效）",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「SUNBRINGERBANGBOO34」。\n2. 開啟絕區零官方兌換頁（美／歐服玩家優先實測）。"
     },
     {
@@ -413,7 +390,7 @@
       "region": "GLOBAL/TW",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次（常駐）",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「WUTHERINGGIFT」。\n2. 開啟《鳴潮》遊戲內「設定 → 其他 → 兌換碼」貼上領取。"
     },
     {
@@ -437,7 +414,7 @@
       "region": "GLOBAL/EN",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次（以國際服為主，台服請實測）",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「AZUR2026」。\n2. 前往 Yostar 碧藍航線兌換中心或遊戲內「設定 → 帳號 → 禮包碼」貼上。"
     },
     {
@@ -462,7 +439,7 @@
       "region": "GLOBAL/TW",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「1999GIFT」。\n2. 開啟《重返未來：1999》左側選單 → 設定 → 帳號 → 兌換碼獎勵輸入。"
     },
     {
@@ -487,7 +464,7 @@
       "region": "GLOBAL/TW",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「5YRBRF9」。\n2. 開啟《重返未來：1999》左側選單 → 設定 → 帳號 → 兌換碼獎勵輸入。"
     },
     {
@@ -512,7 +489,7 @@
       "region": "GLOBAL/TW",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「Gachagaming1999」。\n2. 開啟《重返未來：1999》左側選單 → 設定 → 帳號 → 兌換碼獎勵輸入。"
     },
     {
@@ -537,7 +514,7 @@
       "region": "GLOBAL/TW",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「LittleNymph」。\n2. 開啟《重返未來：1999》左側選單 → 設定 → 帳號 → 兌換碼獎勵輸入。"
     },
     {
@@ -561,7 +538,7 @@
       "region": "GLOBAL (Darkwinter/HaoPlay)",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次（Darkwinter／HaoPlay 國際服）",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「BBRSTP86ES」。\n2. 前往少前 2 官方兌換中心輸入 UID 與兌換碼（或於遊戲內設定 → 兌換碼輸入）。"
     },
     {
@@ -585,7 +562,7 @@
       "region": "GLOBAL (Darkwinter/HaoPlay)",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次（Darkwinter／HaoPlay 國際服）",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「T8AKFT8KCY」。\n2. 前往少前 2 官方兌換中心輸入 UID 與兌換碼（或於遊戲內設定 → 兌換碼輸入）。"
     },
     {
@@ -609,7 +586,7 @@
       "region": "GLOBAL (Darkwinter/HaoPlay)",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次（Darkwinter／HaoPlay 國際服）",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「3FW7K69JXR」。\n2. 前往少前 2 官方兌換中心輸入 UID 與兌換碼（或於遊戲內設定 → 兌換碼輸入）。"
     },
     {
@@ -633,7 +610,7 @@
       "region": "GLOBAL (Darkwinter/HaoPlay)",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次（Darkwinter／HaoPlay 國際服）",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「TQP9ESNRNV」。\n2. 前往少前 2 官方兌換中心輸入 UID 與兌換碼（或於遊戲內設定 → 兌換碼輸入）。"
     },
     {
@@ -657,7 +634,7 @@
       "region": "GLOBAL (Darkwinter/HaoPlay)",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次（Darkwinter／HaoPlay 國際服）",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「6S8AVPRTDY」。\n2. 前往少前 2 官方兌換中心輸入 UID 與兌換碼（或於遊戲內設定 → 兌換碼輸入）。"
     },
     {
@@ -681,7 +658,7 @@
       "region": "GLOBAL (Darkwinter/HaoPlay)",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次（Darkwinter／HaoPlay 國際服）",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「FUKK9XK34K」。\n2. 前往少前 2 官方兌換中心輸入 UID 與兌換碼（或於遊戲內設定 → 兌換碼輸入）。"
     },
     {
@@ -705,7 +682,7 @@
       "region": "GLOBAL (Darkwinter/HaoPlay)",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次（Darkwinter／HaoPlay 國際服）",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「FRF4LVVSWV」。\n2. 前往少前 2 官方兌換中心輸入 UID 與兌換碼（或於遊戲內設定 → 兌換碼輸入）。"
     },
     {
@@ -729,7 +706,7 @@
       "region": "GLOBAL (Darkwinter/HaoPlay)",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次（Darkwinter／HaoPlay 國際服）",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「BKBJ7WXMD7」。\n2. 前往少前 2 官方兌換中心輸入 UID 與兌換碼（或於遊戲內設定 → 兌換碼輸入）。"
     },
     {
@@ -753,7 +730,7 @@
       "region": "GLOBAL (Darkwinter/HaoPlay)",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次（Darkwinter／HaoPlay 國際服）",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「HM3TFENGXU」。\n2. 前往少前 2 官方兌換中心輸入 UID 與兌換碼（或於遊戲內設定 → 兌換碼輸入）。"
     },
     {
@@ -777,7 +754,7 @@
       "region": "GLOBAL (Darkwinter/HaoPlay)",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次（Darkwinter／HaoPlay 國際服）",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「ZMQRQK7THD」。\n2. 前往少前 2 官方兌換中心輸入 UID 與兌換碼（或於遊戲內設定 → 兌換碼輸入）。"
     },
     {
@@ -801,7 +778,7 @@
       "region": "GLOBAL (Darkwinter/HaoPlay)",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次（Darkwinter／HaoPlay 國際服）",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「3C5WWWNNQ3」。\n2. 前往少前 2 官方兌換中心輸入 UID 與兌換碼（或於遊戲內設定 → 兌換碼輸入）。"
     },
     {
@@ -825,7 +802,7 @@
       "region": "GLOBAL (Darkwinter/HaoPlay)",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次（Darkwinter／HaoPlay 國際服）",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「KZUHHHV6W7」。\n2. 前往少前 2 官方兌換中心輸入 UID 與兌換碼（或於遊戲內設定 → 兌換碼輸入）。"
     },
     {
@@ -849,7 +826,7 @@
       "region": "GLOBAL (Darkwinter/HaoPlay)",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次（Darkwinter／HaoPlay 國際服）",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「2STH8BNCKL」。\n2. 前往少前 2 官方兌換中心輸入 UID 與兌換碼（或於遊戲內設定 → 兌換碼輸入）。"
     },
     {
@@ -873,7 +850,7 @@
       "region": "GLOBAL (Darkwinter/HaoPlay)",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次（Darkwinter／HaoPlay 國際服）",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「GFL2ANNI」。\n2. 前往少前 2 官方兌換中心輸入 UID 與兌換碼（或於遊戲內設定 → 兌換碼輸入）。"
     },
     {
@@ -898,7 +875,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "限時未註到期，每帳號限領 1 次",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「Snowbrush1」。\n2. 開啟《晶核》遊戲內設定 → 禮包碼輸入兌換。"
     },
     {
@@ -923,7 +900,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "限時未註到期，每帳號限領 1 次",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「Snowbrush2」。\n2. 開啟《晶核》遊戲內設定 → 禮包碼輸入兌換。"
     },
     {
@@ -948,7 +925,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "限時未註到期，每帳號限領 1 次",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「Snowbrush3」。\n2. 開啟《晶核》遊戲內設定 → 禮包碼輸入兌換。"
     },
     {
@@ -973,7 +950,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "依 Uber Eats App 結帳頁顯示為準",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「就要吃鮭魚堡」。\n2. 開啟 Uber Eats App 選擇麥當勞明太子鮭魚系列並貼上優惠碼。"
     },
     {
@@ -998,7 +975,7 @@
       "region": "TW",
       "audience": "new_user",
       "claim_limit": "限 LINE Pay 新戶前 2 筆，輸入後 14 天內有效",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「年終驚喜」。\n2. Uber Eats App 綁定 LINE Pay 並於「優惠方案」輸入（限新戶）。",
       "new_user_only": true
     },
@@ -1024,7 +1001,7 @@
       "region": "TW",
       "audience": "uber_one",
       "claim_limit": "限 Uber One 會員刷卡外帶自取，限用 5 次",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「十二來外帶」。\n2. 開啟 Uber Eats App 選擇美食外帶自取滿 NT$179 結帳貼上。"
     },
     {
@@ -1049,7 +1026,7 @@
       "region": "GLOBAL/TW",
       "audience": "new_user",
       "claim_limit": "限首購會員，未註到期",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「SUITMEMBER」。\n2. 前往 Suit Negozi 官網註冊新會員並於首購結帳輸入享 85 折。",
       "new_user_only": true
     },
@@ -1074,7 +1051,7 @@
       "region": "GLOBAL/TW",
       "audience": "all",
       "claim_limit": "正價滿 US$500 適用，未註到期",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「FORYOU」。\n2. 前往 Farfetch 台灣站選購正價商品滿 US$500 結帳輸入。"
     },
     {
@@ -1099,7 +1076,7 @@
       "region": "TW",
       "audience": "cardholder",
       "claim_limit": "每帳戶限領 1 張，限量 30,000 張",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 更新 iPASS MONEY APP 並輸入「元大卡好刷」領滿 168 贈 50 優惠券。\n2. 綁定元大銀行信用卡，至指定速食通路單筆實付滿 NT$168。"
     },
     {
@@ -1124,7 +1101,7 @@
       "region": "TW",
       "audience": "targeted",
       "claim_limit": "限 App 顯示此試用優惠的帳號",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「佛心公司」。\n2. 開啟 foodomo App 訂閱專區輸入試用代碼（實際資格依 App 顯示為準）。"
     },
     {
@@ -1148,7 +1125,7 @@
       "region": "TW",
       "audience": "new_user",
       "claim_limit": "限首次線上訂餐，兌完為止",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「NEW50」。\n2. 前往肯德基官方優惠券專區，首次線上訂餐滿 NT$250 貼上使用。",
       "new_user_only": true
     },
@@ -1173,7 +1150,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "一日三餐就饗吃，截止 2026-12-31",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「16592」。\n2. 前往肯德基官方優惠券專區輸入代碼點餐。"
     },
     {
@@ -1197,7 +1174,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "超狂雙堡年終慶，保守截止 2026-12-29",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「16720」。\n2. 前往肯德基官方優惠券專區輸入代碼點餐。"
     },
     {
@@ -1221,7 +1198,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "超狂雙堡年終慶，截止 2026-12-29",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「16721」。\n2. 前往肯德基官方優惠券專區輸入代碼點餐。"
     },
     {
@@ -1245,7 +1222,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "超狂雙堡年終慶，截止 2026-12-29",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「16723」。\n2. 前往肯德基官方優惠券專區輸入代碼點餐。"
     },
     {
@@ -1269,7 +1246,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "超狂雙堡年終慶，截止 2026-12-29",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「16724」。\n2. 前往肯德基官方優惠券專區輸入代碼點餐。"
     },
     {
@@ -1293,7 +1270,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "商業早中晚餐，截止 2026-12-28",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「16785」。\n2. 前往肯德基官方優惠券專區輸入代碼點餐。"
     },
     {
@@ -1317,7 +1294,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "不限金額全站 75 折，至 2026-12-31 16:00",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「YR26END」。\n2. 前往 iHerb 台灣站結帳頁貼上享 75 折。"
     },
     {
@@ -1341,7 +1318,7 @@
       "region": "GLOBAL/TW",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次（GS73 系列互斥僅擇一）",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「GS73XDGELU」。\n2. 開啟原神官方兌換頁登入並貼上兌換。"
     },
     {
@@ -1365,7 +1342,7 @@
       "region": "GLOBAL (Darkwinter/HaoPlay)",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次（Darkwinter／HaoPlay 國際服）",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「KYKCS7QMXM」。\n2. 前往少前 2 官方兌換中心輸入 UID 與兌換碼。"
     },
     {
@@ -1390,7 +1367,7 @@
       "region": "GLOBAL/TW",
       "audience": "all",
       "claim_limit": "常駐可試，每帳號限 1 次，以遊戲內兌換為準",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「NIKKE1104」。\n2. 開啟《勝利女神：妮姬》遊戲內公告 → CD-Key 兌換入口輸入。"
     },
     {
@@ -1415,7 +1392,7 @@
       "region": "GLOBAL/TW",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「LegendoftheGrail」。\n2. 開啟《重返未來：1999》左側選單 → 設定 → 帳號 → 兌換碼獎勵輸入。"
     },
     {
@@ -1440,7 +1417,7 @@
       "region": "GLOBAL/TW",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「Red38」。\n2. 開啟《重返未來：1999》左側選單 → 設定 → 帳號 → 兌換碼獎勵輸入。"
     },
     {
@@ -1465,7 +1442,7 @@
       "region": "GLOBAL/TW",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「MysteryBoxCamelot」。\n2. 開啟《重返未來：1999》左側選單 → 設定 → 帳號 → 兌換碼獎勵輸入。"
     },
     {
@@ -1490,7 +1467,7 @@
       "region": "GLOBAL/TW",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「GunsNDrake」。\n2. 開啟《重返未來：1999》左側選單 → 設定 → 帳號 → 兌換碼獎勵輸入。"
     },
     {
@@ -1515,7 +1492,7 @@
       "region": "GLOBAL/TW",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「AquaticGames」。\n2. 開啟《重返未來：1999》左側選單 → 設定 → 帳號 → 兌換碼獎勵輸入。"
     },
     {
@@ -1540,7 +1517,7 @@
       "region": "GLOBAL/TW",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「Kymaion」。\n2. 開啟《重返未來：1999》左側選單 → 設定 → 帳號 → 兌換碼獎勵輸入。"
     },
     {
@@ -1565,7 +1542,7 @@
       "region": "TW",
       "audience": "new_user",
       "claim_limit": "限台新卡友平台首購，每帳戶限 1 次，限量 10,000 組（三擇一）",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「pstsb27」。\n2. foodpanda 新戶綁定台新卡結帳貼上。",
       "new_user_only": true
     },
@@ -1591,7 +1568,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "適用日本鐵路商品，截止 2026-12-31",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「JPTRAIN」。\n2. 前往 KKday 選購日本鐵路票券結帳貼上。"
     },
     {
@@ -1616,7 +1593,7 @@
       "region": "TW",
       "audience": "new_user",
       "claim_limit": "限新客日本鐵路商品，截止 2026-12-31",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「JPNEWTRAIN」。\n2. KKday 新客於日本鐵路商品結帳輸入。",
       "new_user_only": true
     },
@@ -1642,7 +1619,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "限指定日本行程體驗滿 NT$10,000，截止 2026-12-31",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「JPDEC261」。\n2. 前往 KKday 選購指定日本冬季行程結帳貼上。"
     },
     {
@@ -1667,7 +1644,7 @@
       "region": "TW",
       "audience": "new_user",
       "claim_limit": "限首次用 App 下單滿 NT$1,500，截止 2026-12-31",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「APP90」。\n2. 開啟 KKday App 首購滿 NT$1,500 結帳輸入。",
       "new_user_only": true
     },
@@ -1693,7 +1670,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "限每週五台灣商品滿 NT$1,800，截止 2026-12-31",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「TWDAY」。\n2. 週五於 KKday 選購台灣商品滿 NT$1,800 結帳貼上。"
     },
     {
@@ -1704,9 +1681,9 @@
       "deal_price": "滿 1,500 享 94 折",
       "code": "HMCDAY",
       "url": "https://www.kkday.com/zh-tw",
-      "expire_text": "截止：2026-12-31（限每週一）",
+      "expire_text": "截止：2026-12-31（限每週一，今日適用）",
       "expires_at": "2026-12-31",
-      "source_note": "kb56 KKday 優惠碼表 2026-12-26 核查（https://kb56.tw/kkday-coupon/）；限每週一港澳中商品。",
+      "source_note": "kb56 KKday 優惠碼表 2026-12-28 複核（https://kb56.tw/kkday-coupon/）；限每週一港澳中商品滿 NT$1,500（今日週一適用）。",
       "source_platform": "KKday",
       "pinned": false,
       "image": null,
@@ -1718,7 +1695,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "限每週一港澳中商品滿 NT$1,500，截止 2026-12-31",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「HMCDAY」。\n2. 週一於 KKday 選購港澳中商品滿 NT$1,500 結帳貼上。"
     },
     {
@@ -1743,7 +1720,7 @@
       "region": "TW",
       "audience": "cardholder",
       "claim_limit": "限玉山卡友指定行程體驗滿 NT$1,000",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「ESUN2788」。\n2. 前往 KKday 選購指定行程體驗以玉山卡結帳輸入。"
     },
     {
@@ -1768,7 +1745,7 @@
       "region": "TW",
       "audience": "cardholder",
       "claim_limit": "限街口支付日本商品，截止 2026-12-31",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「JKOJP2612」。\n2. 前往 KKday 選購日本商品以街口支付結帳輸入。"
     },
     {
@@ -1793,7 +1770,7 @@
       "region": "TW",
       "audience": "cardholder",
       "claim_limit": "限街口支付全球商品滿 NT$3,500",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「JKO26H1」。\n2. 前往 KKday 選購全球商品滿 NT$3,500 以街口支付結帳輸入。"
     },
     {
@@ -1818,7 +1795,7 @@
       "region": "TW",
       "audience": "new_user",
       "claim_limit": "限好市多首購滿 NT$1,099",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「就愛烤雞」。\n2. 於 Uber Eats 首購好市多滿 NT$1,099 貼上。",
       "new_user_only": true
     },
@@ -1844,7 +1821,7 @@
       "region": "TW",
       "audience": "new_user",
       "claim_limit": "限好市多首購滿 NT$1,099，每帳戶限 1 次",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「幫你即時送」。\n2. 於 Uber Eats 首購好市多滿 NT$1,099 貼上。",
       "new_user_only": true
     },
@@ -1870,7 +1847,7 @@
       "region": "TW",
       "audience": "new_user",
       "claim_limit": "限好市多首購滿 NT$1,299，每帳戶限 1 次",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「12月賺120」。\n2. 於 Uber Eats 首購好市多滿 NT$1,299 貼上。",
       "new_user_only": true
     },
@@ -1896,7 +1873,7 @@
       "region": "TW",
       "audience": "new_user",
       "claim_limit": "限台新卡新戶前 2 筆，單筆滿 NT$80 最高折 NT$200",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「TSIB」。\n2. Uber Eats 新戶綁定台新卡結帳貼上。",
       "new_user_only": true
     },
@@ -1922,7 +1899,7 @@
       "region": "TW",
       "audience": "new_user",
       "claim_limit": "限國泰世華新戶前 2 筆，單筆滿 NT$99 最高折 NT$200",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「CUBE饗美食」。\n2. Uber Eats 新戶綁定國泰世華卡結帳貼上。",
       "new_user_only": true
     },
@@ -1948,7 +1925,7 @@
       "region": "TW",
       "audience": "cardholder",
       "claim_limit": "限彰銀卡友，可用 2 次，數量有限",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「彰銀省隊友26」。\n2. Uber Eats 綁定彰化銀行卡滿 NT$299 貼上。"
     },
     {
@@ -1972,7 +1949,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "適用指定運動營養品牌，至 2027-01-01 15:59",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「DEC26NC」。\n2. 前往 iHerb 台灣站選購指定品牌結帳貼上。"
     },
     {
@@ -1996,7 +1973,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "全站單筆滿 US$120 享 9 折",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「GOLD120」。\n2. 前往 iHerb 台灣站滿 US$120 結帳輸入。"
     },
     {
@@ -2020,7 +1997,7 @@
       "region": "TW",
       "audience": "new_user",
       "claim_limit": "限新用戶首單無門檻（部分品牌除外）",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「NEW20」。\n2. 新註冊 iHerb 帳號於首單結帳貼上。",
       "new_user_only": true
     },
@@ -2045,7 +2022,7 @@
       "region": "TW",
       "audience": "new_user",
       "claim_limit": "限符合資格新用戶首單",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「NEW25」。\n2. 新註冊 iHerb 帳號於首單結帳測試貼上。",
       "new_user_only": true
     },
@@ -2070,7 +2047,7 @@
       "region": "TW",
       "audience": "new_user",
       "claim_limit": "限首次使用 iHerb 官方 App 下單",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「MYAPP15」。\n2. 於 iHerb 官方手機 App 首單結帳輸入。",
       "new_user_only": true
     },
@@ -2095,7 +2072,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "商業早中晚餐，截止 2026-12-28",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「16784」。\n2. 前往肯德基官方優惠券專區輸入代碼點餐。"
     },
     {
@@ -2119,7 +2096,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "GoodLife 粉絲團，截止 2026-12-29",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「16725」。\n2. 前往肯德基官方優惠券專區輸入代碼點餐。"
     },
     {
@@ -2143,7 +2120,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "GoodLife 粉絲團，截止 2026-12-29",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「16726」。\n2. 前往肯德基官方優惠券專區輸入代碼點餐。"
     },
     {
@@ -2167,7 +2144,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "GoodLife 粉絲團派對組，截止 2026-12-31",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「16867」。\n2. 前往肯德基官方優惠券專區輸入代碼點餐。"
     },
     {
@@ -2191,7 +2168,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "GoodLife 粉絲團派對組，截止 2026-12-31",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「16869」。\n2. 前往肯德基官方優惠券專區輸入代碼點餐。"
     },
     {
@@ -2215,7 +2192,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "特賣會情報派對組，截止 2026-12-31",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「16959」。\n2. 前往肯德基官方優惠券專區輸入代碼點餐。"
     },
     {
@@ -2239,7 +2216,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "特賣會情報派對組，截止 2026-12-31",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「16960」。\n2. 前往肯德基官方優惠券專區輸入代碼點餐。"
     },
     {
@@ -2263,7 +2240,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "特賣會情報派對組，截止 2026-12-31",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「16961」。\n2. 前往肯德基官方優惠券專區輸入代碼點餐。"
     },
     {
@@ -2287,7 +2264,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "特賣會情報派對組，截止 2026-12-31",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「16962」。\n2. 前往肯德基官方優惠券專區輸入代碼點餐。"
     },
     {
@@ -2311,7 +2288,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "我們在地人，截止 2027-02-28",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「16874」。\n2. 前往肯德基官方優惠券專區輸入代碼點餐。"
     },
     {
@@ -2335,7 +2312,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "foodpanda 專區，截止 2027-03-31",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「16791」。\n2. 前往肯德基官方優惠券專區輸入代碼點餐。"
     },
     {
@@ -2359,7 +2336,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "foodpanda 專區，截止 2027-03-31",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「16792」。\n2. 前往肯德基官方優惠券專區輸入代碼點餐。"
     },
     {
@@ -2383,7 +2360,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "foodpanda 專區，截止 2027-03-31",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「16793」。\n2. 前往肯德基官方優惠券專區輸入代碼點餐。"
     },
     {
@@ -2407,7 +2384,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "GoodLife 粉絲團，截止 2027-04-30",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「27380」。\n2. 前往肯德基官方優惠券專區輸入代碼點餐。"
     },
     {
@@ -2431,7 +2408,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "GoodLife 粉絲團，截止 2027-04-30",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「27383」。\n2. 前往肯德基官方優惠券專區輸入代碼點餐。"
     },
     {
@@ -2455,7 +2432,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "GoodLife 粉絲團，截止 2027-04-30",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「27401」。\n2. 前往肯德基官方優惠券專區輸入代碼點餐。"
     },
     {
@@ -2479,7 +2456,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "GoodLife 粉絲團，截止 2027-04-30",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「27402」。\n2. 前往肯德基官方優惠券專區輸入代碼點餐。"
     },
     {
@@ -2503,83 +2480,8 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "GoodLife 粉絲團，截止 2027-04-30",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「27403」。\n2. 前往肯德基官方優惠券專區輸入代碼點餐。"
-    },
-    {
-      "id": "manual-gacha-re1999-tempestwitch",
-      "title": "重返未來：1999（國際／台服）兌換碼｜苦目糖果×1＋精選洞悉匣×1＋利齒子兒×10,000",
-      "category": "game_redeem",
-      "original_price": null,
-      "deal_price": "免費序號",
-      "code": "TempestWitch",
-      "url": "https://re1999.bluepoch.com/en/home/",
-      "expire_text": "期限未明（多源複核可用，建議實測）",
-      "expires_at": null,
-      "source_note": "Pocket Tactics 2026-12-25 多源核查列可用（核查日 2026-12-26；先前部分來源曾傳到期，建議遊戲內實測）。",
-      "source_platform": "重返未來：1999",
-      "pinned": false,
-      "image": null,
-      "baseline_note": "兌換碼：TempestWitch｜伺服器：GLOBAL/TW｜每帳號限領 1 次",
-      "filter_pass": "2026-12-26 多源複核可用 · 建議實測",
-      "direct_claim": false,
-      "manual_reason": "需於遊戲內設定兌換碼欄位輸入",
-      "action_type": "copy_and_open",
-      "region": "GLOBAL/TW",
-      "audience": "all",
-      "claim_limit": "每帳號限領 1 次",
-      "checked_at": "2026-12-27T06:10:00+08:00",
-      "how_to_claim": "1. 點按鈕自動複製「TempestWitch」。\n2. 開啟《重返未來：1999》左側選單 → 設定 → 帳號 → 兌換碼獎勵輸入。"
-    },
-    {
-      "id": "manual-gacha-re1999-codeofchivalry",
-      "title": "重返未來：1999（國際／台服）兌換碼｜微塵×20,000＋洞悉禮包×2 等虛寶",
-      "category": "game_redeem",
-      "original_price": null,
-      "deal_price": "免費序號",
-      "code": "CodeofChivalry",
-      "url": "https://re1999.bluepoch.com/en/home/",
-      "expire_text": "期限未明（多源複核可用，建議實測）",
-      "expires_at": null,
-      "source_note": "Pocket Tactics 2026-12-25 多源核查列可用（核查日 2026-12-26；先前部分來源曾傳到期，建議遊戲內實測）。",
-      "source_platform": "重返未來：1999",
-      "pinned": false,
-      "image": null,
-      "baseline_note": "兌換碼：CodeofChivalry｜伺服器：GLOBAL/TW｜每帳號限領 1 次",
-      "filter_pass": "2026-12-26 多源複核可用 · 建議實測",
-      "direct_claim": false,
-      "manual_reason": "需於遊戲內設定兌換碼欄位輸入",
-      "action_type": "copy_and_open",
-      "region": "GLOBAL/TW",
-      "audience": "all",
-      "claim_limit": "每帳號限領 1 次",
-      "checked_at": "2026-12-27T06:10:00+08:00",
-      "how_to_claim": "1. 點按鈕自動複製「CodeofChivalry」。\n2. 開啟《重返未來：1999》左側選單 → 設定 → 帳號 → 兌換碼獎勵輸入。"
-    },
-    {
-      "id": "manual-gacha-re1999-1217carnivalunveiled",
-      "title": "重返未來：1999（國際／台服）兌換碼｜純雨滴×30＋荒原貝殼×30 等虛寶",
-      "category": "game_redeem",
-      "original_price": null,
-      "deal_price": "免費序號",
-      "code": "1217CarnivalUnveiled",
-      "url": "https://re1999.bluepoch.com/en/home/",
-      "expire_text": "期限未明（多源複核可用，建議實測）",
-      "expires_at": null,
-      "source_note": "Pocket Tactics 2026-12-25 多源核查列可用（核查日 2026-12-26；先前部分來源曾傳到期，建議遊戲內實測）。",
-      "source_platform": "重返未來：1999",
-      "pinned": false,
-      "image": null,
-      "baseline_note": "兌換碼：1217CarnivalUnveiled｜伺服器：GLOBAL/TW｜每帳號限領 1 次",
-      "filter_pass": "2026-12-26 多源複核可用 · 建議實測",
-      "direct_claim": false,
-      "manual_reason": "需於遊戲內設定兌換碼欄位輸入",
-      "action_type": "copy_and_open",
-      "region": "GLOBAL/TW",
-      "audience": "all",
-      "claim_limit": "每帳號限領 1 次",
-      "checked_at": "2026-12-27T06:10:00+08:00",
-      "how_to_claim": "1. 點按鈕自動複製「1217CarnivalUnveiled」。\n2. 開啟《重返未來：1999》左側選單 → 設定 → 帳號 → 兌換碼獎勵輸入。"
     },
     {
       "id": "manual-gacha-gfl2-cp6c92c45n",
@@ -2602,7 +2504,7 @@
       "region": "GLOBAL (Darkwinter/HaoPlay)",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次（Darkwinter／HaoPlay 國際服）",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「CP6C92C45N」。\n2. 前往少前 2 官方兌換中心輸入 UID 與兌換碼。"
     },
     {
@@ -2626,7 +2528,7 @@
       "region": "GLOBAL (Darkwinter/HaoPlay)",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次（Darkwinter／HaoPlay 國際服）",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「2KLNQHT9SN」。\n2. 前往少前 2 官方兌換中心輸入 UID 與兌換碼。"
     },
     {
@@ -2650,7 +2552,7 @@
       "region": "GLOBAL (Darkwinter/HaoPlay)",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次（Darkwinter／HaoPlay 國際服）",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「XQ2AAE9ZFQ」。\n2. 前往少前 2 官方兌換中心輸入 UID 與兌換碼。"
     },
     {
@@ -2674,7 +2576,7 @@
       "region": "GLOBAL (Darkwinter/HaoPlay)",
       "audience": "all",
       "claim_limit": "每帳號限領 1 次（國際服常駐）",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「GFL2GIFT」。\n2. 前往少前 2 官方兌換中心輸入 UID 與兌換碼。"
     },
     {
@@ -2698,7 +2600,7 @@
       "region": "Darkwinter",
       "audience": "all",
       "claim_limit": "限 Darkwinter 國際服，每帳號 1 次（可試）",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「GFL2SPRING」。\n2. Darkwinter 玩家前往官方兌換中心輸入測試。"
     },
     {
@@ -2722,7 +2624,7 @@
       "region": "GLOBAL/TW",
       "audience": "all",
       "claim_limit": "可試未確認，每帳號限 1 次",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「ZZZ30BANGBOO」。\n2. 開啟絕區零官方兌換頁登入測試。"
     },
     {
@@ -2746,7 +2648,7 @@
       "region": "GLOBAL/TW",
       "audience": "all",
       "claim_limit": "可試未確認，每帳號限 1 次",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「ZZZSEASON3」。\n2. 開啟絕區零官方兌換頁登入測試。"
     },
     {
@@ -2771,7 +2673,7 @@
       "region": "TW",
       "audience": "new_user",
       "claim_limit": "限中信 LINE Pay 卡指定新戶，外送滿 $99 最高折 $200／生鮮滿 $300 最高折 $250 二擇一",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「psctbclp26」。\n2. foodpanda 新戶綁定中信 LINE Pay 卡結帳貼上。",
       "new_user_only": true
     },
@@ -2797,7 +2699,7 @@
       "region": "TW",
       "audience": "new_user",
       "claim_limit": "限 foodpanda 新戶首購，美食外送／生鮮擇適用優惠使用",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「foodpanda」。\n2. foodpanda 新戶首購結帳輸入代碼。",
       "new_user_only": true
     },
@@ -2823,7 +2725,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "限日本指定行程／體驗／包車／租車，最高折 NT$1,000，至 2026-12-31",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「26AWJPTOUR」。\n2. 前往 KKday 選購日本指定行程／體驗／包車／租車結帳貼上。"
     },
     {
@@ -2848,7 +2750,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "限韓國指定商品滿 NT$1,500，最高折 NT$120，至 2026-12-31",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「26KRGOJ」。\n2. 前往 KKday 選購韓國指定商品滿 NT$1,500 結帳貼上。"
     },
     {
@@ -2873,7 +2775,7 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "限每週六歐美商品滿 NT$6,000（非週日適用），至 2026-12-31",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「EADAY」。\n2. 週六於 KKday 選購歐美商品滿 NT$6,000 結帳貼上。"
     },
     {
@@ -2898,33 +2800,8 @@
       "region": "TW",
       "audience": "all",
       "claim_limit": "限每週日紐澳商品滿 NT$5,000，至 2026-12-31",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「OCDAY」。\n2. 週日於 KKday 選購紐澳商品滿 NT$5,000 結帳貼上。"
-    },
-    {
-      "id": "manual-scan-ptt-711-fri-sun-20261227",
-      "title": "7-ELEVEN 超值五六日｜指定零食飲品買一送一／第 2 件優惠（今日最後一天）",
-      "category": "eat_drink",
-      "original_price": null,
-      "deal_price": "買一送一／第 2 件優惠",
-      "code": null,
-      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798028381.A.B7E.html",
-      "expire_text": "截止：2026-12-27（今日最後一天）",
-      "expires_at": "2026-12-27",
-      "source_note": "PTT Lifeismoney 2026-12-27 核查（https://www.ptt.cc/bbs/Lifeismoney/M.1798028381.A.B7E.html）；活動期間 2026-12-25 至 2026-12-27，無需輸入代碼。",
-      "source_platform": "PTT 省錢板",
-      "pinned": false,
-      "image": null,
-      "baseline_note": "全台 7-ELEVEN 門市｜2026-12-25 至 2026-12-27 今日最後一天",
-      "filter_pass": "PTT 公開情報 2026-12-27 核查 · 無碼門市活動",
-      "direct_claim": false,
-      "manual_reason": "門市活動無須優惠碼，限指定商品且依現場庫存為準",
-      "action_type": "guide_modal",
-      "region": "TW",
-      "audience": "all",
-      "claim_limit": "全台 7-ELEVEN 門市，2026-12-25 至 2026-12-27 限量依各門市為準",
-      "checked_at": "2026-12-27T06:10:00+08:00",
-      "how_to_claim": "1. 開啟來源核對當期買一送一／第 2 件優惠品項。\n2. 至全台 7-ELEVEN 門市選購結帳（2026-12-27 今日最後一天）。"
     },
     {
       "id": "manual-gacha-endfield-zau2syxhwx5l4zh",
@@ -2948,7 +2825,7 @@
       "region": "GLOBAL/TW",
       "audience": "all",
       "claim_limit": "可試未確認，遊戲內「設定→平台與帳號→兌換碼」輸入，每帳號限 1 次",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「ZAU2SYXHWX5L4ZH」。\n2. 進入遊戲開啟「設定→平台與帳號→兌換碼」輸入領取。"
     },
     {
@@ -2973,7 +2850,7 @@
       "region": "GLOBAL/TW",
       "audience": "all",
       "claim_limit": "可試未確認（建議 PC／手機端兌換），每帳號限 1 次",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「ENDFIELDGIFT」。\n2. 進入遊戲開啟「設定→平台與帳號→兌換碼」輸入領取。"
     },
     {
@@ -2998,8 +2875,477 @@
       "region": "GLOBAL/TW",
       "audience": "all",
       "claim_limit": "可試未確認，僅限 PC 版用戶端兌換，每帳號限 1 次",
-      "checked_at": "2026-12-27T06:10:00+08:00",
+      "checked_at": "2026-12-28T06:05:00+08:00",
       "how_to_claim": "1. 點按鈕自動複製「ENDFIELD4PC」。\n2. 透過 PC 版用戶端進入遊戲開啟「設定→平台與帳號→兌換碼」輸入領取。"
+    },
+    {
+      "id": "manual-gacha-nikke-dorothy2027gift",
+      "title": "勝利女神：妮姬（國際／台服）兌換碼｜高級招募券×2＋成長支援箱 24H×1",
+      "category": "game_redeem",
+      "original_price": null,
+      "deal_price": "免費序號",
+      "code": "DOROTHY2027GIFT",
+      "url": "https://www.blablalink.com/cdk",
+      "expire_text": "截止：2027-01-27",
+      "expires_at": "2027-01-27",
+      "source_note": "2026-12-27 年末特別生放送釋出，Prydwen／nikke-synergy／巴哈 snA=23814（2026-12-28 核查）確認已生效，效期至 2027-01-27 23:59 (UTC+9)。",
+      "source_platform": "妮姬官方",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "兌換碼：DOROTHY2027GIFT｜伺服器：GLOBAL/TW｜每帳號限 1 次，截止 2027-01-27",
+      "filter_pass": "官方兌換頁直達 · 多源確認已生效（2026-12-28）",
+      "direct_claim": true,
+      "action_type": "copy_and_open",
+      "region": "GLOBAL/TW",
+      "audience": "all",
+      "claim_limit": "每帳號限領 1 次，截止 2027-01-27 23:59 (UTC+9)",
+      "checked_at": "2026-12-28T06:05:00+08:00",
+      "how_to_claim": "1. 點按鈕自動複製「DOROTHY2027GIFT」。\n2. 開啟 Blablalink 官方兌換頁或遊戲內「公告→CD-KEY 兌換專區」輸入領取。"
+    },
+    {
+      "id": "manual-gacha-nikke-matis2027gift",
+      "title": "勝利女神：妮姬（國際／台服）兌換碼｜高級招募券×2＋技能書寶箱×2",
+      "category": "game_redeem",
+      "original_price": null,
+      "deal_price": "免費序號",
+      "code": "MATIS2027GIFT",
+      "url": "https://www.blablalink.com/cdk",
+      "expire_text": "截止：2027-01-27",
+      "expires_at": "2027-01-27",
+      "source_note": "2026-12-27 年末特別生放送釋出，Prydwen／nikke-synergy／巴哈 snA=23814（2026-12-28 核查）確認已生效，效期至 2027-01-27 23:59 (UTC+9)。",
+      "source_platform": "妮姬官方",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "兌換碼：MATIS2027GIFT｜伺服器：GLOBAL/TW｜每帳號限 1 次，截止 2027-01-27",
+      "filter_pass": "官方兌換頁直達 · 多源確認已生效（2026-12-28）",
+      "direct_claim": true,
+      "action_type": "copy_and_open",
+      "region": "GLOBAL/TW",
+      "audience": "all",
+      "claim_limit": "每帳號限領 1 次，截止 2027-01-27 23:59 (UTC+9)",
+      "checked_at": "2026-12-28T06:05:00+08:00",
+      "how_to_claim": "1. 點按鈕自動複製「MATIS2027GIFT」。\n2. 開啟 Blablalink 官方兌換頁或遊戲內「公告→CD-KEY 兌換專區」輸入領取。"
+    },
+    {
+      "id": "manual-gacha-nikke-eden2027gift",
+      "title": "勝利女神：妮姬（國際／台服）兌換碼｜高級招募券×2＋高階重裝模組×50",
+      "category": "game_redeem",
+      "original_price": null,
+      "deal_price": "免費序號",
+      "code": "EDEN2027GIFT",
+      "url": "https://www.blablalink.com/cdk",
+      "expire_text": "截止：2027-01-27",
+      "expires_at": "2027-01-27",
+      "source_note": "2026-12-27 年末特別生放送釋出，Prydwen／nikke-synergy／巴哈 snA=23814（2026-12-28 核查）確認已生效，效期至 2027-01-27 23:59 (UTC+9)。",
+      "source_platform": "妮姬官方",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "兌換碼：EDEN2027GIFT｜伺服器：GLOBAL/TW｜每帳號限 1 次，截止 2027-01-27",
+      "filter_pass": "官方兌換頁直達 · 多源確認已生效（2026-12-28）",
+      "direct_claim": true,
+      "action_type": "copy_and_open",
+      "region": "GLOBAL/TW",
+      "audience": "all",
+      "claim_limit": "每帳號限領 1 次，截止 2027-01-27 23:59 (UTC+9)",
+      "checked_at": "2026-12-28T06:05:00+08:00",
+      "how_to_claim": "1. 點按鈕自動複製「EDEN2027GIFT」。\n2. 開啟 Blablalink 官方兌換頁或遊戲內「公告→CD-KEY 兌換專區」輸入領取。"
+    },
+    {
+      "id": "manual-gacha-nikke-counters2027gift",
+      "title": "勝利女神：妮姬（國際／台服）兌換碼｜高級招募券×2＋爆裂技能書寶箱×2",
+      "category": "game_redeem",
+      "original_price": null,
+      "deal_price": "免費序號",
+      "code": "COUNTERS2027GIFT",
+      "url": "https://www.blablalink.com/cdk",
+      "expire_text": "截止：2027-01-27",
+      "expires_at": "2027-01-27",
+      "source_note": "2026-12-27 年末特別生放送釋出，Prydwen／nikke-synergy／巴哈 snA=23814（2026-12-28 核查）確認已生效，效期至 2027-01-27 23:59 (UTC+9)。",
+      "source_platform": "妮姬官方",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "兌換碼：COUNTERS2027GIFT｜伺服器：GLOBAL/TW｜每帳號限 1 次，截止 2027-01-27",
+      "filter_pass": "官方兌換頁直達 · 多源確認已生效（2026-12-28）",
+      "direct_claim": true,
+      "action_type": "copy_and_open",
+      "region": "GLOBAL/TW",
+      "audience": "all",
+      "claim_limit": "每帳號限領 1 次，截止 2027-01-27 23:59 (UTC+9)",
+      "checked_at": "2026-12-28T06:05:00+08:00",
+      "how_to_claim": "1. 點按鈕自動複製「COUNTERS2027GIFT」。\n2. 開啟 Blablalink 官方兌換頁或遊戲內「公告→CD-KEY 兌換專區」輸入領取。"
+    },
+    {
+      "id": "manual-gacha-nikke-goddess2027gift",
+      "title": "勝利女神：妮姬（國際／台服）兌換碼｜高級招募券×2＋代碼手冊自選箱×20",
+      "category": "game_redeem",
+      "original_price": null,
+      "deal_price": "免費序號",
+      "code": "GODDESS2027GIFT",
+      "url": "https://www.blablalink.com/cdk",
+      "expire_text": "截止：2027-01-27",
+      "expires_at": "2027-01-27",
+      "source_note": "2026-12-27 年末特別生放送釋出（另含一日指揮權×3），Prydwen／nikke-synergy／巴哈 snA=23814（2026-12-28 核查）確認已生效，效期至 2027-01-27 23:59 (UTC+9)。",
+      "source_platform": "妮姬官方",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "兌換碼：GODDESS2027GIFT｜伺服器：GLOBAL/TW｜每帳號限 1 次，截止 2027-01-27",
+      "filter_pass": "官方兌換頁直達 · 多源確認已生效（2026-12-28）",
+      "direct_claim": true,
+      "action_type": "copy_and_open",
+      "region": "GLOBAL/TW",
+      "audience": "all",
+      "claim_limit": "每帳號限領 1 次，截止 2027-01-27 23:59 (UTC+9)",
+      "checked_at": "2026-12-28T06:05:00+08:00",
+      "how_to_claim": "1. 點按鈕自動複製「GODDESS2027GIFT」。\n2. 開啟 Blablalink 官方兌換頁或遊戲內「公告→CD-KEY 兌換專區」輸入領取。"
+    },
+    {
+      "id": "manual-scan-kkday-bsday",
+      "title": "KKday（每週二限定）｜釜山商品滿 NT$2,200 享 96 折",
+      "category": "coupon",
+      "original_price": null,
+      "deal_price": "滿 2,200 享 96 折",
+      "code": "BSDAY",
+      "url": "https://www.kkday.com/zh-tw",
+      "expire_text": "截止：2026-12-31（限每週二）",
+      "expires_at": "2026-12-31",
+      "source_note": "kb56 KKday 優惠碼表 2026-12-28 核查（https://kb56.tw/kkday-coupon/）；限每週二釜山指定商品滿 NT$2,200。",
+      "source_platform": "KKday",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "優惠碼：BSDAY｜限每週二釜山商品滿 NT$2,200，截止 2026-12-31",
+      "filter_pass": "kb56 2026-12-28 核查 · 標明指定週二",
+      "direct_claim": false,
+      "manual_reason": "需於對應 App／結帳頁輸入代碼或現場領取",
+      "action_type": "copy_and_open",
+      "region": "TW",
+      "audience": "all",
+      "claim_limit": "限每週二釜山商品滿 NT$2,200，至 2026-12-31",
+      "checked_at": "2026-12-28T06:05:00+08:00",
+      "how_to_claim": "1. 點按鈕自動複製「BSDAY」。\n2. 週二於 KKday 選購釜山商品滿 NT$2,200 結帳貼上。"
+    },
+    {
+      "id": "manual-scan-kkday-seaday",
+      "title": "KKday（每週三限定）｜東南亞商品滿 NT$1,700 享 93 折",
+      "category": "coupon",
+      "original_price": null,
+      "deal_price": "滿 1,700 享 93 折",
+      "code": "SEADAY",
+      "url": "https://www.kkday.com/zh-tw",
+      "expire_text": "截止：2026-12-31（限每週三）",
+      "expires_at": "2026-12-31",
+      "source_note": "kb56 KKday 優惠碼表 2026-12-28 核查（https://kb56.tw/kkday-coupon/）；限每週三東南亞指定商品滿 NT$1,700。",
+      "source_platform": "KKday",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "優惠碼：SEADAY｜限每週三東南亞商品滿 NT$1,700，截止 2026-12-31",
+      "filter_pass": "kb56 2026-12-28 核查 · 標明指定週三",
+      "direct_claim": false,
+      "manual_reason": "需於對應 App／結帳頁輸入代碼或現場領取",
+      "action_type": "copy_and_open",
+      "region": "TW",
+      "audience": "all",
+      "claim_limit": "限每週三東南亞商品滿 NT$1,700，至 2026-12-31",
+      "checked_at": "2026-12-28T06:05:00+08:00",
+      "how_to_claim": "1. 點按鈕自動複製「SEADAY」。\n2. 週三於 KKday 選購東南亞商品滿 NT$1,700 結帳貼上。"
+    },
+    {
+      "id": "manual-scan-kkday-jpday",
+      "title": "KKday（每週四限定）｜日本商品滿 NT$1,000 享 94 折",
+      "category": "coupon",
+      "original_price": null,
+      "deal_price": "滿 1,000 享 94 折",
+      "code": "JPDAY",
+      "url": "https://www.kkday.com/zh-tw",
+      "expire_text": "截止：2026-12-31（限每週四）",
+      "expires_at": "2026-12-31",
+      "source_note": "kb56 KKday 優惠碼表 2026-12-28 核查（https://kb56.tw/kkday-coupon/）；限每週四日本指定商品滿 NT$1,000。",
+      "source_platform": "KKday",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "優惠碼：JPDAY｜限每週四日本商品滿 NT$1,000，截止 2026-12-31",
+      "filter_pass": "kb56 2026-12-28 核查 · 標明指定週四",
+      "direct_claim": false,
+      "manual_reason": "需於對應 App／結帳頁輸入代碼或現場領取",
+      "action_type": "copy_and_open",
+      "region": "TW",
+      "audience": "all",
+      "claim_limit": "限每週四日本商品滿 NT$1,000，至 2026-12-31",
+      "checked_at": "2026-12-28T06:05:00+08:00",
+      "how_to_claim": "1. 點按鈕自動複製「JPDAY」。\n2. 週四於 KKday 選購日本商品滿 NT$1,000 結帳貼上。"
+    },
+    {
+      "id": "manual-scan-kkday-selday",
+      "title": "KKday（每週四限定）｜首爾商品滿 NT$2,500 享 93 折",
+      "category": "coupon",
+      "original_price": null,
+      "deal_price": "滿 2,500 享 93 折",
+      "code": "SELDAY",
+      "url": "https://www.kkday.com/zh-tw",
+      "expire_text": "截止：2026-12-31（限每週四）",
+      "expires_at": "2026-12-31",
+      "source_note": "kb56 KKday 優惠碼表 2026-12-28 核查（https://kb56.tw/kkday-coupon/）；限每週四首爾指定商品滿 NT$2,500。",
+      "source_platform": "KKday",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "優惠碼：SELDAY｜限每週四首爾商品滿 NT$2,500，截止 2026-12-31",
+      "filter_pass": "kb56 2026-12-28 核查 · 標明指定週四",
+      "direct_claim": false,
+      "manual_reason": "需於對應 App／結帳頁輸入代碼或現場領取",
+      "action_type": "copy_and_open",
+      "region": "TW",
+      "audience": "all",
+      "claim_limit": "限每週四首爾商品滿 NT$2,500，至 2026-12-31",
+      "checked_at": "2026-12-28T06:05:00+08:00",
+      "how_to_claim": "1. 點按鈕自動複製「SELDAY」。\n2. 週四於 KKday 選購首爾商品滿 NT$2,500 結帳貼上。"
+    },
+    {
+      "id": "manual-scan-kkday-naflash85",
+      "title": "KKday｜北美指定商品滿 NT$10,000 享 85 折（最高折 NT$1,550）",
+      "category": "coupon",
+      "original_price": null,
+      "deal_price": "滿 10,000 享 85 折",
+      "code": "NAFLASH85",
+      "url": "https://www.kkday.com/zh-tw",
+      "expire_text": "截止：2026-12-31",
+      "expires_at": "2026-12-31",
+      "source_note": "timtingtravel／verifiedpromoday 2026-12-28 核查；限台灣會員，訂購至 2026-12-31、出發至 2027-04-30。",
+      "source_platform": "KKday",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "優惠碼：NAFLASH85｜北美商品滿 NT$10,000 享 85 折，最高折 NT$1,550",
+      "filter_pass": "多源 2026-12-28 核查 · 非競品推薦碼",
+      "direct_claim": false,
+      "manual_reason": "需於對應 App／結帳頁輸入代碼或現場領取",
+      "action_type": "copy_and_open",
+      "region": "TW",
+      "audience": "all",
+      "claim_limit": "限台灣會員北美指定商品，訂購至 2026-12-31（出發至 2027-04-30）",
+      "checked_at": "2026-12-28T06:05:00+08:00",
+      "how_to_claim": "1. 點按鈕自動複製「NAFLASH85」。\n2. 於 KKday 選購北美指定商品滿 NT$10,000 結帳貼上。"
+    },
+    {
+      "id": "manual-scan-kkday-esunhs2612",
+      "title": "KKday × 玉山國旅卡｜高鐵假期滿 NT$8,000 現折 NT$1,600",
+      "category": "coupon",
+      "original_price": null,
+      "deal_price": "滿 8,000 折 1,600",
+      "code": "ESUNHS2612",
+      "url": "https://www.kkday.com/zh-tw",
+      "expire_text": "截止：2026-12-31",
+      "expires_at": "2026-12-31",
+      "source_note": "kb56（https://kb56.tw/kkday-coupon/）＋travelruru 2026-12-28 核查；須以玉山國旅卡全額結帳，出發期限至 2027-07-31。",
+      "source_platform": "KKday",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "優惠碼：ESUNHS2612｜限玉山國旅卡卡友高鐵假期滿 NT$8,000 折 NT$1,600",
+      "filter_pass": "kb56 2026-12-28 核查 · 標明卡友限定",
+      "direct_claim": false,
+      "manual_reason": "需於對應 App／結帳頁輸入代碼並以玉山國旅卡付款",
+      "action_type": "copy_and_open",
+      "region": "TW",
+      "audience": "cardholder",
+      "claim_limit": "限玉山國旅卡全額結帳，訂購至 2026-12-31（出發至 2027-07-31）",
+      "checked_at": "2026-12-28T06:05:00+08:00",
+      "how_to_claim": "1. 點按鈕自動複製「ESUNHS2612」。\n2. 於 KKday 選購高鐵假期滿 NT$8,000 並以玉山國旅卡結帳貼上。"
+    },
+    {
+      "id": "manual-scan-kkday-esundchot2612",
+      "title": "KKday × 玉山國旅卡｜台日韓指定飯店享 85 折（最高折 NT$600）",
+      "category": "coupon",
+      "original_price": null,
+      "deal_price": "85 折最高折 $600",
+      "code": "ESUNDCHOT2612",
+      "url": "https://www.esunbank.com/zh-tw/personal/credit-card/discount/shopinfo?sno=202506000010",
+      "expire_text": "截止：2026-12-31",
+      "expires_at": "2026-12-31",
+      "source_note": "玉山銀行官網／travelruru／averylives 2026-12-28 核查；須透過玉山國旅卡專屬活動頁預訂台日韓飯店並以該卡付款。",
+      "source_platform": "KKday",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "優惠碼：ESUNDCHOT2612｜限玉山國旅卡專屬活動頁台日韓飯店 85 折最高折 NT$600",
+      "filter_pass": "銀行多源 2026-12-28 核查 · 標明卡友與專屬活動頁",
+      "direct_claim": false,
+      "manual_reason": "需透過玉山國旅卡專屬活動頁進入並以該卡付款",
+      "action_type": "copy_and_open",
+      "region": "TW",
+      "audience": "cardholder",
+      "claim_limit": "限玉山國旅卡卡友透過活動頁預訂台日韓飯店，最高折 NT$600，至 2026-12-31",
+      "checked_at": "2026-12-28T06:05:00+08:00",
+      "how_to_claim": "1. 點按鈕自動複製「ESUNDCHOT2612」。\n2. 透過玉山國旅卡活動頁預訂台日韓飯店，結帳選擇玉山國旅卡付款貼上。"
+    },
+    {
+      "id": "manual-scan-kkday-26eunatp85off",
+      "title": "KKday｜歐美五大樂園門票 85 折（迪士尼／環球影城無低消限量）",
+      "category": "coupon",
+      "original_price": null,
+      "deal_price": "85 折無低消",
+      "code": "26EUNATP85OFF",
+      "url": "https://www.kkday.com/zh-tw",
+      "expire_text": "截止：2026-12-31",
+      "expires_at": "2026-12-31",
+      "source_note": "yucts／verifiedpromoday 2026-12-28 核查；適用加州／巴黎／奧蘭多迪士尼及好萊塢／奧蘭多環球影城指定門票，無低消限量。",
+      "source_platform": "KKday",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "優惠碼：26EUNATP85OFF｜歐美五大樂園指定門票 85 折，無低消限量",
+      "filter_pass": "多源 2026-12-28 核查 · 非競品推薦碼",
+      "direct_claim": false,
+      "manual_reason": "需於對應 App／結帳頁輸入代碼或現場領取",
+      "action_type": "copy_and_open",
+      "region": "TW",
+      "audience": "all",
+      "claim_limit": "歐美五大樂園指定門票限量兌換，至 2026-12-31",
+      "checked_at": "2026-12-28T06:05:00+08:00",
+      "how_to_claim": "1. 點按鈕自動複製「26EUNATP85OFF」。\n2. 於 KKday 選購歐美指定迪士尼／環球影城門票結帳貼上。"
+    },
+    {
+      "id": "manual-scan-kkday-fubonbaseball",
+      "title": "KKday × 富邦悍將勇士聯名卡｜大魯閣棒壘球單人方案（代幣 7 枚）買一送一",
+      "category": "coupon",
+      "original_price": null,
+      "deal_price": "買一送一",
+      "code": "FUBONBASEBALL",
+      "url": "https://www.kkday.com/zh-tw",
+      "expire_text": "截止：2026-12-31",
+      "expires_at": "2026-12-31",
+      "source_note": "台北富邦銀行官網與 KKday 活動頁 2026-12-28 核查（非高鐵租車）；限富邦悍將勇士聯名卡購買大魯閣「棒壘球單人方案｜代幣 7 枚」。",
+      "source_platform": "KKday",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "優惠碼：FUBONBASEBALL｜限富邦悍將勇士聯名卡，每會員限 2 次，名額有限",
+      "filter_pass": "銀行＋官方頁 2026-12-28 核查 · 標明卡友限定",
+      "direct_claim": false,
+      "manual_reason": "需於對應結帳頁輸入代碼並以富邦悍將勇士聯名卡付款",
+      "action_type": "copy_and_open",
+      "region": "TW",
+      "audience": "cardholder",
+      "claim_limit": "限富邦悍將勇士聯名卡，每會員限用 2 次，名額有限，至 2026-12-31",
+      "checked_at": "2026-12-28T06:05:00+08:00",
+      "how_to_claim": "1. 點按鈕自動複製「FUBONBASEBALL」。\n2. 於 KKday 選購大魯閣棒壘球單人方案（代幣 7 枚）並以富邦聯名卡結帳貼上。"
+    },
+    {
+      "id": "manual-scan-kfc-16757",
+      "title": "肯德基 KFC｜咔啦脆雞×1＋咔啦雞腿堡×1＋原味蛋撻×1＋可樂（小）×1 NT$156",
+      "category": "fastfood",
+      "original_price": null,
+      "deal_price": "NT$156",
+      "code": "16757",
+      "url": "https://www.kfcclub.com.tw/Coupon",
+      "expire_text": "截止：2027-02-28",
+      "expires_at": "2027-02-28",
+      "source_note": "callingtaiwan.com.tw/kfc-coupon/ 2026-12-28 實查核對（特賣會情報粉絲團方案）。",
+      "source_platform": "肯德基",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "優惠碼：16757｜咔啦脆雞×1＋咔啦雞腿堡×1＋原味蛋撻×1＋小可樂×1 NT$156",
+      "filter_pass": "callingtaiwan 2026-12-28 核查 · 官方優惠券頁直達",
+      "direct_claim": true,
+      "action_type": "copy_and_open",
+      "region": "TW",
+      "audience": "all",
+      "claim_limit": "截止 2027-02-28（依門市供應與官方系統為準）",
+      "checked_at": "2026-12-28T06:05:00+08:00",
+      "how_to_claim": "1. 點按鈕自動複製「16757」。\n2. 開啟肯德基官方優惠券頁輸入代碼點餐。"
+    },
+    {
+      "id": "manual-scan-iherb-drb7q4",
+      "title": "iHerb｜Doctor's Best 指定品牌享 7 折（30% OFF）",
+      "category": "coupon",
+      "original_price": null,
+      "deal_price": "指定品牌 7 折",
+      "code": "DRB7Q4",
+      "url": "https://tw.iherb.com/",
+      "expire_text": "截止：2027-01-01",
+      "expires_at": "2027-01-01",
+      "source_note": "lifegoods／pixnet／sharonisthinking 2026-12-28 核查；限 Doctor's Best 品牌指定商品，不可與其他促銷碼疊加。",
+      "source_platform": "iHerb",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "優惠碼：DRB7Q4｜Doctor's Best 品牌 7 折，截止 2027-01-01",
+      "filter_pass": "多源 2026-12-28 核查 · 非推薦碼",
+      "direct_claim": false,
+      "manual_reason": "需於 iHerb 結帳頁手動輸入品牌折扣碼",
+      "action_type": "copy_and_open",
+      "region": "TW",
+      "audience": "all",
+      "claim_limit": "限 Doctor's Best 品牌指定商品，每筆限用 1 組折扣碼，至 2027-01-01",
+      "checked_at": "2026-12-28T06:05:00+08:00",
+      "how_to_claim": "1. 點按鈕自動複製「DRB7Q4」。\n2. 前往 iHerb 選購 Doctor's Best 商品於購物車貼上。"
+    },
+    {
+      "id": "manual-scan-iherb-solaray7",
+      "title": "iHerb｜Solaray 指定品牌享 7 折（30% OFF）",
+      "category": "coupon",
+      "original_price": null,
+      "deal_price": "指定品牌 7 折",
+      "code": "SOLARAY7",
+      "url": "https://tw.iherb.com/",
+      "expire_text": "截止：2027-01-31",
+      "expires_at": "2027-01-31",
+      "source_note": "lifegoods／pixnet／sharonisthinking 2026-12-28 核查；限 Solaray 品牌指定商品，不可與其他促銷碼疊加。",
+      "source_platform": "iHerb",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "優惠碼：SOLARAY7｜Solaray 品牌 7 折，截止 2027-01-31",
+      "filter_pass": "多源 2026-12-28 核查 · 非推薦碼",
+      "direct_claim": false,
+      "manual_reason": "需於 iHerb 結帳頁手動輸入品牌折扣碼",
+      "action_type": "copy_and_open",
+      "region": "TW",
+      "audience": "all",
+      "claim_limit": "限 Solaray 品牌指定商品，每筆限用 1 組折扣碼，至 2027-01-31",
+      "checked_at": "2026-12-28T06:05:00+08:00",
+      "how_to_claim": "1. 點按鈕自動複製「SOLARAY7」。\n2. 前往 iHerb 選購 Solaray 商品於購物車貼上。"
+    },
+    {
+      "id": "manual-scan-ph-wreath-429-20261228",
+      "title": "必勝客 Pizza Hut｜聖誕花圈嫩雞芝心比薩單點 5 折 NT$429（今日最後一天限量）",
+      "category": "fastfood",
+      "original_price": "NT$849",
+      "deal_price": "NT$429",
+      "code": null,
+      "url": "https://www.pizzahut.com.tw/",
+      "expire_text": "截止：2026-12-28（限量售完為止）",
+      "expires_at": "2026-12-28",
+      "source_note": "NOWnews／食力 foodnext／yam 新聞 2026-12-28 核查；原價 NT$849 單點 5 折 NT$429，限時限量售完為止。",
+      "source_platform": "必勝客",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "無碼活動｜聖誕花圈嫩雞芝心比薩 NT$429（原價 NT$849），2026-12-28 最後一天限量",
+      "filter_pass": "新聞多源 2026-12-28 核查 · 無碼限量活動",
+      "direct_claim": false,
+      "manual_reason": "官網／門市無碼限定活動，數量有限售完為止",
+      "action_type": "guide_modal",
+      "region": "TW",
+      "audience": "all",
+      "claim_limit": "限量售完為止，至 2026-12-28",
+      "checked_at": "2026-12-28T06:05:00+08:00",
+      "how_to_claim": "1. 開啟必勝客官網或洽門市確認是否仍有聖誕花圈比薩庫存。\n2. 單點優惠價 NT$429（無須優惠碼，售完為止）。"
+    },
+    {
+      "id": "manual-scan-ptt-ph-pepsi-20261231",
+      "title": "必勝客 × PK 雙饗卡｜門市兌換隨饗券免費送百事可樂 1.25L（一會員限 1 次）",
+      "category": "fastfood",
+      "original_price": null,
+      "deal_price": "免費送 1.25L 可樂",
+      "code": null,
+      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798354876.A.800.html",
+      "expire_text": "截止：2026-12-31",
+      "expires_at": "2026-12-31",
+      "source_note": "PTT Lifeismoney 2026-12-28 核查（https://www.ptt.cc/bbs/Lifeismoney/M.1798354876.A.800.html）；限外帶兌換必勝客隨饗券時於櫃台出示 PK APP 優惠券匣 QR 碼，不含歡樂吧餐券。",
+      "source_platform": "PTT 省錢板",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "無碼活動｜PK 雙饗卡會員一帳號限 1 次，門市 QR 碼兌換，截止 2026-12-31",
+      "filter_pass": "PTT 公開情報 2026-12-28 核查 · 無碼門市 QR 碼活動",
+      "direct_claim": false,
+      "manual_reason": "需開啟 PK 雙饗卡 APP 優惠券匣出示 QR 碼並搭配必勝客隨饗券外帶兌換",
+      "action_type": "guide_modal",
+      "region": "TW",
+      "audience": "all",
+      "claim_limit": "每會員限 1 次，限外帶隨饗券門市取餐同時使用（不含歡樂吧），至 2026-12-31",
+      "checked_at": "2026-12-28T06:05:00+08:00",
+      "how_to_claim": "1. 開啟 PK 雙饗卡 APP → 左下優惠券匣確認券面。\n2. 門市外帶兌換必勝客隨饗券取餐時出示 QR 碼給櫃台（一會員限 1 次，截止 2026-12-31）。"
     }
   ]
 }

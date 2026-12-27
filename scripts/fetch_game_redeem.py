@@ -189,6 +189,9 @@ def _fetch_hoyo_game(cfg: dict, checked_at: str) -> list[dict]:
         if code == "TSARITSASCALLTOARMS":
             expires_at = "2027-01-15"
             expire_text = "截止：2027-01-15"
+        elif code == "PJ2KEBRAYSRM":
+            expires_at = "2026-12-29"
+            expire_text = "截止：2026-12-29"
         elif code in ("RETURN2ZZZ", "ZZZ34SUNBRINGER"):
             claim_limit = "每帳號限領 1 次（二選一互斥）"
             extra_note = "｜⚠️ 與 RETURN2ZZZ／ZZZ34SUNBRINGER 二選一互斥"

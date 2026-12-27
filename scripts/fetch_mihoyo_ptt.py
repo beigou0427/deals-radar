@@ -135,6 +135,9 @@ KNOWN_EXPIRED_CODES: dict[str, str] = {
     "ROSCAELIFER0617": "2026-12-27",
     "ENDLESSHORN": "2026-12-27",
     "ECHOSTONE": "2026-12-27",
+    "TEMPESTWITCH": "2026-12-28",
+    "CODEOFCHIVALRY": "2026-12-28",
+    "1217CARNIVALUNVEILED": "2026-12-28",
 }
 
 TITLE_KEYWORDS = ("兌換碼", "序號", "前瞻", "原石", "星瓊", "菲林", "直播")
