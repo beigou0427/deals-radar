@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T09:10:54+08:00",
+  "updated_at": "2026-12-27T16:10:59+08:00",
   "source": "Travelpayouts / Aviasales Data API (cached reference prices)",
   "currency": "TWD",
   "trip_type": "round_trip",
@@ -85,8 +85,8 @@
       "days_collected": 13,
       "stats_ready": false,
       "tracking_status": "追蹤中",
-      "latest_price_twd": 7121,
-      "latest_departure_at": "2027-03-15T13:45:00+08:00",
+      "latest_price_twd": 7212,
+      "latest_departure_at": "2027-02-28T21:20:00+08:00",
       "latest_airline": "SL",
       "latest_transfers": 0
     },
@@ -99,8 +99,8 @@
       "days_collected": 12,
       "stats_ready": false,
       "tracking_status": "追蹤中",
-      "latest_price_twd": 5995,
-      "latest_departure_at": "2027-03-05T19:00:00+08:00",
+      "latest_price_twd": 6429,
+      "latest_departure_at": "2027-03-22T19:00:00+08:00",
       "latest_airline": "VJ",
       "latest_transfers": 0
     },
