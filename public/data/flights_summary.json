@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T00:00:39+08:00",
+  "updated_at": "2026-12-27T09:10:54+08:00",
   "source": "Travelpayouts / Aviasales Data API (cached reference prices)",
   "currency": "TWD",
   "trip_type": "round_trip",
@@ -43,9 +43,9 @@
       "days_collected": 12,
       "stats_ready": false,
       "tracking_status": "追蹤中",
-      "latest_price_twd": 4587,
-      "latest_departure_at": "2027-01-10T09:45:00+08:00",
-      "latest_airline": "MM",
+      "latest_price_twd": 4671,
+      "latest_departure_at": "2027-01-05T14:45:00+08:00",
+      "latest_airline": "VZ",
       "latest_transfers": 0
     },
     {
