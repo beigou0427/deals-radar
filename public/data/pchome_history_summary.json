@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T17:26:44+08:00",
+  "updated_at": "2026-12-29T04:38:35+08:00",
   "source": "PChome 24h 公開搜尋 API v4.3",
   "rules": {
     "recent_drop": "累計 >= 2 筆且較前次觀測跌 >= 30%",
@@ -10,136 +10,136 @@
   "tracked_items": 11,
   "items": {
     "price-compare-airpods-pro": {
-      "days": 6,
-      "samples": 20,
+      "days": 7,
+      "samples": 21,
       "current_price": 6599,
       "prev_price": 6599,
       "min_price": 6599,
-      "avg_7d": null,
+      "avg_7d": 6599,
       "min_30d": null,
       "radar_badge": null,
-      "radar_status": "PChome 歷史追蹤中（第 6/7 天・已收 20 筆）",
-      "checked_at": "2026-12-28T17:26:44+08:00"
+      "radar_status": "PChome 7日均價 NT$6,599（追蹤第 7/30 天）",
+      "checked_at": "2026-12-29T04:38:35+08:00"
     },
     "price-compare-switch-2": {
-      "days": 6,
-      "samples": 20,
+      "days": 7,
+      "samples": 21,
       "current_price": 15580,
       "prev_price": 15580,
       "min_price": 15380,
-      "avg_7d": null,
+      "avg_7d": 15494,
       "min_30d": null,
       "radar_badge": null,
-      "radar_status": "PChome 歷史追蹤中（第 6/7 天・已收 20 筆）",
-      "checked_at": "2026-12-28T17:26:44+08:00"
+      "radar_status": "PChome 7日均價 NT$15,494（追蹤第 7/30 天）",
+      "checked_at": "2026-12-29T04:38:35+08:00"
     },
     "price-compare-ps5-controller": {
-      "days": 6,
-      "samples": 20,
+      "days": 7,
+      "samples": 21,
       "current_price": 2380,
       "prev_price": 2380,
       "min_price": 2380,
-      "avg_7d": null,
+      "avg_7d": 2380,
       "min_30d": null,
       "radar_badge": null,
-      "radar_status": "PChome 歷史追蹤中（第 6/7 天・已收 20 筆）",
-      "checked_at": "2026-12-28T17:26:44+08:00"
+      "radar_status": "PChome 7日均價 NT$2,380（追蹤第 7/30 天）",
+      "checked_at": "2026-12-29T04:38:35+08:00"
     },
     "price-compare-apple-watch": {
-      "days": 6,
-      "samples": 22,
+      "days": 7,
+      "samples": 23,
       "current_price": 8277,
-      "prev_price": 7347,
+      "prev_price": 8277,
       "min_price": 7347,
-      "avg_7d": null,
+      "avg_7d": 7480,
       "min_30d": null,
       "radar_badge": null,
-      "radar_status": "PChome 歷史追蹤中（第 6/7 天・已收 22 筆）",
-      "checked_at": "2026-12-28T17:26:44+08:00"
+      "radar_status": "PChome 7日均價 NT$7,480（追蹤第 7/30 天）",
+      "checked_at": "2026-12-29T04:38:35+08:00"
     },
     "price-compare-dyson-dryer": {
-      "days": 6,
-      "samples": 20,
+      "days": 7,
+      "samples": 21,
       "current_price": 8999,
       "prev_price": 8999,
       "min_price": 8999,
-      "avg_7d": null,
+      "avg_7d": 8999,
       "min_30d": null,
       "radar_badge": null,
-      "radar_status": "PChome 歷史追蹤中（第 6/7 天・已收 20 筆）",
-      "checked_at": "2026-12-28T17:26:44+08:00"
+      "radar_status": "PChome 7日均價 NT$8,999（追蹤第 7/30 天）",
+      "checked_at": "2026-12-29T04:38:35+08:00"
     },
     "price-compare-mx-master": {
-      "days": 6,
-      "samples": 20,
+      "days": 7,
+      "samples": 21,
       "current_price": 2990,
       "prev_price": 2990,
       "min_price": 2790,
-      "avg_7d": null,
+      "avg_7d": 2961,
       "min_30d": null,
       "radar_badge": null,
-      "radar_status": "PChome 歷史追蹤中（第 6/7 天・已收 20 筆）",
-      "checked_at": "2026-12-28T17:26:44+08:00"
+      "radar_status": "PChome 7日均價 NT$2,961（追蹤第 7/30 天）",
+      "checked_at": "2026-12-29T04:38:35+08:00"
     },
     "price-compare-logitech-kbd": {
-      "days": 6,
-      "samples": 20,
+      "days": 7,
+      "samples": 21,
       "current_price": 2790,
       "prev_price": 2790,
       "min_price": 2790,
-      "avg_7d": null,
+      "avg_7d": 2904,
       "min_30d": null,
       "radar_badge": null,
-      "radar_status": "PChome 歷史追蹤中（第 6/7 天・已收 20 筆）",
-      "checked_at": "2026-12-28T17:26:44+08:00"
+      "radar_status": "PChome 7日均價 NT$2,904（追蹤第 7/30 天）",
+      "checked_at": "2026-12-29T04:38:35+08:00"
     },
     "price-compare-robot-vacuum": {
-      "days": 6,
-      "samples": 20,
+      "days": 7,
+      "samples": 21,
       "current_price": 18999,
       "prev_price": 18999,
       "min_price": 16888,
-      "avg_7d": null,
+      "avg_7d": 18396,
       "min_30d": null,
       "radar_badge": null,
-      "radar_status": "PChome 歷史追蹤中（第 6/7 天・已收 20 筆）",
-      "checked_at": "2026-12-28T17:26:44+08:00"
+      "radar_status": "PChome 7日均價 NT$18,396（追蹤第 7/30 天）",
+      "checked_at": "2026-12-29T04:38:35+08:00"
     },
     "shopee-pick-46610979749": {
-      "days": 6,
-      "samples": 20,
+      "days": 7,
+      "samples": 21,
       "current_price": 122,
       "prev_price": 122,
       "min_price": 122,
-      "avg_7d": null,
+      "avg_7d": 122,
       "min_30d": null,
       "radar_badge": null,
-      "radar_status": "PChome 歷史追蹤中（第 6/7 天・已收 20 筆）",
-      "checked_at": "2026-12-28T17:26:44+08:00"
+      "radar_status": "PChome 7日均價 NT$122（追蹤第 7/30 天）",
+      "checked_at": "2026-12-29T04:38:35+08:00"
     },
     "shopee-pick-29588478831": {
-      "days": 6,
-      "samples": 20,
+      "days": 7,
+      "samples": 21,
       "current_price": 299,
       "prev_price": 299,
       "min_price": 299,
-      "avg_7d": null,
+      "avg_7d": 299,
       "min_30d": null,
       "radar_badge": null,
-      "radar_status": "PChome 歷史追蹤中（第 6/7 天・已收 20 筆）",
-      "checked_at": "2026-12-28T17:26:44+08:00"
+      "radar_status": "PChome 7日均價 NT$299（追蹤第 7/30 天）",
+      "checked_at": "2026-12-29T04:38:35+08:00"
     },
     "shopee-pick-2478169989": {
-      "days": 6,
-      "samples": 20,
+      "days": 7,
+      "samples": 21,
       "current_price": 399,
       "prev_price": 399,
       "min_price": 399,
-      "avg_7d": null,
+      "avg_7d": 399,
       "min_30d": null,
       "radar_badge": null,
-      "radar_status": "PChome 歷史追蹤中（第 6/7 天・已收 20 筆）",
-      "checked_at": "2026-12-28T17:26:44+08:00"
+      "radar_status": "PChome 7日均價 NT$399（追蹤第 7/30 天）",
+      "checked_at": "2026-12-29T04:38:35+08:00"
     }
   }
 }
