@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T10:01:37+08:00",
+  "updated_at": "2026-12-28T17:25:44+08:00",
   "source": "Travelpayouts / Aviasales Data API (cached reference prices)",
   "currency": "TWD",
   "trip_type": "round_trip",
@@ -57,7 +57,7 @@
       "days_collected": 14,
       "stats_ready": true,
       "tracking_status": "可評估統計基準",
-      "latest_price_twd": 6864,
+      "latest_price_twd": 6875,
       "latest_departure_at": "2027-02-14T18:10:00+08:00",
       "latest_airline": "TR",
       "latest_transfers": 0

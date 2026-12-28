@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T10:01:37+08:00",
+  "updated_at": "2026-12-28T17:25:44+08:00",
   "type": "future_departure_calendar",
   "source": "Travelpayouts / Aviasales v1/prices/monthly（未來出發月份參考低價）",
   "currency": "TWD",
@@ -181,14 +181,6 @@
           "transfers": 0
         },
         {
-          "month": "2027-11",
-          "price": 10679,
-          "airline": "SC",
-          "departure_at": "2027-11-23T16:45:00+08:00",
-          "return_at": "2027-11-27T12:30:00+09:00",
-          "transfers": 1
-        },
-        {
           "month": "2027-12",
           "price": 14868,
           "airline": "BR",
@@ -246,7 +238,7 @@
         },
         {
           "month": "2027-02",
-          "price": 6864,
+          "price": 6875,
           "airline": "TR",
           "departure_at": "2027-02-14T18:10:00+08:00",
           "return_at": "2027-02-20T22:55:00+09:00",
@@ -274,14 +266,6 @@
           "airline": "IT",
           "departure_at": "2027-05-14T20:00:00+08:00",
           "return_at": "2027-05-21T00:30:00+09:00",
-          "transfers": 0
-        },
-        {
-          "month": "2027-10",
-          "price": 5706,
-          "airline": "IT",
-          "departure_at": "2027-10-03T20:00:00+08:00",
-          "return_at": "2027-10-05T00:30:00+09:00",
           "transfers": 0
         }
       ]
@@ -502,9 +486,9 @@
         },
         {
           "month": "2027-01",
-          "price": 6666,
+          "price": 6577,
           "airline": "NX",
-          "departure_at": "2027-01-10T14:40:00+08:00",
+          "departure_at": "2027-01-11T20:10:00+08:00",
           "return_at": "2027-01-19T08:00:00+08:00",
           "transfers": 0
         },
