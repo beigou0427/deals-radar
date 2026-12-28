@@ -2060,12 +2060,16 @@ def main() -> int:
         items.extend(old_ig)
 
     # 去重（同 id 只留第一筆，MANUAL 優先）＋ category + NFKC 正規化優惠碼去重 ＋ 噪音／已額滿／無指定連結專屬碼黑名單防呆 ＋ 置頂排最前
-    _noise_filter_re = re.compile(r"抽獎|填問卷|問卷調查|7\s*天試用|免費試用\s*7\s*天", re.I)
-    _partner_link_code_re = re.compile(r"^(?:KKAFF|AFFNEW|AFFKDDI|AFFTWEATS|FDM-|CAN26|BOBBY|KKRYAN|CLAIREX|PZC6388)", re.I)
+    _noise_filter_re = re.compile(r"抽獎|填問[卷券]|問[卷券]調查|瘋美食問[卷券]|7\s*天試用|免費試用\s*7\s*天", re.I)
+    _partner_link_code_re = re.compile(r"^(?:KKAFF|AFFNEW|AFFKDDI|AFFTWEATS|FDM-|CAN26|BOBBY|KKRYAN|CLAIREX|PZC6388|YUK94|WEICHENG92|CTBCUO279501|CTBCUOHOT279201)", re.I)
     SOLD_OUT_ITEM_IDS = {
         "ptt-life-m-1798084824-a-dd7",  # Line 逛逛領券買拿鐵咖啡 $9（已額滿勿推，2026-12-25）
         "ptt-life-m-1798176293-a-4a5",  # line 禮物 30-15 送友（2026-12-25 限定已領完勿推）
         "infogap-ptt-m-1798128954-a-972",  # 蝦皮12/25加碼領5蝦幣（2026-12-25 已到期）
+        "ptt-life-m-1798398131-a-99e",  # 王品瘋美食問券 送石二鍋上選豬（問卷噪音，2026-12-29）
+        "ptt-life-m-1798387258-a-e04",  # Epic 紀念碑谷3 限免一天（2026-12-28 已結束）
+        "ptt-steam-1798387425-C39",  # 紀念碑谷 3 (epic)（2026-12-28 已結束）
+        "ptt-life-m-1798354876-a-800",  # 必勝客兌換隨饗券送百事可樂1.25L（改由 manual 標分眾指定會員與截止日）
     }
     seen: set[str] = set()
     seen_codes: set[tuple[str, str]] = set()
@@ -2115,6 +2119,9 @@ def main() -> int:
         if c_norm == "PJ2KEBRAYSRM" and not it.get("expires_at"):
             it["expires_at"] = "2026-12-29"
             it["expire_text"] = "截止：2026-12-29"
+        elif c_norm == "HAPPYNEWYEAR" and not it.get("expires_at"):
+            it["expires_at"] = "2027-01-09"
+            it["expire_text"] = "截止：2027-01-09"
 
     payload = {
         "updated_at": datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"),
