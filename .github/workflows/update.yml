@@ -52,6 +52,34 @@ jobs:
           SHOPEE_AFFILIATE_TEMPLATE: ${{ secrets.SHOPEE_AFFILIATE_TEMPLATE }}
         run: python3 scripts/fetch_deals.py
 
+      - name: Verify gate self-test (bad must BLOCK, good must PASS)
+        run: |
+          set +e
+          python3 .claude/skills/verify/verify.py .claude/skills/verify/fixtures/bad.json > /tmp/verify-bad.json
+          bad_exit=$?
+          python3 .claude/skills/verify/verify.py .claude/skills/verify/fixtures/good.json > /tmp/verify-good.json
+          good_exit=$?
+          set -e
+          echo "bad_exit=$bad_exit (expect 1) good_exit=$good_exit (expect 0)"
+          test "$bad_exit" -eq 1
+          test "$good_exit" -eq 0
+
+      - name: Verify deals.json (gate before commit)
+        run: |
+          python3 .claude/skills/verify/verify.py public/data/deals.json | tee /tmp/verify-status.json
+
+      - name: Upload verify receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-receipt-${{ github.run_id }}
+          path: |
+            /tmp/verify-status.json
+            /tmp/verify-bad.json
+            /tmp/verify-good.json
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Commit and push updated data (rebase-safe)
         run: |
           if git diff --quiet -- public/data/deals.json public/data/categories.json public/data/oil_price.json public/data/price_compare_watchlist.json public/data/pchome_history_summary.json public/data/flights_summary.json public/data/flights_monthly.json data/flight_history.jsonl data/pchome_price_history.jsonl public/og-image.png public/og.png index.html \
