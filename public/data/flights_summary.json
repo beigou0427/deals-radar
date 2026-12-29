@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T04:37:34+08:00",
+  "updated_at": "2026-12-29T12:07:51+08:00",
   "source": "Travelpayouts / Aviasales Data API (cached reference prices)",
   "currency": "TWD",
   "trip_type": "round_trip",
@@ -57,7 +57,7 @@
       "days_collected": 15,
       "stats_ready": true,
       "tracking_status": "可評估統計基準",
-      "latest_price_twd": 6879,
+      "latest_price_twd": 6880,
       "latest_departure_at": "2027-02-14T18:10:00+08:00",
       "latest_airline": "TR",
       "latest_transfers": 0
@@ -71,9 +71,9 @@
       "days_collected": 15,
       "stats_ready": true,
       "tracking_status": "可評估統計基準",
-      "latest_price_twd": 5556,
-      "latest_departure_at": "2027-01-05T02:50:00+08:00",
-      "latest_airline": "ZE",
+      "latest_price_twd": 5864,
+      "latest_departure_at": "2027-03-08T02:35:00+08:00",
+      "latest_airline": "BX",
       "latest_transfers": 0
     },
     {
@@ -85,7 +85,7 @@
       "days_collected": 15,
       "stats_ready": true,
       "tracking_status": "可評估統計基準",
-      "latest_price_twd": 6630,
+      "latest_price_twd": 6631,
       "latest_departure_at": "2027-02-28T21:20:00+08:00",
       "latest_airline": "SL",
       "latest_transfers": 0
@@ -99,10 +99,10 @@
       "days_collected": 14,
       "stats_ready": true,
       "tracking_status": "可評估統計基準",
-      "latest_price_twd": 6336,
-      "latest_departure_at": "2027-03-05T17:25:00+08:00",
-      "latest_airline": "9G",
-      "latest_transfers": 1
+      "latest_price_twd": 6219,
+      "latest_departure_at": "2027-03-05T19:00:00+08:00",
+      "latest_airline": "VJ",
+      "latest_transfers": 0
     },
     {
       "route_id": "tpe-hkg",
