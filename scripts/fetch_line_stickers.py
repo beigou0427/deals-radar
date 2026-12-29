@@ -25,6 +25,7 @@ STORM_WEEKLY_URL = "https://www.storm.mg/article/11194246"
 
 # 既有已實測確認的台灣官方免費加好友貼圖活動（備援＋聯集）
 CURATED_STICKERS: list[dict] = [
+    {"id": "38471", "account": "LINE購物", "extra_cond": ""},
     {"id": "38436", "account": "星巴克 Starbucks", "extra_cond": ""},
     {"id": "38365", "account": "合作金庫銀行", "extra_cond": ""},
     {"id": "38429", "account": "華南銀行", "extra_cond": ""},
