@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T10:33:06+08:00",
+  "updated_at": "2026-12-30T18:17:29+08:00",
   "source": "Travelpayouts / Aviasales Data API (cached reference prices)",
   "currency": "TWD",
   "trip_type": "round_trip",
@@ -15,10 +15,10 @@
       "days_collected": 15,
       "stats_ready": true,
       "tracking_status": "可評估統計基準",
-      "latest_price_twd": 7959,
-      "latest_departure_at": "2027-01-13T13:30:00+08:00",
-      "latest_airline": "FD",
-      "latest_transfers": 1
+      "latest_price_twd": 7937,
+      "latest_departure_at": "2027-02-21T06:50:00+08:00",
+      "latest_airline": "TR",
+      "latest_transfers": 0
     },
     {
       "route_id": "tpe-kix",
@@ -43,9 +43,9 @@
       "days_collected": 15,
       "stats_ready": true,
       "tracking_status": "可評估統計基準",
-      "latest_price_twd": 4656,
-      "latest_departure_at": "2027-02-15T18:20:00+08:00",
-      "latest_airline": "IT",
+      "latest_price_twd": 4730,
+      "latest_departure_at": "2027-01-05T14:45:00+08:00",
+      "latest_airline": "VZ",
       "latest_transfers": 0
     },
     {
@@ -113,8 +113,8 @@
       "days_collected": 15,
       "stats_ready": true,
       "tracking_status": "可評估統計基準",
-      "latest_price_twd": 4362,
-      "latest_departure_at": "2027-03-23T21:15:00+08:00",
+      "latest_price_twd": 4333,
+      "latest_departure_at": "2027-01-14T21:15:00+08:00",
       "latest_airline": "UO",
       "latest_transfers": 0
     },
@@ -138,11 +138,11 @@
       "destination": "KIX",
       "destination_city": "大阪關西",
       "region": "日本",
-      "days_collected": 7,
+      "days_collected": 8,
       "stats_ready": false,
       "tracking_status": "追蹤中",
-      "latest_price_twd": 11537,
-      "latest_departure_at": "2027-02-26T14:20:00+08:00",
+      "latest_price_twd": 11382,
+      "latest_departure_at": "2027-03-26T14:20:00+08:00",
       "latest_airline": "MM",
       "latest_transfers": 0
     }

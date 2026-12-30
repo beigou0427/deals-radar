@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T10:34:09+08:00",
+  "updated_at": "2026-12-30T18:18:32+08:00",
   "source": "PChome 24h 公開搜尋介面 v4.3（排除配件／副廠／福利品／二手）",
   "shopee_affiliate_ready": true,
   "card_publish_policy": "模板啟用後 8 品上架（蝦皮端未手動填價者標示「蝦皮即時比價」，不爬蝦皮不造價）。",
@@ -37,8 +37,8 @@
       "search_keyword": "PS5 DualSense 無線控制器",
       "pchome_status": "已查得新品最低價",
       "pchome_price": 2380,
-      "pchome_product_name": "PS5 DualSense 無線控制器",
-      "pchome_url": "https://24h.pchome.com.tw/prod/DGBJGB-1900AZWI9",
+      "pchome_product_name": "PlayStation PS5 DualSense 無線控制器 深灰迷彩",
+      "pchome_url": "https://24h.pchome.com.tw/prod/DGBJGB-A900FO754",
       "shopee_affiliate_ready": true,
       "shopee_price": null,
       "card_status": "已上架 deals.json"
@@ -48,9 +48,9 @@
       "title": "Apple Watch 智慧手錶（GPS 新品）",
       "search_keyword": "Apple Watch GPS",
       "pchome_status": "已查得新品最低價",
-      "pchome_price": 7347,
-      "pchome_product_name": "Apple 蘋果 Apple Watch SE 3 GPS 40mm 星光色鋁金屬錶殼搭配沙色動錶帶",
-      "pchome_url": "https://24h.pchome.com.tw/prod/DYAJGA-A900KOP2G",
+      "pchome_price": 13392,
+      "pchome_product_name": "Apple 蘋果 Apple Watch Series 12 GPS 42mm 鋁金屬錶殼搭配運動型錶帶",
+      "pchome_url": "https://24h.pchome.com.tw/prod/DYAJGD-1900KM345",
       "shopee_affiliate_ready": true,
       "shopee_price": null,
       "card_status": "已上架 deals.json"
