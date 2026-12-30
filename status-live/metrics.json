@@ -1,78 +1,78 @@
 {
- "generated_at": "2026-12-30T19:17:02.011882+08:00",
+ "generated_at": "2026-12-30T19:27:03.111280+08:00",
  "generator": "Mac launchd com.beigou.local-monitor (120s), no Muse",
  "load": [
-  3.36,
-  2.48,
-  2.07
+  1.97,
+  2.27,
+  2.18
  ],
- "swap_raw": "total = 3072.00M  used = 2619.25M  free = 452.75M  (encrypted)",
+ "swap_raw": "total = 3072.00M  used = 2687.19M  free = 384.81M  (encrypted)",
  "disk": "/dev/disk3s1s1   926Gi    12Gi   408Gi     3%    459k  4.3G    0%   /",
- "top_processes": "%CPU %MEM COMM\n 69.5  0.9 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 20.5  1.0 /Applications/Muse.app/Contents/MacOS/Muse\n 12.6  0.1 /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python\n  9.0  0.2 /Applications/Antigravity.app/Contents/Frameworks/Antigravity Helper.app/Contents/MacOS/Antigravity Helper\n  8.5  0.1 /usr/libexec/ContinuityCaptureAgent\n  6.5  1.5 /Applications/Antigravity.app/Contents/Frameworks/Antigravity Helper (Renderer).app/Contents/MacOS/Antigravity Helper (Renderer)\n  6.2  0.1 /System/Library/CoreServices/WindowManager.app/Contents/MacOS/WindowManager",
- "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n-\t126\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n66668\t0\tcom.beigou.local-monitor\n28602\t-9\tsh.brew.ollama",
+ "top_processes": "%CPU %MEM COMM\n 37.9  1.2 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 14.3  1.4 /Applications/Muse.app/Contents/MacOS/Muse\n  8.5  0.1 /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python\n  4.1  4.8 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent\n  3.1  1.2 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)\n  2.8  0.3 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif).app/Contents/MacOS/Google Chrome Helper (Aperitif)\n  1.3  0.3 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.GPU.xpc/Contents/MacOS/com.apple.WebKit.GPU",
+ "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n-\t126\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n67983\t0\tcom.beigou.local-monitor\n28602\t-9\tsh.brew.ollama",
  "ollama_ps": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL",
  "results_newest": [
   {
+   "name": "antigravity-fix-20261230.md",
+   "mtime": "2026-12-30T19:24:09.204736+08:00",
+   "age_min": 2.9,
+   "size": 10714
+  },
+  {
+   "name": "antigravity-verify-20261230.md",
+   "mtime": "2026-12-30T19:17:05.002629+08:00",
+   "age_min": 10.0,
+   "size": 18500
+  },
+  {
    "name": "two-hands-fix-20261230.md",
    "mtime": "2026-12-30T18:10:05.003781+08:00",
-   "age_min": 67.0,
+   "age_min": 77.0,
    "size": 3335
   },
   {
    "name": "two-hands-20261230.md",
    "mtime": "2026-12-30T18:06:24.514063+08:00",
-   "age_min": 70.6,
+   "age_min": 80.6,
    "size": 5336
   },
   {
    "name": "aistudio-watch-20261230.md",
    "mtime": "2026-12-30T18:04:05.343610+08:00",
-   "age_min": 72.9,
+   "age_min": 83.0,
    "size": 3923
   },
   {
    "name": "local-agent-watch-20261230.md",
    "mtime": "2026-12-30T17:53:17.178248+08:00",
-   "age_min": 83.7,
+   "age_min": 93.8,
    "size": 1315
   },
   {
    "name": "ntfy-ab-watch-20261230.md",
    "mtime": "2026-12-30T17:42:06.755166+08:00",
-   "age_min": 94.9,
+   "age_min": 104.9,
    "size": 3269
   },
   {
    "name": "status-live-fix-20261230.md",
    "mtime": "2026-12-30T17:18:54.088674+08:00",
-   "age_min": 118.1,
+   "age_min": 128.2,
    "size": 1654
-  },
-  {
-   "name": "status-live-20261230.md",
-   "mtime": "2026-12-30T17:15:47.053430+08:00",
-   "age_min": 121.2,
-   "size": 3095
-  },
-  {
-   "name": "local-monitor-20261230.md",
-   "mtime": "2026-12-30T17:09:08.849190+08:00",
-   "age_min": 127.9,
-   "size": 1411
   }
  ],
  "deals_index_mtime": "2026-12-30T15:10:28.239574+08:00",
  "metrics": [
   {
    "name": "Mac load (1m)",
-   "value": 3.36,
+   "value": 1.97,
    "unit": "",
-   "status": "G",
+   "status": "Y",
    "definition": "os.getloadavg，低=閒置"
   },
   {
    "name": "Mac swap used MB",
-   "value": 2619.25,
+   "value": 2687.19,
    "unit": "/5500 護欄",
    "status": "G",
    "definition": "sysctl vm.swapusage"
@@ -93,12 +93,12 @@
   },
   {
    "name": "results 最新產出年齡(分)",
-   "value": 67.0,
+   "value": 2.9,
    "unit": "",
    "status": "Y",
    "definition": "ai-studio-pack/results mtime，不信口頭回報"
   }
  ],
- "heartbeat_seq": 66,
- "heartbeat_hash": "f25efc506f969f10"
+ "heartbeat_seq": 71,
+ "heartbeat_hash": "21687d17320e1a94"
 }
