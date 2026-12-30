@@ -1,63 +1,63 @@
 {
- "generated_at": "2026-12-31T00:59:30.235072+08:00",
+ "generated_at": "2026-12-31T01:09:30.998373+08:00",
  "generator": "Mac launchd com.beigou.local-monitor (120s), no Muse",
  "load": [
-  1.49,
-  1.75,
-  1.74
+  2.01,
+  1.64,
+  1.64
  ],
  "swap_raw": "total = 3072.00M  used = 2480.81M  free = 591.19M  (encrypted)",
  "disk": "/dev/disk3s1s1   926Gi    12Gi   408Gi     3%    459k  4.3G    0%   /",
- "top_processes": "%CPU %MEM COMM\n 42.5  0.7 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 17.9  0.5 /Applications/Muse.app/Contents/MacOS/Muse\n  3.5  1.2 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)\n  3.4  0.2 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif).app/Contents/MacOS/Google Chrome Helper (Aperitif)\n  1.6  8.2 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent\n  0.8  0.1 /sbin/launchd\n  0.8  0.1 /System/Library/CoreServices/Finder.app/Contents/MacOS/Finder",
- "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n-\t126\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n81914\t0\tcom.beigou.local-monitor\n28602\t-9\tsh.brew.ollama",
+ "top_processes": "%CPU %MEM COMM\n 43.7  0.7 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 17.0  0.6 /Applications/Muse.app/Contents/MacOS/Muse\n  5.3  9.9 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent\n  3.9  1.2 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)\n  3.0  0.2 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif).app/Contents/MacOS/Google Chrome Helper (Aperitif)\n  1.5  0.3 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.GPU.xpc/Contents/MacOS/com.apple.WebKit.GPU\n  0.8  0.1 /sbin/launchd",
+ "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n-\t126\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n82239\t0\tcom.beigou.local-monitor\n28602\t-9\tsh.brew.ollama",
  "ollama_ps": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL",
  "results_newest": [
   {
    "name": "fix-schedule-20261230.md",
    "mtime": "2026-12-30T21:23:35.000300+08:00",
-   "age_min": 215.9,
+   "age_min": 225.9,
    "size": 4002
   },
   {
    "name": "antigravity-recheck-20261230.md",
    "mtime": "2026-12-30T20:31:01.830368+08:00",
-   "age_min": 268.5,
+   "age_min": 278.5,
    "size": 3623
   },
   {
    "name": "antigravity-fix-20261230.md",
    "mtime": "2026-12-30T19:24:09.204736+08:00",
-   "age_min": 335.4,
+   "age_min": 345.4,
    "size": 10714
   },
   {
    "name": "antigravity-verify-20261230.md",
    "mtime": "2026-12-30T19:17:05.002629+08:00",
-   "age_min": 342.4,
+   "age_min": 352.4,
    "size": 18500
   },
   {
    "name": "two-hands-fix-20261230.md",
    "mtime": "2026-12-30T18:10:05.003781+08:00",
-   "age_min": 409.4,
+   "age_min": 419.4,
    "size": 3335
   },
   {
    "name": "two-hands-20261230.md",
    "mtime": "2026-12-30T18:06:24.514063+08:00",
-   "age_min": 413.1,
+   "age_min": 423.1,
    "size": 5336
   },
   {
    "name": "aistudio-watch-20261230.md",
    "mtime": "2026-12-30T18:04:05.343610+08:00",
-   "age_min": 415.4,
+   "age_min": 425.4,
    "size": 3923
   },
   {
    "name": "local-agent-watch-20261230.md",
    "mtime": "2026-12-30T17:53:17.178248+08:00",
-   "age_min": 426.2,
+   "age_min": 436.2,
    "size": 1315
   }
  ],
@@ -65,7 +65,7 @@
  "metrics": [
   {
    "name": "Mac load (1m)",
-   "value": 1.49,
+   "value": 2.01,
    "unit": "",
    "status": "Y",
    "definition": "os.getloadavg，低=閒置"
@@ -93,12 +93,12 @@
   },
   {
    "name": "results 最新產出年齡(分)",
-   "value": 215.9,
+   "value": 225.9,
    "unit": "",
    "status": "Y",
    "definition": "ai-studio-pack/results mtime，不信口頭回報"
   }
  ],
- "heartbeat_seq": 237,
- "heartbeat_hash": "8aa2e8d1827cfaa3"
+ "heartbeat_seq": 242,
+ "heartbeat_hash": "c27ad75874323b35"
 }
