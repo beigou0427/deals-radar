@@ -2122,6 +2122,23 @@ def main() -> int:
         elif c_norm == "HAPPYNEWYEAR" and not it.get("expires_at"):
             it["expires_at"] = "2027-01-09"
             it["expire_text"] = "截止：2027-01-09"
+        elif c_norm == "WITHCECILIA":
+            it["title"] = "絕區零（國際／亞服）兌換碼｜菲林×300 等虛寶（3.5 前瞻特別節目）"
+            it["expires_at"] = "2027-01-01"
+            it["expire_text"] = "截止：2027-01-01 23:59:59（UTC+8）"
+            it["url"] = "https://zenless.hoyoverse.com/redemption?code=WITHCECILIA"
+            it["action_type"] = "copy_and_open"
+            it["direct_claim"] = True
+            it["region"] = "GLOBAL/TW"
+            it["audience"] = "all"
+            it["claim_limit"] = "每帳號限領 1 次（郵件 30 天內領取；官方提醒數量有限可能提前結束）"
+            it["source_note"] = (
+                "獎勵：菲林×300、丁尼×30,000、資深調查員記錄×2、音擎能源模組×3（郵件 30 天內領取，官方提醒數量有限可能提前結束）"
+                "｜國際／亞服（來源實測 Europe，未以台服帳號實測）"
+                "｜雙來源：consolepcgaming.com／donatov.blog（輔 zenlesscodes.com）＋hoyo-codes API 實查 OK（核查 2026-12-30）"
+                "｜點按鈕自動複製並開啟絕區零官方兌換頁。"
+            )
+            it["filter_pass"] = "雙源交叉（consolepcgaming／donatov.blog）＋hoyo-codes API 實查 OK · 官方兌換頁直達（2026-12-30）"
 
     payload = {
         "updated_at": datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"),

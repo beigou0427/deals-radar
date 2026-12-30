@@ -85,6 +85,10 @@ _REWARD_REPLACEMENTS: list[tuple[str, str]] = [
     ("denny", "丁尼"),
     ("official investigator logs", "正式調查員紀錄"),
     ("official investigator log", "正式調查員紀錄"),
+    ("senior investigator logs", "資深調查員記錄"),
+    ("senior investigator log", "資深調查員記錄"),
+    ("w-engine energy modules", "音擎能源模組"),
+    ("w-engine energy module", "音擎能源模組"),
     ("w-engine power supplies", "音擎能源模組"),
     ("w-engine power supply", "音擎能源模組"),
     ("bangboo algorithm modules", "邦布演算法模組"),
@@ -195,6 +199,11 @@ def _fetch_hoyo_game(cfg: dict, checked_at: str) -> list[dict]:
         elif code == "HAPPYNEWYEAR":
             expires_at = "2027-01-09"
             expire_text = "截止：2027-01-09"
+        elif code == "WITHCECILIA":
+            expires_at = "2027-01-01"
+            expire_text = "截止：2027-01-01 23:59:59（UTC+8）"
+            claim_limit = "每帳號限領 1 次（郵件 30 天內領取；官方提醒數量有限可能提前結束）"
+            extra_note = "｜3.5 前瞻特別節目碼｜郵件 30 天內領取、數量有限可能提前結束｜雙源交叉（consolepcgaming／donatov.blog）＋hoyo-codes API 實查 OK（來源實測 Europe，未以台服帳號實測）"
         elif code in ("RETURN2ZZZ", "ZZZ34SUNBRINGER"):
             claim_limit = "每帳號限領 1 次（二選一互斥）"
             extra_note = "｜⚠️ 與 RETURN2ZZZ／ZZZ34SUNBRINGER 二選一互斥"

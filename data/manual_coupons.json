@@ -3386,6 +3386,30 @@
       "claim_limit": "限 2026-12-31 當日免費入館；10:00–13:00 完成指定任務贈小島甜點一份（限量）",
       "checked_at": "2026-12-30T06:05:00+08:00",
       "how_to_claim": "1. 2026-12-31 前往台北當代藝術館即可全館免費入場。\n2. 10:00–13:00 可參加任務領限量點心；16:00 起為暫別音樂舞蹈演出。"
+    },
+    {
+      "id": "manual-gacha-zzz-withcecilia",
+      "title": "絕區零（國際／亞服）兌換碼｜菲林×300 等虛寶（3.5 前瞻特別節目）",
+      "category": "game_redeem",
+      "original_price": null,
+      "deal_price": "免費序號",
+      "code": "WITHCECILIA",
+      "url": "https://zenless.hoyoverse.com/redemption?code=WITHCECILIA",
+      "expire_text": "截止：2027-01-01 23:59:59（UTC+8）",
+      "expires_at": "2027-01-01",
+      "source_note": "獎勵：菲林×300、丁尼×30,000、資深調查員記錄×2、音擎能源模組×3（郵件 30 天內領取，官方提醒數量有限可能提前結束）｜國際／亞服（來源實測 Europe，未以台服帳號實測）｜雙來源：consolepcgaming.com／donatov.blog（輔 zenlesscodes.com）＋hoyo-codes API 實查 OK（核查 2026-12-30）｜點按鈕自動複製並開啟絕區零官方兌換頁。",
+      "source_platform": "絕區零官方",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "兌換碼：WITHCECILIA｜菲林×300＋丁尼×30,000＋資深調查員記錄×2＋音擎能源模組×3｜截止 2027-01-01 23:59:59 UTC+8",
+      "filter_pass": "雙源交叉（consolepcgaming／donatov.blog）＋hoyo-codes API 實查 OK · 官方兌換頁直達（2026-12-30）",
+      "direct_claim": true,
+      "action_type": "copy_and_open",
+      "region": "GLOBAL/TW",
+      "audience": "all",
+      "claim_limit": "每帳號限領 1 次（郵件 30 天內領取；官方提醒數量有限可能提前結束）",
+      "checked_at": "2026-12-30T20:25:21+08:00",
+      "how_to_claim": "1. 點按鈕自動複製「WITHCECILIA」。\n2. 開啟絕區零官方兌換頁登入帳號兌換（截止 2027-01-01 23:59:59 UTC+8）。"
     }
   ]
 }
