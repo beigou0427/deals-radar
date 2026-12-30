@@ -1,0 +1,197 @@
+{
+ "generated_at": "2026-12-30T17:03:07.675414+08:00",
+ "metrics": [
+  {
+   "name": "佇列量測完成",
+   "value": 36,
+   "denom": 37,
+   "unit": "支",
+   "pct": 97.3,
+   "status": "G",
+   "definition": "raw-data.json status=ok；下載+抽幀+切鏡+frame-diff"
+  },
+  {
+   "name": "佇列逐支判讀報告(有效)",
+   "value": 0,
+   "denom": 37,
+   "unit": "支",
+   "pct": 0.0,
+   "status": "R",
+   "definition": "item01為大流量人版已作廢；濾過27+文本10尚無一支判讀報告"
+  },
+  {
+   "name": "佇列 pending",
+   "value": 27,
+   "denom": 27,
+   "unit": "支",
+   "pct": 100.0,
+   "status": "R",
+   "definition": "queue-filtered.json status=pending"
+  },
+  {
+   "name": "下載失敗",
+   "value": 1,
+   "denom": 37,
+   "unit": "支",
+   "pct": 2.7,
+   "status": "Y",
+   "definition": "text10#4 HTTP403，log留存"
+  },
+  {
+   "name": "contact sheet",
+   "value": 36,
+   "denom": 36,
+   "unit": "張",
+   "pct": 100.0,
+   "status": "G",
+   "definition": "實檔數"
+  },
+  {
+   "name": "首幀圖",
+   "value": 36,
+   "denom": 36,
+   "unit": "張",
+   "pct": 100.0,
+   "status": "G",
+   "definition": "實檔數"
+  },
+  {
+   "name": "過億樣本實抓",
+   "value": 5,
+   "denom": 5,
+   "unit": "支",
+   "pct": 100.0,
+   "status": "G",
+   "definition": "viral-100m REPORT，yt-dlp metadata"
+  },
+  {
+   "name": "TikTok影片檔",
+   "value": 2,
+   "denom": 2,
+   "unit": "支",
+   "pct": 100.0,
+   "status": "G",
+   "definition": "ig-tiktok-20261230，yt-dlp exit0"
+  },
+  {
+   "name": "IG影片檔",
+   "value": 0,
+   "denom": 1,
+   "unit": "支",
+   "pct": 0.0,
+   "status": "R",
+   "definition": "yt-dlp exit1 無影片，僅metadata 6.27億"
+  },
+  {
+   "name": "GitHub工具實跑接線",
+   "value": 4,
+   "denom": 5,
+   "unit": "支",
+   "pct": 80.0,
+   "status": "Y",
+   "definition": "trendspyg/PySceneDetect/faster-whisper/promptfoo過；future-agi未接"
+  },
+  {
+   "name": "驗證器強制接線",
+   "value": 1,
+   "denom": 3,
+   "unit": "條",
+   "pct": 33.3,
+   "status": "R",
+   "definition": "僅deals遠端；collector/LaunchForge未證"
+  },
+  {
+   "name": "deals gate現況",
+   "value": 0,
+   "denom": 1,
+   "unit": "綠燈",
+   "pct": 0.0,
+   "status": "R",
+   "definition": "fixture 2026-12-29過期，自測全紅未push修"
+  },
+  {
+   "name": "可發布成片",
+   "value": 0,
+   "denom": 2,
+   "unit": "支",
+   "pct": 0.0,
+   "status": "R",
+   "definition": "信封片視覺FAIL、電梯片判爛片"
+  },
+  {
+   "name": "SEO埋碼上線",
+   "value": 1,
+   "denom": 1,
+   "unit": "件",
+   "pct": 100.0,
+   "status": "G",
+   "definition": "GA4 G-66B98JKQ29+GSC+sitemap線上親驗"
+  },
+  {
+   "name": "收集器PR99合格",
+   "value": 0,
+   "denom": 121,
+   "unit": "筆",
+   "pct": 0.0,
+   "status": "R",
+   "definition": "collector-dump：121已交付、市場證明0；收集器已關"
+  },
+  {
+   "name": "假設supported",
+   "value": 0,
+   "denom": 12822,
+   "unit": "條",
+   "pct": 0.0,
+   "status": "R",
+   "definition": "擬號至H-12822全candidate，勝率未跑"
+  },
+  {
+   "name": "DeepResearch/Notebook UI實跑",
+   "value": 0,
+   "denom": 2,
+   "unit": "件",
+   "pct": 0.0,
+   "status": "R",
+   "definition": "視窗被搶停手，未送出"
+  },
+  {
+   "name": "CloudRun上雲",
+   "value": 0,
+   "denom": 1,
+   "unit": "件",
+   "pct": 0.0,
+   "status": "R",
+   "definition": "卡spend cap未建"
+  },
+  {
+   "name": "本地模型載入(Mac 15:28快照)",
+   "value": 0,
+   "denom": 6,
+   "unit": "支",
+   "pct": 0.0,
+   "status": "R",
+   "definition": "ollama ps空，零推論；非即時"
+  },
+  {
+   "name": "Google閒置工具",
+   "value": 4,
+   "denom": 10,
+   "unit": "項",
+   "pct": 40.0,
+   "status": "Y",
+   "definition": "DeepResearch/Notebook/Colab/CloudRun閒置"
+  }
+ ],
+ "garbage_not_output": {
+  "scout今日檔": 1007,
+  "design今日檔": 998,
+  "github-tools-staging檔(含venv,不算產出)": 61401
+ },
+ "system": {
+  "vm_load1": 0.8,
+  "vm_swap_used_mb": 461,
+  "vm_swap_total_mb": 1023,
+  "vm_mem_avail_mb": 566
+ },
+ "idle_verdict": "算力大多閒置"
+}

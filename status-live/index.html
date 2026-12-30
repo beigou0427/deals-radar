@@ -1,0 +1,40 @@
+<!doctype html><meta charset=utf-8><meta name=robots content=noindex>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>即時狀態（本地監視推上線）</title>
+<style>body{font-family:sans-serif;max-width:1100px;margin:auto;padding:16px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:6px}pre{background:#f4f4f4;padding:10px;overflow:auto}.big{font-size:24px}.stale{color:#d33;font-weight:bold}.ok{color:#2a2;font-weight:bold}</style>
+<h1>即時狀態（Mac 本地監視 → GitHub → Cloudflare Pages，不經 Muse）</h1>
+<p>資料來源：Mac launchd <code>com.beigou.local-monitor</code> 每 120 秒實測寫 metrics.json；
+<code>com.beigou.status-push</code> 每 600 秒把 metrics.json 推上 GitHub，Cloudflare Pages 自動部署。
+Muse 改不了這頁的數字；監視器停了，年齡會一直漲並變紅。</p>
+<p class=big id=head>載入中…</p>
+<div id=live></div>
+<h2>量化監督（快照，附時間，不冒充即時）</h2>
+<div id=quant>載入中…</div>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function load(){
+ try{
+  const d=await (await fetch('metrics.json?t='+Date.now())).json();
+  const age=Math.round((Date.now()-new Date(d.generated_at))/60000);
+  const stale=age>15;
+  document.getElementById('head').innerHTML=
+   `本地實測 <b>${esc(d.generated_at)}</b> · 年齡 <span class="${stale?'stale':'ok'}">${age} 分鐘${stale?' ⚠過期：監視器或推送停了':''}</span> · heartbeat #${esc(d.heartbeat_seq)} hash ${esc(d.heartbeat_hash)}`;
+  const color={R:'#d33',Y:'#e90',G:'#2a2'};
+  let h='<table><tr><th>指標</th><th>實測</th><th>燈</th><th>定義/來源</th></tr>';
+  for(const m of d.metrics)h+=`<tr><td>${esc(m.name)}</td><td><b>${esc(m.value)} ${esc(m.unit)}</b></td><td style="color:${color[m.status]}"><b>${esc(m.status)}</b></td><td>${esc(m.definition)}</td></tr>`;
+  h+='</table><h2>最新產出（mtime 實測，正在幹嘛看這裡）</h2><table><tr><th>檔</th><th>mtime</th><th>年齡</th><th>大小</th></tr>';
+  for(const r of d.results_newest)h+=`<tr><td>${esc(r.name)}</td><td>${esc(r.mtime)}</td><td>${esc(r.age_min)}分前</td><td>${esc(r.size)}B</td></tr>`;
+  h+=`</table><h2>launchd 相關 job</h2><pre>${esc(d.launchd_relevant)}</pre><h2>ollama ps</h2><pre>${esc(d.ollama_ps)}</pre><h2>CPU 前幾名</h2><pre>${esc(d.top_processes)}</pre><p>swap: ${esc(d.swap_raw)}<br>disk: ${esc(d.disk)}<br>load: ${esc((d.load||[]).join(' / '))}</p>`;
+  document.getElementById('live').innerHTML=h;
+ }catch(e){document.getElementById('head').innerHTML='<span class=stale>metrics.json 讀不到：'+esc(e)+'</span>'}
+ try{
+  const q=await (await fetch('quant.json?t='+Date.now())).json();
+  const color={R:'#d33',Y:'#e90',G:'#2a2'};
+  let h=`<p>量化快照時間 <b>${esc(q.generated_at)}</b> · ${esc(q.idle_verdict)}</p><table><tr><th>指標</th><th>數值</th><th>%</th><th>燈</th><th>定義/證據</th></tr>`;
+  for(const m of q.metrics)h+=`<tr><td>${esc(m.name)}</td><td><b>${esc(m.value)}/${esc(m.denom)} ${esc(m.unit)}</b></td><td>${esc(m.pct)}%</td><td style="color:${color[m.status]}"><b>${esc(m.status)}</b></td><td>${esc(m.definition)}</td></tr>`;
+  h+='</table><h3>垃圾不算產出</h3><pre>'+esc(JSON.stringify(q.garbage_not_output,null,1))+'</pre>';
+  document.getElementById('quant').innerHTML=h;
+ }catch(e){document.getElementById('quant').textContent='quant.json 讀不到'}
+}
+load();setInterval(load,60000);
+</script>

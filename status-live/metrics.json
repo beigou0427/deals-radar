@@ -1,0 +1,104 @@
+{
+ "generated_at": "2026-12-30T17:16:51.294686+08:00",
+ "generator": "Mac launchd com.beigou.local-monitor (120s), no Muse",
+ "load": [
+  1.45,
+  1.85,
+  1.9
+ ],
+ "swap_raw": "total = 3072.00M  used = 1842.38M  free = 1229.62M  (encrypted)",
+ "disk": "/dev/disk3s1s1   926Gi    12Gi   408Gi     3%    459k  4.3G    0%   /",
+ "top_processes": "%CPU %MEM COMM\n 50.5  1.3 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 10.2  1.7 /Applications/Muse.app/Contents/MacOS/Muse\n  3.9 14.1 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent\n  2.1  0.4 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.GPU.xpc/Contents/MacOS/com.apple.WebKit.GPU\n  1.0  0.1 /System/Library/CoreServices/WindowManager.app/Contents/MacOS/WindowManager\n  0.8  0.1 /System/Library/PrivateFrameworks/IDS.framework/identityservicesd.app/Contents/MacOS/identityservicesd\n  0.6  0.4 /Applications/Antigravity.app/Contents/Frameworks/Antigravity Helper.app/Contents/MacOS/Antigravity Helper",
+ "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n-\t126\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n53776\t0\tcom.beigou.local-monitor\n28602\t-9\tsh.brew.ollama",
+ "ollama_ps": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL",
+ "results_newest": [
+  {
+   "name": "status-live-20261230.md",
+   "mtime": "2026-12-30T17:15:47.053430+08:00",
+   "age_min": 1.1,
+   "size": 3095
+  },
+  {
+   "name": "local-monitor-20261230.md",
+   "mtime": "2026-12-30T17:09:08.849190+08:00",
+   "age_min": 7.7,
+   "size": 1411
+  },
+  {
+   "name": "local-now-20261230.md",
+   "mtime": "2026-12-30T15:28:52.969960+08:00",
+   "age_min": 108.0,
+   "size": 30203
+  },
+  {
+   "name": "collector-off-20261230.md",
+   "mtime": "2026-12-30T15:20:41.667392+08:00",
+   "age_min": 116.2,
+   "size": 912
+  },
+  {
+   "name": "antigravity-visual-20261230.jpg",
+   "mtime": "2026-12-30T15:12:46.630139+08:00",
+   "age_min": 124.1,
+   "size": 3843755
+  },
+  {
+   "name": "antigravity-visual-20261230.md",
+   "mtime": "2026-12-30T15:12:46.331294+08:00",
+   "age_min": 124.1,
+   "size": 3014
+  },
+  {
+   "name": "deals-seo-push-20261230.md",
+   "mtime": "2026-12-30T15:10:34.669130+08:00",
+   "age_min": 126.3,
+   "size": 423
+  },
+  {
+   "name": "remove-qwen25-7b-20261230.md",
+   "mtime": "2026-12-30T14:49:14.986580+08:00",
+   "age_min": 147.6,
+   "size": 1527
+  }
+ ],
+ "deals_index_mtime": "2026-12-30T15:10:28.239574+08:00",
+ "metrics": [
+  {
+   "name": "Mac load (1m)",
+   "value": 1.45,
+   "unit": "",
+   "status": "Y",
+   "definition": "os.getloadavg，低=閒置"
+  },
+  {
+   "name": "Mac swap used MB",
+   "value": 1842.38,
+   "unit": "/5500 護欄",
+   "status": "G",
+   "definition": "sysctl vm.swapusage"
+  },
+  {
+   "name": "ollama 載入模型",
+   "value": 0,
+   "unit": "/6 已安裝",
+   "status": "R",
+   "definition": "ollama ps 實測"
+  },
+  {
+   "name": "收集器 launchd job",
+   "value": 0,
+   "unit": "支(應為0,已關)",
+   "status": "G",
+   "definition": "launchctl list grep trivia/refill/local7b"
+  },
+  {
+   "name": "results 最新產出年齡(分)",
+   "value": 1.1,
+   "unit": "",
+   "status": "Y",
+   "definition": "ai-studio-pack/results mtime，不信口頭回報"
+  }
+ ],
+ "heartbeat_seq": 6,
+ "heartbeat_hash": "e714d7defddb8f49"
+}
