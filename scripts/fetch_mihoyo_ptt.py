@@ -141,6 +141,8 @@ KNOWN_EXPIRED_CODES: dict[str, str] = {
     "SUNBRINGERBANGBOO34": "2026-12-27",
     "PJ2KEBRAYSRM": "2026-12-30",
     "L3SRL2HW5K": "2026-12-30",
+    "BBPU5PC7F7W5": "2026-12-31",
+    "ZWS4UNNDPZ2C4XNM": "2026-12-31",
 }
 
 TITLE_KEYWORDS = ("兌換碼", "序號", "前瞻", "原石", "星瓊", "菲林", "直播")

@@ -199,6 +199,9 @@ def _fetch_hoyo_game(cfg: dict, checked_at: str) -> list[dict]:
         elif code == "HAPPYNEWYEAR":
             expires_at = "2027-01-09"
             expire_text = "截止：2027-01-09"
+        elif code == "TSARITSA":
+            expires_at = "2027-01-31"
+            expire_text = "截止：2027-01-31 00:00（UTC+8）"
         elif code == "WITHCECILIA":
             expires_at = "2027-01-01"
             expire_text = "截止：2027-01-01 23:59:59（UTC+8）"
