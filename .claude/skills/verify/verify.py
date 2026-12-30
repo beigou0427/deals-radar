@@ -35,7 +35,7 @@ NOT_CHECKED = ["spec_truth", "per_item_freshness"]
 ROOT_MAX_AGE = timedelta(hours=48)
 
 
-def parse_dt(value, fallback_tz):
+def parse_dt(value, fallback_tz, date_only_end_of_day=False):
     """Parse an ISO date or datetime. Return aware datetime or None.
 
     Date-only values resolve to end-of-day (23:59:59) in fallback_tz,
@@ -48,7 +48,8 @@ def parse_dt(value, fallback_tz):
     try:
         if len(text) == 10 and text[4] == "-" and text[7] == "-":
             day = datetime.strptime(text, "%Y-%m-%d").date()
-            return datetime.combine(day, time(23, 59, 59), tzinfo=fallback_tz)
+            end = time(23, 59, 59) if date_only_end_of_day else time(0, 0, 0)
+            return datetime.combine(day, end, tzinfo=fallback_tz)
         dt = datetime.fromisoformat(text.replace("Z", "+00:00"))
     except ValueError:
         return None
@@ -72,6 +73,7 @@ def verify(data, now):
         "checked_at_missing": 0,
         "checked_at_stale_gt_48h": 0,
         "title_url_duplicate": 0,
+        "checked_at_invalid": 0,
     }
 
     def err(code, index=None, item_id=None, detail=""):
@@ -87,6 +89,9 @@ def verify(data, now):
     if root_updated is None:
         err("root_updated_at_missing_or_invalid",
             detail=repr(data.get("updated_at")))
+    elif root_updated - now > timedelta(minutes=10):
+        err("root_updated_at_in_future",
+            detail=f"updated_at={data.get('updated_at')} now={now.isoformat()}")
     elif now - root_updated > ROOT_MAX_AGE:
         err("root_updated_at_stale_gt_48h",
             detail=f"updated_at={data.get('updated_at')} now={now.isoformat()}")
@@ -108,7 +113,9 @@ def verify(data, now):
             continue
 
         item_id = item.get("id")
-        if not non_empty(item_id):
+        if isinstance(item_id, str):
+            item_id = item_id.strip()
+        if not isinstance(item_id, str) or not item_id:
             err("id_missing_or_empty", index=index)
             item_id = None
         elif item_id in seen_ids:
@@ -118,24 +125,32 @@ def verify(data, now):
             seen_ids[item_id] = index
 
         url = item.get("url")
-        if not non_empty(url):
+        if not isinstance(url, str) or not url.strip():
             err("url_missing_or_empty", index=index, item_id=item_id)
-        elif urlparse(url.strip()).scheme not in ("http", "https"):
-            err("url_invalid_scheme", index=index, item_id=item_id,
-                detail=url.strip()[:80])
+            url = None
+        else:
+            parsed_url = urlparse(url.strip())
+            if parsed_url.scheme not in ("http", "https") or not parsed_url.netloc:
+                err("url_invalid_scheme_or_host", index=index, item_id=item_id,
+                    detail=url.strip()[:80])
 
         if not non_empty(item.get("deal_price")):
             err("deal_price_missing_or_empty", index=index, item_id=item_id)
 
-        if not non_empty(item.get("filter_pass")):
-            err("filter_pass_missing_or_empty", index=index, item_id=item_id)
+        filter_pass = item.get("filter_pass")
+        if (not isinstance(filter_pass, str) or not filter_pass.strip()
+                or filter_pass.strip().lower() in
+                ("false", "no", "fail", "failed", "0", "none", "null",
+                 "否", "未通過", "不通過")):
+            err("filter_pass_missing_or_invalid", index=index, item_id=item_id,
+                detail=repr(filter_pass)[:80])
 
         expires_raw = item.get("expires_at")
         if expires_raw is None or (isinstance(expires_raw, str)
                                    and not expires_raw.strip()):
             warn_counts["expiry_unverifiable"] += 1
         else:
-            expires = parse_dt(expires_raw, now.tzinfo)
+            expires = parse_dt(expires_raw, now.tzinfo, date_only_end_of_day=True)
             if expires is None:
                 err("expires_at_invalid", index=index, item_id=item_id,
                     detail=repr(expires_raw))
@@ -143,10 +158,20 @@ def verify(data, now):
                 err("expires_at_expired", index=index, item_id=item_id,
                     detail=f"expires_at={expires_raw} now={now.isoformat()}")
 
-        if item.get("scratch_card") is True and not non_empty(
-                item.get("affiliate_link")):
-            err("scratch_card_without_affiliate_link",
-                index=index, item_id=item_id)
+        scratch = item.get("scratch_card")
+        if scratch is not None and not isinstance(scratch, bool):
+            err("scratch_card_must_be_boolean", index=index, item_id=item_id,
+                detail=repr(scratch)[:80])
+        elif scratch is True:
+            affiliate = item.get("affiliate_link")
+            parsed_aff = (urlparse(affiliate.strip())
+                          if isinstance(affiliate, str) and affiliate.strip()
+                          else None)
+            if (parsed_aff is None
+                    or parsed_aff.scheme not in ("http", "https")
+                    or not parsed_aff.netloc):
+                err("scratch_card_without_affiliate_link",
+                    index=index, item_id=item_id)
 
         checked_raw = item.get("checked_at")
         if checked_raw is None or (isinstance(checked_raw, str)
@@ -154,11 +179,13 @@ def verify(data, now):
             warn_counts["checked_at_missing"] += 1
         else:
             checked = parse_dt(checked_raw, now.tzinfo)
-            if checked is not None and now - checked > ROOT_MAX_AGE:
+            if checked is None:
+                warn_counts["checked_at_invalid"] += 1
+            elif now - checked > ROOT_MAX_AGE:
                 warn_counts["checked_at_stale_gt_48h"] += 1
 
         title = item.get("title")
-        if non_empty(title) and non_empty(url):
+        if isinstance(title, str) and title.strip() and isinstance(url, str) and url.strip():
             key = (title.strip(), url.strip())
             if key in seen_title_url:
                 warn_counts["title_url_duplicate"] += 1

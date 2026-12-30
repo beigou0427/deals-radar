@@ -55,9 +55,9 @@ jobs:
       - name: Verify gate self-test (bad must BLOCK, good must PASS)
         run: |
           set +e
-          python3 .claude/skills/verify/verify.py .claude/skills/verify/fixtures/bad.json > /tmp/verify-bad.json
+          python3 .claude/skills/verify/verify.py --now 2026-12-29T12:00:00+08:00 .claude/skills/verify/fixtures/bad.json > /tmp/verify-bad.json
           bad_exit=$?
-          python3 .claude/skills/verify/verify.py .claude/skills/verify/fixtures/good.json > /tmp/verify-good.json
+          python3 .claude/skills/verify/verify.py --now 2026-12-29T12:00:00+08:00 .claude/skills/verify/fixtures/good.json > /tmp/verify-good.json
           good_exit=$?
           set -e
           echo "bad_exit=$bad_exit (expect 1) good_exit=$good_exit (expect 0)"
