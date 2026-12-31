@@ -1,81 +1,81 @@
 {
- "generated_at": "2026-12-31T11:42:27.030886+08:00",
+ "generated_at": "2026-12-31T11:52:28.367053+08:00",
  "generator": "Mac launchd com.beigou.local-monitor (120s), no Muse",
  "load": [
-  3.45,
-  3.15,
-  3.0
+  3.99,
+  3.61,
+  3.29
  ],
- "swap_raw": "total = 6144.00M  used = 4655.44M  free = 1488.56M  (encrypted)",
- "disk": "/dev/disk3s1s1   926Gi    12Gi   405Gi     3%    459k  4.2G    0%   /",
- "top_processes": "%CPU %MEM COMM\n 50.8  0.9 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 47.3  0.9 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif).app/Contents/MacOS/Google Chrome Helper (Aperitif)\n 32.4  3.8 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)\n 20.2  1.2 /Applications/Muse.app/Contents/MacOS/Muse\n  9.8  0.1 /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python\n  2.9  0.6 /Applications/Tailscale.app/Contents/PlugIns/IPNExtension.appex/Contents/MacOS/IPNExtension\n  2.7  9.1 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent",
- "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n14869\t-15\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n-\t1\tcom.beigou.refill-watchdog\n26294\t0\tcom.beigou.local-monitor\n-\t0\tcom.beigou.refill-heartbeat\n28602\t-9\tsh.brew.ollama",
+ "swap_raw": "total = 7168.00M  used = 6203.69M  free = 964.31M  (encrypted)",
+ "disk": "/dev/disk3s1s1   926Gi    12Gi   404Gi     3%    459k  4.2G    0%   /",
+ "top_processes": "%CPU %MEM COMM\n 64.5  7.6 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent\n 50.7  0.7 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif).app/Contents/MacOS/Google Chrome Helper (Aperitif)\n 45.3  0.7 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 24.9  3.4 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)\n 13.8  0.6 /Applications/Muse.app/Contents/MacOS/Muse\n  5.7  0.3 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.GPU.xpc/Contents/MacOS/com.apple.WebKit.GPU\n  5.3  0.6 /Applications/Tailscale.app/Contents/PlugIns/IPNExtension.appex/Contents/MacOS/IPNExtension",
+ "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n14869\t-15\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n-\t2\tcom.beigou.refill-watchdog\n27225\t0\tcom.beigou.local-monitor\n-\t0\tcom.beigou.refill-heartbeat\n28602\t-9\tsh.brew.ollama\n-\t0\tcom.beigou.stall-fix-2-refill",
  "ollama_ps": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL",
  "results_newest": [
   {
+   "name": "local-batch-stallrepair-20261231.jsonl",
+   "mtime": "2026-12-31T11:48:27.266112+08:00",
+   "age_min": 4.0,
+   "size": 164
+  },
+  {
    "name": "packaging-20261231-raw.txt",
    "mtime": "2026-12-31T10:48:48.431622+08:00",
-   "age_min": 53.6,
+   "age_min": 63.7,
    "size": 38572
   },
   {
    "name": "viral-scout-20261231.md",
    "mtime": "2026-12-31T08:33:43.658571+08:00",
-   "age_min": 188.7,
+   "age_min": 198.7,
    "size": 2183
   },
   {
    "name": "deals-tcc-fix-20261231.log",
    "mtime": "2026-12-31T08:31:14.039538+08:00",
-   "age_min": 191.2,
+   "age_min": 201.2,
    "size": 10477
   },
   {
    "name": "local-7b-staging-20261231.jsonl",
    "mtime": "2026-12-31T08:01:23.351624+08:00",
-   "age_min": 221.1,
+   "age_min": 231.1,
    "size": 5406
   },
   {
    "name": "local-7b-staging-20261231.py",
    "mtime": "2026-12-31T07:58:36.698603+08:00",
-   "age_min": 223.8,
+   "age_min": 233.9,
    "size": 2652
   },
   {
    "name": "antigravity-reel-analysis-review-20261231.md",
    "mtime": "2026-12-31T07:48:33.940381+08:00",
-   "age_min": 233.9,
+   "age_min": 243.9,
    "size": 11134
   },
   {
    "name": "antigravity-monitor-recheck-20261231.md",
    "mtime": "2026-12-31T07:38:21.859768+08:00",
-   "age_min": 244.1,
+   "age_min": 254.1,
    "size": 4740
-  },
-  {
-   "name": "fix-schedule-20261230.md",
-   "mtime": "2026-12-30T21:23:35.000300+08:00",
-   "age_min": 858.9,
-   "size": 4002
   }
  ],
  "deals_index_mtime": "2026-12-31T06:08:33.919096+08:00",
  "metrics": [
   {
    "name": "Mac load (1m)",
-   "value": 3.45,
+   "value": 3.99,
    "unit": "",
    "status": "G",
    "definition": "os.getloadavg，低=閒置"
   },
   {
    "name": "Mac swap used MB",
-   "value": 4655.44,
+   "value": 6203.69,
    "unit": "/5500 護欄",
-   "status": "G",
-   "definition": "sysctl vm.swapusage"
+   "status": "R",
+   "definition": "/usr/sbin/sysctl vm.swapusage; UNKNOWN=MEASURE-FAIL"
   },
   {
    "name": "ollama 載入模型",
@@ -86,19 +86,33 @@
   },
   {
    "name": "收集器 launchd job",
-   "value": 2,
+   "value": 0,
    "unit": "支(應為0,已關)",
-   "status": "R",
-   "definition": "launchctl list grep trivia/refill/local7b"
+   "status": "G",
+   "definition": "launchctl list grep trivia only (2026-12-31 fix)"
+  },
+  {
+   "name": "refill 補活 launchd job",
+   "value": 3,
+   "unit": "支(補活線,非收集器)",
+   "status": "G",
+   "definition": "launchctl list grep refill, separate metric"
+  },
+  {
+   "name": "local7b launchd job",
+   "value": 0,
+   "unit": "支",
+   "status": "G",
+   "definition": "launchctl list grep local7b, separate metric"
   },
   {
    "name": "results 最新產出年齡(分)",
-   "value": 53.6,
+   "value": 4.0,
    "unit": "",
    "status": "Y",
    "definition": "ai-studio-pack/results mtime，不信口頭回報"
   }
  ],
- "heartbeat_seq": 558,
- "heartbeat_hash": "6eb1993ac57a80b1"
+ "heartbeat_seq": 563,
+ "heartbeat_hash": "b1ad393bb137ee06"
 }
