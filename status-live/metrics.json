@@ -1,78 +1,78 @@
 {
- "generated_at": "2026-12-31T17:22:57.147557+08:00",
+ "generated_at": "2026-12-31T17:34:58.162108+08:00",
  "generator": "Mac launchd com.beigou.local-monitor (120s), no Muse",
  "load": [
-  0.91,
-  1.55,
-  1.68
+  1.78,
+  2.18,
+  1.98
  ],
- "swap_raw": "total = 7168.00M  used = 6574.69M  free = 593.31M  (encrypted)",
+ "swap_raw": "total = 7168.00M  used = 6374.62M  free = 793.38M  (encrypted)",
  "disk": "/dev/disk3s1s1   926Gi    12Gi   402Gi     3%    459k  4.2G    0%   /",
- "top_processes": "%CPU %MEM COMM\n 45.7  0.8 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 13.2  0.7 /Applications/Muse.app/Contents/MacOS/Muse\n  4.9  0.1 /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python\n  2.5  0.9 /Applications/Xcode.app/Contents/MacOS/Xcode\n  1.1  0.0 /usr/sbin/cfprefsd\n  1.0  0.1 /sbin/launchd\n  0.9 11.9 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent",
- "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n14869\t-15\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n-\t3\tcom.beigou.refill-watchdog\n44363\t0\tcom.beigou.local-monitor\n-\t0\tcom.beigou.refill-heartbeat\n-\t0\tcom.beigou.viral-scout\n28602\t-9\tsh.brew.ollama\n-\t0\tcom.beigou.stall-fix-2-refill",
+ "top_processes": "%CPU %MEM COMM\n 41.3  0.8 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 41.0 10.4 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent\n 12.4  0.7 /Applications/Muse.app/Contents/MacOS/Muse\n  1.1  0.3 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.GPU.xpc/Contents/MacOS/com.apple.WebKit.GPU\n  0.9  0.3 /System/Library/DriverExtensions/AppleCentauriAlpha.dext/AppleCentauriAlpha\n  0.6  1.1 /Applications/Xcode.app/Contents/MacOS/Xcode\n  0.5  0.1 /usr/libexec/wifip2pd",
+ "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n14869\t-15\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n-\t0\tcom.beigou.refill-watchdog\n45192\t0\tcom.beigou.local-monitor\n-\t0\tcom.beigou.refill-heartbeat\n-\t0\tcom.beigou.viral-scout\n28602\t-9\tsh.brew.ollama\n-\t0\tcom.beigou.stall-fix-2-refill",
  "ollama_ps": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL",
  "results_newest": [
   {
+   "name": "scout-queue-20261231-1731.json",
+   "mtime": "2026-12-31T17:31:52.154754+08:00",
+   "age_min": 3.1,
+   "size": 10918
+  },
+  {
    "name": "local-batch-stallrepair-20261231.jsonl",
    "mtime": "2026-12-31T16:34:00.951315+08:00",
-   "age_min": 48.9,
+   "age_min": 61.0,
    "size": 164
   },
   {
    "name": "chew-lkzykDr2hUY-20261231.json",
    "mtime": "2026-12-31T16:01:04.725162+08:00",
-   "age_min": 81.9,
+   "age_min": 93.9,
    "size": 1387
   },
   {
    "name": "competitor-watch-batch34-20261231.json",
    "mtime": "2026-12-31T14:56:37.973567+08:00",
-   "age_min": 146.3,
+   "age_min": 158.3,
    "size": 2893
   },
   {
    "name": "packaging-20261231-raw.txt",
    "mtime": "2026-12-31T10:48:48.431622+08:00",
-   "age_min": 394.1,
+   "age_min": 406.2,
    "size": 38572
   },
   {
    "name": "viral-scout-20261231.md",
    "mtime": "2026-12-31T08:33:43.658571+08:00",
-   "age_min": 529.2,
+   "age_min": 541.2,
    "size": 2183
   },
   {
    "name": "deals-tcc-fix-20261231.log",
    "mtime": "2026-12-31T08:31:14.039538+08:00",
-   "age_min": 531.7,
+   "age_min": 543.7,
    "size": 10477
   },
   {
    "name": "local-7b-staging-20261231.jsonl",
    "mtime": "2026-12-31T08:01:23.351624+08:00",
-   "age_min": 561.6,
+   "age_min": 573.6,
    "size": 5406
-  },
-  {
-   "name": "local-7b-staging-20261231.py",
-   "mtime": "2026-12-31T07:58:36.698603+08:00",
-   "age_min": 564.3,
-   "size": 2652
   }
  ],
  "deals_index_mtime": "2026-12-31T06:08:33.919096+08:00",
  "metrics": [
   {
    "name": "Mac load (1m)",
-   "value": 0.91,
+   "value": 1.78,
    "unit": "",
    "status": "Y",
    "definition": "os.getloadavg，低=閒置"
   },
   {
    "name": "Mac swap used MB",
-   "value": 6574.69,
+   "value": 6374.62,
    "unit": "/5500 護欄維持不放寬",
    "status": "R",
    "definition": "Gemini2026-12-31判決 L0<=4500/L1 4501-5500/L2 5501-6800僅yt-dlp雲端/L3>6800熔斷; staging改VM啃片改雲端"
@@ -107,12 +107,12 @@
   },
   {
    "name": "results 最新產出年齡(分)",
-   "value": 48.9,
+   "value": 3.1,
    "unit": "",
    "status": "Y",
    "definition": "ai-studio-pack/results mtime，不信口頭回報"
   }
  ],
- "heartbeat_seq": 728,
- "heartbeat_hash": "0aa8a4fdd9b7ebe4"
+ "heartbeat_seq": 734,
+ "heartbeat_hash": "bbea245f3d156874"
 }
