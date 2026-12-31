@@ -1,63 +1,63 @@
 {
- "generated_at": "2027-01-01T03:25:57.319926+08:00",
+ "generated_at": "2027-01-01T03:35:58.391704+08:00",
  "generator": "Mac launchd com.beigou.local-monitor (120s), no Muse",
  "load": [
-  2.86,
-  2.73,
-  2.81
+  2.27,
+  2.76,
+  2.85
  ],
- "swap_raw": "total = 8192.00M  used = 6887.00M  free = 1305.00M  (encrypted)",
+ "swap_raw": "total = 8192.00M  used = 6879.00M  free = 1313.00M  (encrypted)",
  "disk": "/dev/disk3s1s1   926Gi    12Gi   401Gi     3%    459k  4.2G    0%   /",
- "top_processes": "%CPU %MEM COMM\n 47.8  0.8 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 44.9  0.7 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif).app/Contents/MacOS/Google Chrome Helper (Aperitif)\n 28.0  0.8 /Applications/Muse.app/Contents/MacOS/Muse\n 24.7  2.8 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)\n 11.9  0.1 /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python\n  1.6  7.5 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent\n  1.0  0.1 /sbin/launchd",
- "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n14869\t-15\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n-\t3\tcom.beigou.refill-watchdog\n73177\t0\tcom.beigou.local-monitor\n-\t0\tcom.beigou.refill-heartbeat\n-\t0\tcom.beigou.viral-scout\n28602\t-9\tsh.brew.ollama\n-\t0\tcom.beigou.stall-fix-2-refill",
+ "top_processes": "%CPU %MEM COMM\n 45.5  0.8 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif).app/Contents/MacOS/Google Chrome Helper (Aperitif)\n 41.6  0.8 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 36.4  6.4 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent\n 25.9  2.9 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)\n 12.9  0.7 /Applications/Muse.app/Contents/MacOS/Muse\n  6.5  0.1 /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python\n  2.6  0.3 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.GPU.xpc/Contents/MacOS/com.apple.WebKit.GPU",
+ "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n14869\t-15\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n-\t3\tcom.beigou.refill-watchdog\n73577\t0\tcom.beigou.local-monitor\n-\t0\tcom.beigou.refill-heartbeat\n-\t0\tcom.beigou.viral-scout\n28602\t-9\tsh.brew.ollama\n-\t0\tcom.beigou.stall-fix-2-refill",
  "ollama_ps": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL",
  "results_newest": [
   {
    "name": "competitor-watch-20261231-2305.json",
    "mtime": "2026-12-31T23:05:35.332230+08:00",
-   "age_min": 260.4,
+   "age_min": 270.4,
    "size": 812
   },
   {
    "name": "chew-Q5Fc1puPBHQ-20261231.json",
    "mtime": "2026-12-31T22:03:59.079802+08:00",
-   "age_min": 322.0,
+   "age_min": 332.0,
    "size": 1060
   },
   {
    "name": "ai-studio-24h-plan-20261231.md",
    "mtime": "2026-12-31T21:02:10.435918+08:00",
-   "age_min": 383.8,
+   "age_min": 393.8,
    "size": 41567
   },
   {
    "name": "ai-studio-auto-traffic-distance-20261231.md",
    "mtime": "2026-12-31T20:52:50.329152+08:00",
-   "age_min": 393.1,
+   "age_min": 403.1,
    "size": 1414
   },
   {
    "name": "ai-studio-voice-prompt-github-20261231.md",
    "mtime": "2026-12-31T20:46:17.726738+08:00",
-   "age_min": 399.7,
+   "age_min": 409.7,
    "size": 36152
   },
   {
    "name": "canary-2026-12-31-1-381a6b.prev.json",
    "mtime": "2026-12-31T20:38:27.525269+08:00",
-   "age_min": 407.5,
+   "age_min": 417.5,
    "size": 85
   },
   {
    "name": "canary-2026-12-31-1-381a6b.json",
    "mtime": "2026-12-31T20:38:27.525210+08:00",
-   "age_min": 407.5,
+   "age_min": 417.5,
    "size": 85
   },
   {
    "name": "canary-2026-12-31-0-c6a50a.prev.json",
    "mtime": "2026-12-31T20:38:27.523479+08:00",
-   "age_min": 407.5,
+   "age_min": 417.5,
    "size": 85
   }
  ],
@@ -65,14 +65,14 @@
  "metrics": [
   {
    "name": "Mac load (1m)",
-   "value": 2.86,
+   "value": 2.27,
    "unit": "",
    "status": "Y",
    "definition": "os.getloadavg，低=閒置"
   },
   {
    "name": "Mac swap used MB",
-   "value": 6887.0,
+   "value": 6879.0,
    "unit": "/5500 護欄維持不放寬",
    "status": "R",
    "definition": "Gemini2026-12-31判決 L0<=4500/L1 4501-5500/L2 5501-6800僅yt-dlp雲端/L3>6800熔斷; staging改VM啃片改雲端"
@@ -107,12 +107,12 @@
   },
   {
    "name": "results 最新產出年齡(分)",
-   "value": 260.4,
+   "value": 270.4,
    "unit": "",
    "status": "Y",
    "definition": "ai-studio-pack/results mtime，不信口頭回報"
   }
  ],
- "heartbeat_seq": 1029,
- "heartbeat_hash": "c1a500337ae79786"
+ "heartbeat_seq": 1034,
+ "heartbeat_hash": "16908d912f32e965"
 }
