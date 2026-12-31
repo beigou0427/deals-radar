@@ -1,63 +1,63 @@
 {
- "generated_at": "2026-12-31T14:42:43.530523+08:00",
+ "generated_at": "2026-12-31T14:52:44.503910+08:00",
  "generator": "Mac launchd com.beigou.local-monitor (120s), no Muse",
  "load": [
-  1.92,
-  1.69,
-  1.58
+  1.34,
+  1.79,
+  1.74
  ],
- "swap_raw": "total = 7168.00M  used = 5647.75M  free = 1520.25M  (encrypted)",
+ "swap_raw": "total = 7168.00M  used = 5631.75M  free = 1536.25M  (encrypted)",
  "disk": "/dev/disk3s1s1   926Gi    12Gi   402Gi     3%    459k  4.2G    0%   /",
- "top_processes": "%CPU %MEM COMM\n 45.1  1.3 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 14.0  1.3 /Applications/Muse.app/Contents/MacOS/Muse\n  4.8  9.6 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent\n  4.4  0.4 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.GPU.xpc/Contents/MacOS/com.apple.WebKit.GPU\n  1.0  0.1 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.Networking.xpc/Contents/MacOS/com.apple.WebKit.Networking\n  0.7  0.1 /sbin/launchd\n  0.5  0.2 /usr/libexec/logd",
- "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n14869\t-15\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n-\t3\tcom.beigou.refill-watchdog\n37791\t0\tcom.beigou.local-monitor\n-\t0\tcom.beigou.refill-heartbeat\n-\t0\tcom.beigou.viral-scout\n28602\t-9\tsh.brew.ollama\n-\t0\tcom.beigou.stall-fix-2-refill",
+ "top_processes": "%CPU %MEM COMM\n 44.4  1.2 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 16.0  1.0 /Applications/Muse.app/Contents/MacOS/Muse\n  1.4  1.2 /Applications/Xcode.app/Contents/MacOS/Xcode\n  1.0  0.1 /sbin/launchd\n  0.9 10.8 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent\n  0.5  0.1 /usr/libexec/opendirectoryd\n  0.4  0.0 /usr/sbin/notifyd",
+ "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n14869\t-15\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n-\t3\tcom.beigou.refill-watchdog\n38105\t0\tcom.beigou.local-monitor\n-\t0\tcom.beigou.refill-heartbeat\n-\t0\tcom.beigou.viral-scout\n28602\t-9\tsh.brew.ollama\n-\t0\tcom.beigou.stall-fix-2-refill",
  "ollama_ps": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL",
  "results_newest": [
   {
    "name": "local-batch-stallrepair-20261231.jsonl",
    "mtime": "2026-12-31T11:48:27.266112+08:00",
-   "age_min": 174.3,
+   "age_min": 184.3,
    "size": 164
   },
   {
    "name": "packaging-20261231-raw.txt",
    "mtime": "2026-12-31T10:48:48.431622+08:00",
-   "age_min": 233.9,
+   "age_min": 243.9,
    "size": 38572
   },
   {
    "name": "viral-scout-20261231.md",
    "mtime": "2026-12-31T08:33:43.658571+08:00",
-   "age_min": 369.0,
+   "age_min": 379.0,
    "size": 2183
   },
   {
    "name": "deals-tcc-fix-20261231.log",
    "mtime": "2026-12-31T08:31:14.039538+08:00",
-   "age_min": 371.5,
+   "age_min": 381.5,
    "size": 10477
   },
   {
    "name": "local-7b-staging-20261231.jsonl",
    "mtime": "2026-12-31T08:01:23.351624+08:00",
-   "age_min": 401.3,
+   "age_min": 411.4,
    "size": 5406
   },
   {
    "name": "local-7b-staging-20261231.py",
    "mtime": "2026-12-31T07:58:36.698603+08:00",
-   "age_min": 404.1,
+   "age_min": 414.1,
    "size": 2652
   },
   {
    "name": "antigravity-reel-analysis-review-20261231.md",
    "mtime": "2026-12-31T07:48:33.940381+08:00",
-   "age_min": 414.2,
+   "age_min": 424.2,
    "size": 11134
   },
   {
    "name": "antigravity-monitor-recheck-20261231.md",
    "mtime": "2026-12-31T07:38:21.859768+08:00",
-   "age_min": 424.4,
+   "age_min": 434.4,
    "size": 4740
   }
  ],
@@ -65,14 +65,14 @@
  "metrics": [
   {
    "name": "Mac load (1m)",
-   "value": 1.92,
+   "value": 1.34,
    "unit": "",
    "status": "Y",
    "definition": "os.getloadavg，低=閒置"
   },
   {
    "name": "Mac swap used MB",
-   "value": 5647.75,
+   "value": 5631.75,
    "unit": "/5500 護欄維持不放寬",
    "status": "R",
    "definition": "Gemini2026-12-31判決 L0<=4500/L1 4501-5500/L2 5501-6800僅yt-dlp雲端/L3>6800熔斷; staging改VM啃片改雲端"
@@ -107,12 +107,12 @@
   },
   {
    "name": "results 最新產出年齡(分)",
-   "value": 174.3,
+   "value": 184.3,
    "unit": "",
    "status": "Y",
    "definition": "ai-studio-pack/results mtime，不信口頭回報"
   }
  ],
- "heartbeat_seq": 648,
- "heartbeat_hash": "1af37fad8ae77d74"
+ "heartbeat_seq": 653,
+ "heartbeat_hash": "ea69c9ba6fd46c3f"
 }
