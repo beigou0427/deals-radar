@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T02:52:18+08:00",
+  "updated_at": "2026-12-31T10:08:40+08:00",
   "source": "Travelpayouts / Aviasales Data API (cached reference prices)",
   "currency": "TWD",
   "trip_type": "round_trip",
@@ -15,7 +15,7 @@
       "days_collected": 16,
       "stats_ready": true,
       "tracking_status": "可評估統計基準",
-      "latest_price_twd": 7939,
+      "latest_price_twd": 7934,
       "latest_departure_at": "2027-02-21T06:50:00+08:00",
       "latest_airline": "TR",
       "latest_transfers": 0
@@ -85,7 +85,7 @@
       "days_collected": 17,
       "stats_ready": true,
       "tracking_status": "可評估統計基準",
-      "latest_price_twd": 6674,
+      "latest_price_twd": 6669,
       "latest_departure_at": "2027-02-28T21:20:00+08:00",
       "latest_airline": "SL",
       "latest_transfers": 0
@@ -113,7 +113,7 @@
       "days_collected": 16,
       "stats_ready": true,
       "tracking_status": "可評估統計基準",
-      "latest_price_twd": 4334,
+      "latest_price_twd": 4331,
       "latest_departure_at": "2027-01-14T21:15:00+08:00",
       "latest_airline": "UO",
       "latest_transfers": 0
@@ -141,7 +141,7 @@
       "days_collected": 9,
       "stats_ready": false,
       "tracking_status": "追蹤中",
-      "latest_price_twd": 11385,
+      "latest_price_twd": 11378,
       "latest_departure_at": "2027-03-26T14:20:00+08:00",
       "latest_airline": "MM",
       "latest_transfers": 0
