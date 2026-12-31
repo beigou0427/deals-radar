@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T18:11:57+08:00",
+  "updated_at": "2027-01-01T02:24:50+08:00",
   "source": "PChome 24h 公開搜尋介面 v4.3（排除配件／副廠／福利品／二手）",
   "shopee_affiliate_ready": true,
   "card_publish_policy": "模板啟用後 8 品上架（蝦皮端未手動填價者標示「蝦皮即時比價」，不爬蝦皮不造價）。",
@@ -25,8 +25,8 @@
       "search_keyword": "Nintendo Switch 2 主機",
       "pchome_status": "已查得新品最低價",
       "pchome_price": 15580,
-      "pchome_product_name": "Nintendo 任天堂 Switch 2 (NS2) 遊戲主機",
-      "pchome_url": "https://24h.pchome.com.tw/prod/DGBJR3-1900JAAYO",
+      "pchome_product_name": "Nintendo 任天堂 NS2 Switch2 主機 (台灣公司貨)",
+      "pchome_url": "https://24h.pchome.com.tw/prod/DGBJRG-A900KGVSW",
       "shopee_affiliate_ready": true,
       "shopee_price": null,
       "card_status": "已上架 deals.json"
@@ -37,8 +37,8 @@
       "search_keyword": "PS5 DualSense 無線控制器",
       "pchome_status": "已查得新品最低價",
       "pchome_price": 2380,
-      "pchome_product_name": "PlayStation SONY PS5原廠 DualSense 無線控制器-深灰迷彩 CFI-ZCT2G06",
-      "pchome_url": "https://24h.pchome.com.tw/prod/DGBJGB-A900JP7PG",
+      "pchome_product_name": "PlayStation SONY PS5原廠 DualSense 無線控制器-星塵紅 CFI-ZCT2G02",
+      "pchome_url": "https://24h.pchome.com.tw/prod/DGBJGB-A900JP7PT",
       "shopee_affiliate_ready": true,
       "shopee_price": null,
       "card_status": "已上架 deals.json"
@@ -48,9 +48,9 @@
       "title": "Apple Watch 智慧手錶（GPS 新品）",
       "search_keyword": "Apple Watch GPS",
       "pchome_status": "已查得新品最低價",
-      "pchome_price": 12874,
-      "pchome_product_name": "Apple Watch Series 12 GPS 46mm 鋁金屬錶殼搭配淺金色錶面-沙色S/M",
-      "pchome_url": "https://24h.pchome.com.tw/prod/DGAV0M-A900KSLZ6",
+      "pchome_price": 7900,
+      "pchome_product_name": "Apple 蘋果 Apple Watch SE 3 GPS 40mm 午夜色鋁金屬錶殼搭配海軍色運動錶帶",
+      "pchome_url": "https://24h.pchome.com.tw/prod/DYAJGA-A900KOP2E",
       "shopee_affiliate_ready": true,
       "shopee_price": null,
       "card_status": "已上架 deals.json"
