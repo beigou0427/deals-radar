@@ -1,63 +1,63 @@
 {
- "generated_at": "2026-12-31T16:02:50.538466+08:00",
+ "generated_at": "2026-12-31T16:12:51.432204+08:00",
  "generator": "Mac launchd com.beigou.local-monitor (120s), no Muse",
  "load": [
-  1.53,
-  1.53,
-  1.64
+  4.29,
+  2.23,
+  1.87
  ],
  "swap_raw": "total = 7168.00M  used = 5511.75M  free = 1656.25M  (encrypted)",
  "disk": "/dev/disk3s1s1   926Gi    12Gi   402Gi     3%    459k  4.2G    0%   /",
- "top_processes": "%CPU %MEM COMM\n 48.5  0.8 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 13.2  0.8 /Applications/Muse.app/Contents/MacOS/Muse\n  5.0 11.9 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent\n  3.1  0.5 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.GPU.xpc/Contents/MacOS/com.apple.WebKit.GPU\n  0.5  0.3 /System/Library/DriverExtensions/AppleCentauriAlpha.dext/AppleCentauriAlpha\n  0.4  0.1 /usr/libexec/airportd\n  0.1  1.1 /Applications/Xcode.app/Contents/MacOS/Xcode",
- "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n14869\t-15\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n-\t3\tcom.beigou.refill-watchdog\n40956\t0\tcom.beigou.local-monitor\n-\t0\tcom.beigou.refill-heartbeat\n-\t0\tcom.beigou.viral-scout\n28602\t-9\tsh.brew.ollama\n-\t0\tcom.beigou.stall-fix-2-refill",
+ "top_processes": "%CPU %MEM COMM\n107.0  1.9 deno\n103.6  1.9 deno\n 47.5  0.8 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 13.3  0.7 /Applications/Muse.app/Contents/MacOS/Muse\n  6.0  0.1 /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python\n  4.9  1.1 /opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python\n  3.0  1.0 /opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python",
+ "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n14869\t-15\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n-\t0\tcom.beigou.refill-watchdog\n41475\t0\tcom.beigou.local-monitor\n-\t0\tcom.beigou.refill-heartbeat\n41241\t0\tcom.beigou.viral-scout\n28602\t-9\tsh.brew.ollama\n-\t0\tcom.beigou.stall-fix-2-refill",
  "ollama_ps": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL",
  "results_newest": [
   {
    "name": "chew-lkzykDr2hUY-20261231.json",
    "mtime": "2026-12-31T16:01:04.725162+08:00",
-   "age_min": 1.8,
+   "age_min": 11.8,
    "size": 1387
   },
   {
    "name": "competitor-watch-batch34-20261231.json",
    "mtime": "2026-12-31T14:56:37.973567+08:00",
-   "age_min": 66.2,
+   "age_min": 76.2,
    "size": 2893
   },
   {
    "name": "local-batch-stallrepair-20261231.jsonl",
    "mtime": "2026-12-31T11:48:27.266112+08:00",
-   "age_min": 254.4,
+   "age_min": 264.4,
    "size": 164
   },
   {
    "name": "packaging-20261231-raw.txt",
    "mtime": "2026-12-31T10:48:48.431622+08:00",
-   "age_min": 314.0,
+   "age_min": 324.1,
    "size": 38572
   },
   {
    "name": "viral-scout-20261231.md",
    "mtime": "2026-12-31T08:33:43.658571+08:00",
-   "age_min": 449.1,
+   "age_min": 459.1,
    "size": 2183
   },
   {
    "name": "deals-tcc-fix-20261231.log",
    "mtime": "2026-12-31T08:31:14.039538+08:00",
-   "age_min": 451.6,
+   "age_min": 461.6,
    "size": 10477
   },
   {
    "name": "local-7b-staging-20261231.jsonl",
    "mtime": "2026-12-31T08:01:23.351624+08:00",
-   "age_min": 481.5,
+   "age_min": 491.5,
    "size": 5406
   },
   {
    "name": "local-7b-staging-20261231.py",
    "mtime": "2026-12-31T07:58:36.698603+08:00",
-   "age_min": 484.2,
+   "age_min": 494.2,
    "size": 2652
   }
  ],
@@ -65,9 +65,9 @@
  "metrics": [
   {
    "name": "Mac load (1m)",
-   "value": 1.53,
+   "value": 4.29,
    "unit": "",
-   "status": "Y",
+   "status": "G",
    "definition": "os.getloadavg，低=閒置"
   },
   {
@@ -107,12 +107,12 @@
   },
   {
    "name": "results 最新產出年齡(分)",
-   "value": 1.8,
+   "value": 11.8,
    "unit": "",
    "status": "Y",
    "definition": "ai-studio-pack/results mtime，不信口頭回報"
   }
  ],
- "heartbeat_seq": 688,
- "heartbeat_hash": "8d089216b8e974ef"
+ "heartbeat_seq": 693,
+ "heartbeat_hash": "93aec1af7563c65a"
 }
