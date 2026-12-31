@@ -1,63 +1,63 @@
 {
- "generated_at": "2027-01-01T06:58:20.580043+08:00",
+ "generated_at": "2027-01-01T07:08:21.763414+08:00",
  "generator": "Mac launchd com.beigou.local-monitor (120s), no Muse",
  "load": [
-  2.73,
-  3.08,
-  3.14
+  2.93,
+  3.36,
+  3.3
  ],
  "swap_raw": "total = 8192.00M  used = 6463.00M  free = 1729.00M  (encrypted)",
  "disk": "/dev/disk3s1s1   926Gi    12Gi   401Gi     3%    459k  4.2G    0%   /",
- "top_processes": "%CPU %MEM COMM\n 47.6  0.7 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif).app/Contents/MacOS/Google Chrome Helper (Aperitif)\n 43.4  0.8 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 30.7  2.9 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)\n 21.7  0.7 /Applications/Muse.app/Contents/MacOS/Muse\n 10.5  0.1 /usr/libexec/ContinuityCaptureAgent\n 10.3  0.1 /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python\n  6.6  0.3 /Applications/Antigravity.app/Contents/Frameworks/Antigravity Helper.app/Contents/MacOS/Antigravity Helper",
- "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n14869\t-15\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n-\t3\tcom.beigou.refill-watchdog\n82523\t0\tcom.beigou.local-monitor\n-\t0\tcom.beigou.refill-heartbeat\n-\t0\tcom.beigou.viral-scout\n28602\t-9\tsh.brew.ollama\n-\t0\tcom.beigou.stall-fix-2-refill",
+ "top_processes": "%CPU %MEM COMM\n 47.7  0.8 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 42.5  0.7 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif).app/Contents/MacOS/Google Chrome Helper (Aperitif)\n 31.8  2.7 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)\n 23.7  0.6 /Applications/Muse.app/Contents/MacOS/Muse\n  9.6  0.3 /Applications/Antigravity.app/Contents/Frameworks/Antigravity Helper.app/Contents/MacOS/Antigravity Helper\n  7.9  0.1 /usr/libexec/ContinuityCaptureAgent\n  4.9  1.8 /Applications/Antigravity.app/Contents/Frameworks/Antigravity Helper (Renderer).app/Contents/MacOS/Antigravity Helper (Renderer)",
+ "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n14869\t-15\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n-\t3\tcom.beigou.refill-watchdog\n82990\t0\tcom.beigou.local-monitor\n-\t0\tcom.beigou.refill-heartbeat\n-\t0\tcom.beigou.viral-scout\n28602\t-9\tsh.brew.ollama\n-\t0\tcom.beigou.stall-fix-2-refill",
  "ollama_ps": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL",
  "results_newest": [
   {
+   "name": "chew-offline-A1-mug-nested-zoom-20270101-0705.json",
+   "mtime": "2027-01-01T07:05:40.388659+08:00",
+   "age_min": 2.7,
+   "size": 459
+  },
+  {
    "name": "media-measure-20270101-0605.json",
    "mtime": "2027-01-01T06:05:38.707205+08:00",
-   "age_min": 52.7,
+   "age_min": 62.7,
    "size": 1019
   },
   {
    "name": "competitor-watch-20261231-2305.json",
    "mtime": "2026-12-31T23:05:35.332230+08:00",
-   "age_min": 472.8,
+   "age_min": 482.8,
    "size": 812
   },
   {
    "name": "chew-Q5Fc1puPBHQ-20261231.json",
    "mtime": "2026-12-31T22:03:59.079802+08:00",
-   "age_min": 534.4,
+   "age_min": 544.4,
    "size": 1060
   },
   {
    "name": "ai-studio-24h-plan-20261231.md",
    "mtime": "2026-12-31T21:02:10.435918+08:00",
-   "age_min": 596.2,
+   "age_min": 606.2,
    "size": 41567
   },
   {
    "name": "ai-studio-auto-traffic-distance-20261231.md",
    "mtime": "2026-12-31T20:52:50.329152+08:00",
-   "age_min": 605.5,
+   "age_min": 615.5,
    "size": 1414
   },
   {
    "name": "ai-studio-voice-prompt-github-20261231.md",
    "mtime": "2026-12-31T20:46:17.726738+08:00",
-   "age_min": 612.0,
+   "age_min": 622.1,
    "size": 36152
   },
   {
    "name": "canary-2026-12-31-1-381a6b.prev.json",
    "mtime": "2026-12-31T20:38:27.525269+08:00",
-   "age_min": 619.9,
-   "size": 85
-  },
-  {
-   "name": "canary-2026-12-31-1-381a6b.json",
-   "mtime": "2026-12-31T20:38:27.525210+08:00",
-   "age_min": 619.9,
+   "age_min": 629.9,
    "size": 85
   }
  ],
@@ -65,7 +65,7 @@
  "metrics": [
   {
    "name": "Mac load (1m)",
-   "value": 2.73,
+   "value": 2.93,
    "unit": "",
    "status": "Y",
    "definition": "os.getloadavg，低=閒置"
@@ -107,12 +107,12 @@
   },
   {
    "name": "results 最新產出年齡(分)",
-   "value": 52.7,
+   "value": 2.7,
    "unit": "",
    "status": "Y",
    "definition": "ai-studio-pack/results mtime，不信口頭回報"
   }
  ],
- "heartbeat_seq": 1135,
- "heartbeat_hash": "56a6b6c72a0d3fd6"
+ "heartbeat_seq": 1140,
+ "heartbeat_hash": "60e4ae58f20de54a"
 }
