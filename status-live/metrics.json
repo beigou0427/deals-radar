@@ -1,63 +1,63 @@
 {
- "generated_at": "2026-12-31T08:42:10.013692+08:00",
+ "generated_at": "2026-12-31T08:52:10.843311+08:00",
  "generator": "Mac launchd com.beigou.local-monitor (120s), no Muse",
  "load": [
-  2.56,
-  2.69,
-  2.88
+  1.52,
+  1.75,
+  2.28
  ],
- "swap_raw": "total = 6144.00M  used = 5215.56M  free = 928.44M  (encrypted)",
+ "swap_raw": "total = 6144.00M  used = 5039.44M  free = 1104.56M  (encrypted)",
  "disk": "/dev/disk3s1s1   926Gi    12Gi   405Gi     3%    459k  4.2G    0%   /",
- "top_processes": "%CPU %MEM COMM\n 44.8  1.0 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 20.1  3.9 /Applications/Muse.app/Contents/MacOS/Muse\n 11.8  0.3 /Applications/Antigravity.app/Contents/Frameworks/Antigravity Helper.app/Contents/MacOS/Antigravity Helper\n 10.0  0.1 /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python\n  7.5  0.1 /System/Library/CoreServices/WindowManager.app/Contents/MacOS/WindowManager\n  5.1  0.1 /usr/libexec/ContinuityCaptureAgent\n  3.5  2.3 /Applications/Antigravity.app/Contents/Frameworks/Antigravity Helper (Renderer).app/Contents/MacOS/Antigravity Helper (Renderer)",
- "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n14869\t-15\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n-\t0\tcom.beigou.refill-watchdog\n17415\t0\tcom.beigou.local-monitor\n-\t0\tcom.beigou.refill-heartbeat\n28602\t-9\tsh.brew.ollama",
+ "top_processes": "%CPU %MEM COMM\n 33.0  1.2 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 12.3  1.7 /Applications/Muse.app/Contents/MacOS/Muse\n  3.6  0.1 /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python\n  2.8  0.1 /System/Library/PrivateFrameworks/IMCore.framework/imagent.app/Contents/MacOS/imagent\n  1.4  0.1 /sbin/launchd\n  0.9  0.1 /usr/libexec/locationd\n  0.5  0.1 /usr/libexec/opendirectoryd",
+ "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n14869\t-15\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n-\t0\tcom.beigou.refill-watchdog\n18946\t0\tcom.beigou.local-monitor\n-\t0\tcom.beigou.refill-heartbeat\n28602\t-9\tsh.brew.ollama",
  "ollama_ps": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL",
  "results_newest": [
   {
    "name": "viral-scout-20261231.md",
    "mtime": "2026-12-31T08:33:43.658571+08:00",
-   "age_min": 8.4,
+   "age_min": 18.5,
    "size": 2183
   },
   {
    "name": "deals-tcc-fix-20261231.log",
    "mtime": "2026-12-31T08:31:14.039538+08:00",
-   "age_min": 10.9,
+   "age_min": 20.9,
    "size": 10477
   },
   {
    "name": "local-7b-staging-20261231.jsonl",
    "mtime": "2026-12-31T08:01:23.351624+08:00",
-   "age_min": 40.8,
+   "age_min": 50.8,
    "size": 5406
   },
   {
    "name": "local-7b-staging-20261231.py",
    "mtime": "2026-12-31T07:58:36.698603+08:00",
-   "age_min": 43.6,
+   "age_min": 53.6,
    "size": 2652
   },
   {
    "name": "antigravity-reel-analysis-review-20261231.md",
    "mtime": "2026-12-31T07:48:33.940381+08:00",
-   "age_min": 53.6,
+   "age_min": 63.6,
    "size": 11134
   },
   {
    "name": "antigravity-monitor-recheck-20261231.md",
    "mtime": "2026-12-31T07:38:21.859768+08:00",
-   "age_min": 63.8,
+   "age_min": 73.8,
    "size": 4740
   },
   {
    "name": "fix-schedule-20261230.md",
    "mtime": "2026-12-30T21:23:35.000300+08:00",
-   "age_min": 678.6,
+   "age_min": 688.6,
    "size": 4002
   },
   {
    "name": "antigravity-recheck-20261230.md",
    "mtime": "2026-12-30T20:31:01.830368+08:00",
-   "age_min": 731.1,
+   "age_min": 741.2,
    "size": 3623
   }
  ],
@@ -65,14 +65,14 @@
  "metrics": [
   {
    "name": "Mac load (1m)",
-   "value": 2.56,
+   "value": 1.52,
    "unit": "",
    "status": "Y",
    "definition": "os.getloadavg，低=閒置"
   },
   {
    "name": "Mac swap used MB",
-   "value": 5215.56,
+   "value": 5039.44,
    "unit": "/5500 護欄",
    "status": "G",
    "definition": "sysctl vm.swapusage"
@@ -93,12 +93,12 @@
   },
   {
    "name": "results 最新產出年齡(分)",
-   "value": 8.4,
+   "value": 18.5,
    "unit": "",
    "status": "Y",
    "definition": "ai-studio-pack/results mtime，不信口頭回報"
   }
  ],
- "heartbeat_seq": 468,
- "heartbeat_hash": "9b39cdc46ecf1840"
+ "heartbeat_seq": 473,
+ "heartbeat_hash": "657931f9cbac5ac8"
 }
