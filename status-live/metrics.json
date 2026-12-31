@@ -1,63 +1,63 @@
 {
- "generated_at": "2026-12-31T10:22:19.033185+08:00",
+ "generated_at": "2026-12-31T10:32:19.901208+08:00",
  "generator": "Mac launchd com.beigou.local-monitor (120s), no Muse",
  "load": [
-  1.36,
-  1.5,
-  1.58
+  2.63,
+  2.06,
+  1.83
  ],
  "swap_raw": "total = 6144.00M  used = 4839.44M  free = 1304.56M  (encrypted)",
  "disk": "/dev/disk3s1s1   926Gi    12Gi   405Gi     3%    459k  4.2G    0%   /",
- "top_processes": "%CPU %MEM COMM\n 44.2  1.2 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 16.0  1.1 /Applications/Muse.app/Contents/MacOS/Muse\n 10.0  0.1 /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python\n  4.6  0.5 /Applications/Tailscale.app/Contents/PlugIns/IPNExtension.appex/Contents/MacOS/IPNExtension\n  2.7  0.3 /System/Library/DriverExtensions/AppleCentauriAlpha.dext/AppleCentauriAlpha\n  1.2  8.5 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent\n  1.0  0.1 /sbin/launchd",
- "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n14869\t-15\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n-\t1\tcom.beigou.refill-watchdog\n21971\t0\tcom.beigou.local-monitor\n-\t0\tcom.beigou.refill-heartbeat\n28602\t-9\tsh.brew.ollama",
+ "top_processes": "%CPU %MEM COMM\n 44.5  1.2 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 16.7  1.1 /Applications/Muse.app/Contents/MacOS/Muse\n 10.2  0.6 /Applications/Tailscale.app/Contents/PlugIns/IPNExtension.appex/Contents/MacOS/IPNExtension\n  9.6  0.1 /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python\n  3.9  0.3 /System/Library/DriverExtensions/AppleCentauriAlpha.dext/AppleCentauriAlpha\n  1.1  0.1 /sbin/launchd\n  0.7  0.1 /usr/libexec/symptomsd",
+ "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n14869\t-15\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n-\t1\tcom.beigou.refill-watchdog\n22314\t0\tcom.beigou.local-monitor\n-\t0\tcom.beigou.refill-heartbeat\n28602\t-9\tsh.brew.ollama",
  "ollama_ps": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL",
  "results_newest": [
   {
    "name": "viral-scout-20261231.md",
    "mtime": "2026-12-31T08:33:43.658571+08:00",
-   "age_min": 108.6,
+   "age_min": 118.6,
    "size": 2183
   },
   {
    "name": "deals-tcc-fix-20261231.log",
    "mtime": "2026-12-31T08:31:14.039538+08:00",
-   "age_min": 111.1,
+   "age_min": 121.1,
    "size": 10477
   },
   {
    "name": "local-7b-staging-20261231.jsonl",
    "mtime": "2026-12-31T08:01:23.351624+08:00",
-   "age_min": 140.9,
+   "age_min": 150.9,
    "size": 5406
   },
   {
    "name": "local-7b-staging-20261231.py",
    "mtime": "2026-12-31T07:58:36.698603+08:00",
-   "age_min": 143.7,
+   "age_min": 153.7,
    "size": 2652
   },
   {
    "name": "antigravity-reel-analysis-review-20261231.md",
    "mtime": "2026-12-31T07:48:33.940381+08:00",
-   "age_min": 153.8,
+   "age_min": 163.8,
    "size": 11134
   },
   {
    "name": "antigravity-monitor-recheck-20261231.md",
    "mtime": "2026-12-31T07:38:21.859768+08:00",
-   "age_min": 164.0,
+   "age_min": 174.0,
    "size": 4740
   },
   {
    "name": "fix-schedule-20261230.md",
    "mtime": "2026-12-30T21:23:35.000300+08:00",
-   "age_min": 778.7,
+   "age_min": 788.7,
    "size": 4002
   },
   {
    "name": "antigravity-recheck-20261230.md",
    "mtime": "2026-12-30T20:31:01.830368+08:00",
-   "age_min": 831.3,
+   "age_min": 841.3,
    "size": 3623
   }
  ],
@@ -65,7 +65,7 @@
  "metrics": [
   {
    "name": "Mac load (1m)",
-   "value": 1.36,
+   "value": 2.63,
    "unit": "",
    "status": "Y",
    "definition": "os.getloadavg，低=閒置"
@@ -93,12 +93,12 @@
   },
   {
    "name": "results 最新產出年齡(分)",
-   "value": 108.6,
+   "value": 118.6,
    "unit": "",
    "status": "Y",
    "definition": "ai-studio-pack/results mtime，不信口頭回報"
   }
  ],
- "heartbeat_seq": 518,
- "heartbeat_hash": "a83182981f9de0bb"
+ "heartbeat_seq": 523,
+ "heartbeat_hash": "2d6b0cdfc1825553"
 }
