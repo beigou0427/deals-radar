@@ -1,73 +1,73 @@
 {
- "generated_at": "2026-12-31T20:45:14.444841+08:00",
+ "generated_at": "2026-12-31T20:55:15.519297+08:00",
  "generator": "Mac launchd com.beigou.local-monitor (120s), no Muse",
  "load": [
-  3.34,
+  2.86,
   3.36,
-  3.03
+  3.22
  ],
  "swap_raw": "total = 7168.00M  used = 5574.56M  free = 1593.44M  (encrypted)",
  "disk": "/dev/disk3s1s1   926Gi    12Gi   402Gi     3%    459k  4.2G    0%   /",
- "top_processes": "%CPU %MEM COMM\n161.2  0.6 /System/Library/Frameworks/AppKit.framework/Versions/C/XPCServices/com.apple.appkit.xpc.openAndSavePanelService.xpc/Contents/MacOS/com.apple.appkit.xpc.openAndSavePanelService\n 46.4  0.7 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif).app/Contents/MacOS/Google Chrome Helper (Aperitif)\n 44.2  1.1 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 25.6  3.4 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)\n 20.2  2.2 /Applications/Muse.app/Contents/MacOS/Muse\n 19.0  1.4 /System/Applications/TextEdit.app/Contents/MacOS/TextEdit\n  7.8  0.1 /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python",
- "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n14869\t-15\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n-\t0\tcom.beigou.refill-watchdog\n56286\t0\tcom.beigou.local-monitor\n-\t0\tcom.beigou.refill-heartbeat\n-\t0\tcom.beigou.viral-scout\n28602\t-9\tsh.brew.ollama\n-\t0\tcom.beigou.stall-fix-2-refill",
+ "top_processes": "%CPU %MEM COMM\n 47.1  0.8 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif).app/Contents/MacOS/Google Chrome Helper (Aperitif)\n 44.7  0.9 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 30.8  2.8 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)\n 22.6  1.2 /Applications/Muse.app/Contents/MacOS/Muse\n 12.0  0.1 /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python\n  1.4  5.0 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent\n  1.1  0.1 /sbin/launchd",
+ "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n14869\t-15\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n-\t0\tcom.beigou.refill-watchdog\n57931\t0\tcom.beigou.local-monitor\n-\t0\tcom.beigou.refill-heartbeat\n-\t0\tcom.beigou.viral-scout\n28602\t-9\tsh.brew.ollama\n-\t0\tcom.beigou.stall-fix-2-refill",
  "ollama_ps": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL",
  "results_newest": [
   {
+   "name": "ai-studio-auto-traffic-distance-20261231.md",
+   "mtime": "2026-12-31T20:52:50.329152+08:00",
+   "age_min": 2.4,
+   "size": 1414
+  },
+  {
+   "name": "ai-studio-voice-prompt-github-20261231.md",
+   "mtime": "2026-12-31T20:46:17.726738+08:00",
+   "age_min": 9.0,
+   "size": 36152
+  },
+  {
    "name": "canary-2026-12-31-1-381a6b.prev.json",
    "mtime": "2026-12-31T20:38:27.525269+08:00",
-   "age_min": 6.8,
+   "age_min": 16.8,
    "size": 85
   },
   {
    "name": "canary-2026-12-31-1-381a6b.json",
    "mtime": "2026-12-31T20:38:27.525210+08:00",
-   "age_min": 6.8,
+   "age_min": 16.8,
    "size": 85
   },
   {
    "name": "canary-2026-12-31-0-c6a50a.prev.json",
    "mtime": "2026-12-31T20:38:27.523479+08:00",
-   "age_min": 6.8,
+   "age_min": 16.8,
    "size": 85
   },
   {
    "name": "canary-2026-12-31-0-c6a50a.json",
    "mtime": "2026-12-31T20:38:27.523415+08:00",
-   "age_min": 6.8,
+   "age_min": 16.8,
    "size": 85
   },
   {
    "name": "ai-studio-anti-slack-20261231.md",
    "mtime": "2026-12-31T20:33:18.783200+08:00",
-   "age_min": 11.9,
+   "age_min": 21.9,
    "size": 5981
   },
   {
    "name": "ai-studio-compute-burn-20261231.md",
    "mtime": "2026-12-31T20:26:05.329943+08:00",
-   "age_min": 19.2,
+   "age_min": 29.2,
    "size": 2672
-  },
-  {
-   "name": "scout-queue-20261231-1934.json",
-   "mtime": "2026-12-31T19:34:28.215719+08:00",
-   "age_min": 70.8,
-   "size": 10918
-  },
-  {
-   "name": "scout-queue-20261231-1833.json",
-   "mtime": "2026-12-31T18:33:16.620501+08:00",
-   "age_min": 132.0,
-   "size": 10918
   }
  ],
  "deals_index_mtime": "2026-12-31T06:08:33.919096+08:00",
  "metrics": [
   {
    "name": "Mac load (1m)",
-   "value": 3.34,
+   "value": 2.86,
    "unit": "",
-   "status": "G",
+   "status": "Y",
    "definition": "os.getloadavg，低=閒置"
   },
   {
@@ -107,12 +107,12 @@
   },
   {
    "name": "results 最新產出年齡(分)",
-   "value": 6.8,
+   "value": 2.4,
    "unit": "",
    "status": "Y",
    "definition": "ai-studio-pack/results mtime，不信口頭回報"
   }
  ],
- "heartbeat_seq": 829,
- "heartbeat_hash": "6876e4cd6855d328"
+ "heartbeat_seq": 834,
+ "heartbeat_hash": "2b314c1c1ed8cb7c"
 }
