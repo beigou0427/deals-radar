@@ -1,63 +1,63 @@
 {
- "generated_at": "2027-01-01T13:39:04.066589+08:00",
+ "generated_at": "2027-01-01T13:49:05.218662+08:00",
  "generator": "Mac launchd com.beigou.local-monitor (120s), no Muse",
  "load": [
-  2.69,
-  3.06,
-  3.09
+  2.67,
+  2.93,
+  2.98
  ],
  "swap_raw": "total = 7168.00M  used = 5945.69M  free = 1222.31M  (encrypted)",
  "disk": "/dev/disk3s1s1   926Gi    12Gi   402Gi     3%    459k  4.2G    0%   /",
- "top_processes": "%CPU %MEM COMM\n 59.7  0.8 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 50.5  0.8 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif).app/Contents/MacOS/Google Chrome Helper (Aperitif)\n 22.6  2.0 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)\n 19.5  0.6 /Applications/Muse.app/Contents/MacOS/Muse\n  7.6  0.1 /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python\n  2.7  2.2 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent\n  2.4  0.1 /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/XPCServices/CoreDeviceService.xpc/Contents/MacOS/CoreDeviceService",
- "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n14869\t-15\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n-\t3\tcom.beigou.refill-watchdog\n2996\t0\tcom.beigou.local-monitor\n-\t0\tcom.beigou.refill-heartbeat\n-\t0\tcom.beigou.viral-scout\n28602\t-9\tsh.brew.ollama\n-\t0\tcom.beigou.stall-fix-2-refill",
+ "top_processes": "%CPU %MEM COMM\n 47.7  0.8 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif).app/Contents/MacOS/Google Chrome Helper (Aperitif)\n 43.8  0.8 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 23.4  0.7 /Applications/Muse.app/Contents/MacOS/Muse\n 22.5  2.2 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)\n 17.0  0.1 /sbin/launchd\n 10.5  0.1 /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python\n  2.4  2.6 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent",
+ "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n14869\t-15\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n-\t0\tcom.beigou.refill-watchdog\n3331\t0\tcom.beigou.local-monitor\n-\t0\tcom.beigou.refill-heartbeat\n-\t0\tcom.beigou.viral-scout\n28602\t-9\tsh.brew.ollama\n-\t0\tcom.beigou.stall-fix-2-refill",
  "ollama_ps": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL",
  "results_newest": [
   {
    "name": "chew-offline-C2-door-hardcut-control-20270101-1335.json",
    "mtime": "2027-01-01T13:35:42.903116+08:00",
-   "age_min": 3.4,
+   "age_min": 13.4,
    "size": 464
   },
   {
    "name": "chew-20270101-L0UIK3wjZGk.md",
    "mtime": "2027-01-01T12:58:34.821412+08:00",
-   "age_min": 40.5,
+   "age_min": 50.5,
    "size": 2002
   },
   {
    "name": "voice-copy-projects-20270101.md",
    "mtime": "2027-01-01T12:58:23.636901+08:00",
-   "age_min": 40.7,
+   "age_min": 50.7,
    "size": 5437
   },
   {
    "name": "chew-contact-20270101-L0UIK3wjZGk.jpg",
    "mtime": "2027-01-01T12:58:13.322864+08:00",
-   "age_min": 40.8,
+   "age_min": 50.9,
    "size": 63329
   },
   {
    "name": "media-measure-20270101-1205.json",
    "mtime": "2027-01-01T12:05:42.382967+08:00",
-   "age_min": 93.4,
+   "age_min": 103.4,
    "size": 1019
   },
   {
    "name": "chew-offline-C1-mug-hardcut-control-20270101-1105.json",
    "mtime": "2027-01-01T11:05:41.902135+08:00",
-   "age_min": 153.4,
+   "age_min": 163.4,
    "size": 463
   },
   {
    "name": "chew-offline-A3-umbrella-nested-zoom-20270101-1005.json",
    "mtime": "2027-01-01T10:05:41.529637+08:00",
-   "age_min": 213.4,
+   "age_min": 223.4,
    "size": 465
   },
   {
    "name": "media-measure-20270101-0905.json",
    "mtime": "2027-01-01T09:05:41.205184+08:00",
-   "age_min": 273.4,
+   "age_min": 283.4,
    "size": 1019
   }
  ],
@@ -65,7 +65,7 @@
  "metrics": [
   {
    "name": "Mac load (1m)",
-   "value": 2.69,
+   "value": 2.67,
    "unit": "",
    "status": "Y",
    "definition": "os.getloadavg，低=閒置"
@@ -107,12 +107,12 @@
   },
   {
    "name": "results 最新產出年齡(分)",
-   "value": 3.4,
+   "value": 13.4,
    "unit": "",
    "status": "Y",
    "definition": "ai-studio-pack/results mtime，不信口頭回報"
   }
  ],
- "heartbeat_seq": 1335,
- "heartbeat_hash": "928a466a71fa105f"
+ "heartbeat_seq": 1340,
+ "heartbeat_hash": "3b85386e21c7cc86"
 }
