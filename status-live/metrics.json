@@ -1,71 +1,71 @@
 {
- "generated_at": "2027-01-02T04:44:38.909473+08:00",
+ "generated_at": "2027-01-02T04:54:39.642226+08:00",
  "generator": "Mac launchd com.beigou.local-monitor (120s), no Muse",
  "load": [
-  1.93,
-  1.82,
-  1.72
+  1.66,
+  1.56,
+  1.6
  ],
  "swap_raw": "total = 5120.00M  used = 3813.81M  free = 1306.19M  (encrypted)",
  "disk": "/dev/disk3s1s1   926Gi    12Gi   404Gi     3%    459k  4.2G    0%   /",
- "top_processes": "%CPU %MEM COMM\n 49.6  0.8 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 16.9  0.7 /Applications/Muse.app/Contents/MacOS/Muse\n  2.0 10.9 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent\n  1.0  0.1 /sbin/launchd\n  0.7  0.3 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.GPU.xpc/Contents/MacOS/com.apple.WebKit.GPU\n  0.7  0.3 /Applications/Antigravity.app/Contents/Frameworks/Antigravity Helper.app/Contents/MacOS/Antigravity Helper\n  0.6  1.9 /Applications/Antigravity.app/Contents/Frameworks/Antigravity Helper (Renderer).app/Contents/MacOS/Antigravity Helper (Renderer)",
- "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n14869\t-15\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n-\t0\tcom.beigou.refill-watchdog\n77466\t0\tcom.beigou.local-monitor\n-\t0\tcom.beigou.refill-heartbeat\n-\t0\tcom.beigou.viral-scout\n28602\t-9\tsh.brew.ollama\n-\t0\tcom.beigou.stall-fix-2-refill",
+ "top_processes": "%CPU %MEM COMM\n 46.3  0.8 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 16.3  0.7 /Applications/Muse.app/Contents/MacOS/Muse\n  3.1  0.6 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)\n  3.1  0.4 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif).app/Contents/MacOS/Google Chrome Helper (Aperitif)\n  2.4  0.1 /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python\n  2.0  1.9 /Applications/Antigravity.app/Contents/Frameworks/Antigravity Helper (Renderer).app/Contents/MacOS/Antigravity Helper (Renderer)\n  1.6  0.3 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif).app/Contents/MacOS/Google Chrome Helper (Aperitif)",
+ "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n14869\t-15\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n-\t0\tcom.beigou.refill-watchdog\n78170\t0\tcom.beigou.local-monitor\n-\t0\tcom.beigou.refill-heartbeat\n-\t0\tcom.beigou.viral-scout\n28602\t-9\tsh.brew.ollama\n-\t0\tcom.beigou.stall-fix-2-refill",
  "ollama_ps": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL",
  "results_newest": [
   {
+   "name": "competitor-watch-20270102-0448.json",
+   "mtime": "2027-01-02T04:48:24.933473+08:00",
+   "age_min": 6.2,
+   "size": 1274
+  },
+  {
    "name": "competitor-watch-20270102-0416.json",
    "mtime": "2027-01-02T04:16:57.369467+08:00",
-   "age_min": 27.7,
+   "age_min": 37.7,
    "size": 1898
   },
   {
    "name": "competitor-watch-20270102-0346.json",
    "mtime": "2027-01-02T03:46:05.910502+08:00",
-   "age_min": 58.5,
+   "age_min": 68.6,
    "size": 821
   },
   {
    "name": "competitor-watch-20270102-0315.json",
    "mtime": "2027-01-02T03:15:17.671755+08:00",
-   "age_min": 89.4,
+   "age_min": 99.4,
    "size": 900
   },
   {
    "name": "competitor-watch-20270102-0244.json",
    "mtime": "2027-01-02T02:44:49.005417+08:00",
-   "age_min": 119.8,
+   "age_min": 129.8,
    "size": 1522
   },
   {
    "name": "competitor-watch-20270102-0213.json",
    "mtime": "2027-01-02T02:13:11.488139+08:00",
-   "age_min": 151.5,
+   "age_min": 161.5,
    "size": 1542
   },
   {
    "name": "competitor-watch-20270102-0141.json",
    "mtime": "2027-01-02T01:41:06.912548+08:00",
-   "age_min": 183.5,
+   "age_min": 193.5,
    "size": 1525
   },
   {
    "name": "competitor-watch-20270102-0108.json",
    "mtime": "2027-01-02T01:08:13.839240+08:00",
-   "age_min": 216.4,
+   "age_min": 226.4,
    "size": 1972
-  },
-  {
-   "name": "competitor-watch-20270102-0037.json",
-   "mtime": "2027-01-02T00:37:02.199698+08:00",
-   "age_min": 247.6,
-   "size": 1022
   }
  ],
  "deals_index_mtime": "2027-01-01T13:09:11.263697+08:00",
  "metrics": [
   {
    "name": "Mac load (1m)",
-   "value": 1.93,
+   "value": 1.66,
    "unit": "",
    "status": "Y",
    "definition": "os.getloadavg，低=閒置"
@@ -107,12 +107,12 @@
   },
   {
    "name": "results 最新產出年齡(分)",
-   "value": 27.7,
+   "value": 6.2,
    "unit": "",
    "status": "Y",
    "definition": "ai-studio-pack/results mtime，不信口頭回報"
   }
  ],
- "heartbeat_seq": 1787,
- "heartbeat_hash": "7a9071a6119adb4c"
+ "heartbeat_seq": 1792,
+ "heartbeat_hash": "8ef833e0c55dd8b5"
 }
