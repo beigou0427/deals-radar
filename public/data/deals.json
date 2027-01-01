@@ -1,23 +1,6 @@
 {
-  "updated_at": "2027-01-01T13:08:48+08:00",
+  "updated_at": "2027-01-01T18:48:09+08:00",
   "items": [
-    {
-      "id": "ptt-life-m-1798540613-a-29a",
-      "title": "[情報] 淘寶部分家具免運費",
-      "category": "eat_drink",
-      "original_price": null,
-      "deal_price": "🔥 80 推",
-      "code": null,
-      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798540613.A.29A.html",
-      "expire_text": "PTT 情報日期：12/29",
-      "source_note": "PTT Lifeismoney 省錢板（80 推 · 12/29），點下方看 PTT 原文與推文回報。",
-      "pinned": false,
-      "image": null,
-      "baseline_note": "社群熱度：PTT Lifeismoney 80 推（12/29，未附市價基準）",
-      "filter_pass": "PTT [情報] 非回文 · 80 推（門檻 ≥10 推）· 近 3 天內",
-      "action_type": "direct_link",
-      "direct_claim": true
-    },
     {
       "id": "ptt-life-m-1798598180-a-3d1",
       "title": "[情報] 酷澎酪梨油",
@@ -32,6 +15,23 @@
       "image": null,
       "baseline_note": "社群熱度：PTT Lifeismoney 43 推（12/30，未附市價基準）",
       "filter_pass": "PTT [情報] 非回文 · 43 推（門檻 ≥10 推）· 近 3 天內",
+      "action_type": "direct_link",
+      "direct_claim": true
+    },
+    {
+      "id": "ptt-life-m-1798698411-a-940",
+      "title": "[情報] 速邁樂 2027第一季加油優惠",
+      "category": "eat_drink",
+      "original_price": null,
+      "deal_price": "🔥 31 推",
+      "code": null,
+      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798698411.A.940.html",
+      "expire_text": "PTT 情報日期：12/31",
+      "source_note": "PTT Lifeismoney 省錢板（31 推 · 12/31），點下方看 PTT 原文與推文回報。",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "社群熱度：PTT Lifeismoney 31 推（12/31，未附市價基準）",
+      "filter_pass": "PTT [情報] 非回文 · 31 推（門檻 ≥10 推）· 近 3 天內",
       "action_type": "direct_link",
       "direct_claim": true
     },
@@ -54,19 +54,19 @@
       "direct_claim": true
     },
     {
-      "id": "ptt-life-m-1798698411-a-940",
-      "title": "[情報] 速邁樂 2027第一季加油優惠",
+      "id": "ptt-life-m-1798770401-a-e26",
+      "title": "[情報] line禮物 12-8新年小確幸",
       "category": "eat_drink",
       "original_price": null,
-      "deal_price": "🔥 27 推",
+      "deal_price": "🔥 26 推",
       "code": null,
-      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798698411.A.940.html",
-      "expire_text": "PTT 情報日期：12/31",
-      "source_note": "PTT Lifeismoney 省錢板（27 推 · 12/31），點下方看 PTT 原文與推文回報。",
+      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798770401.A.E26.html",
+      "expire_text": "PTT 情報日期：1/01",
+      "source_note": "PTT Lifeismoney 省錢板（26 推 · 1/01），點下方看 PTT 原文與推文回報。",
       "pinned": false,
       "image": null,
-      "baseline_note": "社群熱度：PTT Lifeismoney 27 推（12/31，未附市價基準）",
-      "filter_pass": "PTT [情報] 非回文 · 27 推（門檻 ≥10 推）· 近 3 天內",
+      "baseline_note": "社群熱度：PTT Lifeismoney 26 推（1/01，未附市價基準）",
+      "filter_pass": "PTT [情報] 非回文 · 26 推（門檻 ≥10 推）· 近 3 天內",
       "action_type": "direct_link",
       "direct_claim": true
     },
@@ -88,36 +88,36 @@
       "direct_claim": true
     },
     {
-      "id": "ptt-life-m-1798717957-a-501",
-      "title": "[情報] PChome 100P",
+      "id": "ptt-life-m-1798736777-a-beb",
+      "title": "[情報] food熊貓會員 免費大冰奶",
       "category": "eat_drink",
       "original_price": null,
       "deal_price": "🔥 19 推",
       "code": null,
-      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798717957.A.501.html",
-      "expire_text": "PTT 情報日期：12/31",
-      "source_note": "PTT Lifeismoney 省錢板（19 推 · 12/31），點下方看 PTT 原文與推文回報。",
+      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798736777.A.BEB.html",
+      "expire_text": "PTT 情報日期：1/01",
+      "source_note": "PTT Lifeismoney 省錢板（19 推 · 1/01），點下方看 PTT 原文與推文回報。",
       "pinned": false,
       "image": null,
-      "baseline_note": "社群熱度：PTT Lifeismoney 19 推（12/31，未附市價基準）",
+      "baseline_note": "社群熱度：PTT Lifeismoney 19 推（1/01，未附市價基準）",
       "filter_pass": "PTT [情報] 非回文 · 19 推（門檻 ≥10 推）· 近 3 天內",
       "action_type": "direct_link",
       "direct_claim": true
     },
     {
-      "id": "ptt-life-m-1798736777-a-beb",
-      "title": "[情報] food熊貓會員 免費大冰奶",
+      "id": "ptt-life-m-1798717957-a-501",
+      "title": "[情報] PChome 100P",
       "category": "eat_drink",
       "original_price": null,
-      "deal_price": "🔥 18 推",
+      "deal_price": "🔥 17 推",
       "code": null,
-      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798736777.A.BEB.html",
-      "expire_text": "PTT 情報日期：1/01",
-      "source_note": "PTT Lifeismoney 省錢板（18 推 · 1/01），點下方看 PTT 原文與推文回報。",
+      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798717957.A.501.html",
+      "expire_text": "PTT 情報日期：12/31",
+      "source_note": "PTT Lifeismoney 省錢板（17 推 · 12/31），點下方看 PTT 原文與推文回報。",
       "pinned": false,
       "image": null,
-      "baseline_note": "社群熱度：PTT Lifeismoney 18 推（1/01，未附市價基準）",
-      "filter_pass": "PTT [情報] 非回文 · 18 推（門檻 ≥10 推）· 近 3 天內",
+      "baseline_note": "社群熱度：PTT Lifeismoney 17 推（12/31，未附市價基準）",
+      "filter_pass": "PTT [情報] 非回文 · 17 推（門檻 ≥10 推）· 近 3 天內",
       "action_type": "direct_link",
       "direct_claim": true
     },
@@ -139,19 +139,53 @@
       "direct_claim": true
     },
     {
-      "id": "ptt-life-m-1798770401-a-e26",
-      "title": "[情報] line禮物 12-8新年小確幸",
+      "id": "ptt-life-m-1798789491-a-a6c",
+      "title": "[情報] 蝦皮7-11商品卡",
       "category": "eat_drink",
       "original_price": null,
-      "deal_price": "🔥 16 推",
+      "deal_price": "🔥 14 推",
       "code": null,
-      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798770401.A.E26.html",
+      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798789491.A.A6C.html",
       "expire_text": "PTT 情報日期：1/01",
-      "source_note": "PTT Lifeismoney 省錢板（16 推 · 1/01），點下方看 PTT 原文與推文回報。",
+      "source_note": "PTT Lifeismoney 省錢板（14 推 · 1/01），點下方看 PTT 原文與推文回報。",
       "pinned": false,
       "image": null,
-      "baseline_note": "社群熱度：PTT Lifeismoney 16 推（1/01，未附市價基準）",
-      "filter_pass": "PTT [情報] 非回文 · 16 推（門檻 ≥10 推）· 近 3 天內",
+      "baseline_note": "社群熱度：PTT Lifeismoney 14 推（1/01，未附市價基準）",
+      "filter_pass": "PTT [情報] 非回文 · 14 推（門檻 ≥10 推）· 近 3 天內",
+      "action_type": "direct_link",
+      "direct_claim": true
+    },
+    {
+      "id": "ptt-life-m-1798772693-a-870",
+      "title": "[情報] line購物35元紅包",
+      "category": "eat_drink",
+      "original_price": null,
+      "deal_price": "🔥 13 推",
+      "code": null,
+      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798772693.A.870.html",
+      "expire_text": "PTT 情報日期：1/01",
+      "source_note": "PTT Lifeismoney 省錢板（13 推 · 1/01），點下方看 PTT 原文與推文回報。",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "社群熱度：PTT Lifeismoney 13 推（1/01，未附市價基準）",
+      "filter_pass": "PTT [情報] 非回文 · 13 推（門檻 ≥10 推）· 近 3 天內",
+      "action_type": "direct_link",
+      "direct_claim": true
+    },
+    {
+      "id": "ptt-life-m-1798750058-a-941",
+      "title": "[情報] MOMO 9元電子書 一切都會好轉的：查理的",
+      "category": "eat_drink",
+      "original_price": null,
+      "deal_price": "🔥 13 推",
+      "code": null,
+      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798750058.A.941.html",
+      "expire_text": "PTT 情報日期：1/01",
+      "source_note": "PTT Lifeismoney 省錢板（13 推 · 1/01），點下方看 PTT 原文與推文回報。",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "社群熱度：PTT Lifeismoney 13 推（1/01，未附市價基準）",
+      "filter_pass": "PTT [情報] 非回文 · 13 推（門檻 ≥10 推）· 近 3 天內",
       "action_type": "direct_link",
       "direct_claim": true
     },
@@ -190,23 +224,6 @@
       "direct_claim": true
     },
     {
-      "id": "ptt-life-m-1798534397-a-2a5",
-      "title": "[情報] 涮乃葉 （涮之華）台北國泰建北店開",
-      "category": "eat_drink",
-      "original_price": null,
-      "deal_price": "🔥 12 推",
-      "code": null,
-      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798534397.A.2A5.html",
-      "expire_text": "PTT 情報日期：12/29",
-      "source_note": "PTT Lifeismoney 省錢板（12 推 · 12/29），點下方看 PTT 原文與推文回報。",
-      "pinned": false,
-      "image": null,
-      "baseline_note": "社群熱度：PTT Lifeismoney 12 推（12/29，未附市價基準）",
-      "filter_pass": "PTT [情報] 非回文 · 12 推（門檻 ≥10 推）· 近 3 天內",
-      "action_type": "direct_link",
-      "direct_claim": true
-    },
-    {
       "id": "ptt-life-m-1798621518-a-3f8",
       "title": "[情報] 8大餐飲品牌優惠代碼(爭鮮定食8肯德基..)",
       "category": "fastfood",
@@ -224,6 +241,23 @@
       "direct_claim": true
     },
     {
+      "id": "ptt-life-m-1798731503-a-410",
+      "title": "[情報] 台北捷運go-萬事達跨年",
+      "category": "eat_drink",
+      "original_price": null,
+      "deal_price": "🔥 10 推",
+      "code": null,
+      "url": "https://www.ptt.cc/bbs/Lifeismoney/M.1798731503.A.410.html",
+      "expire_text": "PTT 情報日期：12/31",
+      "source_note": "PTT Lifeismoney 省錢板（10 推 · 12/31），點下方看 PTT 原文與推文回報。",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "社群熱度：PTT Lifeismoney 10 推（12/31，未附市價基準）",
+      "filter_pass": "PTT [情報] 非回文 · 10 推（門檻 ≥10 推）· 近 3 天內",
+      "action_type": "direct_link",
+      "direct_claim": true
+    },
+    {
       "id": "ptt-ff-m-1797202216-a-e4d",
       "title": "[情報] 本月18號(五)起至20號(日)華堡套餐179元",
       "category": "fastfood",
@@ -237,23 +271,6 @@
       "image": null,
       "baseline_note": "社群熱度：PTT fastfood 23 推（12/14，未附市價基準）",
       "filter_pass": "PTT [情報] 排除歇業漲價 · 23 推（門檻 ≥8 推）· 近 14 天內",
-      "action_type": "direct_link",
-      "direct_claim": true
-    },
-    {
-      "id": "ptt-ff-m-1796973034-a-366",
-      "title": "[情報] 肯德基/必勝客優惠報 12月 Vol.2",
-      "category": "fastfood",
-      "original_price": null,
-      "deal_price": "🔥 13 推",
-      "code": null,
-      "url": "https://www.ptt.cc/bbs/fastfood/M.1796973034.A.366.html",
-      "expire_text": "PTT 情報日期：12/11",
-      "source_note": "PTT fastfood 速食板（13 推 · 12/11），點下方看 PTT 原文與推文回報。",
-      "pinned": false,
-      "image": null,
-      "baseline_note": "社群熱度：PTT fastfood 13 推（12/11，未附市價基準）",
-      "filter_pass": "PTT [情報] 排除歇業漲價 · 13 推（門檻 ≥8 推）· 近 14 天內",
       "action_type": "direct_link",
       "direct_claim": true
     },
@@ -1228,7 +1245,7 @@
       "audience": "指定 pandapro 會員",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「年末叫外送」。\n2. 開啟 foodpanda 官方 App／網頁結帳輸入（截止 2027-01-03）。\n3. 來源核對：https://kb56.tw/foodpanda-coupon/",
-      "checked_at": "2027-01-01T13:06:22+08:00",
+      "checked_at": "2027-01-01T18:41:29+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1252,7 +1269,7 @@
       "audience": "楓康超市",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「年末買生鮮」。\n2. 開啟 foodpanda 官方 App／網頁結帳輸入（截止 2027-01-03）。\n3. 來源核對：https://kb56.tw/foodpanda-coupon/",
-      "checked_at": "2027-01-01T13:06:22+08:00",
+      "checked_at": "2027-01-01T18:41:29+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1276,7 +1293,7 @@
       "audience": "全聯福利中心",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「週末買全聯」。\n2. 開啟 foodpanda 官方 App／網頁結帳輸入（截止 2027-01-03）。\n3. 來源核對：https://kb56.tw/foodpanda-coupon/",
-      "checked_at": "2027-01-01T13:06:22+08:00",
+      "checked_at": "2027-01-01T18:41:29+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1300,7 +1317,7 @@
       "audience": "全聯福利中心",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「週日買全聯」。\n2. 開啟 foodpanda 官方 App／網頁結帳輸入（截止 2027-01-03）。\n3. 來源核對：https://kb56.tw/foodpanda-coupon/",
-      "checked_at": "2027-01-01T13:06:22+08:00",
+      "checked_at": "2027-01-01T18:41:29+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1324,7 +1341,7 @@
       "audience": "新舊戶・指定帳號及門市",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「年末吃漢堡王」。\n2. 開啟 foodpanda 官方 App／網頁結帳輸入（截止 2027-01-05）。\n3. 來源核對：https://kb56.tw/foodpanda-coupon/",
-      "checked_at": "2027-01-01T13:06:22+08:00",
+      "checked_at": "2027-01-01T18:41:29+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1348,7 +1365,7 @@
       "audience": "指定 pandapro 會員",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「請你吃早餐」。\n2. 開啟 foodpanda 官方 App／網頁結帳輸入（截止 2027-01-05）。\n3. 來源核對：https://kb56.tw/foodpanda-coupon/",
-      "checked_at": "2027-01-01T13:06:22+08:00",
+      "checked_at": "2027-01-01T18:41:29+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1372,7 +1389,7 @@
       "audience": "指定用戶・指定店家團購訂單",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「GROUPBUY」。\n2. 開啟 foodpanda 官方 App／網頁結帳輸入（截止 2027-01-14）。\n3. 來源核對：https://kb56.tw/foodpanda-coupon/",
-      "checked_at": "2027-01-01T13:06:22+08:00",
+      "checked_at": "2027-01-01T18:41:29+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1396,7 +1413,7 @@
       "audience": "星巴克指定門市",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「週二星享日」。\n2. 開啟 foodpanda 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/foodpanda-coupon/",
-      "checked_at": "2027-01-01T13:06:22+08:00",
+      "checked_at": "2027-01-01T18:41:29+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1420,7 +1437,7 @@
       "audience": "指定帳號",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「自取咩問題」。\n2. 開啟 foodpanda 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/foodpanda-coupon/",
-      "checked_at": "2027-01-01T13:06:22+08:00",
+      "checked_at": "2027-01-01T18:41:29+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1444,7 +1461,7 @@
       "audience": "指定 pandapro 會員",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「免費必勝客」。\n2. 開啟 foodpanda 官方 App／網頁結帳輸入（截止 2027-01-17）。\n3. 來源核對：https://kb56.tw/foodpanda-coupon/",
-      "checked_at": "2027-01-01T13:06:22+08:00",
+      "checked_at": "2027-01-01T18:41:29+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1468,7 +1485,7 @@
       "audience": "指定 pandapro 會員",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「爽爽吃」。\n2. 開啟 foodpanda 官方 App／網頁結帳輸入（截止 2027-01-24）。\n3. 來源核對：https://kb56.tw/foodpanda-coupon/",
-      "checked_at": "2027-01-01T13:06:22+08:00",
+      "checked_at": "2027-01-01T18:41:29+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1492,7 +1509,7 @@
       "audience": "指定 pandapro 會員",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「天天取天天爽」。\n2. 開啟 foodpanda 官方 App／網頁結帳輸入（截止 2027-01-24）。\n3. 來源核對：https://kb56.tw/foodpanda-coupon/",
-      "checked_at": "2027-01-01T13:06:22+08:00",
+      "checked_at": "2027-01-01T18:41:29+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1516,7 +1533,7 @@
       "audience": "指定生鮮雜貨用戶",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「補貨咩問題」。\n2. 開啟 foodpanda 官方 App／網頁結帳輸入（截止 2027-01-24）。\n3. 來源核對：https://kb56.tw/foodpanda-coupon/",
-      "checked_at": "2027-01-01T13:06:22+08:00",
+      "checked_at": "2027-01-01T18:41:29+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1540,7 +1557,7 @@
       "audience": "指定用戶・首單",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「首單爽爽吃」。\n2. 開啟 foodpanda 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/foodpanda-coupon/",
-      "checked_at": "2027-01-01T13:06:22+08:00",
+      "checked_at": "2027-01-01T18:41:29+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1564,7 +1581,7 @@
       "audience": "指定 pandapro 會員",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「免費肯德基」。\n2. 開啟 foodpanda 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/foodpanda-coupon/",
-      "checked_at": "2027-01-01T13:06:22+08:00",
+      "checked_at": "2027-01-01T18:41:29+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1588,7 +1605,7 @@
       "audience": "指定用戶",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「新鮮咩問題」。\n2. 開啟 foodpanda 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/foodpanda-coupon/",
-      "checked_at": "2027-01-01T13:06:22+08:00",
+      "checked_at": "2027-01-01T18:41:29+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1612,7 +1629,7 @@
       "audience": "全聯福利中心・全支付",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「全支付買菜」。\n2. 開啟 foodpanda 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/foodpanda-coupon/",
-      "checked_at": "2027-01-01T13:06:22+08:00",
+      "checked_at": "2027-01-01T18:41:29+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1636,7 +1653,7 @@
       "audience": "中信 LINE Pay 卡友",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「psctbcd701」。\n2. 開啟 foodpanda 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/foodpanda-coupon/",
-      "checked_at": "2027-01-01T13:06:22+08:00",
+      "checked_at": "2027-01-01T18:41:29+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1660,7 +1677,7 @@
       "audience": "中信 LINE Pay 卡友",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「psctbcp701」。\n2. 開啟 foodpanda 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/foodpanda-coupon/",
-      "checked_at": "2027-01-01T13:06:22+08:00",
+      "checked_at": "2027-01-01T18:41:29+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1684,7 +1701,7 @@
       "audience": "指定 pandapro 會員",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「CUBE請你吃」。\n2. 開啟 foodpanda 官方 App／網頁結帳輸入（截止 2027-02-28）。\n3. 來源核對：https://kb56.tw/foodpanda-coupon/",
-      "checked_at": "2027-01-01T13:06:22+08:00",
+      "checked_at": "2027-01-01T18:41:29+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1708,7 +1725,7 @@
       "audience": "台新卡指定舊戶",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「pstsb27re」。\n2. 開啟 foodpanda 官方 App／網頁結帳輸入（截止 2027-12-31）。\n3. 來源核對：https://kb56.tw/foodpanda-coupon/",
-      "checked_at": "2027-01-01T13:06:22+08:00",
+      "checked_at": "2027-01-01T18:41:29+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1732,7 +1749,7 @@
       "audience": "指定新戶",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「psctbclp27」。\n2. 開啟 foodpanda 官方 App／網頁結帳輸入（截止 2027-12-31）。\n3. 來源核對：https://kb56.tw/foodpanda-coupon/",
-      "checked_at": "2027-01-01T13:06:22+08:00",
+      "checked_at": "2027-01-01T18:41:29+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1756,7 +1773,7 @@
       "audience": "指定新戶・綁定台新信用卡或簽帳金融卡",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「pstsb27」。\n2. 開啟 foodpanda 官方 App／網頁結帳輸入（截止 2027-12-31）。\n3. 來源核對：https://kb56.tw/foodpanda-coupon/",
-      "checked_at": "2027-01-01T13:06:22+08:00",
+      "checked_at": "2027-01-01T18:41:29+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1780,7 +1797,7 @@
       "audience": "分眾優惠・指定帳號及合作餐廳",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「美國馬鈴薯」。\n2. 開啟 Uber Eats 官方 App／網頁結帳輸入（截止 2027-01-05）。\n3. 來源核對：https://kb56.tw/uber-eats-coupon/",
-      "checked_at": "2027-01-01T13:06:24+08:00",
+      "checked_at": "2027-01-01T18:41:30+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1804,7 +1821,7 @@
       "audience": "Uber One 會員（優市）",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「跨年來買優」。\n2. 開啟 Uber Eats 官方 App／網頁結帳輸入（截止 2027-01-07）。\n3. 來源核對：https://kb56.tw/uber-eats-coupon/",
-      "checked_at": "2027-01-01T13:06:24+08:00",
+      "checked_at": "2027-01-01T18:41:30+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1828,7 +1845,7 @@
       "audience": "指定地區・指定門市",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「玩LIGU吃雞」。\n2. 開啟 Uber Eats 官方 App／網頁結帳輸入（截止 2027-01-10）。\n3. 來源核對：https://kb56.tw/uber-eats-coupon/",
-      "checked_at": "2027-01-01T13:06:24+08:00",
+      "checked_at": "2027-01-01T18:41:30+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1852,7 +1869,7 @@
       "audience": "Uber One 會員",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「迎新來點」。\n2. 開啟 Uber Eats 官方 App／網頁結帳輸入（截止 2027-01-12）。\n3. 來源核對：https://kb56.tw/uber-eats-coupon/",
-      "checked_at": "2027-01-01T13:06:24+08:00",
+      "checked_at": "2027-01-01T18:41:30+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1876,7 +1893,7 @@
       "audience": "麥當勞指定套餐",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「就要吃鮭魚堡」。\n2. 開啟 Uber Eats 官方 App／網頁結帳輸入（截止 2027-01-12）。\n3. 來源核對：https://kb56.tw/uber-eats-coupon/",
-      "checked_at": "2027-01-01T13:06:24+08:00",
+      "checked_at": "2027-01-01T18:41:30+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1900,7 +1917,7 @@
       "audience": "Uber One 會員",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「一月會員點」。\n2. 開啟 Uber Eats 官方 App／網頁結帳輸入（截止 2027-01-15）。\n3. 來源核對：https://kb56.tw/uber-eats-coupon/",
-      "checked_at": "2027-01-01T13:06:24+08:00",
+      "checked_at": "2027-01-01T18:41:30+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1924,7 +1941,7 @@
       "audience": "Uber One 會員",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「一月來外帶」。\n2. 開啟 Uber Eats 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/uber-eats-coupon/",
-      "checked_at": "2027-01-01T13:06:24+08:00",
+      "checked_at": "2027-01-01T18:41:30+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1948,7 +1965,7 @@
       "audience": "基隆市・指定帳號",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「一愛五折」。\n2. 開啟 Uber Eats 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/uber-eats-coupon/",
-      "checked_at": "2027-01-01T13:06:24+08:00",
+      "checked_at": "2027-01-01T18:41:30+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1972,7 +1989,7 @@
       "audience": "宜蘭縣・指定帳號",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「一省五折」。\n2. 開啟 Uber Eats 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/uber-eats-coupon/",
-      "checked_at": "2027-01-01T13:06:24+08:00",
+      "checked_at": "2027-01-01T18:41:30+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -1996,7 +2013,7 @@
       "audience": "苗栗縣・指定帳號",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「一點五折」。\n2. 開啟 Uber Eats 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/uber-eats-coupon/",
-      "checked_at": "2027-01-01T13:06:24+08:00",
+      "checked_at": "2027-01-01T18:41:30+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2020,7 +2037,7 @@
       "audience": "彰化縣・指定帳號",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「一好五折」。\n2. 開啟 Uber Eats 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/uber-eats-coupon/",
-      "checked_at": "2027-01-01T13:06:24+08:00",
+      "checked_at": "2027-01-01T18:41:30+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2044,7 +2061,7 @@
       "audience": "南投縣・指定帳號",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「一吃五折」。\n2. 開啟 Uber Eats 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/uber-eats-coupon/",
-      "checked_at": "2027-01-01T13:06:24+08:00",
+      "checked_at": "2027-01-01T18:41:30+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2068,7 +2085,7 @@
       "audience": "雲林縣・指定帳號",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「一喜五折」。\n2. 開啟 Uber Eats 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/uber-eats-coupon/",
-      "checked_at": "2027-01-01T13:06:24+08:00",
+      "checked_at": "2027-01-01T18:41:30+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2092,7 +2109,7 @@
       "audience": "嘉義縣市・指定帳號",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「一飽五折」。\n2. 開啟 Uber Eats 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/uber-eats-coupon/",
-      "checked_at": "2027-01-01T13:06:24+08:00",
+      "checked_at": "2027-01-01T18:41:30+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2116,7 +2133,7 @@
       "audience": "屏東縣・指定帳號",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「一狂五折」。\n2. 開啟 Uber Eats 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/uber-eats-coupon/",
-      "checked_at": "2027-01-01T13:06:24+08:00",
+      "checked_at": "2027-01-01T18:41:30+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2140,7 +2157,7 @@
       "audience": "花蓮縣・指定帳號",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「一訂五折」。\n2. 開啟 Uber Eats 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/uber-eats-coupon/",
-      "checked_at": "2027-01-01T13:06:24+08:00",
+      "checked_at": "2027-01-01T18:41:30+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2164,7 +2181,7 @@
       "audience": "台東縣・指定帳號",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「一想五折」。\n2. 開啟 Uber Eats 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/uber-eats-coupon/",
-      "checked_at": "2027-01-01T13:06:24+08:00",
+      "checked_at": "2027-01-01T18:41:30+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2188,7 +2205,7 @@
       "audience": "澎湖縣・指定帳號",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「一享五折」。\n2. 開啟 Uber Eats 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/uber-eats-coupon/",
-      "checked_at": "2027-01-01T13:06:24+08:00",
+      "checked_at": "2027-01-01T18:41:30+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2212,7 +2229,7 @@
       "audience": "金門縣・指定帳號",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「一有五折」。\n2. 開啟 Uber Eats 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/uber-eats-coupon/",
-      "checked_at": "2027-01-01T13:06:24+08:00",
+      "checked_at": "2027-01-01T18:41:30+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2236,7 +2253,7 @@
       "audience": "同表 13 縣市・指定帳號",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「週二吃飽」。\n2. 開啟 Uber Eats 官方 App／網頁結帳輸入（截止 2027-12-31）。\n3. 來源核對：https://kb56.tw/uber-eats-coupon/",
-      "checked_at": "2027-01-01T13:06:24+08:00",
+      "checked_at": "2027-01-01T18:41:30+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2260,7 +2277,7 @@
       "audience": "同表 13 縣市・指定帳號",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「週六吃飽」。\n2. 開啟 Uber Eats 官方 App／網頁結帳輸入（截止 2027-12-31）。\n3. 來源核對：https://kb56.tw/uber-eats-coupon/",
-      "checked_at": "2027-01-01T13:06:24+08:00",
+      "checked_at": "2027-01-01T18:41:30+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2284,7 +2301,7 @@
       "audience": "指定用戶",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「年末新朋友」。\n2. 開啟 Uber Eats 官方 App／網頁結帳輸入（截止 2027-01-10）。\n3. 來源核對：https://kb56.tw/uber-eats-coupon/",
-      "checked_at": "2027-01-01T13:06:24+08:00",
+      "checked_at": "2027-01-01T18:41:30+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2308,7 +2325,7 @@
       "audience": "Uber One・指定帳號",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「新年省70」。\n2. 開啟 Uber Eats 官方 App／網頁結帳輸入（截止 2027-01-24）。\n3. 來源核對：https://kb56.tw/uber-eats-coupon/",
-      "checked_at": "2027-01-01T13:06:24+08:00",
+      "checked_at": "2027-01-01T18:41:30+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2332,7 +2349,7 @@
       "audience": "Uber One・指定帳號",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「羊羊得180」。\n2. 開啟 Uber Eats 官方 App／網頁結帳輸入（截止 2027-01-24）。\n3. 來源核對：https://kb56.tw/uber-eats-coupon/",
-      "checked_at": "2027-01-01T13:06:24+08:00",
+      "checked_at": "2027-01-01T18:41:30+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2356,7 +2373,7 @@
       "audience": "台灣指定帳號・指定餐廳",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「回來點」。\n2. 開啟 Uber Eats 官方 App／網頁結帳輸入（截止 2027-02-28）。\n3. 來源核對：https://kb56.tw/uber-eats-coupon/",
-      "checked_at": "2027-01-01T13:06:24+08:00",
+      "checked_at": "2027-01-01T18:41:30+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2380,7 +2397,7 @@
       "audience": "Uber One・優市首購指定帳號",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「優市羊年新客省180」。\n2. 開啟 Uber Eats 官方 App／網頁結帳輸入（截止 2027-01-24）。\n3. 來源核對：https://kb56.tw/uber-eats-coupon/",
-      "checked_at": "2027-01-01T13:06:24+08:00",
+      "checked_at": "2027-01-01T18:41:30+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2404,7 +2421,7 @@
       "audience": "指定新戶",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「新來吃好」。\n2. 開啟 Uber Eats 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/uber-eats-coupon/",
-      "checked_at": "2027-01-01T13:06:24+08:00",
+      "checked_at": "2027-01-01T18:41:30+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2428,7 +2445,7 @@
       "audience": "指定新戶",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「新來快快點」。\n2. 開啟 Uber Eats 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/uber-eats-coupon/",
-      "checked_at": "2027-01-01T13:06:24+08:00",
+      "checked_at": "2027-01-01T18:41:30+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2452,7 +2469,7 @@
       "audience": "台新新戶",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「TSIB」。\n2. 開啟 Uber Eats 官方 App／網頁結帳輸入（截止 2027-12-31）。\n3. 來源核對：https://kb56.tw/uber-eats-coupon/",
-      "checked_at": "2027-01-01T13:06:24+08:00",
+      "checked_at": "2027-01-01T18:41:30+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2476,7 +2493,7 @@
       "audience": "7-ELEVEN，新舊戶，外送／自取",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「跨年不孤單」。\n2. 開啟 foodomo 官方 App／網頁結帳輸入（截止 2027-01-03）。\n3. 來源核對：https://kb56.tw/foodomo-coupon/",
-      "checked_at": "2027-01-01T13:06:25+08:00",
+      "checked_at": "2027-01-01T18:41:32+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2500,7 +2517,7 @@
       "audience": "7-ELEVEN，限福饕＋用戶，外送／自取",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「年末不孤單」。\n2. 開啟 foodomo 官方 App／網頁結帳輸入（截止 2027-01-03）。\n3. 來源核對：https://kb56.tw/foodomo-coupon/",
-      "checked_at": "2027-01-01T13:06:25+08:00",
+      "checked_at": "2027-01-01T18:41:32+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2524,7 +2541,7 @@
       "audience": "指定商家",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「五九開吃」。\n2. 開啟 foodomo 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/foodomo-coupon/",
-      "checked_at": "2027-01-01T13:06:25+08:00",
+      "checked_at": "2027-01-01T18:41:32+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2548,7 +2565,7 @@
       "audience": "指定商家",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「六九開吃」。\n2. 開啟 foodomo 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/foodomo-coupon/",
-      "checked_at": "2027-01-01T13:06:25+08:00",
+      "checked_at": "2027-01-01T18:41:32+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2572,7 +2589,7 @@
       "audience": "指定商家",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「七九開吃」。\n2. 開啟 foodomo 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/foodomo-coupon/",
-      "checked_at": "2027-01-01T13:06:25+08:00",
+      "checked_at": "2027-01-01T18:41:32+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2596,7 +2613,7 @@
       "audience": "指定商家",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「八九開吃」。\n2. 開啟 foodomo 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/foodomo-coupon/",
-      "checked_at": "2027-01-01T13:06:25+08:00",
+      "checked_at": "2027-01-01T18:41:32+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2620,7 +2637,7 @@
       "audience": "漢堡王指定門市",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「好運八折」。\n2. 開啟 foodomo 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/foodomo-coupon/",
-      "checked_at": "2027-01-01T13:06:25+08:00",
+      "checked_at": "2027-01-01T18:41:32+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2644,7 +2661,7 @@
       "audience": "台新信用卡或簽帳金融卡，且未曾訂閱福饕或福饕＋",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「TSIBPLUS」。\n2. 開啟 foodomo 官方 App／網頁結帳輸入（截止 2027-03-31）。\n3. 來源核對：https://kb56.tw/foodomo-coupon/",
-      "checked_at": "2027-01-01T13:06:25+08:00",
+      "checked_at": "2027-01-01T18:41:32+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2668,7 +2685,7 @@
       "audience": "台新卡全額支付",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「TSIBALL」。\n2. 開啟 foodomo 官方 App／網頁結帳輸入（截止 2027-12-31）。\n3. 來源核對：https://kb56.tw/foodomo-coupon/",
-      "checked_at": "2027-01-01T13:06:25+08:00",
+      "checked_at": "2027-01-01T18:41:32+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2692,7 +2709,7 @@
       "audience": "21Plus 新客 ，在福饕＋訂閱頁輸入，非餐點結帳碼",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「有雞可蹭」。\n2. 開啟 foodomo 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/foodomo-coupon/",
-      "checked_at": "2027-01-01T13:06:25+08:00",
+      "checked_at": "2027-01-01T18:41:32+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2716,7 +2733,7 @@
       "audience": "指定新舊用戶",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「UE10TH300」。\n2. 開啟 Uber 乘車 官方 App／網頁結帳輸入（截止 2027-02-20）。\n3. 來源核對：https://kb56.tw/uber-coupon/",
-      "checked_at": "2027-01-01T13:06:26+08:00"
+      "checked_at": "2027-01-01T18:41:33+08:00"
     },
     {
       "id": "coupon-uber-b5f479e2",
@@ -2739,7 +2756,7 @@
       "audience": "適用帳號・指定包車",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「包車出發」。\n2. 開啟 Uber 乘車 官方 App／網頁結帳輸入（截止 2027-03-01）。\n3. 來源核對：https://kb56.tw/uber-coupon/",
-      "checked_at": "2027-01-01T13:06:26+08:00"
+      "checked_at": "2027-01-01T18:41:33+08:00"
     },
     {
       "id": "coupon-uber-5bf2ca2d",
@@ -2762,7 +2779,7 @@
       "audience": "乘車新戶",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「UBER新好友」。\n2. 開啟 Uber 乘車 官方 App／網頁結帳輸入（截止 2027-01-26）。\n3. 來源核對：https://kb56.tw/uber-coupon/",
-      "checked_at": "2027-01-01T13:06:26+08:00"
+      "checked_at": "2027-01-01T18:41:33+08:00"
     },
     {
       "id": "coupon-uber-fb2b41d0",
@@ -2785,7 +2802,7 @@
       "audience": "新用戶",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「TWRIDES127」。\n2. 開啟 Uber 乘車 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/uber-coupon/",
-      "checked_at": "2027-01-01T13:06:26+08:00"
+      "checked_at": "2027-01-01T18:41:33+08:00"
     },
     {
       "id": "coupon-uber-a27db4ad",
@@ -2808,7 +2825,7 @@
       "audience": "新用戶",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「FET120」。\n2. 開啟 Uber 乘車 官方 App／網頁結帳輸入（截止 2027-06-30）。\n3. 來源核對：https://kb56.tw/uber-coupon/",
-      "checked_at": "2027-01-01T13:06:26+08:00"
+      "checked_at": "2027-01-01T18:41:33+08:00"
     },
     {
       "id": "coupon-uber-a25d30e5",
@@ -2831,7 +2848,7 @@
       "audience": "乘車新戶，限送機",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「CITWNU」。\n2. 開啟 Uber 乘車 官方 App／網頁結帳輸入（截止 2027-11-30）。\n3. 來源核對：https://kb56.tw/uber-coupon/",
-      "checked_at": "2027-01-01T13:06:26+08:00"
+      "checked_at": "2027-01-01T18:41:33+08:00"
     },
     {
       "id": "coupon-ride-92a71e20",
@@ -2854,7 +2871,7 @@
       "audience": "全體用戶",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「見面聊」。\n2. 開啟 LINE GO 官方 App／網頁結帳輸入（截止 2027-02-04）。\n3. 來源核對：https://kb56.tw/line-go-coupon/",
-      "checked_at": "2027-01-01T13:06:27+08:00",
+      "checked_at": "2027-01-01T18:41:34+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2878,7 +2895,7 @@
       "audience": "首用會員",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「LGVV26H2」。\n2. 開啟 LINE GO 官方 App／網頁結帳輸入（截止 2027-03-31）。\n3. 來源核對：https://kb56.tw/line-go-coupon/",
-      "checked_at": "2027-01-01T13:06:27+08:00",
+      "checked_at": "2027-01-01T18:41:34+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2902,7 +2919,7 @@
       "audience": "中信 uniopen 卡友",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「UOPEN27」。\n2. 開啟 yoxi 官方 App／網頁結帳輸入（截止 2027-12-31）。\n3. 來源核對：https://kb56.tw/yoxi-coupon/",
-      "checked_at": "2027-01-01T13:06:28+08:00",
+      "checked_at": "2027-01-01T18:41:35+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2926,7 +2943,7 @@
       "audience": "中華郵政 Visa 金融卡",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「POST274000104」。\n2. 開啟 Klook 官方 App／網頁結帳輸入（截止 2027-01-04）。\n3. 來源核對：https://kb56.tw/klook-coupon/",
-      "checked_at": "2027-01-01T13:06:31+08:00",
+      "checked_at": "2027-01-01T18:41:38+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2950,7 +2967,7 @@
       "audience": "彰銀",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「CHBAAT2750104」。\n2. 開啟 Klook 官方 App／網頁結帳輸入（截止 2027-01-04）。\n3. 來源核對：https://kb56.tw/klook-coupon/",
-      "checked_at": "2027-01-01T13:06:31+08:00",
+      "checked_at": "2027-01-01T18:41:38+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2974,7 +2991,7 @@
       "audience": "彰銀商旅御璽 Fun 心卡",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「CHBSAT2750104」。\n2. 開啟 Klook 官方 App／網頁結帳輸入（截止 2027-01-04）。\n3. 來源核對：https://kb56.tw/klook-coupon/",
-      "checked_at": "2027-01-01T13:06:31+08:00",
+      "checked_at": "2027-01-01T18:41:38+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -2998,7 +3015,7 @@
       "audience": "中華郵政 Visa 金融卡",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「POST274000111」。\n2. 開啟 Klook 官方 App／網頁結帳輸入（截止 2027-01-11）。\n3. 來源核對：https://kb56.tw/klook-coupon/",
-      "checked_at": "2027-01-01T13:06:31+08:00",
+      "checked_at": "2027-01-01T18:41:38+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3022,7 +3039,7 @@
       "audience": "彰銀",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「CHBAAT2750111」。\n2. 開啟 Klook 官方 App／網頁結帳輸入（截止 2027-01-11）。\n3. 來源核對：https://kb56.tw/klook-coupon/",
-      "checked_at": "2027-01-01T13:06:31+08:00",
+      "checked_at": "2027-01-01T18:41:38+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3046,7 +3063,7 @@
       "audience": "彰銀商旅御璽 Fun 心卡",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「CHBSAT2750111」。\n2. 開啟 Klook 官方 App／網頁結帳輸入（截止 2027-01-11）。\n3. 來源核對：https://kb56.tw/klook-coupon/",
-      "checked_at": "2027-01-01T13:06:31+08:00",
+      "checked_at": "2027-01-01T18:41:38+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3070,7 +3087,7 @@
       "audience": "中華郵政 Visa 金融卡",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「POST274000118」。\n2. 開啟 Klook 官方 App／網頁結帳輸入（截止 2027-01-18）。\n3. 來源核對：https://kb56.tw/klook-coupon/",
-      "checked_at": "2027-01-01T13:06:31+08:00",
+      "checked_at": "2027-01-01T18:41:38+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3094,7 +3111,7 @@
       "audience": "彰銀",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「CHBAAT2750118」。\n2. 開啟 Klook 官方 App／網頁結帳輸入（截止 2027-01-18）。\n3. 來源核對：https://kb56.tw/klook-coupon/",
-      "checked_at": "2027-01-01T13:06:31+08:00",
+      "checked_at": "2027-01-01T18:41:38+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3118,7 +3135,7 @@
       "audience": "彰銀商旅御璽 Fun 心卡",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「CHBSAT2750118」。\n2. 開啟 Klook 官方 App／網頁結帳輸入（截止 2027-01-18）。\n3. 來源核對：https://kb56.tw/klook-coupon/",
-      "checked_at": "2027-01-01T13:06:31+08:00",
+      "checked_at": "2027-01-01T18:41:38+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3142,7 +3159,7 @@
       "audience": "中華郵政 Visa 金融卡",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「POST274000125」。\n2. 開啟 Klook 官方 App／網頁結帳輸入（截止 2027-01-25）。\n3. 來源核對：https://kb56.tw/klook-coupon/",
-      "checked_at": "2027-01-01T13:06:31+08:00",
+      "checked_at": "2027-01-01T18:41:38+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3166,7 +3183,7 @@
       "audience": "彰銀",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「CHBAAT2750125」。\n2. 開啟 Klook 官方 App／網頁結帳輸入（截止 2027-01-25）。\n3. 來源核對：https://kb56.tw/klook-coupon/",
-      "checked_at": "2027-01-01T13:06:31+08:00",
+      "checked_at": "2027-01-01T18:41:38+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3190,7 +3207,7 @@
       "audience": "彰銀商旅御璽 Fun 心卡",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「CHBSAT2750125」。\n2. 開啟 Klook 官方 App／網頁結帳輸入（截止 2027-01-25）。\n3. 來源核對：https://kb56.tw/klook-coupon/",
-      "checked_at": "2027-01-01T13:06:31+08:00",
+      "checked_at": "2027-01-01T18:41:38+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3214,7 +3231,7 @@
       "audience": "華南",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「HUWNAN279501」。\n2. 開啟 Klook 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/klook-coupon/",
-      "checked_at": "2027-01-01T13:06:31+08:00",
+      "checked_at": "2027-01-01T18:41:38+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3238,7 +3255,7 @@
       "audience": "聯邦",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「UBOT279501」。\n2. 開啟 Klook 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/klook-coupon/",
-      "checked_at": "2027-01-01T13:06:31+08:00",
+      "checked_at": "2027-01-01T18:41:38+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3262,7 +3279,7 @@
       "audience": "星展",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「DBS279501」。\n2. 開啟 Klook 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/klook-coupon/",
-      "checked_at": "2027-01-01T13:06:31+08:00",
+      "checked_at": "2027-01-01T18:41:38+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3286,7 +3303,7 @@
       "audience": "彰化銀行",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「CHB279501」。\n2. 開啟 Klook 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/klook-coupon/",
-      "checked_at": "2027-01-01T13:06:31+08:00",
+      "checked_at": "2027-01-01T18:41:38+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3310,7 +3327,7 @@
       "audience": "街口支付",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「JKOPAY279501」。\n2. 開啟 Klook 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/klook-coupon/",
-      "checked_at": "2027-01-01T13:06:31+08:00",
+      "checked_at": "2027-01-01T18:41:38+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3334,7 +3351,7 @@
       "audience": "日韓冬季",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「TNA2026JPKR」。\n2. 開啟 Klook 官方 App／網頁結帳輸入（截止 2027-02-28）。\n3. 來源核對：https://kb56.tw/klook-coupon/",
-      "checked_at": "2027-01-01T13:06:31+08:00",
+      "checked_at": "2027-01-01T18:41:38+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3358,7 +3375,7 @@
       "audience": "鹿兒島",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「KAGOSHIMA2026TW」。\n2. 開啟 Klook 官方 App／網頁結帳輸入（截止 2027-02-28）。\n3. 來源核對：https://kb56.tw/klook-coupon/",
-      "checked_at": "2027-01-01T13:06:31+08:00",
+      "checked_at": "2027-01-01T18:41:38+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3382,31 +3399,7 @@
       "audience": "交通票券",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「TAKAYAMA2800」。\n2. 開啟 Klook 官方 App／網頁結帳輸入（截止 2027-03-31）。\n3. 來源核對：https://kb56.tw/klook-coupon/",
-      "checked_at": "2027-01-01T13:06:31+08:00",
-      "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
-    },
-    {
-      "id": "coupon-travel-8d1aa7d2",
-      "title": "KKday｜日本機場接送滿 $1,500 享 95 折 最高折 $150",
-      "category": "coupon",
-      "original_price": null,
-      "deal_price": "95 折",
-      "code": "JPAIRPORT",
-      "url": "https://www.kkday.com/zh-tw",
-      "expire_text": "截止：2027-01-01",
-      "expires_at": "2027-01-01",
-      "source_note": "事實整理自 kb56.tw 公開優惠碼表（核查 2027-01-01，來源更新 2027-01-01）；適用門市與名額以 KKday 官方結帳頁為準。",
-      "pinned": false,
-      "image": null,
-      "baseline_note": "優惠碼：JPAIRPORT｜適用：機場接送",
-      "filter_pass": "有效期限 2027-01-01（未過期）· 來源更新 2027-01-01 · 非競品推薦碼",
-      "direct_claim": false,
-      "new_user_only": false,
-      "region": "TW",
-      "audience": "機場接送",
-      "action_type": "copy_and_open",
-      "how_to_claim": "1. 點「複製代碼＋直達」自動複製「JPAIRPORT」。\n2. 開啟 KKday 官方 App／網頁結帳輸入（截止 2027-01-01）。\n3. 來源核對：https://kb56.tw/kkday-coupon/",
-      "checked_at": "2027-01-01T13:06:32+08:00",
+      "checked_at": "2027-01-01T18:41:38+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3430,7 +3423,31 @@
       "audience": "日本指定商品",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「JP27SAKURA」。\n2. 開啟 KKday 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/kkday-coupon/",
-      "checked_at": "2027-01-01T13:06:32+08:00",
+      "checked_at": "2027-01-01T18:41:39+08:00",
+      "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
+    },
+    {
+      "id": "coupon-travel-8d1aa7d2",
+      "title": "KKday｜日本機場接送滿 $1,500 享 95 折 最高折 $150",
+      "category": "coupon",
+      "original_price": null,
+      "deal_price": "95 折",
+      "code": "JPAIRPORT",
+      "url": "https://www.kkday.com/zh-tw",
+      "expire_text": "截止：2027-01-31",
+      "expires_at": "2027-01-31",
+      "source_note": "事實整理自 kb56.tw 公開優惠碼表（核查 2027-01-01，來源更新 2027-01-01）；適用門市與名額以 KKday 官方結帳頁為準。",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "優惠碼：JPAIRPORT｜適用：機場接送",
+      "filter_pass": "有效期限 2027-01-31（未過期）· 來源更新 2027-01-01 · 非競品推薦碼",
+      "direct_claim": false,
+      "new_user_only": false,
+      "region": "TW",
+      "audience": "機場接送",
+      "action_type": "copy_and_open",
+      "how_to_claim": "1. 點「複製代碼＋直達」自動複製「JPAIRPORT」。\n2. 開啟 KKday 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/kkday-coupon/",
+      "checked_at": "2027-01-01T18:41:39+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3454,7 +3471,7 @@
       "audience": "日本鐵路",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「JPTRAIN」。\n2. 開啟 KKday 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/kkday-coupon/",
-      "checked_at": "2027-01-01T13:06:32+08:00",
+      "checked_at": "2027-01-01T18:41:39+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3478,7 +3495,7 @@
       "audience": "JCB 晶緻／極緻卡",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「27JCB01」。\n2. 開啟 KKday 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/kkday-coupon/",
-      "checked_at": "2027-01-01T13:06:32+08:00",
+      "checked_at": "2027-01-01T18:41:39+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3502,7 +3519,7 @@
       "audience": "街口支付",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「JKOJP2701」。\n2. 開啟 KKday 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/kkday-coupon/",
-      "checked_at": "2027-01-01T13:06:32+08:00",
+      "checked_at": "2027-01-01T18:41:39+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3526,7 +3543,7 @@
       "audience": "日韓滑雪",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「JPKRSKI88」。\n2. 開啟 KKday 官方 App／網頁結帳輸入（截止 2027-02-27）。\n3. 來源核對：https://kb56.tw/kkday-coupon/",
-      "checked_at": "2027-01-01T13:06:32+08:00",
+      "checked_at": "2027-01-01T18:41:39+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3550,7 +3567,7 @@
       "audience": "台灣市場",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「KRSKI5000」。\n2. 開啟 KKday 官方 App／網頁結帳輸入（截止 2027-02-28）。\n3. 來源核對：https://kb56.tw/kkday-coupon/",
-      "checked_at": "2027-01-01T13:06:32+08:00",
+      "checked_at": "2027-01-01T18:41:39+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3574,7 +3591,31 @@
       "audience": "日本冬季",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「JPDEC261」。\n2. 開啟 KKday 官方 App／網頁結帳輸入（截止 2027-02-28）。\n3. 來源核對：https://kb56.tw/kkday-coupon/",
-      "checked_at": "2027-01-01T13:06:32+08:00",
+      "checked_at": "2027-01-01T18:41:39+08:00",
+      "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
+    },
+    {
+      "id": "coupon-travel-5d7acf4b",
+      "title": "KKday｜指定點對點機場接送 94 折 限適用接送路線",
+      "category": "coupon",
+      "original_price": null,
+      "deal_price": "94 折",
+      "code": "26TRANS",
+      "url": "https://www.kkday.com/zh-tw",
+      "expire_text": "截止：2027-03-31",
+      "expires_at": "2027-03-31",
+      "source_note": "事實整理自 kb56.tw 公開優惠碼表（核查 2027-01-01，來源更新 2027-01-01）；適用門市與名額以 KKday 官方結帳頁為準。",
+      "pinned": false,
+      "image": null,
+      "baseline_note": "優惠碼：26TRANS｜適用：機場接送",
+      "filter_pass": "有效期限 2027-03-31（未過期）· 來源更新 2027-01-01 · 非競品推薦碼",
+      "direct_claim": false,
+      "new_user_only": false,
+      "region": "TW",
+      "audience": "機場接送",
+      "action_type": "copy_and_open",
+      "how_to_claim": "1. 點「複製代碼＋直達」自動複製「26TRANS」。\n2. 開啟 KKday 官方 App／網頁結帳輸入（截止 2027-03-31）。\n3. 來源核對：https://kb56.tw/kkday-coupon/",
+      "checked_at": "2027-01-01T18:41:39+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3598,7 +3639,7 @@
       "audience": "星展饗樂生活卡",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「DBS0827」。\n2. 開啟 KKday 官方 App／網頁結帳輸入（截止 2027-12-31）。\n3. 來源核對：https://kb56.tw/kkday-coupon/",
-      "checked_at": "2027-01-01T13:06:32+08:00",
+      "checked_at": "2027-01-01T18:41:39+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3622,7 +3663,7 @@
       "audience": "玉山國旅卡",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「ESUNHS2701」。\n2. 開啟 KKday 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/kkday-coupon/",
-      "checked_at": "2027-01-01T13:06:32+08:00",
+      "checked_at": "2027-01-01T18:41:39+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3646,7 +3687,7 @@
       "audience": "玉山國旅卡",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「TR570TWJAN27」。\n2. 開啟 KKday 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/kkday-coupon/",
-      "checked_at": "2027-01-01T13:06:32+08:00",
+      "checked_at": "2027-01-01T18:41:39+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3670,7 +3711,7 @@
       "audience": "玉山國旅卡",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「TR360TWJAN27」。\n2. 開啟 KKday 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/kkday-coupon/",
-      "checked_at": "2027-01-01T13:06:32+08:00",
+      "checked_at": "2027-01-01T18:41:39+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3694,7 +3735,7 @@
       "audience": "玉山信用卡",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「ESUNBS92JAN」。\n2. 開啟 KKday 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/kkday-coupon/",
-      "checked_at": "2027-01-01T13:06:32+08:00",
+      "checked_at": "2027-01-01T18:41:39+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3718,7 +3759,7 @@
       "audience": "玉山信用卡",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「ESUN2701660」。\n2. 開啟 KKday 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/kkday-coupon/",
-      "checked_at": "2027-01-01T13:06:32+08:00",
+      "checked_at": "2027-01-01T18:41:39+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3742,7 +3783,7 @@
       "audience": "玉山信用卡",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「ESUN11002701」。\n2. 開啟 KKday 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/kkday-coupon/",
-      "checked_at": "2027-01-01T13:06:32+08:00",
+      "checked_at": "2027-01-01T18:41:39+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3766,7 +3807,7 @@
       "audience": "中信 LINE Pay 卡",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「CTBCLP152701」。\n2. 開啟 KKday 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/kkday-coupon/",
-      "checked_at": "2027-01-01T13:06:32+08:00",
+      "checked_at": "2027-01-01T18:41:39+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3790,7 +3831,7 @@
       "audience": "國泰 CUBE 卡",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「CUBE27JAN600」。\n2. 開啟 KKday 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/kkday-coupon/",
-      "checked_at": "2027-01-01T13:06:32+08:00",
+      "checked_at": "2027-01-01T18:41:39+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3814,7 +3855,7 @@
       "audience": "國泰長榮航空聯名卡",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「CUBEVA600JAN」。\n2. 開啟 KKday 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/kkday-coupon/",
-      "checked_at": "2027-01-01T13:06:32+08:00",
+      "checked_at": "2027-01-01T18:41:39+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3838,7 +3879,7 @@
       "audience": "富邦悍將勇士聯名卡",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「FUBONTOKYO」。\n2. 開啟 KKday 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/kkday-coupon/",
-      "checked_at": "2027-01-01T13:06:32+08:00",
+      "checked_at": "2027-01-01T18:41:39+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3862,7 +3903,7 @@
       "audience": "玉山信用卡全卡",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「ESUN2788」。\n2. 開啟 KKday 官方 App／網頁結帳輸入（截止 2027-02-28）。\n3. 來源核對：https://kb56.tw/kkday-coupon/",
-      "checked_at": "2027-01-01T13:06:32+08:00",
+      "checked_at": "2027-01-01T18:41:39+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3886,7 +3927,7 @@
       "audience": "玉山信用卡全卡",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「ESUN1200」。\n2. 開啟 KKday 官方 App／網頁結帳輸入（截止 2027-02-28）。\n3. 來源核對：https://kb56.tw/kkday-coupon/",
-      "checked_at": "2027-01-01T13:06:32+08:00",
+      "checked_at": "2027-01-01T18:41:39+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3910,7 +3951,7 @@
       "audience": "台新 Richart 卡",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「TS26H2350」。\n2. 開啟 KKday 官方 App／網頁結帳輸入（截止 2027-03-31）。\n3. 來源核對：https://kb56.tw/kkday-coupon/",
-      "checked_at": "2027-01-01T13:06:32+08:00",
+      "checked_at": "2027-01-01T18:41:39+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3934,7 +3975,7 @@
       "audience": "中信 uniopen 卡",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「UO2788」。\n2. 開啟 KKday 官方 App／網頁結帳輸入（截止 2027-06-30）。\n3. 來源核對：https://kb56.tw/kkday-coupon/",
-      "checked_at": "2027-01-01T13:06:32+08:00",
+      "checked_at": "2027-01-01T18:41:39+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3958,7 +3999,7 @@
       "audience": "玉山信用卡全卡",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「ESUN27」。\n2. 開啟 KKday 官方 App／網頁結帳輸入（截止 2027-12-31）。\n3. 來源核對：https://kb56.tw/kkday-coupon/",
-      "checked_at": "2027-01-01T13:06:32+08:00",
+      "checked_at": "2027-01-01T18:41:39+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -3982,7 +4023,7 @@
       "audience": "新客限定",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「JPNEWTRAIN」。\n2. 開啟 KKday 官方 App／網頁結帳輸入（截止 2027-01-31）。\n3. 來源核對：https://kb56.tw/kkday-coupon/",
-      "checked_at": "2027-01-01T13:06:32+08:00",
+      "checked_at": "2027-01-01T18:41:39+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -4006,7 +4047,7 @@
       "audience": "台新 Richart 卡新戶",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「TSNEW26」。\n2. 開啟 KKday 官方 App／網頁結帳輸入（截止 2027-03-31）。\n3. 來源核對：https://kb56.tw/kkday-coupon/",
-      "checked_at": "2027-01-01T13:06:32+08:00",
+      "checked_at": "2027-01-01T18:41:39+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -4030,7 +4071,7 @@
       "audience": "玉山 JCB 晶緻卡（JCB）",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「JCB14」。\n2. 開啟 Trip.com 官方 App／網頁結帳輸入（截止 2027-03-31）。\n3. 來源核對：https://kb56.tw/trip-coupon/",
-      "checked_at": "2027-01-01T13:06:33+08:00",
+      "checked_at": "2027-01-01T18:41:40+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -4054,7 +4095,7 @@
       "audience": "玉山 JCB 晶緻卡（JCB）",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「JCB10」。\n2. 開啟 Trip.com 官方 App／網頁結帳輸入（截止 2027-03-31）。\n3. 來源核對：https://kb56.tw/trip-coupon/",
-      "checked_at": "2027-01-01T13:06:33+08:00",
+      "checked_at": "2027-01-01T18:41:40+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
@@ -4078,134 +4119,134 @@
       "audience": "Visa 全卡友",
       "action_type": "copy_and_open",
       "how_to_claim": "1. 點「複製代碼＋直達」自動複製「VISAAPACHTL」。\n2. 開啟 Trip.com 官方 App／網頁結帳輸入（截止 2027-12-31）。\n3. 來源核對：https://kb56.tw/trip-coupon/",
-      "checked_at": "2027-01-01T13:06:33+08:00",
+      "checked_at": "2027-01-01T18:41:40+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置"
     },
     {
-      "id": "pchome-onsale-DPADFH-A900KFPWK",
-      "title": "PChome 24h 特殺｜mimax 米覓55型 4K 藍光高畫質顯示器（-60%）",
+      "id": "pchome-onsale-DMBL0L-A900KCEDL",
+      "title": "PChome 24h 特殺｜科沃斯N30 PRO全能掃拖機器人（-73%）",
       "category": "eat_drink",
-      "original_price": "NT$19,900",
-      "deal_price": "NT$7,999",
+      "original_price": "NT$32,999",
+      "deal_price": "NT$8,888",
       "code": null,
-      "url": "https://24h.pchome.com.tw/prod/DPADFH-A900KFPWK",
-      "expire_text": "截止：2027-01-01 14:59",
-      "source_note": "來源：PChome 24h 官方限時瘋搶 API（原價 NT$19,900 → 特殺 NT$7,999，省 60%）。",
+      "url": "https://24h.pchome.com.tw/prod/DMBL0L-A900KCEDL",
+      "expire_text": "截止：2027-01-01 20:59",
+      "source_note": "來源：PChome 24h 官方限時瘋搶 API（原價 NT$32,999 → 特殺 NT$8,888，省 73%）。",
       "pinned": false,
-      "image": "https://img.pchome.com.tw/cs/items/DPADFHA900KFPWK/000007_1790961525.jpg",
-      "baseline_note": "PChome 原價 NT$19,900 → 現殺 NT$7,999（省 NT$11,901 / -60%）",
-      "filter_pass": "官方公開 API 實測折扣 60%（≥ 20%）",
+      "image": "https://img.pchome.com.tw/cs/items/DMBL0LA900KCEDL/000007_1786948833.jpg",
+      "baseline_note": "PChome 原價 NT$32,999 → 現殺 NT$8,888（省 NT$24,111 / -73%）",
+      "filter_pass": "官方公開 API 實測折扣 73%（≥ 20%）",
       "action_type": "direct_link",
       "expires_at": "2027-01-01",
       "direct_claim": true,
       "published_at": "2027-01-01",
       "source_platform": "PChome 24h",
-      "checked_at": "2027-01-01T13:06:45+08:00"
+      "checked_at": "2027-01-01T18:41:43+08:00"
     },
     {
-      "id": "pchome-onsale-DMAU6T-A900H6XDW",
-      "title": "PChome 24h 特殺｜夏普 15坪自動除菌離子空氣清淨機（-54%）",
+      "id": "pchome-onsale-DAAK2S-1900JEWTD",
+      "title": "PChome 24h 特殺｜ARIEL 4D袋裝洗衣球4包(多款任選)（-71%）",
       "category": "eat_drink",
-      "original_price": "NT$16,900",
-      "deal_price": "NT$7,690",
+      "original_price": "NT$2,720",
+      "deal_price": "NT$799",
       "code": null,
-      "url": "https://24h.pchome.com.tw/prod/DMAU6T-A900H6XDW",
-      "expire_text": "截止：2027-01-01 14:59",
-      "source_note": "來源：PChome 24h 官方限時瘋搶 API（原價 NT$16,900 → 特殺 NT$7,690，省 54%）。",
+      "url": "https://24h.pchome.com.tw/prod/DAAK2S-1900JEWTD",
+      "expire_text": "截止：2027-01-01 20:59",
+      "source_note": "來源：PChome 24h 官方限時瘋搶 API（原價 NT$2,720 → 特殺 NT$799，省 71%）。",
       "pinned": false,
-      "image": "https://img.pchome.com.tw/cs/items/DMAU6TA900H6XDW/000007_1731053751.jpg",
-      "baseline_note": "PChome 原價 NT$16,900 → 現殺 NT$7,690（省 NT$9,210 / -54%）",
-      "filter_pass": "官方公開 API 實測折扣 54%（≥ 20%）",
+      "image": "https://img.pchome.com.tw/cs/items/DAAK2S1900JEWTD/000007_1789441828.jpg",
+      "baseline_note": "PChome 原價 NT$2,720 → 現殺 NT$799（省 NT$1,921 / -71%）",
+      "filter_pass": "官方公開 API 實測折扣 71%（≥ 20%）",
       "action_type": "direct_link",
       "expires_at": "2027-01-01",
       "direct_claim": true,
       "published_at": "2027-01-01",
       "source_platform": "PChome 24h",
-      "checked_at": "2027-01-01T13:06:45+08:00"
+      "checked_at": "2027-01-01T18:41:43+08:00"
     },
     {
-      "id": "pchome-onsale-DMBA0K-A900HZ0DY",
-      "title": "PChome 24h 特殺｜歐樂B 微磁電動牙刷 iO2（-50%）",
+      "id": "pchome-onsale-DYBA0X-A900KCUUH",
+      "title": "PChome 24h 特殺｜amuok 45W氮化鎵充電器（-71%）",
       "category": "eat_drink",
-      "original_price": "NT$3,990",
-      "deal_price": "NT$1,990",
+      "original_price": "NT$690",
+      "deal_price": "NT$199",
       "code": null,
-      "url": "https://24h.pchome.com.tw/prod/DMBA0K-A900HZ0DY",
-      "expire_text": "截止：2027-01-01 14:59",
-      "source_note": "來源：PChome 24h 官方限時瘋搶 API（原價 NT$3,990 → 特殺 NT$1,990，省 50%）。",
+      "url": "https://24h.pchome.com.tw/prod/DYBA0X-A900KCUUH",
+      "expire_text": "截止：2027-01-01 20:59",
+      "source_note": "來源：PChome 24h 官方限時瘋搶 API（原價 NT$690 → 特殺 NT$199，省 71%）。",
       "pinned": false,
-      "image": "https://img.pchome.com.tw/cs/items/DMBA0KA900HZ0DY/000007_1780302586.jpg",
-      "baseline_note": "PChome 原價 NT$3,990 → 現殺 NT$1,990（省 NT$2,000 / -50%）",
+      "image": "https://img.pchome.com.tw/cs/items/DYBA0XA900KCUUH/000007_1787221129.jpg",
+      "baseline_note": "PChome 原價 NT$690 → 現殺 NT$199（省 NT$491 / -71%）",
+      "filter_pass": "官方公開 API 實測折扣 71%（≥ 20%）",
+      "action_type": "direct_link",
+      "expires_at": "2027-01-01",
+      "direct_claim": true,
+      "published_at": "2027-01-01",
+      "source_platform": "PChome 24h",
+      "checked_at": "2027-01-01T18:41:43+08:00"
+    },
+    {
+      "id": "pchome-onsale-DSAR0S-1900HRWXS",
+      "title": "PChome 24h 特殺｜羅技M720 多工無線滑鼠（-55%）",
+      "category": "eat_drink",
+      "original_price": "NT$1,990",
+      "deal_price": "NT$888",
+      "code": null,
+      "url": "https://24h.pchome.com.tw/prod/DSAR0S-1900HRWXS",
+      "expire_text": "截止：2027-01-01 20:59",
+      "source_note": "來源：PChome 24h 官方限時瘋搶 API（原價 NT$1,990 → 特殺 NT$888，省 55%）。",
+      "pinned": false,
+      "image": "https://img.pchome.com.tw/cs/items/DSAR0S1900HRWXS/000007_1787591611.jpg",
+      "baseline_note": "PChome 原價 NT$1,990 → 現殺 NT$888（省 NT$1,102 / -55%）",
+      "filter_pass": "官方公開 API 實測折扣 55%（≥ 20%）",
+      "action_type": "direct_link",
+      "expires_at": "2027-01-01",
+      "direct_claim": true,
+      "published_at": "2027-01-01",
+      "source_platform": "PChome 24h",
+      "checked_at": "2027-01-01T18:41:43+08:00"
+    },
+    {
+      "id": "pchome-onsale-DBCRQ4-1900KW5W9",
+      "title": "PChome 24h 特殺｜7-ELEVEN [隨行取]大杯特選美式(熱),14杯（-50%）",
+      "category": "eat_drink",
+      "original_price": "NT$910",
+      "deal_price": "NT$455",
+      "code": null,
+      "url": "https://24h.pchome.com.tw/prod/DBCRQ4-1900KW5W9",
+      "expire_text": "截止：2027-01-01 20:59",
+      "source_note": "來源：PChome 24h 官方限時瘋搶 API（原價 NT$910 → 特殺 NT$455，省 50%）。",
+      "pinned": false,
+      "image": "https://img.pchome.com.tw/cs/items/DBCRQ41900KW5W9/000007_1797994133.jpg",
+      "baseline_note": "PChome 原價 NT$910 → 現殺 NT$455（省 NT$455 / -50%）",
       "filter_pass": "官方公開 API 實測折扣 50%（≥ 20%）",
       "action_type": "direct_link",
       "expires_at": "2027-01-01",
       "direct_claim": true,
       "published_at": "2027-01-01",
       "source_platform": "PChome 24h",
-      "checked_at": "2027-01-01T13:06:45+08:00"
+      "checked_at": "2027-01-01T18:41:43+08:00"
     },
     {
-      "id": "pchome-onsale-DDBH6F-A900KEOHN",
-      "title": "PChome 24h 特殺｜肌膚之鑰光采無瑕妝前凝霜37ml（-48%）",
+      "id": "pchome-onsale-DXAX69-A900JUQ1Q",
+      "title": "PChome 24h 特殺｜NIKE ZOOM FLY 6系列 男鞋 女鞋 運動鞋（-45%）",
       "category": "eat_drink",
-      "original_price": "NT$2,100",
-      "deal_price": "NT$1,099",
+      "original_price": "NT$4,000",
+      "deal_price": "NT$2,199",
       "code": null,
-      "url": "https://24h.pchome.com.tw/prod/DDBH6F-A900KEOHN",
-      "expire_text": "截止：2027-01-01 14:59",
-      "source_note": "來源：PChome 24h 官方限時瘋搶 API（原價 NT$2,100 → 特殺 NT$1,099，省 48%）。",
+      "url": "https://24h.pchome.com.tw/prod/DXAX69-A900JUQ1Q",
+      "expire_text": "截止：2027-01-01 20:59",
+      "source_note": "來源：PChome 24h 官方限時瘋搶 API（原價 NT$4,000 → 特殺 NT$2,199，省 45%）。",
       "pinned": false,
-      "image": "https://img.pchome.com.tw/cs/items/DDBH6FA900KEOHN/000007_1797048042.jpg",
-      "baseline_note": "PChome 原價 NT$2,100 → 現殺 NT$1,099（省 NT$1,001 / -48%）",
-      "filter_pass": "官方公開 API 實測折扣 48%（≥ 20%）",
+      "image": "https://img.pchome.com.tw/cs/items/DXAX69A900JUQ1Q/000007_1793612223.jpg",
+      "baseline_note": "PChome 原價 NT$4,000 → 現殺 NT$2,199（省 NT$1,801 / -45%）",
+      "filter_pass": "官方公開 API 實測折扣 45%（≥ 20%）",
       "action_type": "direct_link",
       "expires_at": "2027-01-01",
       "direct_claim": true,
       "published_at": "2027-01-01",
       "source_platform": "PChome 24h",
-      "checked_at": "2027-01-01T13:06:45+08:00"
-    },
-    {
-      "id": "pchome-onsale-DABL02-A900AW4JZ",
-      "title": "PChome 24h 特殺｜倍潔雅 純萃柔感抽取式衛生紙 150抽x80包（-43%）",
-      "category": "eat_drink",
-      "original_price": "NT$1,500",
-      "deal_price": "NT$859",
-      "code": null,
-      "url": "https://24h.pchome.com.tw/prod/DABL02-A900AW4JZ",
-      "expire_text": "截止：2027-01-01 14:59",
-      "source_note": "來源：PChome 24h 官方限時瘋搶 API（原價 NT$1,500 → 特殺 NT$859，省 43%）。",
-      "pinned": false,
-      "image": "https://img.pchome.com.tw/cs/items/DABL02A900AW4JZ/000007_1798705252.jpg",
-      "baseline_note": "PChome 原價 NT$1,500 → 現殺 NT$859（省 NT$641 / -43%）",
-      "filter_pass": "官方公開 API 實測折扣 43%（≥ 20%）",
-      "action_type": "direct_link",
-      "expires_at": "2027-01-01",
-      "direct_claim": true,
-      "published_at": "2027-01-01",
-      "source_platform": "PChome 24h",
-      "checked_at": "2027-01-01T13:06:45+08:00"
-    },
-    {
-      "id": "pchome-onsale-DABE2B-A900GD62T",
-      "title": "PChome 24h 特殺｜克潮靈除濕桶補充包(3入x12組/箱)x箱購（-42%）",
-      "category": "eat_drink",
-      "original_price": "NT$948",
-      "deal_price": "NT$549",
-      "code": null,
-      "url": "https://24h.pchome.com.tw/prod/DABE2B-A900GD62T",
-      "expire_text": "截止：2027-01-01 14:59",
-      "source_note": "來源：PChome 24h 官方限時瘋搶 API（原價 NT$948 → 特殺 NT$549，省 42%）。",
-      "pinned": false,
-      "image": "https://img.pchome.com.tw/cs/items/DABE2BA900GD62T/000007_1685702392.jpg",
-      "baseline_note": "PChome 原價 NT$948 → 現殺 NT$549（省 NT$399 / -42%）",
-      "filter_pass": "官方公開 API 實測折扣 42%（≥ 20%）",
-      "action_type": "direct_link",
-      "expires_at": "2027-01-01",
-      "direct_claim": true,
-      "published_at": "2027-01-01",
-      "source_platform": "PChome 24h",
-      "checked_at": "2027-01-01T13:06:45+08:00"
+      "checked_at": "2027-01-01T18:41:43+08:00"
     },
     {
       "id": "price-compare-airpods-pro",
@@ -4229,10 +4270,10 @@
       "filter_pass": "PChome v4.3 排除配件／福利品後取新品最低對照價",
       "action_type": "direct_link",
       "direct_claim": true,
-      "checked_at": "2027-01-01T13:06:46+08:00",
+      "checked_at": "2027-01-01T18:41:43+08:00",
       "pchome_history": {
         "days": 10,
-        "samples": 31,
+        "samples": 32,
         "current_price": 6599,
         "prev_price": 6599,
         "min_price": 6599,
@@ -4240,7 +4281,7 @@
         "min_30d": null,
         "radar_badge": null,
         "radar_status": "PChome 7日均價 NT$6,599（追蹤第 10/30 天）",
-        "checked_at": "2027-01-01T13:06:46+08:00"
+        "checked_at": "2027-01-01T18:41:43+08:00"
       }
     },
     {
@@ -4265,7 +4306,7 @@
       "filter_pass": "PChome v4.3 排除配件／福利品後取新品最低對照價",
       "action_type": "direct_link",
       "direct_claim": true,
-      "checked_at": "2027-01-01T13:06:46+08:00",
+      "checked_at": "2027-01-01T18:41:43+08:00",
       "pchome_history": {
         "days": 10,
         "samples": 32,
@@ -4276,7 +4317,7 @@
         "min_30d": null,
         "radar_badge": null,
         "radar_status": "PChome 7日均價 NT$15,523（追蹤第 10/30 天）",
-        "checked_at": "2027-01-01T13:06:46+08:00"
+        "checked_at": "2027-01-01T18:41:43+08:00"
       }
     },
     {
@@ -4301,10 +4342,10 @@
       "filter_pass": "PChome v4.3 排除配件／福利品後取新品最低對照價",
       "action_type": "direct_link",
       "direct_claim": true,
-      "checked_at": "2027-01-01T13:06:46+08:00",
+      "checked_at": "2027-01-01T18:41:43+08:00",
       "pchome_history": {
         "days": 10,
-        "samples": 31,
+        "samples": 32,
         "current_price": 2380,
         "prev_price": 2380,
         "min_price": 2380,
@@ -4312,7 +4353,7 @@
         "min_30d": null,
         "radar_badge": null,
         "radar_status": "PChome 7日均價 NT$2,380（追蹤第 10/30 天）",
-        "checked_at": "2027-01-01T13:06:46+08:00"
+        "checked_at": "2027-01-01T18:41:43+08:00"
       }
     },
     {
@@ -4324,31 +4365,31 @@
       "code": null,
       "url": "https://s.shopee.tw/an_redir?origin_link=https%3A%2F%2Fshopee.tw%2Fsearch%3Fkeyword%3DApple%2520Watch%2520GPS&affiliate_id=16351380010&sub_id=dealsradar",
       "expire_text": "常駐比價監控，價格以結帳頁為準",
-      "source_note": "對照 PChome 24h 新品最低價 NT$8,277（排除配件／福利品）；未爬蝦皮不杜撰價格，點擊前往蝦皮搜尋比價。",
+      "source_note": "對照 PChome 24h 新品最低價 NT$7,347（排除配件／福利品）；未爬蝦皮不杜撰價格，點擊前往蝦皮搜尋比價。",
       "pinned": false,
       "image": null,
       "competitors": [
         {
           "store": "PChome 24h",
-          "price": 8277
+          "price": 7347
         }
       ],
-      "baseline_note": "PChome 24h 新品最低對照價 NT$8,277｜點進蝦皮核對券後價",
+      "baseline_note": "PChome 24h 新品最低對照價 NT$7,347｜點進蝦皮核對券後價",
       "filter_pass": "PChome v4.3 排除配件／福利品後取新品最低對照價",
       "action_type": "direct_link",
       "direct_claim": true,
-      "checked_at": "2027-01-01T13:06:46+08:00",
+      "checked_at": "2027-01-01T18:41:43+08:00",
       "pchome_history": {
         "days": 10,
-        "samples": 36,
-        "current_price": 8277,
-        "prev_price": 7900,
+        "samples": 37,
+        "current_price": 7347,
+        "prev_price": 8277,
         "min_price": 7347,
-        "avg_7d": 7426,
+        "avg_7d": 7347,
         "min_30d": null,
         "radar_badge": null,
-        "radar_status": "PChome 7日均價 NT$7,426（追蹤第 10/30 天）",
-        "checked_at": "2027-01-01T13:06:46+08:00"
+        "radar_status": "PChome 7日均價 NT$7,347（追蹤第 10/30 天）",
+        "checked_at": "2027-01-01T18:41:43+08:00"
       }
     },
     {
@@ -4373,10 +4414,10 @@
       "filter_pass": "PChome v4.3 排除配件／福利品後取新品最低對照價",
       "action_type": "direct_link",
       "direct_claim": true,
-      "checked_at": "2027-01-01T13:06:46+08:00",
+      "checked_at": "2027-01-01T18:41:43+08:00",
       "pchome_history": {
         "days": 10,
-        "samples": 31,
+        "samples": 32,
         "current_price": 8999,
         "prev_price": 8999,
         "min_price": 8999,
@@ -4384,7 +4425,7 @@
         "min_30d": null,
         "radar_badge": null,
         "radar_status": "PChome 7日均價 NT$8,999（追蹤第 10/30 天）",
-        "checked_at": "2027-01-01T13:06:46+08:00"
+        "checked_at": "2027-01-01T18:41:43+08:00"
       }
     },
     {
@@ -4409,10 +4450,10 @@
       "filter_pass": "PChome v4.3 排除配件／福利品後取新品最低對照價",
       "action_type": "direct_link",
       "direct_claim": true,
-      "checked_at": "2027-01-01T13:06:46+08:00",
+      "checked_at": "2027-01-01T18:41:43+08:00",
       "pchome_history": {
         "days": 10,
-        "samples": 31,
+        "samples": 32,
         "current_price": 2990,
         "prev_price": 2990,
         "min_price": 2790,
@@ -4420,7 +4461,7 @@
         "min_30d": null,
         "radar_badge": null,
         "radar_status": "PChome 7日均價 NT$2,990（追蹤第 10/30 天）",
-        "checked_at": "2027-01-01T13:06:46+08:00"
+        "checked_at": "2027-01-01T18:41:43+08:00"
       }
     },
     {
@@ -4445,10 +4486,10 @@
       "filter_pass": "PChome v4.3 排除配件／福利品後取新品最低對照價",
       "action_type": "direct_link",
       "direct_claim": true,
-      "checked_at": "2027-01-01T13:06:46+08:00",
+      "checked_at": "2027-01-01T18:41:43+08:00",
       "pchome_history": {
         "days": 10,
-        "samples": 31,
+        "samples": 32,
         "current_price": 2790,
         "prev_price": 2790,
         "min_price": 2790,
@@ -4456,7 +4497,7 @@
         "min_30d": null,
         "radar_badge": null,
         "radar_status": "PChome 7日均價 NT$2,847（追蹤第 10/30 天）",
-        "checked_at": "2027-01-01T13:06:46+08:00"
+        "checked_at": "2027-01-01T18:41:43+08:00"
       }
     },
     {
@@ -4481,10 +4522,10 @@
       "filter_pass": "PChome v4.3 排除配件／福利品後取新品最低對照價",
       "action_type": "direct_link",
       "direct_claim": true,
-      "checked_at": "2027-01-01T13:06:46+08:00",
+      "checked_at": "2027-01-01T18:41:43+08:00",
       "pchome_history": {
         "days": 10,
-        "samples": 31,
+        "samples": 32,
         "current_price": 19999,
         "prev_price": 19999,
         "min_price": 16888,
@@ -4492,7 +4533,7 @@
         "min_30d": null,
         "radar_badge": null,
         "radar_status": "PChome 7日均價 NT$19,285（追蹤第 10/30 天）",
-        "checked_at": "2027-01-01T13:06:46+08:00"
+        "checked_at": "2027-01-01T18:41:43+08:00"
       }
     },
     {
@@ -4575,10 +4616,10 @@
         "對照 PChome 24h（冷萃 8g×10入）：NT$122"
       ],
       "multi_spec_range": false,
-      "checked_at": "2027-01-01T13:06:48+08:00",
+      "checked_at": "2027-01-01T18:41:53+08:00",
       "pchome_history": {
         "days": 10,
-        "samples": 31,
+        "samples": 32,
         "current_price": 129,
         "prev_price": 129,
         "min_price": 122,
@@ -4586,7 +4627,7 @@
         "min_30d": null,
         "radar_badge": null,
         "radar_status": "PChome 7日均價 NT$123（追蹤第 10/30 天）",
-        "checked_at": "2027-01-01T13:06:48+08:00"
+        "checked_at": "2027-01-01T18:41:53+08:00"
       }
     },
     {
@@ -4621,10 +4662,10 @@
         "對照 PChome 24h 30 顆袋裝：NT$299（約 10.0 元/顆）"
       ],
       "multi_spec_range": false,
-      "checked_at": "2027-01-01T13:06:48+08:00",
+      "checked_at": "2027-01-01T18:41:53+08:00",
       "pchome_history": {
         "days": 10,
-        "samples": 31,
+        "samples": 32,
         "current_price": 299,
         "prev_price": 299,
         "min_price": 299,
@@ -4632,7 +4673,7 @@
         "min_30d": null,
         "radar_badge": null,
         "radar_status": "PChome 7日均價 NT$299（追蹤第 10/30 天）",
-        "checked_at": "2027-01-01T13:06:48+08:00"
+        "checked_at": "2027-01-01T18:41:53+08:00"
       }
     },
     {
@@ -4667,10 +4708,10 @@
         "對照 PChome 24h：30 顆單袋 NT$299–399｜2 袋組 NT$699"
       ],
       "multi_spec_range": true,
-      "checked_at": "2027-01-01T13:06:48+08:00",
+      "checked_at": "2027-01-01T18:41:53+08:00",
       "pchome_history": {
         "days": 10,
-        "samples": 31,
+        "samples": 32,
         "current_price": 399,
         "prev_price": 399,
         "min_price": 399,
@@ -4678,7 +4719,7 @@
         "min_30d": null,
         "radar_badge": null,
         "radar_status": "PChome 7日均價 NT$399（追蹤第 10/30 天）",
-        "checked_at": "2027-01-01T13:06:48+08:00"
+        "checked_at": "2027-01-01T18:41:53+08:00"
       }
     },
     {
@@ -4773,24 +4814,6 @@
       ]
     },
     {
-      "id": "grant-official-taipei-siti",
-      "title": "臺北市產業發展獎勵補助：創業補助（每案最高 NT$100 萬）",
-      "category": "grant",
-      "original_price": null,
-      "deal_price": "最高 NT$100 萬",
-      "code": null,
-      "url": "https://www.industry-incentive.taipei/about/3",
-      "expire_text": "常年受理（隨到隨審，以官方公告為準）",
-      "source_note": "臺北市產業局官方創業補助計畫，免申請費；詳細審查與應備文件請見官方頁面。",
-      "pinned": false,
-      "image": null,
-      "baseline_note": "額度 最高 NT$100 萬｜門檻：新設立 1 年內之臺北市公司或商業（以總經費 50% 為上限）｜常年受理（隨到隨審，以官方公告為準）",
-      "filter_pass": "官方頁面實測 HTTP 200 確認金額「100萬元」· 常年受理",
-      "direct_claim": true,
-      "action_type": "direct_link",
-      "how_to_claim": "1. 確認公司／商業登記於臺北市且設立未滿 1 年。\n2. 前往北市府補助網下載創業補助申請須知與計畫書範本。\n3. 備妥文件線上或掛號送件（隨到隨審、免申請費）。"
-    },
-    {
       "id": "grant-official-gcp-free",
       "title": "Google Cloud 新戶免費試用額度（US$300＋永久免費層）",
       "category": "grant",
@@ -4842,7 +4865,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "Microsoft 官方",
-      "checked_at": "2027-01-01T13:06:50+08:00"
+      "checked_at": "2027-01-01T18:43:05+08:00"
     },
     {
       "id": "urgent-win11-dl",
@@ -4860,7 +4883,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "Microsoft 官方",
-      "checked_at": "2027-01-01T13:06:50+08:00"
+      "checked_at": "2027-01-01T18:43:05+08:00"
     },
     {
       "id": "urgent-m365-web",
@@ -4878,7 +4901,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "Microsoft 官方",
-      "checked_at": "2027-01-01T13:06:50+08:00",
+      "checked_at": "2027-01-01T18:43:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -4903,7 +4926,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "Microsoft 官方",
-      "checked_at": "2027-01-01T13:06:50+08:00",
+      "checked_at": "2027-01-01T18:43:05+08:00",
       "anomaly_badge": "🔥 今日池前10%折扣"
     },
     {
@@ -4922,7 +4945,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "LibreOffice 官方",
-      "checked_at": "2027-01-01T13:06:50+08:00",
+      "checked_at": "2027-01-01T18:43:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -4947,7 +4970,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "ONLYOFFICE 官方",
-      "checked_at": "2027-01-01T13:06:50+08:00",
+      "checked_at": "2027-01-01T18:43:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -4972,7 +4995,7 @@
       "action_type": "guide_modal",
       "direct_claim": false,
       "source_platform": "Google 官方",
-      "checked_at": "2027-01-01T13:06:50+08:00",
+      "checked_at": "2027-01-01T18:43:05+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置",
       "how_to_claim": "痛點：ChatGPT／Claude 額度用完｜登入 Google 帳號即可免費使用 Gemini 模型對話、讀 PDF 與產出程式碼（免費層數據可能用於改進模型，請勿上傳機密）。"
     },
@@ -4992,7 +5015,7 @@
       "action_type": "guide_modal",
       "direct_claim": false,
       "source_platform": "Google 官方",
-      "checked_at": "2027-01-01T13:06:50+08:00",
+      "checked_at": "2027-01-01T18:43:05+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置",
       "how_to_claim": "痛點：考前／報告前讀不完大量 PDF｜依據上傳來源回答降低幻覺，支援中文重點整理與語音摘要，一般 Google 帳號免費開用。"
     },
@@ -5012,7 +5035,7 @@
       "action_type": "guide_modal",
       "direct_claim": false,
       "source_platform": "Groq 官方",
-      "checked_at": "2027-01-01T13:06:50+08:00",
+      "checked_at": "2027-01-01T18:43:05+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置",
       "how_to_claim": "痛點：LLM API 額度耗盡／測試需要低延遲｜支援 Llama／Qwen／Whisper 等開源模型，免費註冊即可取得 API Key（依官方 rate limit 為準）。"
     },
@@ -5032,7 +5055,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "OpenRouter 官方",
-      "checked_at": "2027-01-01T13:06:50+08:00"
+      "checked_at": "2027-01-01T18:43:05+08:00"
     },
     {
       "id": "urgent-dev-cf-workers-ai",
@@ -5050,7 +5073,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "Cloudflare 官方",
-      "checked_at": "2027-01-01T13:06:50+08:00"
+      "checked_at": "2027-01-01T18:43:05+08:00"
     },
     {
       "id": "urgent-dev-cerebras",
@@ -5068,7 +5091,7 @@
       "action_type": "guide_modal",
       "direct_claim": false,
       "source_platform": "Cerebras 官方",
-      "checked_at": "2027-01-01T13:06:50+08:00",
+      "checked_at": "2027-01-01T18:43:05+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置",
       "how_to_claim": "痛點：原型開發 AI 額度不足｜註冊即可申請 API Key，以晶圓級推論速度呼叫開源模型，實際免費配額以登入後台為準。"
     },
@@ -5088,7 +5111,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "GitHub 官方",
-      "checked_at": "2027-01-01T13:06:50+08:00"
+      "checked_at": "2027-01-01T18:43:05+08:00"
     },
     {
       "id": "urgent-dev-mistral",
@@ -5106,7 +5129,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "Mistral 官方",
-      "checked_at": "2027-01-01T13:06:50+08:00"
+      "checked_at": "2027-01-01T18:43:05+08:00"
     },
     {
       "id": "urgent-google-one-clean",
@@ -5124,7 +5147,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "Google 官方",
-      "checked_at": "2027-01-01T13:06:50+08:00",
+      "checked_at": "2027-01-01T18:43:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -5149,7 +5172,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "MEGA 官方",
-      "checked_at": "2027-01-01T13:06:50+08:00"
+      "checked_at": "2027-01-01T18:43:05+08:00"
     },
     {
       "id": "urgent-proton-drive",
@@ -5167,7 +5190,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "Proton 官方",
-      "checked_at": "2027-01-01T13:06:50+08:00"
+      "checked_at": "2027-01-01T18:43:05+08:00"
     },
     {
       "id": "urgent-dev-cf-r2",
@@ -5185,7 +5208,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "Cloudflare 官方",
-      "checked_at": "2027-01-01T13:06:50+08:00"
+      "checked_at": "2027-01-01T18:43:05+08:00"
     },
     {
       "id": "urgent-dev-backblaze-b2",
@@ -5203,7 +5226,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "Backblaze 官方",
-      "checked_at": "2027-01-01T13:06:50+08:00"
+      "checked_at": "2027-01-01T18:43:05+08:00"
     },
     {
       "id": "urgent-pdf24",
@@ -5221,7 +5244,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "PDF24 官方",
-      "checked_at": "2027-01-01T13:06:50+08:00",
+      "checked_at": "2027-01-01T18:43:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -5246,7 +5269,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "Proton 官方",
-      "checked_at": "2027-01-01T13:06:50+08:00"
+      "checked_at": "2027-01-01T18:43:05+08:00"
     },
     {
       "id": "urgent-cf-warp",
@@ -5264,7 +5287,7 @@
       "action_type": "guide_modal",
       "direct_claim": false,
       "source_platform": "Cloudflare 官方",
-      "checked_at": "2027-01-01T13:06:50+08:00",
+      "checked_at": "2027-01-01T18:43:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -5291,7 +5314,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "Windscribe 官方",
-      "checked_at": "2027-01-01T13:06:50+08:00"
+      "checked_at": "2027-01-01T18:43:05+08:00"
     },
     {
       "id": "urgent-bitdefender-free",
@@ -5309,7 +5332,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "Bitdefender 官方",
-      "checked_at": "2027-01-01T13:06:50+08:00",
+      "checked_at": "2027-01-01T18:43:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -5334,7 +5357,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "Malwarebytes 官方",
-      "checked_at": "2027-01-01T13:06:50+08:00"
+      "checked_at": "2027-01-01T18:43:05+08:00"
     },
     {
       "id": "urgent-photopea",
@@ -5352,7 +5375,7 @@
       "action_type": "guide_modal",
       "direct_claim": false,
       "source_platform": "Photopea 官方",
-      "checked_at": "2027-01-01T13:06:50+08:00",
+      "checked_at": "2027-01-01T18:43:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -5379,7 +5402,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "Blackmagic 官方",
-      "checked_at": "2027-01-01T13:06:50+08:00",
+      "checked_at": "2027-01-01T18:43:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -5404,7 +5427,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "Bitwarden 官方",
-      "checked_at": "2027-01-01T13:06:50+08:00",
+      "checked_at": "2027-01-01T18:43:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -5421,11 +5444,11 @@
       "deal_price": "總獎金 US$25,000",
       "code": null,
       "url": "https://cloud9.devpost.com/",
-      "expire_text": "截止：11月17日, 2026 - 1月12日, 2027（剩 12 天）",
+      "expire_text": "截止：11月17日, 2026 - 1月12日, 2027（剩 11 天）",
       "source_note": "Devpost 公開線上競賽獎金池，全球皆可免費報名組隊（無保證獲獎，請確認賽制資格）。",
       "pinned": false,
       "image": null,
-      "baseline_note": "總獎金 US$25,000｜門檻：公開線上免費報名（免公司登記）｜剩 12 天",
+      "baseline_note": "總獎金 US$25,000｜門檻：公開線上免費報名（免公司登記）｜剩 11 天",
       "filter_pass": "Devpost 公開介面 · 線上開放報名 · 總獎金 ≥ US$25,000 · 依截止日優先",
       "direct_claim": true,
       "action_type": "direct_link"
@@ -5813,65 +5836,65 @@
     },
     {
       "id": "travel-tpe-hkg",
-      "title": "#1 TPE→HKG 香港（港澳）｜未來14天均雨率 9% · 13–19°C",
+      "title": "#1 TPE→HKG 香港（港澳）｜未來14天均雨率 9% · 12–19°C",
       "category": "travel",
       "original_price": null,
       "deal_price": "來回 NT$4,331",
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+HKG+on+2027-03-23",
       "expire_text": "參考出發：2027-03-23｜查價日：2027-01-01",
-      "source_note": "反向旅遊第 1 名（便宜＋好天氣 93.7 分）：未來 14 天（2027-01-01～2027-01-14）有 14/14 天降雨率 ≤30%，均溫 13.1–19.4°C；直飛（UO）。追蹤狀態：可評估統計基準（已累積 17 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 1 名（便宜＋好天氣 93.3 分）：未來 14 天（2027-01-01～2027-01-14）有 14/14 天降雨率 ≤30%，均溫 12.3–18.9°C；直飛（UO）。追蹤狀態：可評估統計基準（已累積 17 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
       "baseline_note": "機票參考價：Aviasales Data API（查價日 2027-01-01，出發 2027-03-23）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 9%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 93.7 分 · 可評估統計基準（無歷史統計極端值宣稱）",
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 93.3 分 · 可評估統計基準（無歷史統計極端值宣稱）",
       "direct_claim": true,
       "action_type": "direct_link"
     },
     {
       "id": "travel-tpe-oka",
-      "title": "#2 TPE→OKA 沖繩那霸（日本）｜未來14天均雨率 24% · 15–19°C",
+      "title": "#2 TPE→OKA 沖繩那霸（日本）｜未來14天均雨率 24% · 15–18°C",
       "category": "travel",
       "original_price": null,
       "deal_price": "來回 NT$5,058",
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+OKA+on+2027-02-15",
       "expire_text": "參考出發：2027-02-15｜查價日：2027-01-01",
-      "source_note": "反向旅遊第 2 名（便宜＋好天氣 81.4 分）：未來 14 天（2027-01-01～2027-01-14）有 7/14 天降雨率 ≤30%，均溫 15.0–18.8°C；直飛（IT）。追蹤狀態：可評估統計基準（已累積 17 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 2 名（便宜＋好天氣 81.1 分）：未來 14 天（2027-01-01～2027-01-14）有 7/14 天降雨率 ≤30%，均溫 14.5–18.2°C；直飛（IT）。追蹤狀態：可評估統計基準（已累積 17 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
       "baseline_note": "機票參考價：Aviasales Data API（查價日 2027-01-01，出發 2027-02-15）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 24%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 81.4 分 · 可評估統計基準（無歷史統計極端值宣稱）",
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 81.1 分 · 可評估統計基準（無歷史統計極端值宣稱）",
       "direct_claim": true,
       "action_type": "direct_link"
     },
     {
       "id": "travel-tpe-mfm",
-      "title": "#3 TPE→MFM 澳門（港澳）｜未來14天均雨率 10% · 14–19°C",
+      "title": "#3 TPE→MFM 澳門（港澳）｜未來14天均雨率 10% · 13–19°C",
       "category": "travel",
       "original_price": null,
       "deal_price": "來回 NT$6,171",
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+MFM+on+2027-03-01",
       "expire_text": "參考出發：2027-03-01｜查價日：2027-01-01",
-      "source_note": "反向旅遊第 3 名（便宜＋好天氣 72.8 分）：未來 14 天（2027-01-01～2027-01-14）有 13/14 天降雨率 ≤30%，均溫 13.7–19.1°C；直飛（NX）。追蹤狀態：可評估統計基準（已累積 15 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 3 名（便宜＋好天氣 72.4 分）：未來 14 天（2027-01-01～2027-01-14）有 13/14 天降雨率 ≤30%，均溫 12.9–18.6°C；直飛（NX）。追蹤狀態：可評估統計基準（已累積 15 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
       "baseline_note": "機票參考價：Aviasales Data API（查價日 2027-01-01，出發 2027-03-01）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 10%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 72.8 分 · 可評估統計基準（無歷史統計極端值宣稱）",
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 72.4 分 · 可評估統計基準（無歷史統計極端值宣稱）",
       "direct_claim": true,
       "action_type": "direct_link"
     },
     {
       "id": "travel-tpe-pus",
-      "title": "#4 TPE→PUS 釜山（韓國）｜未來14天均雨率 8% · -5–5°C",
+      "title": "#4 TPE→PUS 釜山（韓國）｜未來14天均雨率 8% · -6–5°C",
       "category": "travel",
       "original_price": null,
       "deal_price": "來回 NT$5,698",
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+PUS+on+2027-02-19",
       "expire_text": "參考出發：2027-02-19｜查價日：2027-01-01",
-      "source_note": "反向旅遊第 4 名（便宜＋好天氣 68.6 分）：未來 14 天（2027-01-01～2027-01-14）有 14/14 天降雨率 ≤30%，均溫 -5.3–4.8°C；直飛（IT）。追蹤狀態：可評估統計基準（已累積 18 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 4 名（便宜＋好天氣 68.6 分）：未來 14 天（2027-01-01～2027-01-14）有 14/14 天降雨率 ≤30%，均溫 -5.5–4.7°C；直飛（IT）。追蹤狀態：可評估統計基準（已累積 18 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
       "baseline_note": "機票參考價：Aviasales Data API（查價日 2027-01-01，出發 2027-02-19）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 8%）",
@@ -5888,7 +5911,7 @@
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+BKK+on+2027-02-28",
       "expire_text": "參考出發：2027-02-28｜查價日：2027-01-01",
-      "source_note": "反向旅遊第 5 名（便宜＋好天氣 67.7 分）：未來 14 天（2027-01-01～2027-01-14）有 13/14 天降雨率 ≤30%，均溫 23.7–33.5°C；直飛（SL）。追蹤狀態：可評估統計基準（已累積 18 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 5 名（便宜＋好天氣 67.7 分）：未來 14 天（2027-01-01～2027-01-14）有 13/14 天降雨率 ≤30%，均溫 24.0–33.4°C；直飛（SL）。追蹤狀態：可評估統計基準（已累積 18 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
       "baseline_note": "機票參考價：Aviasales Data API（查價日 2027-01-01，出發 2027-02-28）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 7%）",
@@ -5905,7 +5928,7 @@
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+ICN+on+2027-04-13",
       "expire_text": "參考出發：2027-04-13｜查價日：2027-01-01",
-      "source_note": "反向旅遊第 6 名（便宜＋好天氣 65.7 分）：未來 14 天（2027-01-01～2027-01-14）有 12/14 天降雨率 ≤30%，均溫 -8.5–-0.7°C；直飛（IT）。追蹤狀態：可評估統計基準（已累積 18 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 6 名（便宜＋好天氣 65.7 分）：未來 14 天（2027-01-01～2027-01-14）有 12/14 天降雨率 ≤30%，均溫 -9.3–-1.1°C；直飛（IT）。追蹤狀態：可評估統計基準（已累積 18 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
       "baseline_note": "機票參考價：Aviasales Data API（查價日 2027-01-01，出發 2027-04-13）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 13%）",
@@ -5922,7 +5945,7 @@
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+SGN+on+2027-03-05",
       "expire_text": "參考出發：2027-03-05｜查價日：2027-01-01",
-      "source_note": "反向旅遊第 7 名（便宜＋好天氣 63.1 分）：未來 14 天（2027-01-01～2027-01-14）有 6/14 天降雨率 ≤30%，均溫 24.8–34.8°C；直飛（VJ）。追蹤狀態：可評估統計基準（已累積 17 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 7 名（便宜＋好天氣 63.1 分）：未來 14 天（2027-01-01～2027-01-14）有 6/14 天降雨率 ≤30%，均溫 24.9–34.7°C；直飛（VJ）。追蹤狀態：可評估統計基準（已累積 17 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
       "baseline_note": "機票參考價：Aviasales Data API（查價日 2027-01-01，出發 2027-03-05）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 35%）",
@@ -5932,18 +5955,18 @@
     },
     {
       "id": "travel-tpe-kix",
-      "title": "#8 TPE→KIX 大阪關西（日本）｜未來14天均雨率 17% · 1–9°C",
+      "title": "#8 TPE→KIX 大阪關西（日本）｜未來14天均雨率 17% · 0–8°C",
       "category": "travel",
       "original_price": null,
       "deal_price": "來回 NT$7,108",
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+KIX+on+2027-04-12",
       "expire_text": "參考出發：2027-04-12｜查價日：2027-01-01",
-      "source_note": "反向旅遊第 8 名（便宜＋好天氣 53.5 分）：未來 14 天（2027-01-01～2027-01-14）有 13/14 天降雨率 ≤30%，均溫 1.2–8.8°C；直飛（GK）。追蹤狀態：可評估統計基準（已累積 15 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 8 名（便宜＋好天氣 53.0 分）：未來 14 天（2027-01-01～2027-01-14）有 13/14 天降雨率 ≤30%，均溫 0.4–8.1°C；直飛（GK）。追蹤狀態：可評估統計基準（已累積 15 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
       "baseline_note": "機票參考價：Aviasales Data API（查價日 2027-01-01，出發 2027-04-12）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 17%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 53.5 分 · 可評估統計基準（無歷史統計極端值宣稱）",
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 53.0 分 · 可評估統計基準（無歷史統計極端值宣稱）",
       "direct_claim": true,
       "action_type": "direct_link"
     },
@@ -5956,7 +5979,7 @@
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+TPE+to+NRT+on+2027-02-21",
       "expire_text": "參考出發：2027-02-21｜查價日：2027-01-01",
-      "source_note": "反向旅遊第 9 名（便宜＋好天氣 45.2 分）：未來 14 天（2027-01-01～2027-01-14）有 13/14 天降雨率 ≤30%，均溫 0.1–9.5°C；直飛（TR）。追蹤狀態：可評估統計基準（已累積 17 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 9 名（便宜＋好天氣 45.2 分）：未來 14 天（2027-01-01～2027-01-14）有 13/14 天降雨率 ≤30%，均溫 0.2–9.3°C；直飛（TR）。追蹤狀態：可評估統計基準（已累積 17 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
       "baseline_note": "機票參考價：Aviasales Data API（查價日 2027-01-01，出發 2027-02-21）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 13%）",
@@ -5966,18 +5989,18 @@
     },
     {
       "id": "travel-khh-kix",
-      "title": "#10 KHH→KIX 大阪關西（日本）｜未來14天均雨率 17% · 1–9°C",
+      "title": "#10 KHH→KIX 大阪關西（日本）｜未來14天均雨率 17% · 0–8°C",
       "category": "travel",
       "original_price": null,
       "deal_price": "來回 NT$9,260",
       "code": null,
       "url": "https://www.google.com/travel/flights?q=Flights+from+KHH+to+KIX+on+2027-04-17",
       "expire_text": "參考出發：2027-04-17｜查價日：2027-01-01",
-      "source_note": "反向旅遊第 10 名（便宜＋好天氣 29.4 分）：未來 14 天（2027-01-01～2027-01-14）有 13/14 天降雨率 ≤30%，均溫 1.2–8.8°C；轉機 1 次（TW）。追蹤狀態：追蹤中（累積第 10 天，未滿 14 天僅供當期比價與天氣參考）。",
+      "source_note": "反向旅遊第 10 名（便宜＋好天氣 29.0 分）：未來 14 天（2027-01-01～2027-01-14）有 13/14 天降雨率 ≤30%，均溫 0.4–8.1°C；轉機 1 次（TW）。追蹤狀態：追蹤中（累積第 10 天，未滿 14 天僅供當期比價與天氣參考）。",
       "pinned": false,
       "image": null,
       "baseline_note": "機票參考價：Aviasales Data API（查價日 2027-01-01，出發 2027-04-17）｜天氣來源：Open-Meteo 未來 14 天預報（均雨率 17%）",
-      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 29.4 分 · 追蹤中（無歷史統計極端值宣稱）",
+      "filter_pass": "10 航線當期比價（55%）＋Open-Meteo 14 天天氣（45%）綜合 29.0 分 · 追蹤中（無歷史統計極端值宣稱）",
       "direct_claim": true,
       "action_type": "direct_link"
     },
@@ -6392,7 +6415,7 @@
       "direct_claim": true,
       "published_at": "2026-12-31",
       "source_platform": "PTT Steam",
-      "checked_at": "2027-01-01T10:32:02+08:00",
+      "checked_at": "2027-01-01T18:46:24+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -6418,7 +6441,7 @@
       "direct_claim": true,
       "published_at": "2027-01-01",
       "source_platform": "PTT Steam",
-      "checked_at": "2027-01-01T10:32:02+08:00",
+      "checked_at": "2027-01-01T18:46:24+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -6444,7 +6467,7 @@
       "direct_claim": true,
       "published_at": "2027-01-01",
       "source_platform": "PTT Steam",
-      "checked_at": "2027-01-01T10:32:02+08:00",
+      "checked_at": "2027-01-01T18:46:24+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -6470,7 +6493,7 @@
       "direct_claim": true,
       "published_at": "2026-12-30",
       "source_platform": "PTT miHoYo",
-      "checked_at": "2027-01-01T13:06:01+08:00",
+      "checked_at": "2027-01-01T18:41:09+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 WITHCECILIA 並前往領取頁貼上使用。",
       "expires_at": "2027-01-01",
       "region": "GLOBAL/TW",
@@ -6494,7 +6517,7 @@
       "direct_claim": true,
       "published_at": "2026-12-29",
       "source_platform": "PTT miHoYo",
-      "checked_at": "2027-01-01T13:07:39+08:00",
+      "checked_at": "2027-01-01T18:46:28+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 Tsaritsa 並前往領取頁貼上使用。",
       "expires_at": "2027-01-31"
     },
@@ -6516,7 +6539,7 @@
       "direct_claim": true,
       "published_at": "2026-12-27",
       "source_platform": "PTT miHoYo",
-      "checked_at": "2027-01-01T13:07:39+08:00",
+      "checked_at": "2027-01-01T18:46:28+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 ZYI8UOJY6Z 並前往領取頁貼上使用。"
     },
     {
@@ -6537,7 +6560,7 @@
       "direct_claim": true,
       "published_at": "2026-12-24",
       "source_platform": "PTT miHoYo",
-      "checked_at": "2027-01-01T13:07:39+08:00",
+      "checked_at": "2027-01-01T18:46:28+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 1Y0YZY4IOR 並前往領取頁貼上使用。"
     },
     {
@@ -6558,7 +6581,7 @@
       "direct_claim": true,
       "published_at": "2026-12-24",
       "source_platform": "PTT miHoYo",
-      "checked_at": "2027-01-01T13:07:39+08:00",
+      "checked_at": "2027-01-01T18:46:28+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 SEEYOU2027 並前往領取頁貼上使用。"
     },
     {
@@ -6579,7 +6602,7 @@
       "direct_claim": true,
       "published_at": "2026-12-24",
       "source_platform": "PTT miHoYo",
-      "checked_at": "2027-01-01T13:07:39+08:00",
+      "checked_at": "2027-01-01T18:46:28+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 N61QCLK6JK 並前往領取頁貼上使用。"
     },
     {
@@ -6600,7 +6623,7 @@
       "direct_claim": true,
       "published_at": "2026-12-24",
       "source_platform": "PTT miHoYo",
-      "checked_at": "2027-01-01T13:07:39+08:00",
+      "checked_at": "2027-01-01T18:46:28+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 JQSMMXE5TO 並前往領取頁貼上使用。"
     },
     {
@@ -6620,7 +6643,7 @@
       "direct_claim": true,
       "published_at": "2026-12-12",
       "source_platform": "PTT miHoYo",
-      "checked_at": "2027-01-01T13:07:39+08:00",
+      "checked_at": "2027-01-01T18:46:28+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 REDVELVETFR1 並前往領取頁貼上使用。"
     },
     {
@@ -6640,7 +6663,7 @@
       "direct_claim": true,
       "published_at": "2026-12-12",
       "source_platform": "PTT miHoYo",
-      "checked_at": "2027-01-01T13:07:39+08:00",
+      "checked_at": "2027-01-01T18:46:28+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 2026HYFXOXO 並前往領取頁貼上使用。"
     },
     {
@@ -6660,7 +6683,7 @@
       "direct_claim": true,
       "published_at": "2026-12-12",
       "source_platform": "PTT miHoYo",
-      "checked_at": "2027-01-01T13:07:39+08:00",
+      "checked_at": "2027-01-01T18:46:28+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 7B4VU9SSYEVT 並前往領取頁貼上使用。"
     },
     {
@@ -6681,7 +6704,7 @@
       "direct_claim": true,
       "published_at": "2026-12-11",
       "source_platform": "PTT miHoYo",
-      "checked_at": "2027-01-01T13:07:39+08:00",
+      "checked_at": "2027-01-01T18:46:28+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 PTPLCOZYGIFT 並前往領取頁貼上使用。"
     },
     {
@@ -6701,7 +6724,7 @@
       "direct_claim": true,
       "published_at": "2026-12-08",
       "source_platform": "PTT miHoYo",
-      "checked_at": "2027-01-01T13:07:39+08:00",
+      "checked_at": "2027-01-01T18:46:28+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 BDDXLL2RKD9S 並前往領取頁貼上使用。"
     },
     {
@@ -6721,7 +6744,7 @@
       "direct_claim": true,
       "published_at": "2027-01-01",
       "source_platform": "巴哈姆特",
-      "checked_at": "2027-01-01T13:07:52+08:00"
+      "checked_at": "2027-01-01T18:46:40+08:00"
     },
     {
       "id": "game-redeem-baha-36730-10120",
@@ -6740,7 +6763,7 @@
       "direct_claim": true,
       "published_at": "2027-01-01",
       "source_platform": "巴哈姆特",
-      "checked_at": "2027-01-01T13:07:52+08:00"
+      "checked_at": "2027-01-01T18:46:40+08:00"
     },
     {
       "id": "game-redeem-baha-74934-8166",
@@ -6759,7 +6782,7 @@
       "direct_claim": true,
       "published_at": "2027-01-01",
       "source_platform": "巴哈姆特",
-      "checked_at": "2027-01-01T13:07:52+08:00"
+      "checked_at": "2027-01-01T18:46:40+08:00"
     },
     {
       "id": "game-redeem-baha-74604-6070",
@@ -6778,7 +6801,7 @@
       "direct_claim": true,
       "published_at": "2027-01-01",
       "source_platform": "巴哈姆特",
-      "checked_at": "2027-01-01T13:07:52+08:00"
+      "checked_at": "2027-01-01T18:46:40+08:00"
     },
     {
       "id": "game-redeem-baha-70502-333",
@@ -6797,7 +6820,7 @@
       "direct_claim": true,
       "published_at": "2027-01-01",
       "source_platform": "巴哈姆特",
-      "checked_at": "2027-01-01T13:07:52+08:00"
+      "checked_at": "2027-01-01T18:46:40+08:00"
     },
     {
       "id": "game-redeem-genshin-tsaritsascalltoarms",
@@ -6819,7 +6842,7 @@
       "expires_at": "2027-01-15",
       "direct_claim": true,
       "source_platform": "原神 官方",
-      "checked_at": "2027-01-01T13:08:03+08:00",
+      "checked_at": "2027-01-01T18:46:52+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 TSARITSASCALLTOARMS 並前往領取頁貼上使用。"
     },
     {
@@ -6842,7 +6865,7 @@
       "expires_at": "2027-01-09",
       "direct_claim": true,
       "source_platform": "原神 官方",
-      "checked_at": "2027-01-01T13:08:03+08:00",
+      "checked_at": "2027-01-01T18:46:52+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 HAPPYNEWYEAR 並前往領取頁貼上使用。"
     },
     {
@@ -6864,7 +6887,7 @@
       "action_type": "copy_and_open",
       "direct_claim": true,
       "source_platform": "原神 官方",
-      "checked_at": "2027-01-01T13:08:03+08:00",
+      "checked_at": "2027-01-01T18:46:52+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 IVYY41SS212I 並前往領取頁貼上使用。"
     },
     {
@@ -6886,7 +6909,7 @@
       "action_type": "copy_and_open",
       "direct_claim": true,
       "source_platform": "原神 官方",
-      "checked_at": "2027-01-01T13:08:03+08:00",
+      "checked_at": "2027-01-01T18:46:52+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 ULBBS93Q1I7R 並前往領取頁貼上使用。"
     },
     {
@@ -6908,7 +6931,7 @@
       "action_type": "copy_and_open",
       "direct_claim": true,
       "source_platform": "原神 官方",
-      "checked_at": "2027-01-01T13:08:03+08:00",
+      "checked_at": "2027-01-01T18:46:52+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 ANASTASYA 並前往領取頁貼上使用。"
     },
     {
@@ -6930,7 +6953,7 @@
       "action_type": "copy_and_open",
       "direct_claim": true,
       "source_platform": "崩壞：星穹鐵道 官方",
-      "checked_at": "2027-01-01T13:08:03+08:00",
+      "checked_at": "2027-01-01T18:46:52+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 OMEGA 並前往領取頁貼上使用。"
     },
     {
@@ -6952,7 +6975,7 @@
       "action_type": "copy_and_open",
       "direct_claim": true,
       "source_platform": "崩壞：星穹鐵道 官方",
-      "checked_at": "2027-01-01T13:08:03+08:00",
+      "checked_at": "2027-01-01T18:46:52+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 CREATIONNYMPH 並前往領取頁貼上使用。"
     },
     {
@@ -6974,7 +6997,7 @@
       "action_type": "copy_and_open",
       "direct_claim": true,
       "source_platform": "崩壞：星穹鐵道 官方",
-      "checked_at": "2027-01-01T13:08:03+08:00",
+      "checked_at": "2027-01-01T18:46:52+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 FAREWELL 並前往領取頁貼上使用。"
     },
     {
@@ -6996,7 +7019,7 @@
       "action_type": "copy_and_open",
       "direct_claim": true,
       "source_platform": "崩壞：星穹鐵道 官方",
-      "checked_at": "2027-01-01T13:08:03+08:00",
+      "checked_at": "2027-01-01T18:46:52+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 IFYOUAREREADINGTHIS 並前往領取頁貼上使用。"
     },
     {
@@ -7018,7 +7041,7 @@
       "action_type": "copy_and_open",
       "direct_claim": true,
       "source_platform": "崩壞：星穹鐵道 官方",
-      "checked_at": "2027-01-01T13:08:03+08:00",
+      "checked_at": "2027-01-01T18:46:52+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 5S6ZHRWTDNJB 並前往領取頁貼上使用。"
     },
     {
@@ -7040,7 +7063,7 @@
       "action_type": "copy_and_open",
       "direct_claim": true,
       "source_platform": "崩壞：星穹鐵道 官方",
-      "checked_at": "2027-01-01T13:08:03+08:00",
+      "checked_at": "2027-01-01T18:46:52+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 4TKSX77Y58QK 並前往領取頁貼上使用。"
     },
     {
@@ -7062,7 +7085,7 @@
       "action_type": "copy_and_open",
       "direct_claim": true,
       "source_platform": "崩壞：星穹鐵道 官方",
-      "checked_at": "2027-01-01T13:08:03+08:00",
+      "checked_at": "2027-01-01T18:46:52+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 STARRAILGIFT 並前往領取頁貼上使用。"
     },
     {
@@ -7084,7 +7107,7 @@
       "action_type": "copy_and_open",
       "direct_claim": true,
       "source_platform": "崩壞：星穹鐵道 官方",
-      "checked_at": "2027-01-01T13:08:03+08:00",
+      "checked_at": "2027-01-01T18:46:52+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 5A5VAMGNBAV3 並前往領取頁貼上使用。"
     },
     {
@@ -7106,7 +7129,7 @@
       "action_type": "copy_and_open",
       "direct_claim": true,
       "source_platform": "崩壞：星穹鐵道 官方",
-      "checked_at": "2027-01-01T13:08:03+08:00",
+      "checked_at": "2027-01-01T18:46:52+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 STARRAILZZZERO 並前往領取頁貼上使用。"
     },
     {
@@ -7128,7 +7151,7 @@
       "action_type": "copy_and_open",
       "direct_claim": true,
       "source_platform": "崩壞：星穹鐵道 官方",
-      "checked_at": "2027-01-01T13:08:03+08:00",
+      "checked_at": "2027-01-01T18:46:52+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 CTK5DRQVT48F 並前往領取頁貼上使用。"
     },
     {
@@ -7150,7 +7173,7 @@
       "action_type": "copy_and_open",
       "direct_claim": true,
       "source_platform": "絕區零 官方",
-      "checked_at": "2027-01-01T13:08:03+08:00",
+      "checked_at": "2027-01-01T18:46:52+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 RETURN2ZZZ 並前往領取頁貼上使用。"
     },
     {
@@ -7172,7 +7195,7 @@
       "action_type": "copy_and_open",
       "direct_claim": true,
       "source_platform": "絕區零 官方",
-      "checked_at": "2027-01-01T13:08:03+08:00",
+      "checked_at": "2027-01-01T18:46:52+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 LEVELUP34 並前往領取頁貼上使用。",
       "expires_at": "2027-01-12"
     },
@@ -7195,7 +7218,7 @@
       "action_type": "copy_and_open",
       "direct_claim": true,
       "source_platform": "絕區零 官方",
-      "checked_at": "2027-01-01T13:08:03+08:00",
+      "checked_at": "2027-01-01T18:46:52+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 HOLLOWRUN34 並前往領取頁貼上使用。",
       "expires_at": "2027-01-12"
     },
@@ -7218,7 +7241,7 @@
       "action_type": "copy_and_open",
       "direct_claim": true,
       "source_platform": "絕區零 官方",
-      "checked_at": "2027-01-01T13:08:03+08:00",
+      "checked_at": "2027-01-01T18:46:52+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 INKSHIFT34 並前往領取頁貼上使用。",
       "expires_at": "2027-01-12"
     },
@@ -7241,7 +7264,7 @@
       "action_type": "copy_and_open",
       "direct_claim": true,
       "source_platform": "絕區零 官方",
-      "checked_at": "2027-01-01T13:08:03+08:00",
+      "checked_at": "2027-01-01T18:46:52+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 ZZZ34SUNBRINGER 並前往領取頁貼上使用。"
     },
     {
@@ -7263,7 +7286,7 @@
       "action_type": "copy_and_open",
       "direct_claim": true,
       "source_platform": "絕區零 官方",
-      "checked_at": "2027-01-01T13:08:03+08:00",
+      "checked_at": "2027-01-01T18:46:52+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 ZZZHSRCOLLAB 並前往領取頁貼上使用。"
     },
     {
@@ -7285,7 +7308,7 @@
       "action_type": "copy_and_open",
       "direct_claim": true,
       "source_platform": "絕區零 官方",
-      "checked_at": "2027-01-01T13:08:03+08:00",
+      "checked_at": "2027-01-01T18:46:52+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 ZENLESSGIFT 並前往領取頁貼上使用。"
     },
     {
@@ -7307,7 +7330,7 @@
       "action_type": "copy_and_open",
       "direct_claim": true,
       "source_platform": "絕區零 官方",
-      "checked_at": "2027-01-01T13:08:03+08:00",
+      "checked_at": "2027-01-01T18:46:52+08:00",
       "how_to_claim": "點「複製代碼＋直達」自動複製代碼 SEASUNBRINGER 並前往領取頁貼上使用。"
     },
     {
@@ -7326,7 +7349,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "GamerPower 虛寶",
-      "checked_at": "2027-01-01T13:08:03+08:00"
+      "checked_at": "2027-01-01T18:46:52+08:00"
     },
     {
       "id": "game-redeem-gp-5",
@@ -7344,7 +7367,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "GamerPower 虛寶",
-      "checked_at": "2027-01-01T13:08:03+08:00"
+      "checked_at": "2027-01-01T18:46:52+08:00"
     },
     {
       "id": "game-redeem-gp-6",
@@ -7362,7 +7385,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "GamerPower 虛寶",
-      "checked_at": "2027-01-01T13:08:03+08:00"
+      "checked_at": "2027-01-01T18:46:52+08:00"
     },
     {
       "id": "game-redeem-gp-7",
@@ -7380,7 +7403,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "GamerPower 虛寶",
-      "checked_at": "2027-01-01T13:08:03+08:00"
+      "checked_at": "2027-01-01T18:46:52+08:00"
     },
     {
       "id": "game-redeem-gp-2823",
@@ -7398,7 +7421,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "GamerPower 虛寶",
-      "checked_at": "2027-01-01T13:08:03+08:00"
+      "checked_at": "2027-01-01T18:46:52+08:00"
     },
     {
       "id": "game-redeem-gp-3592",
@@ -7416,7 +7439,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "GamerPower 虛寶",
-      "checked_at": "2027-01-01T13:08:03+08:00"
+      "checked_at": "2027-01-01T18:46:52+08:00"
     },
     {
       "id": "game-redeem-gp-9",
@@ -7434,7 +7457,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "GamerPower 虛寶",
-      "checked_at": "2027-01-01T13:08:03+08:00"
+      "checked_at": "2027-01-01T18:46:52+08:00"
     },
     {
       "id": "game-redeem-gp-3849",
@@ -7452,7 +7475,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "GamerPower 虛寶",
-      "checked_at": "2027-01-01T13:08:03+08:00"
+      "checked_at": "2027-01-01T18:46:52+08:00"
     },
     {
       "id": "game-redeem-gp-14",
@@ -7470,7 +7493,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "GamerPower 虛寶",
-      "checked_at": "2027-01-01T13:08:03+08:00"
+      "checked_at": "2027-01-01T18:46:52+08:00"
     },
     {
       "id": "game-redeem-gp-2318",
@@ -7488,7 +7511,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "GamerPower 虛寶",
-      "checked_at": "2027-01-01T13:08:03+08:00"
+      "checked_at": "2027-01-01T18:46:52+08:00"
     },
     {
       "id": "game-redeem-gp-3086",
@@ -7506,7 +7529,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "GamerPower 虛寶",
-      "checked_at": "2027-01-01T13:08:03+08:00"
+      "checked_at": "2027-01-01T18:46:52+08:00"
     },
     {
       "id": "game-redeem-gp-16",
@@ -7524,7 +7547,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "GamerPower 虛寶",
-      "checked_at": "2027-01-01T13:08:03+08:00"
+      "checked_at": "2027-01-01T18:46:52+08:00"
     },
     {
       "id": "game-redeem-gp-785",
@@ -7542,7 +7565,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "GamerPower 虛寶",
-      "checked_at": "2027-01-01T13:08:03+08:00"
+      "checked_at": "2027-01-01T18:46:52+08:00"
     },
     {
       "id": "game-redeem-gp-2835",
@@ -7560,7 +7583,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "GamerPower 虛寶",
-      "checked_at": "2027-01-01T13:08:03+08:00"
+      "checked_at": "2027-01-01T18:46:52+08:00"
     },
     {
       "id": "game-redeem-gp-1812",
@@ -7578,7 +7601,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "GamerPower 虛寶",
-      "checked_at": "2027-01-01T13:08:03+08:00"
+      "checked_at": "2027-01-01T18:46:52+08:00"
     },
     {
       "id": "game-redeem-gp-3875",
@@ -7597,7 +7620,7 @@
       "expires_at": "2027-01-11",
       "direct_claim": true,
       "source_platform": "GamerPower 虛寶",
-      "checked_at": "2027-01-01T13:08:03+08:00"
+      "checked_at": "2027-01-01T18:46:52+08:00"
     },
     {
       "id": "cheapshark-217962",
@@ -7765,6 +7788,29 @@
       "action_type": "direct_link"
     },
     {
+      "id": "gotd-ht-work-focus-26-10-31",
+      "title": "HT Work Focus 26.10.31（每日正版限免軟體）",
+      "category": "app_free",
+      "original_price": null,
+      "deal_price": "限免",
+      "code": null,
+      "url": "https://www.giveawayoftheday.com/ht-work-focus-26-10-31/",
+      "expire_text": "發佈：2027-01-01，通常 24 小時內限免（點擊確認是否有效）",
+      "source_note": "Giveaway of the Day 每日正版限免軟體，通常僅限 24 小時免費下載啟用，點入依頁內步驟領取。",
+      "pinned": false,
+      "image": "https://giveawayoftheday.com/wp-content/uploads/2020/12/31e6f2dde2c7f505056ae0a7b912ddab.png",
+      "filter_pass": "每日正版限免精選最新前 5 筆",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "100% 免費領取（免付費）"
+        }
+      ],
+      "direct_claim": true,
+      "action_type": "direct_link"
+    },
+    {
       "id": "gotd-ireashare-data-wipe-2-0-32-2",
       "title": "iReaShare Data Wipe 2.0.32（每日正版限免軟體）",
       "category": "app_free",
@@ -7926,18 +7972,18 @@
       "action_type": "direct_link"
     },
     {
-      "id": "gotd-snippytext",
-      "title": "SnippyText 1.0.44（每日正版限免軟體）",
+      "id": "sos-free-macrorit-disk-scanner-pro-edition-100-discount",
+      "title": "Macrorit Disk Scanner Pro Edition（正版限時免費軟體）",
       "category": "app_free",
       "original_price": null,
       "deal_price": "限免",
       "code": null,
-      "url": "https://www.giveawayoftheday.com/snippytext/",
-      "expire_text": "發佈：2026-12-24，通常 24 小時內限免（點擊確認是否有效）",
-      "source_note": "Giveaway of the Day 每日正版限免軟體，通常僅限 24 小時免費下載啟用，點入依頁內步驟領取。",
+      "url": "https://sharewareonsale.com/s/free-macrorit-disk-scanner-pro-edition-100-discount",
+      "expire_text": "發佈：2027-01-01，限時 100% 免費",
+      "source_note": "SharewareOnSale 限時 100% 免費正版軟體／素材，領取前請確認支援系統與授權條件。",
       "pinned": false,
-      "image": "https://giveawayoftheday.com/wp-content/uploads/2026/11/340003451acc9e50a986878d269c98ac.png",
-      "filter_pass": "每日正版限免精選最新前 5 筆",
+      "image": null,
+      "filter_pass": "進行中活動僅篩 100% 免費（排除付費折扣）",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -7965,7 +8011,7 @@
       "direct_claim": true,
       "published_at": "2027-01-01",
       "source_platform": "BitsDuJour",
-      "checked_at": "2027-01-01T13:08:11+08:00",
+      "checked_at": "2027-01-01T18:46:56+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -7991,7 +8037,7 @@
       "direct_claim": true,
       "published_at": "2027-01-01",
       "source_platform": "BitsDuJour",
-      "checked_at": "2027-01-01T13:08:11+08:00",
+      "checked_at": "2027-01-01T18:46:56+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -8016,7 +8062,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "VideoProc 官方",
-      "checked_at": "2027-01-01T13:08:12+08:00"
+      "checked_at": "2027-01-01T18:46:57+08:00"
     },
     {
       "id": "soft-giveaway-ashampoo-hub",
@@ -8034,7 +8080,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "Ashampoo 官方",
-      "checked_at": "2027-01-01T13:08:12+08:00"
+      "checked_at": "2027-01-01T18:46:57+08:00"
     },
     {
       "id": "gog-free-a60bdbddef",
@@ -8052,7 +8098,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "GOG",
-      "checked_at": "2027-01-01T13:08:15+08:00",
+      "checked_at": "2027-01-01T18:46:58+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -8077,7 +8123,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "GOG",
-      "checked_at": "2027-01-01T13:08:15+08:00",
+      "checked_at": "2027-01-01T18:46:58+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -8102,7 +8148,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "GOG",
-      "checked_at": "2027-01-01T13:08:15+08:00",
+      "checked_at": "2027-01-01T18:46:58+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -8127,7 +8173,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "GOG",
-      "checked_at": "2027-01-01T13:08:15+08:00",
+      "checked_at": "2027-01-01T18:46:58+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -8152,7 +8198,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "GOG",
-      "checked_at": "2027-01-01T13:08:15+08:00",
+      "checked_at": "2027-01-01T18:46:58+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -8177,7 +8223,7 @@
       "action_type": "direct_link",
       "direct_claim": true,
       "source_platform": "GOG",
-      "checked_at": "2027-01-01T13:08:15+08:00",
+      "checked_at": "2027-01-01T18:46:58+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -8203,7 +8249,7 @@
       "direct_claim": true,
       "published_at": "2025-01-22",
       "source_platform": "Hacker News",
-      "checked_at": "2027-01-01T13:08:16+08:00"
+      "checked_at": "2027-01-01T18:46:58+08:00"
     },
     {
       "id": "hn-show-32690410",
@@ -8222,7 +8268,7 @@
       "direct_claim": false,
       "published_at": "2022-09-02",
       "source_platform": "Hacker News",
-      "checked_at": "2027-01-01T13:08:16+08:00",
+      "checked_at": "2027-01-01T18:46:58+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置",
       "how_to_claim": "來源：Hacker News Algolia Show HN API（1335 points ≥ 120 門檻）。"
     },
@@ -8243,7 +8289,7 @@
       "direct_claim": true,
       "published_at": "2024-03-04",
       "source_platform": "Hacker News",
-      "checked_at": "2027-01-01T13:08:16+08:00"
+      "checked_at": "2027-01-01T18:46:58+08:00"
     },
     {
       "id": "hn-show-14497295",
@@ -8262,7 +8308,7 @@
       "direct_claim": false,
       "published_at": "2017-06-06",
       "source_platform": "Hacker News",
-      "checked_at": "2027-01-01T13:08:16+08:00",
+      "checked_at": "2027-01-01T18:46:58+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置",
       "how_to_claim": "來源：Hacker News Algolia Show HN API（1097 points ≥ 120 門檻）。"
     },
@@ -8283,7 +8329,7 @@
       "direct_claim": true,
       "published_at": "2025-08-06",
       "source_platform": "Hacker News",
-      "checked_at": "2027-01-01T13:08:16+08:00"
+      "checked_at": "2027-01-01T18:46:58+08:00"
     },
     {
       "id": "hn-show-41465735",
@@ -8302,7 +8348,7 @@
       "direct_claim": false,
       "published_at": "2024-09-06",
       "source_platform": "Hacker News",
-      "checked_at": "2027-01-01T13:08:16+08:00",
+      "checked_at": "2027-01-01T18:46:58+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置",
       "how_to_claim": "來源：Hacker News Algolia Show HN API（924 points ≥ 120 門檻）。"
     },
@@ -8323,7 +8369,7 @@
       "direct_claim": true,
       "published_at": "2026-07-29",
       "source_platform": "Hacker News",
-      "checked_at": "2027-01-01T13:08:16+08:00"
+      "checked_at": "2027-01-01T18:46:58+08:00"
     },
     {
       "id": "hn-show-40318542",
@@ -8342,7 +8388,28 @@
       "direct_claim": true,
       "published_at": "2024-05-10",
       "source_platform": "Hacker News",
-      "checked_at": "2027-01-01T13:08:16+08:00"
+      "checked_at": "2027-01-01T18:46:58+08:00"
+    },
+    {
+      "id": "grant-ffd-diff-1fa39d3763",
+      "title": "Cronlark — Heartbeat monitoring for cron jobs and scheduled t（free-for.dev 新增免費額度）",
+      "category": "grant",
+      "original_price": null,
+      "deal_price": "免費層",
+      "code": null,
+      "url": "https://cronlark.com",
+      "expire_text": "free-for.dev 新增：2027-01-01（常駐免費層）",
+      "source_note": "來源：GitHub ripienaar/free-for-dev commit 4995153 diff（2027-01-01）：Heartbeat monitoring for cron jobs and scheduled tasks. Alerts you when a job is late, mis",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "free-for.dev commit diff 新增條目（2027-01-01）",
+      "action_type": "guide_modal",
+      "direct_claim": false,
+      "published_at": "2027-01-01",
+      "source_platform": "free-for.dev",
+      "checked_at": "2027-01-01T18:47:00+08:00",
+      "manual_reason": "落點為官網首頁，需手動搜尋優惠位置",
+      "how_to_claim": "來源：GitHub ripienaar/free-for-dev commit 4995153 diff（2027-01-01）：Heartbeat monitoring for cron jobs and scheduled tasks. Alerts you when a job is late, mis"
     },
     {
       "id": "grant-ffd-diff-cbab722f57",
@@ -8361,7 +8428,7 @@
       "direct_claim": false,
       "published_at": "2026-12-30",
       "source_platform": "free-for.dev",
-      "checked_at": "2027-01-01T13:08:19+08:00",
+      "checked_at": "2027-01-01T18:47:00+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置",
       "how_to_claim": "來源：GitHub ripienaar/free-for-dev commit 198d4d9 diff（2026-12-30）：Web scraping, search, brand data API. Free 1k credits per month"
     },
@@ -8382,7 +8449,7 @@
       "direct_claim": false,
       "published_at": "2026-12-30",
       "source_platform": "free-for.dev",
-      "checked_at": "2027-01-01T13:08:19+08:00",
+      "checked_at": "2027-01-01T18:47:00+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置",
       "how_to_claim": "來源：GitHub ripienaar/free-for-dev commit 56a77bc diff（2026-12-30）：JSON API for jobs read directly from employers' own careers sites and applicant tracking s"
     },
@@ -8403,7 +8470,7 @@
       "direct_claim": false,
       "published_at": "2026-12-30",
       "source_platform": "free-for.dev",
-      "checked_at": "2027-01-01T13:08:19+08:00",
+      "checked_at": "2027-01-01T18:47:00+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置",
       "how_to_claim": "來源：GitHub ripienaar/free-for-dev commit 6c8d842 diff（2026-12-30）：Routing API for Europe with truck routes, tolls, route optimisation (VRP), matrix, isochro"
     },
@@ -8424,30 +8491,66 @@
       "direct_claim": false,
       "published_at": "2026-12-28",
       "source_platform": "free-for.dev",
-      "checked_at": "2027-01-01T13:08:19+08:00",
+      "checked_at": "2027-01-01T18:47:00+08:00",
       "manual_reason": "落點為官網首頁，需手動搜尋優惠位置",
       "how_to_claim": "來源：GitHub ripienaar/free-for-dev commit f29b404 diff（2026-12-28）：Takes your monitoring alerts and wakes up whoever is on call, escalating to the next perso"
     },
     {
-      "id": "grant-ffd-diff-6a5829ddc8",
-      "title": "Prontaro — Expose local services to public URL. Free HTTPS tu（free-for.dev 新增免費額度）",
-      "category": "grant",
+      "id": "ph-free-36053e8b16",
+      "title": "Autumn（Product Hunt 免費／開源新品）",
+      "category": "dev_tool",
       "original_price": null,
-      "deal_price": "免費層",
+      "deal_price": "免費／Beta",
       "code": null,
-      "url": "https://prontaro.com",
-      "expire_text": "free-for.dev 新增：2026-12-28（常駐免費層）",
-      "source_note": "來源：GitHub ripienaar/free-for-dev commit 6ddba26 diff（2026-12-28）：Expose local services to public URL. Free HTTPS tunnels, MCP, inspector, OAuth with persis",
+      "url": "https://www.producthunt.com/products/autumn-5",
+      "expire_text": "發佈：2026-12-31（新品免費／開源層）",
+      "source_note": "來源：Product Hunt 官方 RSS（2026-12-31）｜Open-source Skydive alternative: control Windows by voice Discussion | Link",
       "pinned": false,
       "image": null,
-      "filter_pass": "free-for.dev commit diff 新增條目（2026-12-28）",
-      "action_type": "guide_modal",
-      "direct_claim": false,
-      "published_at": "2026-12-28",
-      "source_platform": "free-for.dev",
-      "checked_at": "2027-01-01T13:08:19+08:00",
-      "manual_reason": "落點為官網首頁，需手動搜尋優惠位置",
-      "how_to_claim": "來源：GitHub ripienaar/free-for-dev commit 6ddba26 diff（2026-12-28）：Expose local services to public URL. Free HTTPS tunnels, MCP, inspector, OAuth with persis"
+      "filter_pass": "Product Hunt RSS 關鍵字篩選（開源／免費／Beta）",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "published_at": "2026-12-31",
+      "source_platform": "Product Hunt",
+      "checked_at": "2027-01-01T18:47:05+08:00"
+    },
+    {
+      "id": "ph-free-24452f85e8",
+      "title": "Graphify（Product Hunt 免費／開源新品）",
+      "category": "dev_tool",
+      "original_price": null,
+      "deal_price": "免費／Beta",
+      "code": null,
+      "url": "https://www.producthunt.com/products/graphify-4",
+      "expire_text": "發佈：2026-12-31（新品免費／開源層）",
+      "source_note": "來源：Product Hunt 官方 RSS（2026-12-31）｜An open source map of your codebase for your coding agents Discussion | Link",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "Product Hunt RSS 關鍵字篩選（開源／免費／Beta）",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "published_at": "2026-12-31",
+      "source_platform": "Product Hunt",
+      "checked_at": "2027-01-01T18:47:05+08:00"
+    },
+    {
+      "id": "ph-free-7529b82f12",
+      "title": "ZipTwig（Product Hunt 免費／開源新品）",
+      "category": "dev_tool",
+      "original_price": null,
+      "deal_price": "免費／Beta",
+      "code": null,
+      "url": "https://www.producthunt.com/products/ziptwig",
+      "expire_text": "發佈：2026-12-31（新品免費／開源層）",
+      "source_note": "來源：Product Hunt 官方 RSS（2026-12-31）｜Self-hosted short links on your own domain Discussion | Link",
+      "pinned": false,
+      "image": null,
+      "filter_pass": "Product Hunt RSS 關鍵字篩選（開源／免費／Beta）",
+      "action_type": "direct_link",
+      "direct_claim": true,
+      "published_at": "2026-12-31",
+      "source_platform": "Product Hunt",
+      "checked_at": "2027-01-01T18:47:05+08:00"
     },
     {
       "id": "ph-free-37ab8436cd",
@@ -8466,7 +8569,7 @@
       "direct_claim": true,
       "published_at": "2026-12-30",
       "source_platform": "Product Hunt",
-      "checked_at": "2027-01-01T13:08:27+08:00"
+      "checked_at": "2027-01-01T18:47:05+08:00"
     },
     {
       "id": "ph-free-18d80266b5",
@@ -8485,83 +8588,7 @@
       "direct_claim": true,
       "published_at": "2026-12-29",
       "source_platform": "Product Hunt",
-      "checked_at": "2027-01-01T13:08:27+08:00"
-    },
-    {
-      "id": "ph-free-c3121311bd",
-      "title": "NVIDIA Open Computer Agent (NOCA)（Product Hunt 免費／開源新品）",
-      "category": "dev_tool",
-      "original_price": null,
-      "deal_price": "免費／Beta",
-      "code": null,
-      "url": "https://www.producthunt.com/products/nvidia",
-      "expire_text": "發佈：2026-12-28（新品免費／開源層）",
-      "source_note": "來源：Product Hunt 官方 RSS（2026-12-28）｜Open-source AI agent for secure computer automation Discussion | Link",
-      "pinned": false,
-      "image": null,
-      "filter_pass": "Product Hunt RSS 關鍵字篩選（開源／免費／Beta）",
-      "action_type": "direct_link",
-      "direct_claim": true,
-      "published_at": "2026-12-28",
-      "source_platform": "Product Hunt",
-      "checked_at": "2027-01-01T13:08:27+08:00"
-    },
-    {
-      "id": "ph-free-403ef963d6",
-      "title": "Neuralis（Product Hunt 免費／開源新品）",
-      "category": "dev_tool",
-      "original_price": null,
-      "deal_price": "免費／Beta",
-      "code": null,
-      "url": "https://www.producthunt.com/products/neuralis",
-      "expire_text": "發佈：2026-11-17（新品免費／開源層）",
-      "source_note": "來源：Product Hunt 官方 RSS（2026-11-17）｜Self-hosted AI operating system for your team and agents Discussion | Link",
-      "pinned": false,
-      "image": null,
-      "filter_pass": "Product Hunt RSS 關鍵字篩選（開源／免費／Beta）",
-      "action_type": "direct_link",
-      "direct_claim": true,
-      "published_at": "2026-11-17",
-      "source_platform": "Product Hunt",
-      "checked_at": "2027-01-01T13:08:27+08:00"
-    },
-    {
-      "id": "ph-free-d5ae79567f",
-      "title": "Dinghy Chat（Product Hunt 免費／開源新品）",
-      "category": "dev_tool",
-      "original_price": null,
-      "deal_price": "免費／Beta",
-      "code": null,
-      "url": "https://www.producthunt.com/products/dinghy-2",
-      "expire_text": "發佈：2026-12-27（新品免費／開源層）",
-      "source_note": "來源：Product Hunt 官方 RSS（2026-12-27）｜Simple, open-source alternative to Crisp and Intercom Discussion | Link",
-      "pinned": false,
-      "image": null,
-      "filter_pass": "Product Hunt RSS 關鍵字篩選（開源／免費／Beta）",
-      "action_type": "direct_link",
-      "direct_claim": true,
-      "published_at": "2026-12-27",
-      "source_platform": "Product Hunt",
-      "checked_at": "2027-01-01T13:08:27+08:00"
-    },
-    {
-      "id": "ph-free-f5a93e6ab5",
-      "title": "Andromedus（Product Hunt 免費／開源新品）",
-      "category": "dev_tool",
-      "original_price": null,
-      "deal_price": "免費／Beta",
-      "code": null,
-      "url": "https://www.producthunt.com/products/andromedus",
-      "expire_text": "發佈：2026-12-28（新品免費／開源層）",
-      "source_note": "來源：Product Hunt 官方 RSS（2026-12-28）｜The open-source realtime database for TypeScript Discussion | Link",
-      "pinned": false,
-      "image": null,
-      "filter_pass": "Product Hunt RSS 關鍵字篩選（開源／免費／Beta）",
-      "action_type": "direct_link",
-      "direct_claim": true,
-      "published_at": "2026-12-28",
-      "source_platform": "Product Hunt",
-      "checked_at": "2027-01-01T13:08:27+08:00"
+      "checked_at": "2027-01-01T18:47:05+08:00"
     },
     {
       "id": "course-ntu-ocw",
@@ -8920,51 +8947,24 @@
       ]
     },
     {
-      "id": "sticker-line-38471",
-      "title": "LINE 免費貼圖｜LINE購物 × 垂耳兔洛洛",
-      "category": "resource",
-      "original_price": null,
-      "deal_price": "免費貼圖",
-      "code": null,
-      "url": "https://store.line.me/officialaccount/event/sticker/38471/zh-Hant",
-      "expire_text": "截止：2027-01-27（使用效期 90 天）",
-      "expires_at": "2027-01-27",
-      "source_note": "加「LINE購物」官方帳號好友即可免費下載；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
-      "source_platform": "LINE 貼圖",
-      "pinned": false,
-      "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38471/LINEStorePC/main.png?v=1",
-      "baseline_note": "領取條件：加「LINE購物」官方帳號好友免費下載｜使用效期 90 天｜截止 2027-01-27",
-      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
-      "direct_claim": true,
-      "action_type": "direct_link",
-      "checked_at": "2027-01-01T13:08:28+08:00",
-      "deal_tags": [
-        {
-          "label": "免費拿",
-          "tone": "free",
-          "basis": "LINE 官方加好友免費領取"
-        }
-      ]
-    },
-    {
       "id": "sticker-line-38436",
       "title": "LINE 免費貼圖｜星巴克歡慶熊夥伴",
       "category": "resource",
       "original_price": null,
       "deal_price": "免費貼圖",
       "code": null,
-      "url": "https://store.line.me/officialaccount/event/sticker/38436/zh-Hant",
-      "expire_text": "截止：2027-01-14（使用效期 180 天）",
+      "url": "https://store.line.me/stickershop/product/38436/zh-Hant",
+      "expire_text": "截止：2027-01-14（週表核查）",
       "expires_at": "2027-01-14",
-      "source_note": "加「星巴克 Starbucks」官方帳號好友即可免費下載；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
+      "source_note": "任務／活動型免費貼圖：加好友；來源核查：風傳媒週表（2027-01-01）＋ LINE STORE 官方頁實測 HTTP 200。",
       "source_platform": "LINE 貼圖",
       "pinned": false,
       "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38436/LINEStorePC/main.png?v=1",
-      "baseline_note": "領取條件：加「星巴克 Starbucks」官方帳號好友免費下載｜使用效期 180 天｜截止 2027-01-14",
-      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
+      "baseline_note": "領取條件：加好友｜截止 2027-01-14",
+      "filter_pass": "LINE STORE 商品頁實測 HTTP 200 · 風傳媒週表核對期限",
       "direct_claim": true,
       "action_type": "direct_link",
-      "checked_at": "2027-01-01T13:08:28+08:00",
+      "checked_at": "2027-01-01T18:47:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -8980,18 +8980,18 @@
       "original_price": null,
       "deal_price": "免費貼圖",
       "code": null,
-      "url": "https://store.line.me/officialaccount/event/sticker/38365/zh-Hant",
-      "expire_text": "截止：2027-01-14（使用效期 180 天）",
+      "url": "https://store.line.me/stickershop/product/38365/zh-Hant",
+      "expire_text": "截止：2027-01-14（週表核查）",
       "expires_at": "2027-01-14",
-      "source_note": "加「合作金庫銀行」官方帳號好友即可免費下載；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
+      "source_note": "任務／活動型免費貼圖：加好友；來源核查：風傳媒週表（2027-01-01）＋ LINE STORE 官方頁實測 HTTP 200。",
       "source_platform": "LINE 貼圖",
       "pinned": false,
       "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38365/LINEStorePC/main.png?v=1",
-      "baseline_note": "領取條件：加「合作金庫銀行」官方帳號好友免費下載｜使用效期 180 天｜截止 2027-01-14",
-      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
+      "baseline_note": "領取條件：加好友｜截止 2027-01-14",
+      "filter_pass": "LINE STORE 商品頁實測 HTTP 200 · 風傳媒週表核對期限",
       "direct_claim": true,
       "action_type": "direct_link",
-      "checked_at": "2027-01-01T13:08:28+08:00",
+      "checked_at": "2027-01-01T18:47:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -9007,18 +9007,18 @@
       "original_price": null,
       "deal_price": "免費貼圖",
       "code": null,
-      "url": "https://store.line.me/officialaccount/event/sticker/38429/zh-Hant",
-      "expire_text": "截止：2027-01-21（使用效期 180 天）",
+      "url": "https://store.line.me/stickershop/product/38429/zh-Hant",
+      "expire_text": "截止：2027-01-21（週表核查）",
       "expires_at": "2027-01-21",
-      "source_note": "加「華南銀行」官方帳號好友即可免費下載；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
+      "source_note": "任務／活動型免費貼圖：加好友；來源核查：風傳媒週表（2027-01-01）＋ LINE STORE 官方頁實測 HTTP 200。",
       "source_platform": "LINE 貼圖",
       "pinned": false,
       "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38429/LINEStorePC/main.png?v=1",
-      "baseline_note": "領取條件：加「華南銀行」官方帳號好友免費下載｜使用效期 180 天｜截止 2027-01-21",
-      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
+      "baseline_note": "領取條件：加好友｜截止 2027-01-21",
+      "filter_pass": "LINE STORE 商品頁實測 HTTP 200 · 風傳媒週表核對期限",
       "direct_claim": true,
       "action_type": "direct_link",
-      "checked_at": "2027-01-01T13:08:28+08:00",
+      "checked_at": "2027-01-01T18:47:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -9034,18 +9034,18 @@
       "original_price": null,
       "deal_price": "免費貼圖",
       "code": null,
-      "url": "https://store.line.me/officialaccount/event/sticker/38437/zh-Hant",
-      "expire_text": "截止：2027-01-21（使用效期 180 天）",
+      "url": "https://store.line.me/stickershop/product/38437/zh-Hant",
+      "expire_text": "截止：2027-01-21（週表核查）",
       "expires_at": "2027-01-21",
-      "source_note": "加「信義房屋」官方帳號好友即可免費下載；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
+      "source_note": "任務／活動型免費貼圖：加好友；來源核查：風傳媒週表（2027-01-01）＋ LINE STORE 官方頁實測 HTTP 200。",
       "source_platform": "LINE 貼圖",
       "pinned": false,
       "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38437/LINEStorePC/main.png?v=1",
-      "baseline_note": "領取條件：加「信義房屋」官方帳號好友免費下載｜使用效期 180 天｜截止 2027-01-21",
-      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
+      "baseline_note": "領取條件：加好友｜截止 2027-01-21",
+      "filter_pass": "LINE STORE 商品頁實測 HTTP 200 · 風傳媒週表核對期限",
       "direct_claim": true,
       "action_type": "direct_link",
-      "checked_at": "2027-01-01T13:08:28+08:00",
+      "checked_at": "2027-01-01T18:47:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -9061,18 +9061,18 @@
       "original_price": null,
       "deal_price": "免費貼圖",
       "code": null,
-      "url": "https://store.line.me/officialaccount/event/sticker/38360/zh-Hant",
-      "expire_text": "截止：2027-01-07（使用效期 180 天）",
+      "url": "https://store.line.me/stickershop/product/38360/zh-Hant",
+      "expire_text": "截止：2027-01-07（週表核查）",
       "expires_at": "2027-01-07",
-      "source_note": "加「保誠人壽e顧問」官方帳號好友即可免費下載（可自填文字）；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
+      "source_note": "任務／活動型免費貼圖：加好友；來源核查：風傳媒週表（2027-01-01）＋ LINE STORE 官方頁實測 HTTP 200。",
       "source_platform": "LINE 貼圖",
       "pinned": false,
       "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38360/LINEStorePC/main.png?v=1",
-      "baseline_note": "領取條件：加「保誠人壽e顧問」官方帳號好友免費下載（可自填文字）｜使用效期 180 天｜截止 2027-01-07",
-      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
+      "baseline_note": "領取條件：加好友｜截止 2027-01-07",
+      "filter_pass": "LINE STORE 商品頁實測 HTTP 200 · 風傳媒週表核對期限",
       "direct_claim": true,
       "action_type": "direct_link",
-      "checked_at": "2027-01-01T13:08:28+08:00",
+      "checked_at": "2027-01-01T18:47:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -9099,7 +9099,7 @@
       "filter_pass": "LINE STORE 商品頁實測 HTTP 200 · 風傳媒週表核對期限",
       "direct_claim": true,
       "action_type": "direct_link",
-      "checked_at": "2027-01-01T13:08:28+08:00",
+      "checked_at": "2027-01-01T18:47:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -9115,18 +9115,18 @@
       "original_price": null,
       "deal_price": "免費貼圖",
       "code": null,
-      "url": "https://store.line.me/officialaccount/event/sticker/38449/zh-Hant",
-      "expire_text": "截止：2027-01-14（使用效期 180 天）",
+      "url": "https://store.line.me/stickershop/product/38449/zh-Hant",
+      "expire_text": "截止：2027-01-14（週表核查）",
       "expires_at": "2027-01-14",
-      "source_note": "加「Cartier 卡地亞」官方帳號好友即可免費下載；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
+      "source_note": "任務／活動型免費貼圖：加好友；來源核查：風傳媒週表（2027-01-01）＋ LINE STORE 官方頁實測 HTTP 200。",
       "source_platform": "LINE 貼圖",
       "pinned": false,
       "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38449/LINEStorePC/main.png?v=1",
-      "baseline_note": "領取條件：加「Cartier 卡地亞」官方帳號好友免費下載｜使用效期 180 天｜截止 2027-01-14",
-      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
+      "baseline_note": "領取條件：加好友｜截止 2027-01-14",
+      "filter_pass": "LINE STORE 商品頁實測 HTTP 200 · 風傳媒週表核對期限",
       "direct_claim": true,
       "action_type": "direct_link",
-      "checked_at": "2027-01-01T13:08:28+08:00",
+      "checked_at": "2027-01-01T18:47:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -9142,18 +9142,18 @@
       "original_price": null,
       "deal_price": "免費貼圖",
       "code": null,
-      "url": "https://store.line.me/officialaccount/event/sticker/38268/zh-Hant",
-      "expire_text": "截止：2027-01-20（使用效期 90 天）",
+      "url": "https://store.line.me/stickershop/product/38268/zh-Hant",
+      "expire_text": "截止：2027-01-20（週表核查）",
       "expires_at": "2027-01-20",
-      "source_note": "加「LINE TV」官方帳號好友即可免費下載；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
+      "source_note": "任務／活動型免費貼圖：加好友；來源核查：風傳媒週表（2027-01-01）＋ LINE STORE 官方頁實測 HTTP 200。",
       "source_platform": "LINE 貼圖",
       "pinned": false,
       "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38268/LINEStorePC/main.png?v=1",
-      "baseline_note": "領取條件：加「LINE TV」官方帳號好友免費下載｜使用效期 90 天｜截止 2027-01-20",
-      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
+      "baseline_note": "領取條件：加好友｜截止 2027-01-20",
+      "filter_pass": "LINE STORE 商品頁實測 HTTP 200 · 風傳媒週表核對期限",
       "direct_claim": true,
       "action_type": "direct_link",
-      "checked_at": "2027-01-01T13:08:28+08:00",
+      "checked_at": "2027-01-01T18:47:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -9180,7 +9180,7 @@
       "filter_pass": "LINE STORE 商品頁實測 HTTP 200 · 風傳媒週表核對期限",
       "direct_claim": true,
       "action_type": "direct_link",
-      "checked_at": "2027-01-01T13:08:28+08:00",
+      "checked_at": "2027-01-01T18:47:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -9207,7 +9207,7 @@
       "filter_pass": "LINE STORE 商品頁實測 HTTP 200 · 風傳媒週表核對期限",
       "direct_claim": true,
       "action_type": "direct_link",
-      "checked_at": "2027-01-01T13:08:28+08:00",
+      "checked_at": "2027-01-01T18:47:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -9223,18 +9223,18 @@
       "original_price": null,
       "deal_price": "免費貼圖",
       "code": null,
-      "url": "https://store.line.me/officialaccount/event/sticker/38076/zh-Hant",
-      "expire_text": "截止：2027-01-07（使用效期 180 天）",
+      "url": "https://store.line.me/stickershop/product/38076/zh-Hant",
+      "expire_text": "截止：2027-01-07（週表核查）",
       "expires_at": "2027-01-07",
-      "source_note": "加品牌官方帳號好友即可免費下載；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
+      "source_note": "任務／活動型免費貼圖：加好友；來源核查：風傳媒週表（2027-01-01）＋ LINE STORE 官方頁實測 HTTP 200。",
       "source_platform": "LINE 貼圖",
       "pinned": false,
       "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38076/LINEStorePC/main.png?v=1",
-      "baseline_note": "領取條件：加品牌官方帳號好友免費下載｜使用效期 180 天｜截止 2027-01-07",
-      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
+      "baseline_note": "領取條件：加好友｜截止 2027-01-07",
+      "filter_pass": "LINE STORE 商品頁實測 HTTP 200 · 風傳媒週表核對期限",
       "direct_claim": true,
       "action_type": "direct_link",
-      "checked_at": "2027-01-01T13:08:28+08:00",
+      "checked_at": "2027-01-01T18:47:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -9250,18 +9250,18 @@
       "original_price": null,
       "deal_price": "免費貼圖",
       "code": null,
-      "url": "https://store.line.me/officialaccount/event/sticker/38279/zh-Hant",
-      "expire_text": "截止：2027-01-07（使用效期 90 天）",
+      "url": "https://store.line.me/stickershop/product/38279/zh-Hant",
+      "expire_text": "截止：2027-01-07（週表核查）",
       "expires_at": "2027-01-07",
-      "source_note": "加品牌官方帳號好友即可免費下載；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
+      "source_note": "任務／活動型免費貼圖：加好友；來源核查：風傳媒週表（2027-01-01）＋ LINE STORE 官方頁實測 HTTP 200。",
       "source_platform": "LINE 貼圖",
       "pinned": false,
       "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38279/LINEStorePC/main.png?v=1",
-      "baseline_note": "領取條件：加品牌官方帳號好友免費下載｜使用效期 90 天｜截止 2027-01-07",
-      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
+      "baseline_note": "領取條件：加好友｜截止 2027-01-07",
+      "filter_pass": "LINE STORE 商品頁實測 HTTP 200 · 風傳媒週表核對期限",
       "direct_claim": true,
       "action_type": "direct_link",
-      "checked_at": "2027-01-01T13:08:28+08:00",
+      "checked_at": "2027-01-01T18:47:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -9277,18 +9277,18 @@
       "original_price": null,
       "deal_price": "免費貼圖",
       "code": null,
-      "url": "https://store.line.me/officialaccount/event/sticker/38189/zh-Hant",
-      "expire_text": "截止：2027-01-07（使用效期 90 天）",
+      "url": "https://store.line.me/stickershop/product/38189/zh-Hant",
+      "expire_text": "截止：2027-01-07（週表核查）",
       "expires_at": "2027-01-07",
-      "source_note": "加品牌官方帳號好友即可免費下載；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
+      "source_note": "任務／活動型免費貼圖：加好友；來源核查：風傳媒週表（2027-01-01）＋ LINE STORE 官方頁實測 HTTP 200。",
       "source_platform": "LINE 貼圖",
       "pinned": false,
       "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38189/LINEStorePC/main.png?v=1",
-      "baseline_note": "領取條件：加品牌官方帳號好友免費下載｜使用效期 90 天｜截止 2027-01-07",
-      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
+      "baseline_note": "領取條件：加好友｜截止 2027-01-07",
+      "filter_pass": "LINE STORE 商品頁實測 HTTP 200 · 風傳媒週表核對期限",
       "direct_claim": true,
       "action_type": "direct_link",
-      "checked_at": "2027-01-01T13:08:28+08:00",
+      "checked_at": "2027-01-01T18:47:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -9304,18 +9304,18 @@
       "original_price": null,
       "deal_price": "免費貼圖",
       "code": null,
-      "url": "https://store.line.me/officialaccount/event/sticker/38232/zh-Hant",
-      "expire_text": "截止：2027-01-07（使用效期 180 天）",
+      "url": "https://store.line.me/stickershop/product/38232/zh-Hant",
+      "expire_text": "截止：2027-01-07（週表核查）",
       "expires_at": "2027-01-07",
-      "source_note": "加品牌官方帳號好友即可免費下載；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
+      "source_note": "任務／活動型免費貼圖：加好友；來源核查：風傳媒週表（2027-01-01）＋ LINE STORE 官方頁實測 HTTP 200。",
       "source_platform": "LINE 貼圖",
       "pinned": false,
       "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38232/LINEStorePC/main.png?v=1",
-      "baseline_note": "領取條件：加品牌官方帳號好友免費下載｜使用效期 180 天｜截止 2027-01-07",
-      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
+      "baseline_note": "領取條件：加好友｜截止 2027-01-07",
+      "filter_pass": "LINE STORE 商品頁實測 HTTP 200 · 風傳媒週表核對期限",
       "direct_claim": true,
       "action_type": "direct_link",
-      "checked_at": "2027-01-01T13:08:28+08:00",
+      "checked_at": "2027-01-01T18:47:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -9331,18 +9331,18 @@
       "original_price": null,
       "deal_price": "免費貼圖",
       "code": null,
-      "url": "https://store.line.me/officialaccount/event/sticker/38276/zh-Hant",
-      "expire_text": "截止：2027-01-07（使用效期 90 天）",
+      "url": "https://store.line.me/stickershop/product/38276/zh-Hant",
+      "expire_text": "截止：2027-01-07（週表核查）",
       "expires_at": "2027-01-07",
-      "source_note": "加品牌官方帳號好友即可免費下載；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
+      "source_note": "任務／活動型免費貼圖：加好友；來源核查：風傳媒週表（2027-01-01）＋ LINE STORE 官方頁實測 HTTP 200。",
       "source_platform": "LINE 貼圖",
       "pinned": false,
       "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38276/LINEStorePC/main.png?v=1",
-      "baseline_note": "領取條件：加品牌官方帳號好友免費下載｜使用效期 90 天｜截止 2027-01-07",
-      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
+      "baseline_note": "領取條件：加好友｜截止 2027-01-07",
+      "filter_pass": "LINE STORE 商品頁實測 HTTP 200 · 風傳媒週表核對期限",
       "direct_claim": true,
       "action_type": "direct_link",
-      "checked_at": "2027-01-01T13:08:28+08:00",
+      "checked_at": "2027-01-01T18:47:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -9358,18 +9358,18 @@
       "original_price": null,
       "deal_price": "免費貼圖",
       "code": null,
-      "url": "https://store.line.me/officialaccount/event/sticker/38336/zh-Hant",
-      "expire_text": "截止：2027-01-07（使用效期 90 天）",
+      "url": "https://store.line.me/stickershop/product/38336/zh-Hant",
+      "expire_text": "截止：2027-01-07（週表核查）",
       "expires_at": "2027-01-07",
-      "source_note": "加品牌官方帳號好友即可免費下載；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
+      "source_note": "任務／活動型免費貼圖：加好友；來源核查：風傳媒週表（2027-01-01）＋ LINE STORE 官方頁實測 HTTP 200。",
       "source_platform": "LINE 貼圖",
       "pinned": false,
       "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38336/LINEStorePC/main.png?v=1",
-      "baseline_note": "領取條件：加品牌官方帳號好友免費下載｜使用效期 90 天｜截止 2027-01-07",
-      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
+      "baseline_note": "領取條件：加好友｜截止 2027-01-07",
+      "filter_pass": "LINE STORE 商品頁實測 HTTP 200 · 風傳媒週表核對期限",
       "direct_claim": true,
       "action_type": "direct_link",
-      "checked_at": "2027-01-01T13:08:28+08:00",
+      "checked_at": "2027-01-01T18:47:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -9396,7 +9396,7 @@
       "filter_pass": "LINE STORE 商品頁實測 HTTP 200 · 風傳媒週表核對期限",
       "direct_claim": true,
       "action_type": "direct_link",
-      "checked_at": "2027-01-01T13:08:28+08:00",
+      "checked_at": "2027-01-01T18:47:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -9423,7 +9423,7 @@
       "filter_pass": "LINE STORE 商品頁實測 HTTP 200 · 風傳媒週表核對期限",
       "direct_claim": true,
       "action_type": "direct_link",
-      "checked_at": "2027-01-01T13:08:28+08:00",
+      "checked_at": "2027-01-01T18:47:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -9450,7 +9450,7 @@
       "filter_pass": "LINE STORE 商品頁實測 HTTP 200 · 風傳媒週表核對期限",
       "direct_claim": true,
       "action_type": "direct_link",
-      "checked_at": "2027-01-01T13:08:28+08:00",
+      "checked_at": "2027-01-01T18:47:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -9466,18 +9466,18 @@
       "original_price": null,
       "deal_price": "免費貼圖",
       "code": null,
-      "url": "https://store.line.me/officialaccount/event/sticker/38167/zh-Hant",
-      "expire_text": "截止：2027-01-14（使用效期 90 天）",
+      "url": "https://store.line.me/stickershop/product/38167/zh-Hant",
+      "expire_text": "截止：2027-01-14（週表核查）",
       "expires_at": "2027-01-14",
-      "source_note": "加品牌官方帳號好友即可免費下載；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
+      "source_note": "任務／活動型免費貼圖：加好友；來源核查：風傳媒週表（2027-01-01）＋ LINE STORE 官方頁實測 HTTP 200。",
       "source_platform": "LINE 貼圖",
       "pinned": false,
       "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38167/LINEStorePC/main.png?v=1",
-      "baseline_note": "領取條件：加品牌官方帳號好友免費下載｜使用效期 90 天｜截止 2027-01-14",
-      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
+      "baseline_note": "領取條件：加好友｜截止 2027-01-14",
+      "filter_pass": "LINE STORE 商品頁實測 HTTP 200 · 風傳媒週表核對期限",
       "direct_claim": true,
       "action_type": "direct_link",
-      "checked_at": "2027-01-01T13:08:28+08:00",
+      "checked_at": "2027-01-01T18:47:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -9493,18 +9493,18 @@
       "original_price": null,
       "deal_price": "免費貼圖",
       "code": null,
-      "url": "https://store.line.me/officialaccount/event/sticker/38361/zh-Hant",
-      "expire_text": "截止：2027-01-14（使用效期 180 天）",
+      "url": "https://store.line.me/stickershop/product/38361/zh-Hant",
+      "expire_text": "截止：2027-01-14（週表核查）",
       "expires_at": "2027-01-14",
-      "source_note": "加品牌官方帳號好友即可免費下載；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
+      "source_note": "任務／活動型免費貼圖：加好友；來源核查：風傳媒週表（2027-01-01）＋ LINE STORE 官方頁實測 HTTP 200。",
       "source_platform": "LINE 貼圖",
       "pinned": false,
       "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38361/LINEStorePC/main.png?v=1",
-      "baseline_note": "領取條件：加品牌官方帳號好友免費下載｜使用效期 180 天｜截止 2027-01-14",
-      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
+      "baseline_note": "領取條件：加好友｜截止 2027-01-14",
+      "filter_pass": "LINE STORE 商品頁實測 HTTP 200 · 風傳媒週表核對期限",
       "direct_claim": true,
       "action_type": "direct_link",
-      "checked_at": "2027-01-01T13:08:28+08:00",
+      "checked_at": "2027-01-01T18:47:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -9520,18 +9520,18 @@
       "original_price": null,
       "deal_price": "免費貼圖",
       "code": null,
-      "url": "https://store.line.me/officialaccount/event/sticker/38364/zh-Hant",
-      "expire_text": "截止：2027-01-14（使用效期 180 天）",
+      "url": "https://store.line.me/stickershop/product/38364/zh-Hant",
+      "expire_text": "截止：2027-01-14（週表核查）",
       "expires_at": "2027-01-14",
-      "source_note": "加品牌官方帳號好友即可免費下載；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
+      "source_note": "任務／活動型免費貼圖：加好友；來源核查：風傳媒週表（2027-01-01）＋ LINE STORE 官方頁實測 HTTP 200。",
       "source_platform": "LINE 貼圖",
       "pinned": false,
       "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38364/LINEStorePC/main.png?v=1",
-      "baseline_note": "領取條件：加品牌官方帳號好友免費下載｜使用效期 180 天｜截止 2027-01-14",
-      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
+      "baseline_note": "領取條件：加好友｜截止 2027-01-14",
+      "filter_pass": "LINE STORE 商品頁實測 HTTP 200 · 風傳媒週表核對期限",
       "direct_claim": true,
       "action_type": "direct_link",
-      "checked_at": "2027-01-01T13:08:28+08:00",
+      "checked_at": "2027-01-01T18:47:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -9558,7 +9558,7 @@
       "filter_pass": "LINE STORE 商品頁實測 HTTP 200 · 風傳媒週表核對期限",
       "direct_claim": true,
       "action_type": "direct_link",
-      "checked_at": "2027-01-01T13:08:28+08:00",
+      "checked_at": "2027-01-01T18:47:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -9585,7 +9585,7 @@
       "filter_pass": "LINE STORE 商品頁實測 HTTP 200 · 風傳媒週表核對期限",
       "direct_claim": true,
       "action_type": "direct_link",
-      "checked_at": "2027-01-01T13:08:28+08:00",
+      "checked_at": "2027-01-01T18:47:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -9612,7 +9612,7 @@
       "filter_pass": "LINE STORE 商品頁實測 HTTP 200 · 風傳媒週表核對期限",
       "direct_claim": true,
       "action_type": "direct_link",
-      "checked_at": "2027-01-01T13:08:28+08:00",
+      "checked_at": "2027-01-01T18:47:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -9623,23 +9623,23 @@
     },
     {
       "id": "sticker-line-38386",
-      "title": "LINE 免費貼圖｜Go Smart | 格上馬特 羊羊得意的問候2027",
+      "title": "LINE 免費貼圖｜Go Smart",
       "category": "resource",
       "original_price": null,
       "deal_price": "免費貼圖",
       "code": null,
-      "url": "https://store.line.me/officialaccount/event/sticker/38386/zh-Hant",
-      "expire_text": "截止：2027-01-21（使用效期 90 天）",
+      "url": "https://store.line.me/stickershop/product/38386/zh-Hant",
+      "expire_text": "截止：2027-01-21（週表核查）",
       "expires_at": "2027-01-21",
-      "source_note": "加品牌官方帳號好友即可免費下載；依 LINE 官方頁面說明，封鎖官方帳號後將無法使用這些貼圖。",
+      "source_note": "任務／活動型免費貼圖：加好友；來源核查：風傳媒週表（2027-01-01）＋ LINE STORE 官方頁實測 HTTP 200。",
       "source_platform": "LINE 貼圖",
       "pinned": false,
       "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38386/LINEStorePC/main.png?v=1",
-      "baseline_note": "領取條件：加品牌官方帳號好友免費下載｜使用效期 90 天｜截止 2027-01-21",
-      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領",
+      "baseline_note": "領取條件：加好友｜截止 2027-01-21",
+      "filter_pass": "LINE STORE 商品頁實測 HTTP 200 · 風傳媒週表核對期限",
       "direct_claim": true,
       "action_type": "direct_link",
-      "checked_at": "2027-01-01T13:08:28+08:00",
+      "checked_at": "2027-01-01T18:47:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -9666,7 +9666,7 @@
       "filter_pass": "LINE STORE 商品頁實測 HTTP 200 · 風傳媒週表核對期限",
       "direct_claim": true,
       "action_type": "direct_link",
-      "checked_at": "2027-01-01T13:08:28+08:00",
+      "checked_at": "2027-01-01T18:47:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -9693,7 +9693,7 @@
       "filter_pass": "LINE STORE 商品頁實測 HTTP 200 · 風傳媒週表核對期限",
       "direct_claim": true,
       "action_type": "direct_link",
-      "checked_at": "2027-01-01T13:08:28+08:00",
+      "checked_at": "2027-01-01T18:47:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -9720,7 +9720,7 @@
       "filter_pass": "LINE STORE 商品頁實測 HTTP 200 · 風傳媒週表核對期限",
       "direct_claim": true,
       "action_type": "direct_link",
-      "checked_at": "2027-01-01T13:08:28+08:00",
+      "checked_at": "2027-01-01T18:47:05+08:00",
       "deal_tags": [
         {
           "label": "免費拿",
@@ -12082,6 +12082,37 @@
       "new_user_only": true
     },
     {
+      "id": "sticker-line-38471",
+      "title": "LINE 免費貼圖｜LINE購物 × 垂耳兔洛洛",
+      "category": "resource",
+      "original_price": null,
+      "deal_price": "免費貼圖",
+      "code": null,
+      "url": "https://store.line.me/officialaccount/event/sticker/38471/zh-Hant",
+      "expire_text": "截止：2027-01-27（使用效期 90 天）",
+      "source_note": "加「LINE購物」官方帳號好友即可免費下載；台灣 IP 實測 LINE STORE 官方頁 HTTP 200（核查 2027-01-01），封鎖官方帳號後將無法使用貼圖。",
+      "pinned": false,
+      "image": "https://stickershop.line-scdn.net/stickershop/v1/product/38471/LINEStorePC/main.png",
+      "region": "TW",
+      "audience": "all",
+      "claim_limit": "加 LINE購物官方帳號好友下載，使用效期 90 天，至 2027-01-27",
+      "baseline_note": "加 LINE購物官方帳號好友下載，使用效期 90 天，至 2027-01-27",
+      "filter_pass": "LINE STORE 官方活動頁實測 HTTP 200 · 免費加好友直領（備援鎖定防美區 GHA 遺漏）",
+      "action_type": "direct_link",
+      "how_to_claim": "1. 開啟官方活動頁加入 LINE購物官方帳號好友即可下載（期限至 2027-01-27）。",
+      "expires_at": "2027-01-27",
+      "direct_claim": true,
+      "source_platform": "LINE 貼圖",
+      "checked_at": "2027-01-01T13:00:18+08:00",
+      "deal_tags": [
+        {
+          "label": "免費拿",
+          "tone": "free",
+          "basis": "LINE 官方加好友免費領取"
+        }
+      ]
+    },
+    {
       "id": "manual-scan-dominos-980325",
       "title": "達美樂 Domino's｜經典大披薩買大送大＋1.25L 大瓶飲料 NT$590 起",
       "category": "fastfood",
@@ -13654,10 +13685,10 @@
       "code": null,
       "url": "https://github.com/tiimgreen/github-cheat-sheet",
       "expire_text": "最後更新 2024-04-15，MIT 授權可商用改造",
-      "source_note": "GitHub 高星 MIT 開源專案（★ 61,347・主要語言：多語言），多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
+      "source_note": "GitHub 高星 MIT 開源專案（★ 61,350・主要語言：多語言），多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
       "image": "https://avatars.githubusercontent.com/u/4130574?v=4",
-      "filter_pass": "★ 61,347 · MIT 授權 · 未封存 · 最後更新 2024-04-15",
+      "filter_pass": "★ 61,350 · MIT 授權 · 未封存 · 最後更新 2024-04-15",
       "direct_claim": true,
       "action_type": "direct_link"
     },
@@ -13702,10 +13733,10 @@
       "code": null,
       "url": "https://github.com/eriklindernoren/ML-From-Scratch",
       "expire_text": "最後更新 2023-10-15，MIT 授權可商用改造",
-      "source_note": "GitHub 高星 MIT 開源專案（★ 33,576・主要語言：Python），多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
+      "source_note": "GitHub 高星 MIT 開源專案（★ 33,577・主要語言：Python），多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
       "image": "https://avatars.githubusercontent.com/u/7977505?v=4",
-      "filter_pass": "★ 33,576 · MIT 授權 · 未封存 · 最後更新 2023-10-15",
+      "filter_pass": "★ 33,577 · MIT 授權 · 未封存 · 最後更新 2023-10-15",
       "direct_claim": true,
       "action_type": "direct_link"
     },
@@ -13734,10 +13765,10 @@
       "code": null,
       "url": "https://github.com/VincentGarreau/particles.js",
       "expire_text": "最後更新 2024-03-28，MIT 授權可商用改造",
-      "source_note": "GitHub 高星 MIT 開源專案（★ 30,152・主要語言：JavaScript），多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
+      "source_note": "GitHub 高星 MIT 開源專案（★ 30,151・主要語言：JavaScript），多年未更新但授權乾淨，適合撿來改版上架或當產品底座。",
       "pinned": false,
       "image": "https://avatars.githubusercontent.com/u/961898?v=4",
-      "filter_pass": "★ 30,152 · MIT 授權 · 未封存 · 最後更新 2024-03-28",
+      "filter_pass": "★ 30,151 · MIT 授權 · 未封存 · 最後更新 2024-03-28",
       "direct_claim": true,
       "action_type": "direct_link"
     },
@@ -13792,27 +13823,7 @@
       "published_at": "2026-12-30",
       "mechanism_type": "🪙 隱藏點數／領金",
       "source_platform": "PTT Lifeismoney",
-      "checked_at": "2027-01-01T13:06:01+08:00"
-    },
-    {
-      "id": "infogap-news-3b6dca6773",
-      "title": "「萬豪跨年一晚只要5元」Klook疑標錯價 業者：仍在釐清中 - ETtoday旅遊雲",
-      "category": "info_gap",
-      "original_price": null,
-      "deal_price": "快訊",
-      "code": null,
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5zbVFFQktyLV9IdFg1eWxFYU0xeEhLOXNzRHNsUFZoTnZheTNHWXJkcmtkYVVCS0tuWE9nYmZneDRWTlNha1lsS0JNS3AwdUVzb2ppQUphNkY2Z9IBT0FVX3lxTE1xSV9KM2VnNm94VVVwU0JhSWVjdkhQQnAwU2U1NkhLajF5c0dqTC13YW1wd200aTJmRVhROEZuRUlrcFVEaUdIdmd1em9ETlk?oc=5",
-      "expire_text": "發佈：2026-12-25（Threads 相關快訊，時效請看原文）",
-      "source_note": "信息差快訊：🚨 錯價／破盤價 · 透過公開新聞 RSS 監控近 7 天 Threads 討論，非直爬 Threads。",
-      "pinned": false,
-      "image": null,
-      "filter_pass": "Google News 公開 RSS 近 7 天 · 已排除詐騙新聞",
-      "action_type": "direct_link",
-      "direct_claim": true,
-      "published_at": "2026-12-25",
-      "mechanism_type": "🚨 錯價／破盤價",
-      "source_platform": "Threads 快訊",
-      "checked_at": "2027-01-01T13:06:01+08:00"
+      "checked_at": "2027-01-01T18:41:09+08:00"
     },
     {
       "id": "infogap-news-bb54efc3ca",
@@ -13832,7 +13843,7 @@
       "published_at": "2026-12-26",
       "mechanism_type": "🚨 錯價／破盤價",
       "source_platform": "Threads 快訊",
-      "checked_at": "2027-01-01T13:06:01+08:00"
+      "checked_at": "2027-01-01T18:41:09+08:00"
     },
     {
       "id": "infogap-news-62a0b0bf3f",
@@ -13852,7 +13863,7 @@
       "published_at": "2026-12-26",
       "mechanism_type": "🚨 錯價／破盤價",
       "source_platform": "Threads 快訊",
-      "checked_at": "2027-01-01T13:06:01+08:00"
+      "checked_at": "2027-01-01T18:41:09+08:00"
     }
   ]
 }
