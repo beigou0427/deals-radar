@@ -54,7 +54,7 @@ _BAD_CODE_RE = re.compile(
     r"(查看|前往|無需|免輸|免碼|領取|點擊|適用|訂閱|活動|優惠碼|折扣碼|推薦碼|序號|方案|^[-—–/]+$)"
 )
 _REFERRAL_CODE_RE = re.compile(
-    r"^(?:fdm-|eats-)|calling|kb56|afftw|aff_|creator|yun9315|c8i1jh1|h5u28pv|ct2026150|300calling",
+    r"^(?:fdm-|eats-|CAN2[67]\d*)|calling|kb56|afftw|aff_|creator|yun9315|c8i1jh1|h5u28pv|ct2026150|300calling",
     re.I,
 )
 _REFERRAL_TEXT_RE = re.compile(r"推薦碼|邀請碼|好友碼|專屬推薦|網紅碼|站長碼|分潤碼")
@@ -85,47 +85,89 @@ def _strip_tags(raw: str) -> str:
     return re.sub(r"\s+", " ", txt).strip()
 
 
+def _extract_dates(raw_text: str, today: date) -> list[date]:
+    """Extract all valid dates in left-to-right order, carrying YYYY across ranges."""
+    s = str(raw_text or "").strip()
+    if not s:
+        return []
+    out: list[date] = []
+    last_year: int | None = None
+    prev_m: int | None = None
+    pat = re.compile(r"(?:(\d{4})[/-])?(?<!\d)(\d{1,2})/(\d{1,2})(?!\d)|(\d{4})-(\d{1,2})-(\d{1,2})")
+    for mt in pat.finditer(s):
+        if mt.group(4):
+            y, m, d = int(mt.group(4)), int(mt.group(5)), int(mt.group(6))
+            try:
+                cand = date(y, m, d)
+            except ValueError:
+                continue
+            last_year = y
+            prev_m = m
+            out.append(cand)
+        else:
+            y_opt, m, d = mt.group(1), int(mt.group(2)), int(mt.group(3))
+            if y_opt:
+                y = int(y_opt)
+                try:
+                    cand = date(y, m, d)
+                except ValueError:
+                    continue
+                last_year = y
+                prev_m = m
+                out.append(cand)
+            elif last_year is not None:
+                y = last_year + 1 if (prev_m is not None and m < prev_m) else last_year
+                try:
+                    cand = date(y, m, d)
+                except ValueError:
+                    continue
+                last_year = y
+                prev_m = m
+                out.append(cand)
+            else:
+                try:
+                    cand = date(today.year, m, d)
+                except ValueError:
+                    continue
+                if (cand - today).days < -180:
+                    try:
+                        cand = date(today.year + 1, m, d)
+                    except ValueError:
+                        continue
+                elif (cand - today).days > 180:
+                    try:
+                        cand = date(today.year - 1, m, d)
+                    except ValueError:
+                        continue
+                out.append(cand)
+    return out
+
+
+def _parse_start_date(raw_text: str, today: date) -> date | None:
+    """Return the FIRST valid date when a cell contains a date range (>= 2 dates)."""
+    dates = _extract_dates(raw_text, today)
+    return dates[0] if len(dates) >= 2 else None
+
+
 def _parse_end_date(raw_text: str, today: date) -> date | None:
     """Parse explicit YYYY/MM/DD, YYYY-MM-DD, or MM/DD end date from a cell.
 
-    If a date range exists (e.g. 12/21～2027/1/10), always pick the LAST valid date.
+    If a date range exists (e.g. 2027/1/1–1/14, 12/21～2027/1/10), carries the year
+    left-to-right and returns the LAST valid date.
     Returns None for vague/non-date strings so we never fabricate expires_at.
     """
     s = str(raw_text or "").strip()
     if not s or any(k in s for k in ("兌完為止", "依 App", "依官方", "長期", "常態", "待公布", "售完為止")):
-        # Still allow parsing if an explicit numeric date is present alongside e.g. "至 12/31，兌完為止"
         if not re.search(r"\d{1,2}/\d{1,2}|\d{4}[/-]\d{1,2}[/-]\d{1,2}", s):
             return None
-
-    # Full dates first (take last occurrence = range end)
-    full_hits = re.findall(r"(\d{4})[/-](\d{1,2})[/-](\d{1,2})", s)
-    if full_hits:
-        y, m, d = (int(x) for x in full_hits[-1])
-        try:
-            return date(y, m, d)
-        except ValueError:
-            return None
-
-    # Month/day pairs (take last occurrence = range end)
-    md_hits = re.findall(r"(?<!\d)(\d{1,2})/(\d{1,2})(?!\d)", s)
-    if md_hits:
-        m, d = (int(x) for x in md_hits[-1])
-        try:
-            cand = date(today.year, m, d)
-        except ValueError:
-            return None
-        if (cand - today).days < -180:
-            try:
-                cand = date(today.year + 1, m, d)
-            except ValueError:
-                return None
-        return cand
-
-    return None
+    dates = _extract_dates(s, today)
+    return dates[-1] if dates else None
 
 
 def _clean_code(raw_cell: str) -> str:
     txt = _strip_tags(raw_cell)
+    if ("查看活動" in txt or "查看優惠" in txt) and "複製" not in txt:
+        return ""
     txt = re.sub(r"[（(]\s*點擊[^）)]*[）)]", "", txt)
     txt = re.sub(r"(複製優惠碼並前往使用|複製並前往\s*↗?|複製優惠碼|前往查看優惠|查看優惠\s*↗?|查看活動|↗)", "", txt)
     txt = re.sub(r"\s+", " ", txt).strip()
@@ -335,7 +377,8 @@ def _fetch_delivery_tables(
             if dl is None or dl < today:
                 stats["exp_skipped"] += 1
                 continue
-            if "訂閱" in offer_raw and "免費試用" not in offer_raw:
+            start_dl = _parse_start_date(exp_raw, today)
+            if "訂閱" in offer_raw and "免費試用" not in offer_raw and "新訂閱滿" not in offer_raw:
                 stats["noise_skipped"] += 1
                 continue
             seen_codes.add(ckey)
@@ -350,7 +393,7 @@ def _fetch_delivery_tables(
             is_restricted = bool(_NON_GENERAL_RE.search(target_raw) or _NON_GENERAL_RE.search(offer_raw))
             days_left = (dl - today).days
 
-            # Priority: 一般全用戶免費/折扣 > 銀行/限定 > 新戶碼（沉底）
+            # Priority: 一般全用戶免費/折扣 > 銀行/限定/未來生效 > 新戶碼（沉底）
             if is_new_user:
                 pri = 3
             elif is_free_item and not is_restricted:
@@ -359,6 +402,8 @@ def _fetch_delivery_tables(
                 pri = 1
             else:
                 pri = 2
+            if start_dl and start_dl > today:
+                pri = max(pri, 2)
 
             title_head = platform_name
             for brand in ("必勝客", "星巴克", "麥當勞", "肯德基", "漢堡王", "拿坡里", "摩斯", "達美樂", "胖老爹", "吉野家", "NU PASTA", "大苑子", "寵物公園", "好市多", "優市", "HOLA", "全家", "全聯"):
@@ -366,10 +411,25 @@ def _fetch_delivery_tables(
                     title_head = f"{platform_name} × {brand}"
                     break
 
+            county_m = re.search(r"((?:苗栗|彰化|雲林|南投|嘉義|台南|臺南|宜蘭|花蓮|台東|臺東|屏東|澎湖|金門|連江|基隆)(?:縣市|縣|市))", target_raw)
+            if county_m:
+                county_lbl = county_m.group(1)
+                region_val = f"TW-{county_lbl}"
+                if county_lbl not in title_head and county_lbl not in fact:
+                    title_head = f"{title_head}（{county_lbl}）"
+            else:
+                region_val = "TW"
+            audience_val = target_raw[:36] if target_raw else "all"
+
             new_tag = "【限新戶】" if is_new_user else ""
             item_title = f"{new_tag}{title_head}｜{fact}"
             exp_text = f"截止：{exp_iso}"
-            if re.search(r"開搶", exp_raw):
+            if start_dl and start_dl > today:
+                eff_lbl = f"{start_dl.month}/{start_dl.day} 生效"
+                exp_text = f"{eff_lbl}｜截止：{exp_iso}"
+                if "生效" not in item_title and "開搶" not in item_title:
+                    item_title = f"{item_title}（{eff_lbl}）"
+            elif re.search(r"開搶", exp_raw):
                 exp_clean = exp_raw.strip()
                 exp_text = f"{exp_clean}（截止：{exp_iso}）"
                 if "開搶" not in item_title:
@@ -398,6 +458,8 @@ def _fetch_delivery_tables(
                     "filter_pass": f"有效期限 {exp_iso}（未過期）· 來源更新 {mod_date} · 非競品推薦碼",
                     "direct_claim": True,
                     "new_user_only": is_new_user,
+                    "region": region_val,
+                    "audience": audience_val,
                     "action_type": "copy_and_open",
                     "how_to_claim": f"1. 點「複製代碼＋直達」自動複製「{code}」。\n2. 開啟 {platform_name} 官方 App／網頁結帳輸入（截止 {exp_iso}）。\n3. 來源核對：{src_link}",
                     "checked_at": checked_at,
@@ -430,8 +492,8 @@ def fetch_pizzahut_coupons() -> list[dict]:
         brand_name="必勝客 Pizza Hut",
         id_prefix="coupon-ph-",
         official_url=PH_OFFICIAL_URL,
-        limit=18,
-        max_price=750,
+        limit=28,
+        max_price=850,
     )
 
 
@@ -442,7 +504,7 @@ def fetch_foodpanda_coupons() -> list[dict]:
         platform_name="foodpanda",
         id_prefix="coupon-fp-",
         official_url=FP_URL,
-        limit=18,
+        limit=26,
     )
 
 
@@ -453,7 +515,7 @@ def fetch_ubereats_coupons() -> list[dict]:
         platform_name="Uber Eats",
         id_prefix="coupon-ue-",
         official_url=UE_URL,
-        limit=28,
+        limit=36,
     )
 
 
@@ -505,8 +567,8 @@ def fetch_ride_other_coupons() -> list[dict]:
 def fetch_travel_platform_coupons() -> list[dict]:
     out: list[dict] = []
     for api, name, url, lim in (
-        (KB56_KLOOK_API, "Klook", KLOOK_URL, 10),
-        (KB56_KKDAY_API, "KKday", KKDAY_URL, 10),
+        (KB56_KLOOK_API, "Klook", KLOOK_URL, 20),
+        (KB56_KKDAY_API, "KKday", KKDAY_URL, 30),
         (KB56_TRIP_API, "Trip.com", TRIP_URL, 10),
     ):
         time.sleep(0.6)

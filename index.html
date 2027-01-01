@@ -11,19 +11,19 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>1/1 全台撿漏資訊：258 組優惠碼、42 組免費 LINE 貼圖，今天到期先領</title>
-<meta name="description" content="今日到期 65 筆｜焦點：PChome mimax 米覓 55 型 4K 藍光高畫質…（省 NT$11,901）。全站實算 532 筆有效情報（含 258 組優惠碼、42 組免費 LINE 貼圖），已過濾過期項目。">
-<meta property="og:title" content="1/1 全台撿漏資訊：258 組優惠碼、42 組免費 LINE 貼圖，今天到期先領">
-<meta property="og:description" content="今日到期 65 筆｜焦點：PChome mimax 米覓 55 型 4K 藍光高畫質…（省 NT$11,901）。全站實算 532 筆有效情報（含 258 組優惠碼、42 組免費 LINE 貼圖），已過濾過期項目。">
+<title>1/1 全台撿漏資訊：317 組優惠碼、30 組免費 LINE 貼圖，今天到期先領</title>
+<meta name="description" content="今日到期 20 筆｜焦點：PChome mimax 米覓 55 型 4K 藍光高畫質…（省 NT$11,901）。全站實算 598 筆有效情報（含 317 組優惠碼、30 組免費 LINE 貼圖），已過濾過期項目。">
+<meta property="og:title" content="1/1 全台撿漏資訊：317 組優惠碼、30 組免費 LINE 貼圖，今天到期先領">
+<meta property="og:description" content="今日到期 20 筆｜焦點：PChome mimax 米覓 55 型 4K 藍光高畫質…（省 NT$11,901）。全站實算 598 筆有效情報（含 317 組優惠碼、30 組免費 LINE 貼圖），已過濾過期項目。">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://deals.mintung.com/public/og.png?v=202701011033-27beb857">
+<meta property="og:image" content="https://deals.mintung.com/public/og.png?v=202701011308-ae8c3cb1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="1/1 全台撿漏資訊：258 組優惠碼、42 組免費 LINE 貼圖，今天到期先領">
+<meta property="og:image:alt" content="1/1 全台撿漏資訊：317 組優惠碼、30 組免費 LINE 貼圖，今天到期先領">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="1/1 全台撿漏資訊：258 組優惠碼、42 組免費 LINE 貼圖，今天到期先領">
-<meta name="twitter:description" content="今日到期 65 筆｜焦點：PChome mimax 米覓 55 型 4K 藍光高畫質…（省 NT$11,901）。全站實算 532 筆有效情報（含 258 組優惠碼、42 組免費 LINE 貼圖），已過濾過期項目。">
-<meta name="twitter:image" content="https://deals.mintung.com/public/og.png?v=202701011033-27beb857">
+<meta name="twitter:title" content="1/1 全台撿漏資訊：317 組優惠碼、30 組免費 LINE 貼圖，今天到期先領">
+<meta name="twitter:description" content="今日到期 20 筆｜焦點：PChome mimax 米覓 55 型 4K 藍光高畫質…（省 NT$11,901）。全站實算 598 筆有效情報（含 317 組優惠碼、30 組免費 LINE 貼圖），已過濾過期項目。">
+<meta name="twitter:image" content="https://deals.mintung.com/public/og.png?v=202701011308-ae8c3cb1">
 <!-- big-company-ui-v1 -->
 <meta name="theme-color" content="#FFFFFF">
 <link rel="manifest" href="public/manifest.json">
@@ -2572,8 +2572,9 @@ function visibleItems() {
 
   if (kw) {
     // 有搜尋字就跨五雷達搜全站，避免漏掉另一雷達的好康
+    const kwNorm = kw.normalize("NFKC");
     const matched = allItems.filter((it) =>
-      `${it.title} ${it.source_note} ${it.anomaly_badge || ""} ${it.baseline_note || ""} ${it.filter_pass || ""}`.toLowerCase().includes(kw)
+      `${it.code || ""} ${it.title || ""} ${it.source_note || ""} ${it.anomaly_badge || ""} ${it.baseline_note || ""} ${it.filter_pass || ""}`.normalize("NFKC").toLowerCase().includes(kwNorm)
     ).filter((it) => !(hideDead && votes[it.id] === "dead"));
     if (hintText) hintText.textContent = `🔍 跨五雷達搜尋「${keyword.trim()}」找到 ${matched.length} 筆`;
     hintEl.classList.remove("hidden");

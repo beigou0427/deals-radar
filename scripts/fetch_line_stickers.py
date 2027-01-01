@@ -54,7 +54,12 @@ def _parse_tw_date(raw: str, today: date) -> str | None:
     m_md = re.search(r"(?<!\d)(\d{1,2})[/月](\d{1,2})", s)
     if m_md:
         mm, dd = int(m_md.group(1)), int(m_md.group(2))
-        yr = today.year + 1 if (today.month >= 10 and mm <= 5) else today.year
+        if today.month >= 10 and mm <= 5:
+            yr = today.year + 1
+        elif today.month <= 2 and mm >= 10:
+            yr = today.year - 1
+        else:
+            yr = today.year
         try:
             return date(yr, mm, dd).isoformat()
         except ValueError:

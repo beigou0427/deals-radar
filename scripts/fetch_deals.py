@@ -2061,7 +2061,7 @@ def main() -> int:
 
     # 去重（同 id 只留第一筆，MANUAL 優先）＋ category + NFKC 正規化優惠碼去重 ＋ 噪音／已額滿／無指定連結專屬碼黑名單防呆 ＋ 置頂排最前
     _noise_filter_re = re.compile(r"抽獎|填問[卷券]|問[卷券]調查|瘋美食問[卷券]|7\s*天試用|免費試用\s*7\s*天", re.I)
-    _partner_link_code_re = re.compile(r"^(?:KKAFF|AFFNEW|AFFKDDI|AFFTWEATS|FDM-|CAN26|BOBBY|KKRYAN|CLAIREX|PZC6388|YUK94|WEICHENG92|CTBCUO279501|CTBCUOHOT279201|OQF2746|PDQ369|YUN9315|HK011226|WHATSAPP75|NEWYOU27|ESUNTU27901|ESUNAT27901|ESUNDC2701|L54YF6)", re.I)
+    _partner_link_code_re = re.compile(r"^(?:KKAFF|AFFNEW|AFFKDDI|AFFTWEATS|FDM-|CAN2[67]|BOBBY|KKRYAN|CLAIREX|PZC6388|YUK94|WEICHENG92|CTBCUO279501|CTBCUOHOT279201|OQF2746|PDQ369|YUN9315|HK011226|WHATSAPP75|NEWYOU27|ESUNTU27901|ESUNAT27901|ESUNDC2701|L54YF6)", re.I)
     SOLD_OUT_ITEM_IDS = {
         "ptt-life-m-1798084824-a-dd7",  # Line 逛逛領券買拿鐵咖啡 $9（已額滿勿推，2026-12-25）
         "ptt-life-m-1798176293-a-4a5",  # line 禮物 30-15 送友（2026-12-25 限定已領完勿推）
@@ -2082,7 +2082,9 @@ def main() -> int:
         code_raw = str(it.get("code") or "").strip()
         if code_raw:
             code_norm = unicodedata.normalize("NFKC", code_raw).strip().upper()
-            if _partner_link_code_re.match(code_norm):
+            if _partner_link_code_re.match(code_norm) and not (
+                str(it.get("id", "")).startswith("manual-") and it.get("direct_claim") is False
+            ):
                 continue
             dedup_key = (str(it.get("category") or ""), code_norm)
             if dedup_key in seen_codes:
@@ -2125,6 +2127,9 @@ def main() -> int:
         elif c_norm == "TSARITSA" and not it.get("expires_at"):
             it["expires_at"] = "2027-01-31"
             it["expire_text"] = "截止：2027-01-31 00:00（UTC+8）"
+        elif c_norm in ("HOLLOWRUN34", "INKSHIFT34", "LEVELUP34") and not it.get("expires_at"):
+            it["expires_at"] = "2027-01-12"
+            it["expire_text"] = "截止：2027-01-12"
         elif c_norm == "WITHCECILIA":
             it["title"] = "絕區零（國際／亞服）兌換碼｜菲林×300 等虛寶（3.5 前瞻特別節目）"
             it["expires_at"] = "2027-01-01"
@@ -2135,13 +2140,14 @@ def main() -> int:
             it["region"] = "GLOBAL/TW"
             it["audience"] = "all"
             it["claim_limit"] = "每帳號限領 1 次（郵件 30 天內領取；官方提醒數量有限可能提前結束）"
+            it["checked_at"] = run_now_iso
             it["source_note"] = (
                 "獎勵：菲林×300、丁尼×30,000、資深調查員記錄×2、音擎能源模組×3（郵件 30 天內領取，官方提醒數量有限可能提前結束）"
                 "｜國際／亞服（來源實測 Europe，未以台服帳號實測）"
-                "｜雙來源：consolepcgaming.com／donatov.blog（輔 zenlesscodes.com）＋hoyo-codes API 實查 OK（核查 2026-12-30）"
+                "｜雙來源：consolepcgaming.com／donatov.blog（輔 zenlesscodes.com）＋hoyo-codes API 實查 OK（核查 2027-01-01）"
                 "｜點按鈕自動複製並開啟絕區零官方兌換頁。"
             )
-            it["filter_pass"] = "雙源交叉（consolepcgaming／donatov.blog）＋hoyo-codes API 實查 OK · 官方兌換頁直達（2026-12-30）"
+            it["filter_pass"] = "雙源交叉（consolepcgaming／donatov.blog）＋hoyo-codes API 實查 OK · 官方兌換頁直達（2027-01-01）"
 
     payload = {
         "updated_at": datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"),
