@@ -1,64 +1,64 @@
 {
- "generated_at": "2027-01-02T00:32:17.154019+08:00",
+ "generated_at": "2027-01-02T00:42:18.051958+08:00",
  "generator": "Mac launchd com.beigou.local-monitor (120s), no Muse",
  "load": [
   1.64,
-  1.75,
-  1.74
+  1.74,
+  1.73
  ],
  "swap_raw": "total = 5120.00M  used = 3885.81M  free = 1234.19M  (encrypted)",
  "disk": "/dev/disk3s1s1   926Gi    12Gi   403Gi     3%    459k  4.2G    0%   /",
- "top_processes": "%CPU %MEM COMM\n 48.1  1.0 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 16.1  0.8 /Applications/Muse.app/Contents/MacOS/Muse\n  3.9 12.2 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent\n  3.8  0.4 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.GPU.xpc/Contents/MacOS/com.apple.WebKit.GPU\n  1.4  0.1 /usr/libexec/ContinuityCaptureAgent\n  1.2  0.3 /System/Library/DriverExtensions/AppleCentauriAlpha.dext/AppleCentauriAlpha\n  1.2  2.0 /Applications/Antigravity.app/Contents/Frameworks/Antigravity Helper (Renderer).app/Contents/MacOS/Antigravity Helper (Renderer)",
- "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n14869\t-15\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n-\t0\tcom.beigou.refill-watchdog\n65152\t0\tcom.beigou.local-monitor\n-\t0\tcom.beigou.refill-heartbeat\n-\t0\tcom.beigou.viral-scout\n28602\t-9\tsh.brew.ollama\n-\t0\tcom.beigou.stall-fix-2-refill",
+ "top_processes": "%CPU %MEM COMM\n 48.3  0.9 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 15.1  0.8 /Applications/Muse.app/Contents/MacOS/Muse\n  3.5  0.4 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.GPU.xpc/Contents/MacOS/com.apple.WebKit.GPU\n  3.4 12.3 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent\n  0.7  1.9 /Applications/Antigravity.app/Contents/Frameworks/Antigravity Helper (Renderer).app/Contents/MacOS/Antigravity Helper (Renderer)\n  0.6  0.3 /Applications/Antigravity.app/Contents/Frameworks/Antigravity Helper.app/Contents/MacOS/Antigravity Helper\n  0.6  0.1 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.Networking.xpc/Contents/MacOS/com.apple.WebKit.Networking",
+ "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n14869\t-15\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n-\t0\tcom.beigou.refill-watchdog\n65977\t0\tcom.beigou.local-monitor\n-\t0\tcom.beigou.refill-heartbeat\n-\t0\tcom.beigou.viral-scout\n28602\t-9\tsh.brew.ollama\n-\t0\tcom.beigou.stall-fix-2-refill",
  "ollama_ps": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL",
  "results_newest": [
   {
+   "name": "competitor-watch-20270102-0037.json",
+   "mtime": "2027-01-02T00:37:02.199698+08:00",
+   "age_min": 5.3,
+   "size": 1022
+  },
+  {
+   "name": "chew-offline-drama-plant-neighbor-prototype-20s-20270102-0035.json",
+   "mtime": "2027-01-02T00:35:02.577433+08:00",
+   "age_min": 7.3,
+   "size": 477
+  },
+  {
    "name": "antigravity-quota-accept-20270101.md",
    "mtime": "2027-01-01T23:40:34.843077+08:00",
-   "age_min": 51.7,
+   "age_min": 61.7,
    "size": 9656
   },
   {
    "name": "antigravity-quota-design-20270101.md",
    "mtime": "2027-01-01T23:36:31.943333+08:00",
-   "age_min": 55.8,
+   "age_min": 65.8,
    "size": 14740
   },
   {
    "name": "antigravity-repair-20270101-2313.md",
    "mtime": "2027-01-01T23:35:45.656077+08:00",
-   "age_min": 56.5,
+   "age_min": 66.5,
    "size": 11745
   },
   {
    "name": "antigravity-repair-20270101-2248.md",
    "mtime": "2027-01-01T23:00:56.937409+08:00",
-   "age_min": 91.3,
+   "age_min": 101.4,
    "size": 12873
   },
   {
    "name": "chew-contact-MqYoD52OYHA.jpg",
    "mtime": "2027-01-01T22:41:28.486430+08:00",
-   "age_min": 110.8,
+   "age_min": 120.8,
    "size": 47289
   },
   {
    "name": "chew-contact-vnDUuohvmfA.jpg",
    "mtime": "2027-01-01T21:42:54.679191+08:00",
-   "age_min": 169.4,
+   "age_min": 179.4,
    "size": 49510
-  },
-  {
-   "name": "chew-vnDUuohvmfA.md",
-   "mtime": "2027-01-01T21:42:50.963518+08:00",
-   "age_min": 169.4,
-   "size": 1217
-  },
-  {
-   "name": "ultra-batch1-result.md",
-   "mtime": "2027-01-01T20:45:44.867255+08:00",
-   "age_min": 226.5,
-   "size": 2998
   }
  ],
  "deals_index_mtime": "2027-01-01T13:09:11.263697+08:00",
@@ -107,12 +107,12 @@
   },
   {
    "name": "results 最新產出年齡(分)",
-   "value": 51.7,
+   "value": 5.3,
    "unit": "",
    "status": "Y",
    "definition": "ai-studio-pack/results mtime，不信口頭回報"
   }
  ],
- "heartbeat_seq": 1661,
- "heartbeat_hash": "6016106cf2669d5e"
+ "heartbeat_seq": 1666,
+ "heartbeat_hash": "5587a13b565dc547"
 }
