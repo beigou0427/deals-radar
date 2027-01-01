@@ -1,78 +1,78 @@
 {
- "generated_at": "2027-01-01T20:01:48.842401+08:00",
+ "generated_at": "2027-01-01T20:11:49.943355+08:00",
  "generator": "Mac launchd com.beigou.local-monitor (120s), no Muse",
  "load": [
-  3.55,
-  3.55,
-  3.3
+  4.17,
+  4.08,
+  3.71
  ],
- "swap_raw": "total = 7168.00M  used = 6814.62M  free = 353.38M  (encrypted)",
+ "swap_raw": "total = 7168.00M  used = 6798.62M  free = 369.38M  (encrypted)",
  "disk": "/dev/disk3s1s1   926Gi    12Gi   402Gi     3%    459k  4.2G    0%   /",
- "top_processes": "%CPU %MEM COMM\n 57.2  0.6 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif).app/Contents/MacOS/Google Chrome Helper (Aperitif)\n 55.9  1.0 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 30.4  2.0 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)\n 22.7  4.1 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent\n 16.8  1.6 /Applications/Muse.app/Contents/MacOS/Muse\n 11.9  0.3 /Applications/Antigravity.app/Contents/Frameworks/Antigravity Helper.app/Contents/MacOS/Antigravity Helper\n  8.2  0.1 /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python",
- "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n14869\t-15\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n-\t0\tcom.beigou.refill-watchdog\n24973\t0\tcom.beigou.local-monitor\n-\t0\tcom.beigou.refill-heartbeat\n-\t0\tcom.beigou.viral-scout\n28602\t-9\tsh.brew.ollama\n-\t0\tcom.beigou.stall-fix-2-refill",
+ "top_processes": "%CPU %MEM COMM\n 44.8  0.7 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif).app/Contents/MacOS/Google Chrome Helper (Aperitif)\n 41.3  1.0 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 27.1  2.0 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)\n 12.8  0.3 /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter\n 10.9  1.2 /Applications/Muse.app/Contents/MacOS/Muse\n  7.4  0.3 /Applications/Antigravity.app/Contents/Frameworks/Antigravity Helper.app/Contents/MacOS/Antigravity Helper\n  6.0  2.4 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent",
+ "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n14869\t-15\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n-\t0\tcom.beigou.refill-watchdog\n27041\t0\tcom.beigou.local-monitor\n-\t0\tcom.beigou.refill-heartbeat\n-\t0\tcom.beigou.viral-scout\n28602\t-9\tsh.brew.ollama\n-\t0\tcom.beigou.stall-fix-2-refill",
  "ollama_ps": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL",
  "results_newest": [
   {
+   "name": "antigravity-tool-dispatch-rules-v3-20270101.md",
+   "mtime": "2027-01-01T20:09:24.564626+08:00",
+   "age_min": 2.4,
+   "size": 34262
+  },
+  {
+   "name": "antigravity-tool-dispatch-verify2-20270101.md",
+   "mtime": "2027-01-01T20:08:07.966945+08:00",
+   "age_min": 3.7,
+   "size": 17483
+  },
+  {
+   "name": "antigravity-tool-dispatch-rules-v2-20270101.md",
+   "mtime": "2027-01-01T20:05:57.602625+08:00",
+   "age_min": 5.9,
+   "size": 33373
+  },
+  {
+   "name": "antigravity-tool-dispatch-verify1-20270101.md",
+   "mtime": "2027-01-01T20:04:17.258454+08:00",
+   "age_min": 7.5,
+   "size": 19139
+  },
+  {
    "name": "antigravity-tool-dispatch-rules-20270101.md",
    "mtime": "2027-01-01T20:01:06.892415+08:00",
-   "age_min": 0.7,
+   "age_min": 10.7,
    "size": 30678
   },
   {
    "name": "antigravity-compute-burn-20270101.md",
    "mtime": "2027-01-01T19:50:47.883217+08:00",
-   "age_min": 11.0,
+   "age_min": 21.0,
    "size": 12231
   },
   {
    "name": "antigravity-monitor-harden-rereview-20270101.md",
    "mtime": "2027-01-01T19:50:42.506206+08:00",
-   "age_min": 11.1,
+   "age_min": 21.1,
    "size": 21882
   },
   {
    "name": "antigravity-reverse-reliability-20270101.md",
    "mtime": "2027-01-01T19:48:55.741456+08:00",
-   "age_min": 12.9,
+   "age_min": 22.9,
    "size": 11918
-  },
-  {
-   "name": "chew-contact-i0IiDGdFcMw.jpg",
-   "mtime": "2027-01-01T19:40:10.249370+08:00",
-   "age_min": 21.6,
-   "size": 26636
-  },
-  {
-   "name": "chew-i0IiDGdFcMw.md",
-   "mtime": "2027-01-01T19:40:07.324681+08:00",
-   "age_min": 21.7,
-   "size": 1223
-  },
-  {
-   "name": "chew-dispatch-request-20270101-1935.json",
-   "mtime": "2027-01-01T19:35:45.987828+08:00",
-   "age_min": 26.0,
-   "size": 375
-  },
-  {
-   "name": "chew-dispatch-request-20270101-1905.json",
-   "mtime": "2027-01-01T19:05:45.870915+08:00",
-   "age_min": 56.0,
-   "size": 375
   }
  ],
  "deals_index_mtime": "2027-01-01T13:09:11.263697+08:00",
  "metrics": [
   {
    "name": "Mac load (1m)",
-   "value": 3.55,
+   "value": 4.17,
    "unit": "",
    "status": "G",
    "definition": "os.getloadavg，低=閒置"
   },
   {
    "name": "Mac swap used MB",
-   "value": 6814.62,
+   "value": 6798.62,
    "unit": "/5500 護欄維持不放寬",
    "status": "R",
    "definition": "Gemini2026-12-31判決 L0<=4500/L1 4501-5500/L2 5501-6800僅yt-dlp雲端/L3>6800熔斷; staging改VM啃片改雲端"
@@ -107,12 +107,12 @@
   },
   {
    "name": "results 最新產出年齡(分)",
-   "value": 0.7,
+   "value": 2.4,
    "unit": "",
    "status": "Y",
    "definition": "ai-studio-pack/results mtime，不信口頭回報"
   }
  ],
- "heartbeat_seq": 1526,
- "heartbeat_hash": "96a98637b11b5ea1"
+ "heartbeat_seq": 1531,
+ "heartbeat_hash": "ac727b055d742edc"
 }
