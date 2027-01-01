@@ -1,87 +1,87 @@
 {
- "generated_at": "2027-01-01T23:22:11.060487+08:00",
+ "generated_at": "2027-01-01T23:32:12.008192+08:00",
  "generator": "Mac launchd com.beigou.local-monitor (120s), no Muse",
  "load": [
-  1.87,
-  1.97,
-  2.25
+  3.86,
+  2.84,
+  2.48
  ],
- "swap_raw": "total = 7168.00M  used = 5806.62M  free = 1361.38M  (encrypted)",
- "disk": "/dev/disk3s1s1   926Gi    12Gi   401Gi     3%    459k  4.2G    0%   /",
- "top_processes": "%CPU %MEM COMM\n 47.7  1.5 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n  9.0  0.1 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared\n  6.9  1.9 /Applications/Muse.app/Contents/MacOS/Muse\n  6.5  0.4 /Applications/Antigravity.app/Contents/Frameworks/Antigravity Helper.app/Contents/MacOS/Antigravity Helper\n  1.9  2.6 /Applications/Antigravity.app/Contents/Frameworks/Antigravity Helper (Renderer).app/Contents/MacOS/Antigravity Helper (Renderer)\n  1.7  0.2 /sbin/launchd\n  1.4 13.0 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent",
- "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n14869\t-15\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n-\t0\tcom.beigou.refill-watchdog\n59337\t0\tcom.beigou.local-monitor\n-\t0\tcom.beigou.refill-heartbeat\n-\t0\tcom.beigou.viral-scout\n28602\t-9\tsh.brew.ollama\n-\t0\tcom.beigou.stall-fix-2-refill",
- "ollama_ps": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL",
+ "swap_raw": "total = 5120.00M  used = 4051.25M  free = 1068.75M  (encrypted)",
+ "disk": "/dev/disk3s1s1   926Gi    12Gi   403Gi     3%    459k  4.2G    0%   /",
+ "top_processes": "%CPU %MEM COMM\n 99.9  0.2 /usr/libexec/biomesyncd\n 65.7  0.9 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 20.0  0.2 /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter\n 15.8  0.9 /Applications/Muse.app/Contents/MacOS/Muse\n  8.9  0.3 /Applications/Antigravity.app/Contents/Frameworks/Antigravity Helper.app/Contents/MacOS/Antigravity Helper\n  6.9  0.1 /System/Library/CoreServices/WindowManager.app/Contents/MacOS/WindowManager\n  4.0  3.6 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent",
+ "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n14869\t-15\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n-\t10\tcom.beigou.refill-watchdog\n61314\t0\tcom.beigou.local-monitor\n-\t0\tcom.beigou.refill-heartbeat\n-\t0\tcom.beigou.viral-scout\n28602\t-9\tsh.brew.ollama\n-\t0\tcom.beigou.stall-fix-2-refill",
+ "ollama_ps": "NAME        ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL       \nqwen3:8b    500a1f067a9f    5.3 GB    100% GPU     4096       llamacpp    Stopping...",
  "results_newest": [
   {
    "name": "antigravity-repair-20270101-2248.md",
    "mtime": "2027-01-01T23:00:56.937409+08:00",
-   "age_min": 21.2,
+   "age_min": 31.3,
    "size": 12873
-  },
-  {
-   "name": "antigravity-reel24h-plan-20270101.md",
-   "mtime": "2027-01-01T22:52:00.958201+08:00",
-   "age_min": 30.2,
-   "size": 34358
   },
   {
    "name": "chew-contact-MqYoD52OYHA.jpg",
    "mtime": "2027-01-01T22:41:28.486430+08:00",
-   "age_min": 40.7,
+   "age_min": 50.7,
    "size": 47289
   },
   {
    "name": "chew-contact-vnDUuohvmfA.jpg",
    "mtime": "2027-01-01T21:42:54.679191+08:00",
-   "age_min": 99.3,
+   "age_min": 109.3,
    "size": 49510
   },
   {
    "name": "chew-vnDUuohvmfA.md",
    "mtime": "2027-01-01T21:42:50.963518+08:00",
-   "age_min": 99.3,
+   "age_min": 109.4,
    "size": 1217
   },
   {
    "name": "ultra-batch1-result.md",
    "mtime": "2027-01-01T20:45:44.867255+08:00",
-   "age_min": 156.4,
+   "age_min": 166.5,
    "size": 2998
   },
   {
    "name": "chew-contact-WIaN5xtw4IQ.jpg",
    "mtime": "2027-01-01T20:40:29.338670+08:00",
-   "age_min": 161.7,
+   "age_min": 171.7,
    "size": 64584
   },
   {
    "name": "chew-WIaN5xtw4IQ.md",
    "mtime": "2027-01-01T20:40:26.104922+08:00",
-   "age_min": 161.7,
+   "age_min": 171.8,
    "size": 1360
+  },
+  {
+   "name": "antigravity-tool-dispatch-verify11-20270101.md",
+   "mtime": "2027-01-01T20:39:27.662452+08:00",
+   "age_min": 172.7,
+   "size": 7756
   }
  ],
  "deals_index_mtime": "2027-01-01T13:09:11.263697+08:00",
  "metrics": [
   {
    "name": "Mac load (1m)",
-   "value": 1.87,
+   "value": 3.86,
    "unit": "",
-   "status": "Y",
+   "status": "G",
    "definition": "os.getloadavg，低=閒置"
   },
   {
    "name": "Mac swap used MB",
-   "value": 5806.62,
+   "value": 4051.25,
    "unit": "/5500 護欄維持不放寬",
-   "status": "R",
+   "status": "G",
    "definition": "Gemini2026-12-31判決 L0<=4500/L1 4501-5500/L2 5501-6800僅yt-dlp雲端/L3>6800熔斷; staging改VM啃片改雲端"
   },
   {
    "name": "ollama 載入模型",
-   "value": 0,
+   "value": 1,
    "unit": "/6 已安裝",
-   "status": "R",
+   "status": "G",
    "definition": "ollama ps 實測"
   },
   {
@@ -107,12 +107,12 @@
   },
   {
    "name": "results 最新產出年齡(分)",
-   "value": 21.2,
+   "value": 31.3,
    "unit": "",
    "status": "Y",
    "definition": "ai-studio-pack/results mtime，不信口頭回報"
   }
  ],
- "heartbeat_seq": 1626,
- "heartbeat_hash": "82ea80eaf4c08512"
+ "heartbeat_seq": 1631,
+ "heartbeat_hash": "125007d9ab52bdc7"
 }
