@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T18:41:53+08:00",
+  "updated_at": "2027-01-02T02:45:09+08:00",
   "source": "PChome 24h 公開搜尋介面 v4.3（排除配件／副廠／福利品／二手）",
   "shopee_affiliate_ready": true,
   "card_publish_policy": "模板啟用後 8 品上架（蝦皮端未手動填價者標示「蝦皮即時比價」，不爬蝦皮不造價）。",
@@ -24,9 +24,9 @@
       "title": "Nintendo Switch 2 遊戲主機",
       "search_keyword": "Nintendo Switch 2 主機",
       "pchome_status": "已查得新品最低價",
-      "pchome_price": 15580,
-      "pchome_product_name": "Nintendo 任天堂 NS2 Switch2 主機 (台灣公司貨)",
-      "pchome_url": "https://24h.pchome.com.tw/prod/DGBJRG-A900KGVSW",
+      "pchome_price": 15880,
+      "pchome_product_name": "Nintendo 任天堂 Switch 2 (NS2) 遊戲主機",
+      "pchome_url": "https://24h.pchome.com.tw/prod/DGBJR3-1900J4EHD",
       "shopee_affiliate_ready": true,
       "shopee_price": null,
       "card_status": "已上架 deals.json"
@@ -85,8 +85,8 @@
       "search_keyword": "Logitech MX Keys S",
       "pchome_status": "已查得新品最低價",
       "pchome_price": 2790,
-      "pchome_product_name": "Logitech 羅技 MX KEYS S 無線智能鍵盤 - 珍珠白",
-      "pchome_url": "https://24h.pchome.com.tw/prod/DSAR0V-A900GFBIU",
+      "pchome_product_name": "Logitech 羅技 MX KEYS S 無線智能鍵盤 - 石墨灰",
+      "pchome_url": "https://24h.pchome.com.tw/prod/DSAR0V-A900GEH7M",
       "shopee_affiliate_ready": true,
       "shopee_price": null,
       "card_status": "已上架 deals.json"
