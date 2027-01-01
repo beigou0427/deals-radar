@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T02:23:49+08:00",
+  "updated_at": "2027-01-01T10:26:39+08:00",
   "source": "Travelpayouts / Aviasales Data API (cached reference prices)",
   "currency": "TWD",
   "trip_type": "round_trip",
@@ -71,7 +71,7 @@
       "days_collected": 18,
       "stats_ready": true,
       "tracking_status": "可評估統計基準",
-      "latest_price_twd": 5709,
+      "latest_price_twd": 5698,
       "latest_departure_at": "2027-02-19T16:50:00+08:00",
       "latest_airline": "IT",
       "latest_transfers": 0
@@ -141,7 +141,7 @@
       "days_collected": 10,
       "stats_ready": false,
       "tracking_status": "追蹤中",
-      "latest_price_twd": 9795,
+      "latest_price_twd": 9260,
       "latest_departure_at": "2027-04-17T17:55:00+08:00",
       "latest_airline": "TW",
       "latest_transfers": 1
