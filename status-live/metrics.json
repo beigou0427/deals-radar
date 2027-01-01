@@ -1,78 +1,78 @@
 {
- "generated_at": "2027-01-01T20:31:52.181159+08:00",
+ "generated_at": "2027-01-01T20:41:53.318885+08:00",
  "generator": "Mac launchd com.beigou.local-monitor (120s), no Muse",
  "load": [
-  3.51,
-  3.79,
-  3.7
+  3.23,
+  3.78,
+  3.77
  ],
- "swap_raw": "total = 7168.00M  used = 6742.62M  free = 425.38M  (encrypted)",
+ "swap_raw": "total = 7168.00M  used = 6702.62M  free = 465.38M  (encrypted)",
  "disk": "/dev/disk3s1s1   926Gi    12Gi   402Gi     3%    459k  4.2G    0%   /",
- "top_processes": "%CPU %MEM COMM\n 60.7  1.0 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 51.2  0.7 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif).app/Contents/MacOS/Google Chrome Helper (Aperitif)\n 34.9  0.1 /Library/Apple/System/Library/PrivateFrameworks/RemotePairing.framework/Versions/A/XPCServices/remotepairingd.xpc/Contents/MacOS/remotepairingd\n 24.3  2.0 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)\n 20.1  1.4 /Applications/Muse.app/Contents/MacOS/Muse\n 11.7  0.3 /Applications/Antigravity.app/Contents/Frameworks/Antigravity Helper.app/Contents/MacOS/Antigravity Helper\n  6.3  0.1 /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/XPCServices/CoreDeviceService.xpc/Contents/MacOS/CoreDeviceService",
- "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n14869\t-15\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n-\t0\tcom.beigou.refill-watchdog\n32293\t0\tcom.beigou.local-monitor\n-\t0\tcom.beigou.refill-heartbeat\n-\t0\tcom.beigou.viral-scout\n28602\t-9\tsh.brew.ollama\n-\t0\tcom.beigou.stall-fix-2-refill",
+ "top_processes": "%CPU %MEM COMM\n 58.6  0.9 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer\n 45.8  0.7 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif).app/Contents/MacOS/Google Chrome Helper (Aperitif)\n 32.2  0.3 /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter\n 24.7  4.0 /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent\n 20.7  2.0 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/159.0.8154.113/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer)\n  8.3  0.3 /Applications/Antigravity.app/Contents/Frameworks/Antigravity Helper.app/Contents/MacOS/Antigravity Helper\n  7.3  1.2 /Applications/Muse.app/Contents/MacOS/Muse",
+ "launchd_relevant": "-\t0\tcom.viralcollector.snapshot\n-\t0\tcom.beigou.aistudio-apply\n14869\t-15\tcom.mingtung.deals-radar\n-\t0\tcom.beigou.local-evolve-p4\n-\t0\tcom.beigou.refill-watchdog\n34373\t0\tcom.beigou.local-monitor\n-\t0\tcom.beigou.refill-heartbeat\n-\t0\tcom.beigou.viral-scout\n28602\t-9\tsh.brew.ollama\n-\t0\tcom.beigou.stall-fix-2-refill",
  "ollama_ps": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL",
  "results_newest": [
   {
+   "name": "chew-contact-WIaN5xtw4IQ.jpg",
+   "mtime": "2027-01-01T20:40:29.338670+08:00",
+   "age_min": 1.4,
+   "size": 64584
+  },
+  {
+   "name": "chew-WIaN5xtw4IQ.md",
+   "mtime": "2027-01-01T20:40:26.104922+08:00",
+   "age_min": 1.5,
+   "size": 1360
+  },
+  {
+   "name": "antigravity-tool-dispatch-verify11-20270101.md",
+   "mtime": "2027-01-01T20:39:27.662452+08:00",
+   "age_min": 2.4,
+   "size": 7756
+  },
+  {
+   "name": "antigravity-tool-dispatch-rules-v11-20270101.md",
+   "mtime": "2027-01-01T20:36:50.254340+08:00",
+   "age_min": 5.1,
+   "size": 35714
+  },
+  {
+   "name": "antigravity-tool-dispatch-verify10-20270101.md",
+   "mtime": "2027-01-01T20:35:15.352496+08:00",
+   "age_min": 6.6,
+   "size": 10486
+  },
+  {
+   "name": "antigravity-tool-dispatch-rules-v10-20270101.md",
+   "mtime": "2027-01-01T20:32:47.888685+08:00",
+   "age_min": 9.1,
+   "size": 35714
+  },
+  {
    "name": "antigravity-tool-dispatch-verify9-20270101.md",
    "mtime": "2027-01-01T20:30:47.533095+08:00",
-   "age_min": 1.1,
+   "age_min": 11.1,
    "size": 10584
   },
   {
    "name": "antigravity-tool-dispatch-rules-v9-20270101.md",
    "mtime": "2027-01-01T20:28:05.230099+08:00",
-   "age_min": 3.8,
+   "age_min": 13.8,
    "size": 35714
-  },
-  {
-   "name": "antigravity-tool-dispatch-verify8-20270101.md",
-   "mtime": "2027-01-01T20:27:13.645037+08:00",
-   "age_min": 4.6,
-   "size": 11326
-  },
-  {
-   "name": "antigravity-tool-dispatch-rules-v8-20270101.md",
-   "mtime": "2027-01-01T20:25:03.981290+08:00",
-   "age_min": 6.8,
-   "size": 35714
-  },
-  {
-   "name": "antigravity-tool-dispatch-verify7-20270101.md",
-   "mtime": "2027-01-01T20:23:51.912388+08:00",
-   "age_min": 8.0,
-   "size": 10582
-  },
-  {
-   "name": "antigravity-tool-dispatch-rules-v7-20270101.md",
-   "mtime": "2027-01-01T20:21:38.994627+08:00",
-   "age_min": 10.2,
-   "size": 35714
-  },
-  {
-   "name": "antigravity-tool-dispatch-verify6-20270101.md",
-   "mtime": "2027-01-01T20:20:48.914490+08:00",
-   "age_min": 11.1,
-   "size": 10248
-  },
-  {
-   "name": "antigravity-tool-dispatch-rules-v6-20270101.md",
-   "mtime": "2027-01-01T20:18:27.160343+08:00",
-   "age_min": 13.4,
-   "size": 35696
   }
  ],
  "deals_index_mtime": "2027-01-01T13:09:11.263697+08:00",
  "metrics": [
   {
    "name": "Mac load (1m)",
-   "value": 3.51,
+   "value": 3.23,
    "unit": "",
    "status": "G",
    "definition": "os.getloadavg，低=閒置"
   },
   {
    "name": "Mac swap used MB",
-   "value": 6742.62,
+   "value": 6702.62,
    "unit": "/5500 護欄維持不放寬",
    "status": "R",
    "definition": "Gemini2026-12-31判決 L0<=4500/L1 4501-5500/L2 5501-6800僅yt-dlp雲端/L3>6800熔斷; staging改VM啃片改雲端"
@@ -107,12 +107,12 @@
   },
   {
    "name": "results 最新產出年齡(分)",
-   "value": 1.1,
+   "value": 1.4,
    "unit": "",
    "status": "Y",
    "definition": "ai-studio-pack/results mtime，不信口頭回報"
   }
  ],
- "heartbeat_seq": 1541,
- "heartbeat_hash": "6c27416de3b9b133"
+ "heartbeat_seq": 1546,
+ "heartbeat_hash": "ffef6a2dd8907e64"
 }
