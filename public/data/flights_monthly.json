@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T10:25:26+08:00",
+  "updated_at": "2027-01-02T17:53:23+08:00",
   "type": "future_departure_calendar",
   "source": "Travelpayouts / Aviasales v1/prices/monthly（未來出發月份參考低價）",
   "currency": "TWD",
@@ -150,10 +150,10 @@
       "months": [
         {
           "month": "2027-01",
-          "price": 5091,
+          "price": 5036,
           "airline": "VZ",
-          "departure_at": "2027-01-05T14:45:00+08:00",
-          "return_at": "2027-01-09T18:15:00+09:00",
+          "departure_at": "2027-01-04T14:45:00+08:00",
+          "return_at": "2027-01-07T18:15:00+09:00",
           "transfers": 0
         },
         {
@@ -454,10 +454,10 @@
         },
         {
           "month": "2027-10",
-          "price": 7805,
-          "airline": "JX",
-          "departure_at": "2027-10-07T17:45:00+08:00",
-          "return_at": "2027-10-10T20:50:00+08:00",
+          "price": 7588,
+          "airline": "BR",
+          "departure_at": "2027-10-20T16:40:00+08:00",
+          "return_at": "2027-10-23T13:15:00+08:00",
           "transfers": 0
         }
       ]
