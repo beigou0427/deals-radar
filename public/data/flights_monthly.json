@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T02:43:49+08:00",
+  "updated_at": "2027-01-02T10:25:26+08:00",
   "type": "future_departure_calendar",
   "source": "Travelpayouts / Aviasales v1/prices/monthly（未來出發月份參考低價）",
   "currency": "TWD",
@@ -110,11 +110,11 @@
         },
         {
           "month": "2027-03",
-          "price": 9149,
-          "airline": "VZ",
-          "departure_at": "2027-03-01T07:30:00+08:00",
-          "return_at": "2027-03-04T11:30:00+09:00",
-          "transfers": 0
+          "price": 8980,
+          "airline": "TW",
+          "departure_at": "2027-03-08T01:55:00+08:00",
+          "return_at": "2027-03-12T14:55:00+09:00",
+          "transfers": 1
         },
         {
           "month": "2027-04",
